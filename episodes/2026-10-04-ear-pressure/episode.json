@@ -1,0 +1,145 @@
+{
+  "date": "2026-10-04",
+  "title": "飞机一下降，耳朵为什么会胀？",
+  "publishTitle": "降落时耳朵又闷又疼，差的就是那一口口水",
+  "tag": "假期出行",
+  "origin": "日常",
+  "why": "日常 + 应时：坐飞机、下山、高铁钻隧道时耳朵发闷，几乎人人遇到过；今天是国庆假期第 4 天，景区客流高峰（10 月 2–5 日）、长三角铁路单日发送 384 万人次，返程高峰在 10 月 5–7 日，这几天正是大家坐飞机、坐高铁、上山下山的时候。背后有一个看不见但画得出的过程：鼓膜两侧气压不等 → 鼓膜被压弯 → 咽鼓管打开补气。",
+  "field": "人体",
+  "principle": "中耳是鼓膜后面的小气室，只靠平时闭合的咽鼓管通到鼻咽；外界气压变化时鼓膜两侧出现压差而被压弯，上升时气体能自行挤出，下降时要靠吞咽、打哈欠主动拉开咽鼓管补气才能平衡",
+  "keywords": ["耳朵胀", "鼓膜", "咽鼓管", "中耳", "气压", "飞机下降"],
+  "theme": "ocean",
+  "mood": "calm",
+  "voice": "narrator",
+  "transition": "mix",
+  "sources": [
+    { "title": "UTHealth Houston 耳鼻喉科：Ears and Altitude（咽鼓管连接中耳和鼻后部；吞咽、打哈欠时打开；下降时最容易疼）", "url": "https://med.uth.edu/orl/2020/01/09/ears-and-altitude/" },
+    { "title": "Mirza & Richardson, Otic barotrauma from air travel, J Laryngol Otol 2005（上升时中耳气体膨胀后被动经咽鼓管排出；下降时平衡压力需要主动动作）", "url": "https://www.cambridge.org/core/journals/journal-of-laryngology-and-otology/article/otic-barotrauma-from-air-travel/8D689B0E5FEB4E260B65A3CAD198F5BE" },
+    { "title": "Wikipedia: Eustachian tube（平时闭合，吞咽时由腭帆张肌等拉开；成人约 35 mm 长、3 mm 粗）", "url": "https://en.wikipedia.org/wiki/Eustachian_tube" },
+    { "title": "Wikipedia: Cabin pressurization（客舱高度上限 8000 英尺约 2438 米；波音 767 约 2134 米、787 约 1829 米；鼻窦或耳部充血者可能疼痛）", "url": "https://en.wikipedia.org/wiki/Cabin_pressurization" },
+    { "title": "Wikipedia: Barometric formula（美国标准大气：海平面 101.325 kPa，按公式算得 1000 / 2000 / 3000 / 4000 米约 90 / 79 / 70 / 62 kPa）", "url": "https://en.wikipedia.org/wiki/Barometric_formula" },
+    { "title": "扬子晚报：高铁过隧道耳朵为什么会闷（车内气压变化，咽鼓管来不及平衡鼓膜两侧压力）", "url": "https://www.yzwb.net/news/jk/202602/t20260202_317993.html" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "split",
+        "kicker": "假期出行",
+        "title": "飞机一下降\n耳朵为什么*胀*？",
+        "sub": "鼓膜正被空气压弯",
+        "draw": "earloop"
+      },
+      "cues": [
+        { "say": "飞机一开始下降，耳朵就像被人捂住了，又闷又胀。" },
+        { "say": "其实是你的鼓膜，正被空气压得往里凹。" }
+      ]
+    },
+    {
+      "type": "chart",
+      "props": {
+        "heading": "越高，气压*越低*",
+        "kind": "line",
+        "labels": ["地面", "1", "2", "3", "4 千米"],
+        "data": [101, 90, 79, 70, 62],
+        "unit": "kPa",
+        "yMin": 50,
+        "yMax": 110,
+        "notes": [
+          { "i": 2, "text": "机舱大约在这", "at": 1 }
+        ]
+      },
+      "cues": [
+        { "say": "越往高处，空气越稀，气压越低。" },
+        { "say": "客机巡航时，机舱里的气压，大约只相当于两千米的高山上。", "sub": "客机巡航时，机舱里的气压，大约只相当于 2000 米的高山上。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "ear",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "鼓膜两边的气压，要靠一根管子对齐",
+            "steps": [
+              { "icon": "👂", "label": "中耳", "desc": "鼓膜后面的小气室" },
+              { "icon": "🛫", "label": "爬升", "desc": "里面的气自己溜出去" },
+              { "icon": "🛬", "label": "下降", "desc": "鼓膜被压得往里凹" },
+              { "icon": "💧", "label": "吞咽", "desc": "拉开管子，把气补进去" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "鼓膜里面有个小气室，叫中耳。" },
+        { "say": "它只靠一根细管通到鼻子后面，这根管子平时是瘪着关上的。" },
+        { "say": "飞机爬升，外面气压变低，里面的气胀起来，自己就能顶开管子溜出去。" },
+        { "say": "下降正相反：外面气压升高，鼓膜被压得往里凹，" },
+        { "say": "可这一回，气不会自己钻进来，耳朵就又闷又胀。" },
+        { "say": "咽一下口水，或者打个哈欠，肌肉把管子拉开，气补进去，啵的一声，通了。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "descent",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "下降一路，气压一路在涨",
+            "variant": "cards",
+            "items": [
+              { "icon": "💧", "title": "接着咽", "desc": "咽一次只管一小会儿" },
+              { "icon": "🤧", "title": "感冒鼻塞", "desc": "管口肿着，更难拉开" },
+              { "icon": "🚄", "title": "下山、过隧道", "desc": "同一个道理" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "整个下降过程，气压一直在涨，咽一次只管一小会儿，得接着咽。" },
+        { "say": "感冒鼻塞的时候，管口肿着，更难拉开，耳朵就更难受。" },
+        { "say": "下山、高铁钻隧道，耳朵发闷，也是同一个道理。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "耳朵胀，不是耳朵坏了，\n是鼓膜两边的*气压没对齐*。",
+        "motif": "wave",
+        "draw": "drum"
+      },
+      "cues": [
+        { "say": "所以耳朵胀，不是耳朵坏了，是鼓膜两边的气压没对齐。" }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "qa",
+        "answer": "鼓膜两边气压不等，*咽一口*就通",
+        "draw": "earloop",
+        "sources": "参考：UTHealth Houston, Ears and Altitude · J Laryngol Otol (2005) · Wikipedia"
+      },
+      "cues": [
+        { "say": "下次飞机开始下降，别等耳朵疼了才想起来，" },
+        { "say": "先咽一口口水，替它把气补上。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 2, "cue": 2, "at": 0.3, "type": "rise", "dur": 1.6 },
+    { "scene": 2, "cue": 3, "at": 0.5, "type": "brake" },
+    { "scene": 2, "cue": 5, "at": 0.76, "type": "pop" },
+    { "scene": 3, "cue": 0, "at": 0.22, "type": "pop" },
+    { "scene": 3, "cue": 0, "at": 0.48, "type": "pop" },
+    { "scene": 3, "cue": 0, "at": 0.74, "type": "pop" },
+    { "scene": 3, "cue": 0, "at": 0.98, "type": "pop" },
+    { "scene": 3, "cue": 1, "at": 0.3, "type": "brake" },
+    { "scene": 3, "cue": 1, "at": 0.68, "type": "brake" },
+    { "scene": 3, "cue": 2, "at": 0.12, "type": "pop" }
+  ]
+}
