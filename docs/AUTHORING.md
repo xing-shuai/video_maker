@@ -37,6 +37,7 @@
   "mood": "curious",       // 配乐：curious（小调，好奇）| bright（大调，明快）| calm（慢，安静）| warm（暖，节日）
   "voice": "senior",       // 旁白音色：engine/series.json 里 voices 的键（teacher | senior | bestie | gentleman | narrator | hunyin），见“音色”
   "transition": "mix",     // 转场：mix（每个切换都不同）或某一种，见“转场”；单个场景可以用自己的 "transition" 覆盖
+  "targetSeconds": 180,    // 可选：这一期的目标时长（秒）。不写就是 engine/series.json 里的 90；用户明确要一期更长的特别版时才写，旁白字数按比例放大
   "sources": [ { "title": "…", "url": "…" } ],
   "scenes": [
     { "type": "title", "props": { … }, "cues": [ { "say": "念出来的文字", "sub": "字幕（可省，默认同 say）" } ] }

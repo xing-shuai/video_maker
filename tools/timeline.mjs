@@ -124,7 +124,7 @@ for (const c of timed) {
 tl.total = Math.ceil((t + TAIL) * tl.fps) / tl.fps;
 tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1].t0 : tl.total; });
 
-const target = series.targetSeconds || 90;
+const target = episode.targetSeconds || series.targetSeconds || 90;   // an episode may set its own length (a 3-minute special)
 if (tl.total > target * 1.15) warns.push(`film is ${tl.total.toFixed(1)}s, over the ${target}s target: trim the script`);
 if (tl.total < target * 0.75) warns.push(`film is ${tl.total.toFixed(1)}s, well under the ${target}s target`);
 tl.scenes.forEach(s => { const d = s.t1 - s.t0; if (d < 4) warns.push(`scene ${s.idx} (${s.type}) lasts only ${d.toFixed(1)}s`); if (d > 30) warns.push(`scene ${s.idx} (${s.type}) lasts ${d.toFixed(1)}s: consider splitting it`); });

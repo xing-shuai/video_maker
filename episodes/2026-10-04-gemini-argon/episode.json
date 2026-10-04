@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-04",
+  "title": "最新的旗舰模型，为什么先不给你用？",
+  "publishTitle": "Gemini 4 Argon 发布当天，只有修漏洞的人能用",
+  "tag": "AI 新发布",
+  "origin": "热点",
+  "targetSeconds": 180,
+  "why": "用户指定：AI 新发布解读系列的第一期（3 分钟特别版）。Google 9 月 30 日发布 Gemini 4 Argon，但第一批只开放给审核过的安全防御方——AI 能力越强，“谁先用上”越成为发布的一部分，这会决定普通用户什么时候用得上新模型。",
+  "field": "人工智能",
+  "principle": "能自主发现、验证、修补漏洞的模型具有两用性：发现和验证这两步同样是攻击者需要的，而补丁的部署比攻击慢，所以先只开放给防御方，等安全措施加强后再分阶段开放",
+  "keywords": ["Gemini 4 Argon", "漏洞", "网络安全", "分阶段开放", "Fairwind", "两用性"],
+  "theme": "violet",
+  "mood": "curious",
+  "voice": "gentleman",
+  "transition": "mix",
+  "sources": [
+    { "title": "Google 官方博客：Gemini 4 Argon: our next era of frontier intelligence（2026-09-30）", "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" },
+    { "title": "SecurityWeek: Google Launches Gemini 4 Argon With Guardrail-Free Access for Vetted Defenders", "url": "https://www.securityweek.com/google-launches-gemini-4-argon-with-guardrail-free-access-for-vetted-defenders/" },
+    { "title": "TechRepublic: Google Launches Gemini 4 Argon for Cyber Defenders", "url": "https://www.techrepublic.com/article/news-google-gemini-4-argon-cyber-defenders/" }
+  ],
+  "scenes": [
+    { "type": "title",
+      "props": { "style": "cold", "hero": "hunt", "from": 23.4, "kicker": "AI 新发布 · 2026.9.30", "title": "Gemini 4 Argon\n发布了，*但你用不了*", "sub": "第一批用户：修漏洞的人" },
+      "cues": [
+        { "say": "九月三十号，谷歌发布了新一代旗舰模型，Gemini 4 Argon。", "sub": "9 月 30 日，Google 发布新旗舰模型 Gemini 4 Argon。" },
+        { "say": "可发布当天，绝大多数人都用不上它。" },
+        { "say": "第一批拿到手的，只有一种人：修漏洞的人。" }
+      ] },
+    { "type": "hero", "transition": "iris",
+      "props": { "name": "hunt", "fallback": { "type": "steps", "props": { "heading": "它最特别的本事：给代码*看病*", "steps": [
+        { "icon": "🔍", "label": "发现", "desc": "通读代码，标出可疑处" },
+        { "icon": "🎯", "label": "验证", "desc": "真能触发的才算数" },
+        { "icon": "🩹", "label": "修补", "desc": "写补丁，再跑一遍测试" } ] } } },
+      "cues": [
+        { "say": "先看它最特别的本事：给代码看病。" },
+        { "say": "把一个庞大的代码库交给它，它会自己一遍遍地读，把可疑的地方先标出来。" },
+        { "say": "可疑不等于有病。第二步是验证：真的动手去触发它，能触发的，才算数。" },
+        { "say": "第三步，写补丁，再把测试跑一遍，确认洞真的堵上了。" },
+        { "say": "发现、验证、修补，按官方的说法，全程自主完成。" },
+        { "say": "在一项专门考修漏洞的测试里，它拿到百分之六十八，并列第一。", "sub": "在专门考修漏洞的 CWE-bench 上，它拿到 68%，并列第一。" }
+      ] },
+    { "type": "hero", "transition": "curtain",
+      "props": { "name": "race", "fallback": { "type": "compare", "props": { "heading": "同一种能力，两种用法",
+        "left": { "label": "守门的人", "icon": "🛡️", "title": "拿去补墙", "points": ["找到漏洞", "证明能被利用", "打上补丁"], "tone": "good" },
+        "right": { "label": "撬门的人", "icon": "🗝️", "title": "拿去开门", "points": ["找到漏洞", "证明能被利用", "发起攻击"], "tone": "bad" },
+        "verdict": "所以，让守门的人先跑" } } },
+      "cues": [
+        { "say": "麻烦，就出在前两步。" },
+        { "say": "找到漏洞，并且证明它真的能被利用，这恰恰是攻击者最想要的东西。" },
+        { "say": "同一种能力，守门的人拿去补墙，撬门的人拿去开门。" },
+        { "say": "而且补墙更慢：补丁要测试，要发布，还要等所有人都装上。" },
+        { "say": "要是两边同时拿到它，总有几扇门，来不及关。" },
+        { "say": "所以谷歌的做法是，让守门的人先跑。", "sub": "所以 Google 的做法是，让守门的人先跑。" },
+        { "say": "第一批用户，来自它的 Fairwind 计划：一批经过审核的安全防御团队。" },
+        { "say": "比如安全公司 Wiz，已经在用它，免费给关键的公共设施查漏洞。" },
+        { "say": "而且给他们的版本，不设网络安全方面的限制，能力全开。" }
+      ] },
+    { "type": "bullets",
+      "props": { "heading": "开放之前，先拧紧*四道保险*", "variant": "cards", "items": [
+        { "icon": "🚫", "title": "防滥用", "desc": "拒绝有害请求", "draw": "g_refuse" },
+        { "icon": "📄", "title": "防注入", "desc": "不听藏着的指令", "draw": "g_inject" },
+        { "icon": "✋", "title": "能叫停", "desc": "越界就中止", "draw": "g_stop" },
+        { "icon": "📦", "title": "关沙箱", "desc": "隔离后再测试", "draw": "g_box" } ] },
+      "cues": [
+        { "say": "对其他人开放之前，谷歌说，还有四道保险要拧紧。", "sub": "对其他人开放之前，Google 说，还有四道保险要拧紧。" },
+        { "say": "一，拒绝有害的请求，还要盯住模型内部的信号，及早发现滥用。" },
+        { "say": "二，防提示词注入：藏在网页和文件里的坏指令，不能照做。" },
+        { "say": "三，盯着它的思考和动作，一越界，就叫停。" },
+        { "say": "四，高风险的训练和测试，先关进密封的沙箱。" }
+      ] },
+    { "type": "hero", "transition": "push",
+      "props": { "name": "gates", "fallback": { "type": "steps", "props": { "heading": "一道一道*开闸*", "steps": [
+        { "icon": "🛡️", "label": "安全防御方", "desc": "现在：Fairwind 计划" },
+        { "icon": "💳", "label": "付费用户", "desc": "API 客户、Ultra 订阅" },
+        { "icon": "🌍", "label": "所有人", "desc": "开发者、企业、普通用户" } ] } } },
+      "cues": [
+        { "say": "然后，才是一道一道开闸。" },
+        { "say": "现在开的是第一道：安全防御方。" },
+        { "say": "下一道，是付费的 API 客户，和 Ultra 订阅用户。" },
+        { "say": "最后才是所有开发者、企业和普通用户。时间表，官方只给了两个字：尽快。" }
+      ] },
+    { "type": "hero", "transition": "zoom",
+      "props": { "name": "specs", "fallback": { "type": "chart", "props": { "heading": "单次输出上限", "kind": "bars", "labels": ["上一代", "Argon"], "data": [6.4, 100], "unit": "万词元", "notes": [ { "i": 1, "text": "15 倍多", "at": 1 } ] } } },
+      "cues": [
+        { "say": "当然，它不只会抓漏洞。" },
+        { "say": "单次输出的上限，从六万四千个词元，提到了一百万，是原来的十五倍多。", "sub": "单次输出上限：从 6.4 万词元提到 100 万，是原来的 15 倍多。" },
+        { "say": "在考真实软件工程的 DeepSWE 测试上，它拿到百分之七十七点九，官方称刷新了纪录。", "sub": "在考真实软件工程的 DeepSWE 上，它拿到 77.9%，官方称刷新纪录。" },
+        { "say": "谷歌内部，正让它把八十多万行的系统内核代码，从 C 和 C 加加，迁到 Rust。", "sub": "Google 正让它把 80 多万行内核代码，从 C/C++ 迁到 Rust。" },
+        { "say": "价格，每百万词元，输入两美元，输出十美元。", "sub": "价格：每百万词元，输入 2 美元，输出 10 美元。" }
+      ] },
+    { "type": "statement",
+      "props": { "text": "模型越强，*谁先用上*，\n就越是发布的一部分。", "motif": "grid", "draw": "doors" },
+      "cues": [
+        { "say": "模型越强，谁先用上，就越成了发布的一部分。" }
+      ] },
+    { "type": "outro",
+      "props": { "style": "list", "heading": "一句话带走", "takeaways": ["会自己找漏洞、验证、再修补", "先给守门的人，再一道道开闸", "对所有人开放前，拧紧四道保险"], "draw": "codemap",
+        "sources": "参考：Google 官方博客 Gemini 4 Argon (2026.9.30) · SecurityWeek · TechRepublic" },
+      "cues": [
+        { "say": "这一次，先拿到钥匙的，是修锁的人。" },
+        { "say": "至于什么时候轮到你，就看那四道保险，拧得有多快了。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 2, "at": 0.78, "type": "thud" },
+    { "scene": 1, "cue": 3, "at": 0.8, "type": "bloom" },
+    { "scene": 2, "cue": 4, "at": 0.55, "type": "brake" },
+    { "scene": 2, "cue": 5, "at": 0.5, "type": "whoosh" },
+    { "scene": 4, "cue": 1, "at": 0.1, "type": "shutter" }
+  ]
+}

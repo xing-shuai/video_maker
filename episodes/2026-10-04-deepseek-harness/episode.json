@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-04",
+  "title": "DeepSeek Harness 是什么？",
+  "publishTitle": "双击就能装的 DeepSeek Harness，到底是什么",
+  "tag": "AI 新发布",
+  "origin": "热点",
+  "targetSeconds": 180,
+  "why": "用户指定：AI 新发布解读系列的第三期（3 分钟特别版）。DeepSeek 9 月底发布 Harness v0.2 预览版，第一次提供 Mac / Windows 桌面安装包。国内用户能直接用上，但“Harness 到底是什么、和模型是什么关系”多数人说不清。",
+  "field": "人工智能",
+  "principle": "Harness 是套在大模型外面的那一层：给模型接上读写文件、运行代码、调用工具的能力，并用“执行—检查—重试”的循环把一次问答变成能办完的任务；v0.2 把它从命令行工具变成桌面应用，加入可视化插件管理和定时任务",
+  "keywords": ["DeepSeek Harness", "智能体框架", "桌面端", "插件", "定时任务", "Agent"],
+  "theme": "sunset",
+  "mood": "warm",
+  "voice": "narrator",
+  "transition": "mix",
+  "sources": [
+    { "title": "凤凰网科技：DeepSeek Harness v0.2 预览版发布：上线桌面端安装包，新增插件管理", "url": "https://tech.ifeng.com/c/8woyv1hCvXG" },
+    { "title": "华尔街见闻：DeepSeek Harness 装上桌面：插件免敲命令、任务可定时，六成用户已在用第三方插件", "url": "https://wallstreetcn.com/articles/3782792" },
+    { "title": "人人都是产品经理：DeepSeek Harness 桌面版来了：不用命令行，打开就能用", "url": "https://www.woshipm.com/ai/6472176.html" }
+  ],
+  "scenes": [
+    { "type": "title",
+      "props": { "style": "search", "kicker": "AI 新发布 · 2026.9", "title": "DeepSeek Harness 是什么", "sub": "不是新模型，是套在模型外面的那一层", "motif": "lines" },
+      "cues": [
+        { "say": "DeepSeek 的模型，很多人都用过。可它九月底更新的这个 Harness，是个什么东西？", "sub": "DeepSeek 的模型很多人用过。可这个 Harness，是什么东西？" },
+        { "say": "它不是新模型，而是套在模型外面的那一层。" }
+      ] },
+    { "type": "hero", "transition": "iris",
+      "props": { "name": "strap", "fallback": { "type": "steps", "props": { "heading": "Harness：套在模型外面的那一层", "steps": [
+        { "icon": "🐎", "label": "模型", "desc": "有力气，但只会一问一答" },
+        { "icon": "🧰", "label": "接上手脚", "desc": "读写文件、跑代码、调工具" },
+        { "icon": "🔁", "label": "一个循环", "desc": "做一步，看结果，不对重来" },
+        { "icon": "✅", "label": "干完的活", "desc": "把力气变成结果" } ] } } },
+      "cues": [
+        { "say": "Harness，原意是马具。马再有劲，不套上挽具，也拉不了车。" },
+        { "say": "大模型也一样。单靠它自己，只能你问一句，它答一段文字。" },
+        { "say": "让它改一份表格，它只会告诉你怎么改，自己动不了手。" },
+        { "say": "Harness 先给它接上手脚：能读写文件，能跑代码，能调用工具。" },
+        { "say": "再给它一个循环：做一步，看结果，不对就重来，直到把事办完。" },
+        { "say": "模型出力气，Harness 负责把力气，变成干完的活。" }
+      ] },
+    { "type": "hero", "transition": "push",
+      "props": { "name": "install", "fallback": { "type": "compare", "props": { "heading": "从命令行到桌面",
+        "left": { "label": "v0.1 · 8 月", "icon": "⌨️", "title": "给开发者", "points": ["先装 Node.js", "终端里敲命令", "自己申请 API Key"], "tone": "bad" },
+        "right": { "label": "v0.2 · 9 月底", "icon": "🖥️", "title": "装好就能用", "points": ["Mac / Windows 安装包", "DeepSeek 账号登录", "文档、表格、PDF 直接丢进去"], "tone": "good" } } } },
+      "cues": [
+        { "say": "八月的第一版，是给开发者准备的：先装 Node.js，再到终端里敲命令，还得自己去申请 API Key。" , "sub": "八月的第一版给开发者：装 Node.js、敲命令、申请 API Key。" },
+        { "say": "九月底的零点二预览版，把这三道门槛都拆了。", "sub": "九月底的 v0.2 预览版，把这三道门槛都拆了。" },
+        { "say": "Mac 和 Windows 都有安装包。装好，用 DeepSeek 账号登录，就能用。", "sub": "Mac 和 Windows 都有安装包，用 DeepSeek 账号登录就能用。" },
+        { "say": "丢给它文档、表格、PDF，它能整理资料、分析数据、画图表、做演示文稿。" },
+        { "say": "也能直接改项目、跑代码。跑到一半断了，还能恢复，接着干。" }
+      ] },
+    { "type": "hero", "transition": "curtain",
+      "props": { "name": "plugins", "fallback": { "type": "stat", "props": { "heading": "插件", "value": 60, "unit": "%", "caption": "的用户已在用第三方插件", "facts": [ { "k": "安装", "v": "输入包名" }, { "k": "管理", "v": "停用 / 卸载 / 看来源" }, { "k": "创造模式", "v": "说需求，它来写" } ] } } },
+      "cues": [
+        { "say": "第二个变化，是插件。" },
+        { "say": "以前装插件要敲命令。现在有了管理页：输入包名就能装；停用、卸载，点一下就行；来源也看得到。" , "sub": "以前装插件要敲命令。现在有管理页：输入包名就能装，停用、卸载点一下。" },
+        { "say": "官方给过一个数字：大约六成用户，已经在用第三方插件。", "sub": "官方给过一个数字：约 60% 的用户，已经在用第三方插件。" },
+        { "say": "更有意思的是创造模式：你用大白话说出需求，它自己把插件写出来。" }
+      ] },
+    { "type": "hero", "transition": "zoom",
+      "props": { "name": "clock", "fallback": { "type": "steps", "props": { "heading": "定时任务", "steps": [
+        { "icon": "⏰", "label": "到点执行", "desc": "每天、每周重复的活" },
+        { "icon": "📋", "label": "有记录", "desc": "每次跑得怎样都可查" },
+        { "icon": "🌙", "label": "后台照跑", "desc": "窗口关了也不停" } ] } } },
+      "cues": [
+        { "say": "第三个变化，是定时任务。" },
+        { "say": "每天、每周都要重复的活，可以设成到点自动执行。比如每天早上汇总一份报告，每周一整理一次表格。", "sub": "重复的活可以设成到点自动执行：比如每天汇总报告，每周整理表格。" },
+        { "say": "每次跑得怎么样，有记录可查。频率和指令，随时能改。" },
+        { "say": "就算把窗口关了，后台的任务，也照样跑。" }
+      ] },
+    { "type": "statement",
+      "props": { "text": "模型决定它有多聪明，\nHarness 决定它*能干成什么*。", "motif": "lines", "draw": "rig" },
+      "cues": [
+        { "say": "模型决定它有多聪明，Harness 决定它能干成什么。" }
+      ] },
+    { "type": "outro",
+      "props": { "style": "recap", "items": [ { "draw": "r_install", "label": "装好就能用" }, { "draw": "r_plug", "label": "插件随手装卸" }, { "draw": "r_clock", "label": "到点自己干活" } ],
+        "sources": "参考：凤凰网科技 · 华尔街见闻 · 人人都是产品经理（DeepSeek Harness v0.2 预览版报道）" },
+      "cues": [
+        { "say": "所以这一版真正的变化是：用它的人，从会敲命令的开发者，扩大到了普通办公的人。", "sub": "这一版真正的变化：用它的人，从开发者扩大到了普通办公的人。" },
+        { "say": "顺带一提，它从第一版起，就是开源的。" },
+        { "say": "现在还是预览版；符合条件的用户，可以限时领六块钱的体验金。", "sub": "现在还是预览版；符合条件的用户，可以限时领 6 元体验金。" },
+        { "say": "离真正好用还有多远，就看接下来几个版本了。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 2, "cue": 1, "at": 0.45, "type": "thud" },
+    { "scene": 2, "cue": 1, "at": 0.6, "type": "thud" },
+    { "scene": 2, "cue": 1, "at": 0.75, "type": "thud" },
+    { "scene": 3, "cue": 1, "at": 0.4, "type": "pop" },
+    { "scene": 3, "cue": 3, "at": 0.85, "type": "bloom" },
+    { "scene": 4, "cue": 3, "at": 0.3, "type": "shutter" }
+  ]
+}

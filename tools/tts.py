@@ -102,7 +102,7 @@ async def main():
     total = 0.7 + sum(c["dur"] + c["gap"] for c in timed) + 1.6
     chars = sum(len(c["say"]) for c in timed)
     print(f"engine={ENGINE}  voice={VOICE['voice_id'] if ENGINE == 'minimax' else EDGE_VOICE}  {len(timed)} cues  {chars} chars  speech {speech:.1f}s  film ≈ {total:.1f}s "
-          f"(target {SERIES['targetSeconds']}s)")
+          f"(target {episode.get('targetSeconds', SERIES['targetSeconds'])}s)")
 
 
 asyncio.run(main())
