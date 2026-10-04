@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-04", "title": "为什么会有四季？", "tag": "样式检查", "field": "演示", "principle": "样式检查用，不是正式节目", "keywords": ["演示甲", "演示乙", "演示丙"],
+  "theme": "ocean", "mood": "bright", "transition": "mix", "allowTextHeavy": true,
+  "scenes": [
+    { "type": "title", "props": { "style": "search", "kicker": "每日一问", "title": "为什么会有*四季*？", "sub": "不是因为离太阳*远近*", "draw": "spin" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "title", "props": { "style": "kinetic", "kicker": "每日一问", "title": "为什么会有\n*四季*？", "sub": "不是因为离太阳远近" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "title", "props": { "style": "split", "kicker": "每日一问", "title": "为什么会有\n*四季*？", "sub": "不是因为离太阳远近，而是因为地球歪着身子", "draw": "spin" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "title", "props": { "style": "split", "kicker": "每日一问", "title": "土星的环\n是*什么*做的？", "sub": "冰块和碎石", "image": "saturn" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "title", "props": { "style": "center", "kicker": "每日一问", "title": "极光为什么\n是*绿色*的？", "sub": "氧原子在发光", "image": "aurora" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "title", "props": { "style": "split", "kicker": "每日一问", "title": "为什么会有\n*四季*？", "sub": "没有图的时候" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "photo", "props": { "src": "saturn", "caption": "卡西尼号拍到的*土星*", "notes": [{ "x": 300, "y": 520, "text": "主环" }, { "x": 560, "y": 400, "text": "本体" }] }, "cues": [{ "say": "一" }, { "say": "二" }, { "say": "三" }] },
+    { "type": "photo", "props": { "layout": "framed", "heading": "真实照片：*地球和月球*", "src": "earth", "caption": "伽利略号，1992", "notes": [{ "x": 400, "y": 300, "text": "地球" }] }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "photo", "props": { "heading": "三张*对比*", "items": [{ "src": "saturn", "caption": "土星" }, { "src": "aurora", "caption": "极光" }, { "src": "earth", "caption": "地月" }] }, "cues": [{ "say": "一" }, { "say": "二" }, { "say": "三" }] },
+    { "type": "hero", "props": { "name": "g3test", "fallback": { "type": "statement", "props": { "text": "3D 场景失败" } } }, "cues": [{ "say": "一" }, { "say": "二" }, { "say": "三" }] },
+    { "type": "outro", "props": { "style": "recap", "items": [{ "draw": "spin", "label": "地轴*歪*着" }, { "image": "saturn", "label": "方向不变" }, { "icon": "🌞", "label": "直射就是夏天" }], "sources": "来源：NASA Science" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "outro", "props": { "style": "quiz", "question": "赤道附近，还有*四季*吗？", "options": ["也有春夏秋冬", "只分雨季和旱季", "全年一个样"], "sources": "来源：NASA Science" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "outro", "props": { "style": "qa", "answer": "因为地轴*歪*着，不是因为远近", "draw": "spin" }, "cues": [{ "say": "一" }, { "say": "二" }] },
+    { "type": "outro", "props": { "takeaways": ["四季来自*倾斜*", "南北半球季节相反"], "draw": "spin", "sources": "来源：NASA Science" }, "cues": [{ "say": "一" }, { "say": "二" }] }
+  ]
+}

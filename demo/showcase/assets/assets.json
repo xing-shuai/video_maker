@@ -1,0 +1,44 @@
+{
+ "earthmap": {
+  "title": "Land shallow topo 2048.jpg",
+  "author": "Reto Stöckli/NASA GSFC",
+  "license": "公有领域",
+  "licenseUrl": "",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Land_shallow_topo_2048.jpg",
+  "id": "commons:512607",
+  "credit": "Reto Stöckli/NASA GSFC · 公有领域 · Wikimedia Commons",
+  "kind": "image",
+  "file": "earthmap.jpg",
+  "w": 1920,
+  "h": 960
+ },
+ "dec": {
+  "title": "DSCOVR western hemisphere 2020-12-21.png",
+  "author": "NASA",
+  "license": "公有领域",
+  "licenseUrl": "",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:DSCOVR_western_hemisphere_2020-12-21.png",
+  "id": "commons:112903995",
+  "credit": "NASA · 公有领域 · Wikimedia Commons",
+  "kind": "image",
+  "file": "dec.jpg",
+  "w": 1920,
+  "h": 1920
+ },
+ "jun": {
+  "title": "DSCOVR western hemisphere 2021-06-21.png",
+  "author": "NASA",
+  "license": "公有领域",
+  "licenseUrl": "",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:DSCOVR_western_hemisphere_2021-06-21.png",
+  "id": "commons:112903922",
+  "credit": "NASA · 公有领域 · Wikimedia Commons",
+  "kind": "image",
+  "file": "jun.jpg",
+  "w": 1920,
+  "h": 1920
+ }
+}

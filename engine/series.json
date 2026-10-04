@@ -1,0 +1,61 @@
+{
+  "series": "每日一问",
+  "targetSeconds": 90,
+  "voice": {
+    "engine": "minimax",
+    "model": "speech-2.8-turbo",
+    "voice_id": "Chinese_patitent_teacher",
+    "speed": 1.0
+  },
+  "voices": {
+    "teacher": {
+      "voice_id": "Chinese_patitent_teacher",
+      "note": "耐心的老师：讲原理、数学、物理、技术",
+      "chars": [
+        310,
+        370
+      ]
+    },
+    "senior": {
+      "voice_id": "Chinese (Mandarin)_Gentle_Senior",
+      "note": "温柔学姐：自然、节气、传统、安静的题目",
+      "chars": [
+        380,
+        450
+      ]
+    },
+    "bestie": {
+      "voice_id": "Chinese (Mandarin)_Warm_Bestie",
+      "note": "温暖闺蜜：生活、消费、身体、家里的小事",
+      "chars": [
+        355,
+        420
+      ]
+    },
+    "narrator": {
+      "voice_id": "Chinese_pangban_male",
+      "note": "男声 Chinese_pangban_male：题材不限，按轮换使用",
+      "chars": [
+        290,
+        345
+      ],
+      "speed": 1.1
+    },
+    "hunyin": {
+      "voice_id": "hunyin_6",
+      "note": "hunyin_6：题材不限，按轮换使用",
+      "chars": [
+        380,
+        455
+      ]
+    },
+    "gentleman": {
+      "voice_id": "Chinese (Mandarin)_Gentleman",
+      "note": "绅士男声：沉稳，适合科技、历史、天文",
+      "chars": [
+        365,
+        435
+      ]
+    }
+  }
+}

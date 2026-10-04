@@ -1,0 +1,21 @@
+# secrets and local environments
+.env
+.venv/
+node_modules/
+
+# each day's episode (storyboard, hero scene, publish notes, film) is output, not part of the project;
+# demo/ holds the reference episodes
+episodes/
+
+# everything a build can regenerate
+build/
+*.mp4
+*.wav
+*.mp3
+
+# video-clip assets are JPEG frame sequences (assets/<key>/f0001.jpg ...); assets.json records where each came from
+episodes/*/assets/*/
+demo/*/assets/*/
+
+# the first film (FLUX intro): a separate one-off, kept on this machine only
+flux3/

@@ -1,0 +1,66 @@
+// Every topic made so far, read straight from episodes/*/episode.json (the source of truth for avoiding repeats).
+//   node tools/topics.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// the finished film: out/video.mp4, or whatever name it was given afterwards
+const hasFilm = dir => fs.existsSync(dir) && fs.readdirSync(dir).some(f => f.endsWith('.mp4'));
+// engine/calendar.json "evergreen": { field: [topics] } — fallback topics; the keys are the field names
+const calendar = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/calendar.json'), 'utf8'));
+export function topicBank() {
+  const ev = calendar().evergreen || {};
+  return Array.isArray(ev) ? { '未分类': ev } : ev;
+}
+// the file name of the finished film: the title it will be published under, with characters no file system or upload
+// form chokes on swapped for their full-width twins
+export function filmName(e, id = 'video') {
+  const swap = { '?': '？', ':': '：', '/': '／', '\\': '＼', '*': '', '"': '', '<': '《', '>': '》', '|': '｜' };
+  return String(e.publishTitle || e.title || id).replace(/\s+/g, ' ').replace(/[?:/\\*"<>|]/g, c => swap[c]).replace(/^[.\s]+|[.\s]+$/g, '').slice(0, 80) || id;
+}
+// what kind of topic it is, in the order they are preferred; episode.json "origin"
+export const ORIGINS = ['日常', '热点', '节日', '自由'];
+// calendar nodes from 2 days ago to `days` ahead (a node is still usable just after its date)
+export function upcomingNodes(days = 10, now = new Date()) {
+  const day = d => Math.round((new Date(d + 'T00:00:00') - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  return (calendar().nodes || []).map(n => ({ ...n, inDays: day(n.date) })).filter(n => n.inDays >= -2 && n.inDays <= days);
+}
+export function pastEpisodes(exceptDir) {
+  const dir = path.join(ROOT, 'episodes'), out = [];
+  if (!fs.existsSync(dir)) return out;                    // a fresh clone: episodes/ is not in the repository
+  for (const id of fs.readdirSync(dir).sort()) {
+    const f = path.join(dir, id, 'episode.json');
+    if (!fs.existsSync(f) || path.resolve(dir, id) === exceptDir) continue;
+    try { const e = JSON.parse(fs.readFileSync(f, 'utf8')); out.push({ id, ...e, built: hasFilm(path.join(dir, id, 'out')) }); } catch { /* unreadable draft: ignore */ }
+  }
+  return out;
+}
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--filename') {
+  const dir = path.resolve(process.argv[3] || '');
+  console.log(filmName(JSON.parse(fs.readFileSync(path.join(dir, 'episode.json'), 'utf8')), path.basename(dir)));
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const eps = pastEpisodes();
+  console.log(`${eps.length} 期已做（选题不得与下面任何一期重复：题目、核心原理、关键词都要避开）\n`);
+  for (const e of eps) {
+    console.log(`${e.date}  ${e.title}${e.built ? '' : '  [未出片]'}`);
+    if (e.publishTitle) console.log(`    发布标题: ${e.publishTitle}`);
+    console.log(`    类型: ${e.origin || '?'}   领域: ${e.field || '?'}   原理: ${e.principle || '?'}`);
+    console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   theme/mood: ${e.theme}/${e.mood}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
+    console.log(`    音色: ${e.voice || 'teacher'}   转场: ${e.transition || 'wipe'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? '用了' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
+  }
+  const fields = eps.slice(-3).map(e => e.field).filter(Boolean);
+  if (fields.length) console.log(`\n最近 ${fields.length} 期的领域: ${fields.join(' → ')}（新一期换一个领域）`);
+  const origins = eps.slice(-5).map(e => e.origin || '?');
+  console.log(`最近 ${origins.length} 期的选题类型: ${origins.join(' → ')}（优先级：日常相关 > 热点和节日 > 自由发挥）`);
+  const nodes = upcomingNodes();
+  console.log('\n未来 10 天的节日 / 节气 / 节点（engine/calendar.json 的 nodes；ideas 只是举例，可以自己想新角度）:');
+  if (!nodes.length) console.log('    没有。');
+  for (const n of nodes) console.log(`    ${n.date} ${n.name}（${n.inDays > 0 ? n.inDays + ' 天后' : n.inDays === 0 ? '今天' : '已过 ' + -n.inDays + ' 天'}${n.verify ? '，日期需联网核对' : ''}）: ${n.ideas.join(' / ')}`);
+  const bank = topicBank();
+  console.log(`\n领域名（episode.json 的 field）: ${Object.keys(bank).join(' / ')}`);
+  console.log(`日常题目 ${Object.values(bank).flat().length} 条在 engine/calendar.json 的 evergreen 里（按领域分组，可以直接用，也可以自己想新的）。`);
+  const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/series.json'), 'utf8'));
+  console.log('\n可选音色（episode.json 的 "voice"，和上一期不同）:');
+  for (const [k, v] of Object.entries(series.voices || {})) console.log(`    ${k.padEnd(11)} ${v.note}${v.rotate === false ? '' : `   旁白 ${v.chars[0]}–${v.chars[1]} 字`}`);
+}

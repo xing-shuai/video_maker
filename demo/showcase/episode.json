@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-04",
+  "title": "为什么会有四季？",
+  "tag": "新功能演示",
+  "why": "演示片：新开头/结尾样式、转场、3D 主场景、公开授权素材、新音色",
+  "field": "演示",
+  "principle": "地轴倾斜且指向不变，公转到不同位置时南北半球受到的日照不同",
+  "keywords": ["四季", "地轴倾斜", "公转", "夏至", "冬至"],
+  "theme": "ocean",
+  "mood": "calm",
+  "voice": "senior",
+  "sources": [
+    { "title": "NASA Space Place: What Causes the Seasons?", "url": "https://spaceplace.nasa.gov/seasons/en/" },
+    { "title": "NOAA SciJinks: What Causes the Seasons?", "url": "https://scijinks.gov/earths-seasons/" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "search", "kicker": "每日一问", "title": "为什么会有*四季*？", "sub": "不是因为离太阳*远近*", "motif": "stars" },
+      "cues": [
+        { "say": "夏天热，冬天冷，是因为地球离太阳一会儿近、一会儿远吗？" },
+        { "say": "其实不是。" }
+      ]
+    },
+    {
+      "type": "hero", "transition": "iris",
+      "props": { "name": "tilt", "fallback": { "type": "statement", "props": { "text": "地轴*歪*着，\n而且方向不变" } } },
+      "cues": [
+        { "say": "地球是歪着身子绕太阳转的，地轴倾斜了大约二十三度半。", "sub": "地球歪着身子绕太阳转，地轴倾斜约 23.5°" },
+        { "say": "而且不管转到哪儿，地轴始终指着同一个方向。" },
+        { "say": "转到这一侧，北半球朝太阳探过去，阳光直射、白天变长，这就是夏天。" },
+        { "say": "半年以后转到对面，北半球向后仰，阳光斜着照进来，就成了冬天。" }
+      ]
+    },
+    {
+      "type": "photo", "transition": "curtain",
+      "props": { "heading": "卫星拍到的*同一个地球*", "items": [ { "src": "jun", "caption": "6 月 21 日" }, { "src": "dec", "caption": "12 月 21 日" } ] },
+      "cues": [
+        { "say": "这是卫星在夏至和冬至拍到的地球。" },
+        { "say": "六月，北极整个亮着；", "sub": "6 月，北极整个亮着" },
+        { "say": "到了十二月，亮着的换成了南极。", "sub": "到了 12 月，亮着的换成了南极" }
+      ]
+    },
+    {
+      "type": "outro", "transition": "zoom",
+      "props": { "style": "quiz", "takeaway": "四季来自*倾斜*，\n不是距离", "question": "*赤道*附近，还有四季吗？", "options": ["也有春夏秋冬", "只分雨季和旱季", "全年都差不多"], "sources": "来源：NASA Space Place · NOAA SciJinks" },
+      "cues": [
+        { "say": "所以，四季来自倾斜，而不是距离。" },
+        { "say": "留个问题给你：赤道附近，还有四季吗？" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "blip" }, { "scene": 1, "cue": 1, "at": 0.45, "type": "blip", "step": 1 }, { "scene": 1, "cue": 1, "at": 0.6, "type": "blip", "step": 2 }, { "scene": 1, "cue": 1, "at": 0.75, "type": "blip", "step": 3 },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "bloom" },
+    { "scene": 1, "cue": 3, "at": 0.0, "type": "rise", "dur": 1.6 },
+    { "scene": 1, "cue": 3, "at": 0.6, "type": "brake" }
+  ]
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>film</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+  // film.html?ep=../episodes/<id>   (the episode must have been through tools/timeline.mjs)
+  const EP = new URLSearchParams(location.search).get('ep');
+  document.write(`<script src="${EP}/build/timeline.js"><\/script>`);
+</script>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="media.js"></script>
+<script src="templates.js"></script>
+<script src="styles.js"></script>
+<script>
+  // three.js is only loaded for episodes whose hero.js uses it (TIMELINE.meta.three, set by tools/timeline.mjs)
+  if (window.TIMELINE.meta.three) document.write('<script src="vendor/three.min.js"><\/script><script src="three3d.js"><\/script>');
+  if (window.TIMELINE.meta.hero) document.write(`<script src="${EP}/hero.js"><\/script>`);
+</script>
+<script src="main.js"></script>
+</body>
+</html>
