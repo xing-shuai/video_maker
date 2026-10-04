@@ -1,0 +1,100 @@
+# 每日一问 · video maker
+
+每天自动产出一支约 90 秒的中文科普短片：选题 → 查证 → 写分镜 → 写主场景动画 → 配音 → 渲染 → 写发布标题和文案。
+**只生成，不发布**，成片由人看过后手动上传。
+
+整条流水线没有 npm 依赖，画面是浏览器里的 Canvas（可选 three.js 的 3D），逐帧截图后用 ffmpeg 合成：
+
+```
+episode.json + hero.js
+   │  tools/tts.py        每句旁白一段配音（MiniMax，没有密钥时退回 Edge）
+   │  tools/timeline.mjs  校验、查重、画面预算，把旁白排成时间轴
+   │  tools/audio.mjs     生成配乐和音效，和旁白混音
+   │  tools/render.mjs    无头 Chrome 逐帧渲染 engine/film.html
+   ▼
+episodes/<id>/out/<发布标题>.mp4
+```
+
+## 目录
+
+| 路径 | 内容 |
+|---|---|
+| `engine/` | 画面引擎：模板、开头 / 结尾样式、转场、3D 工具层、素材绘制；`series.json` 是音色池，`calendar.json` 是节日节点和日常题目清单 |
+| `tools/` | 配音、时间轴、配乐、渲染、素材检索、往期列表、存档脚本；`build.sh` 一条命令出片 |
+| `docs/ROUTINE.md` | 每日流程（选题优先级、查证、预检、交付、标题和文案的写法） |
+| `docs/AUTHORING.md` | `episode.json` 和主场景 `hero.js` 的写法、模板参数、绘图 API |
+| `docs/TASK_PROMPT.md` | 定时任务提示词的副本 |
+| `demo/` | 范例：`ghost-jam`（2D）、`showcase`（3D + 公开授权素材）、`gallery`（各种样式的静帧检查） |
+| `episodes/<日期>-<slug>/` | 每一期。仓库里只有 `episode.json`（往期记录，查重用）；主场景、文案、成片只在出片的那台机器上 |
+
+## 在一台新机器上部署
+
+按 Linux 写；Windows 请用 WSL。
+
+### 1. 环境
+
+- Node 22 或更新（不需要 `npm install`）
+- ffmpeg（含 ffprobe）
+- Google Chrome，命令名必须是 `google-chrome`
+- Python 3：系统的 `python3` 要有 Pillow（拼预检图用）
+- 字体：Noto Sans CJK SC、Noto Serif CJK SC、Noto Color Emoji、Montserrat、JetBrains Mono。缺了不会报错，但画面字体会变样
+- 3D 场景会用核显渲染（`--use-angle=gl-egl`），不可用时自动退回软件渲染，只是慢一些
+
+### 2. 取代码
+
+```bash
+git clone ssh://xingshuai@192.168.200.45:2222/xingshuai/video_maker.git make_video
+cd make_video
+python3 -m venv .venv && .venv/bin/pip install edge-tts
+```
+
+`edge-tts` 只在没有配音密钥时作为备用。
+
+### 3. 配音密钥
+
+在项目根目录建 `.env`（不入库），一行：
+
+```
+MINIMAX_API_KEY=你的密钥
+```
+
+`engine/series.json` 里的音色 ID 属于这个密钥对应的 MiniMax 账号；换账号要确认这些音色在新账号下可用。
+
+### 4. 试跑
+
+```bash
+tools/build.sh demo/showcase
+```
+
+看到 `BUILD OK demo/showcase/out/为什么会有四季？.mp4` 就说明环境没问题（会调用几次配音接口；四核小主机上约 3–4 分钟）。
+不要拿 `demo/ghost-jam` 试：它和 `episodes/` 里的第一期是同一个题目，会被查重拦下。
+
+### 5. 定时任务
+
+定时任务存在 Claude 桌面应用里，不在仓库里。在新机器的 Claude 里打开这个项目目录，新建一个每天 16:00 的定时任务，
+提示词用 `docs/TASK_PROMPT.md` 分隔线之后的全部内容。项目路径不是 `/home/xingshuai/code/make_video` 的话，
+改提示词里的路径和 `docs/ROUTINE.md` 开头那一行。建好后先手动运行一次，把它需要的工具权限批准掉。
+
+### 注意
+
+- **克隆前先在原机器上 `git push origin main`**。每日运行只在本机提交、不推送，服务器上的往期记录可能不是最新的。
+- **不要两台机器同时跑**。两边互相不知道对方做过什么题目，会撞题。
+- 往期的成片、主场景代码、文案不在仓库里，需要的话把原机器的 `episodes/` 整个拷过去。
+
+## 手动做一期
+
+```bash
+node tools/topics.mjs                              # 往期、未来 10 天的节点、可选音色
+.venv/bin/python tools/tts.py episodes/<id>         # 配音（只重新合成改过的句子）
+node tools/timeline.mjs episodes/<id>               # 校验 + 时间轴
+node tools/render.mjs episodes/<id> --check         # 每句旁白一格的预检图 -> build/check/sheet-*.png
+tools/build.sh episodes/<id>                        # 出片
+```
+
+写法见 `docs/AUTHORING.md`，完整流程见 `docs/ROUTINE.md`。
+
+## 素材和授权
+
+- `tools/assets.mjs` 只从 Wikimedia Commons 和 NASA 取素材，只放行公有领域 / CC0 / CC BY，署名会显示在画面和发布文案里。
+- `engine/vendor/three.min.js` 是 three.js r159（MIT，许可证在同目录）。
+- 旁白是 AI 合成语音，画面是代码绘制的示意动画；发布时请保留这句声明。
