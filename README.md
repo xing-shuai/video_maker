@@ -86,7 +86,7 @@ tools/build.sh demo/showcase
 
 ### 5. 定时任务
 
-定时任务存在 Claude 桌面应用里，不在仓库里。在新机器的 Claude 里打开这个项目目录，新建一个每天 16:00 的定时任务，
+定时任务存在 Claude 桌面应用里，不在仓库里。在新机器的 Claude 里打开这个项目目录，新建一个每天定时的任务（现在用的是 15:00），
 提示词用 `docs/TASK_PROMPT.md` 分隔线之后的全部内容（它只是调用 `make-episode` 技能）。项目路径不是
 `/home/xingshuai/code/make_video` 的话，改提示词里的路径。建好后先手动运行一次，把它需要的工具权限批准掉。
 
@@ -110,6 +110,7 @@ tools/build.sh episodes/<id>                        # 出片
 
 ## 素材和授权
 
-- `tools/assets.mjs` 只从 Wikimedia Commons 和 NASA 取素材，只放行公有领域 / CC0 / CC BY，署名会显示在画面和发布文案里。
+- `tools/assets.mjs` 只从 Pexels、Wikimedia Commons、NASA、Openverse（Flickr 和博物馆馆藏）、iNaturalist 取素材，只放行公有领域 / CC0 / CC BY 和 Pexels 许可，
+  署名会显示在画面和发布文案里。用 Pexels 需要在 `.env` 里加一行 `PEXELS_API_KEY=…`（在 pexels.com/api 免费申请），不加也能跑，只是少一个来源。
 - `engine/vendor/three.min.js` 是 three.js r159（MIT，许可证在同目录）。
 - 旁白是 AI 合成语音，画面是代码绘制的示意动画；发布时请保留这句声明。
