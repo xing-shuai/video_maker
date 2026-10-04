@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Commit the current state of the project, and send it to the user's git server when one is configured:
+# Commit the current state of the project to the local repository:
 #   tools/snapshot.sh "<message>"
 # Run it before a daily run starts (picks up anything changed by hand) and again when it ends.
 # Tracked: the project itself (engine, tools, docs, demo) and each episode's episode.json — the record of past topics.
 # Not tracked: the rest of episodes/ (hero scenes, publish notes, films), flux3/, secrets, build output (see .gitignore).
 # Prints which engine/ tools/ docs/ files changed, because a daily run is not supposed to touch them.
-# Pushes only the main branch to "origin"; an unreachable server is reported and never fails the run.
+# Never pushes: the user decides when the server is synced (git push origin main). It only says how far ahead the local branch is.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 MSG=${1:?usage: tools/snapshot.sh "<message>"}
@@ -25,12 +25,8 @@ else
   fi
 fi
 
-if [[ "$(git branch --show-current)" == main ]] && git remote get-url origin >/dev/null 2>&1; then
-  if [[ "$(git rev-parse HEAD)" == "$(git rev-parse -q --verify refs/remotes/origin/main || true)" ]]; then
-    echo "SYNC: server already up to date"
-  elif git push -q origin main 2>/dev/null; then
-    echo "SYNC: pushed main to $(git remote get-url origin | sed 's#.*@##')"
-  else
-    echo "SYNC FAILED: could not reach the git server; the commit is safe locally and goes up with the next snapshot"
-  fi
+if git rev-parse -q --verify refs/remotes/origin/main >/dev/null 2>&1; then
+  AHEAD=$(git rev-list --count refs/remotes/origin/main..HEAD)
+  [[ "$AHEAD" -gt 0 ]] && echo "NOT PUSHED: $AHEAD commit(s) are only on this machine (the user syncs the server by hand)"
 fi
+exit 0
