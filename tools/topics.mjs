@@ -32,8 +32,10 @@ export function pastEpisodes(exceptDir) {
   for (const id of fs.readdirSync(dir).sort()) {
     const f = path.join(dir, id, 'episode.json');
     if (!fs.existsSync(f) || path.resolve(dir, id) === exceptDir) continue;
-    try { const e = JSON.parse(fs.readFileSync(f, 'utf8')); out.push({ id, ...e, built: hasFilm(path.join(dir, id, 'out')) }); } catch { /* unreadable draft: ignore */ }
+    try { const e = JSON.parse(fs.readFileSync(f, 'utf8')); out.push({ id, ...e, built: hasFilm(path.join(dir, id, 'out')), mtime: fs.statSync(f).mtimeMs }); } catch { /* unreadable draft: ignore */ }
   }
+  // oldest first; several episodes made on one day go in the order they were written, not by slug
+  out.sort((a, b) => a.id.slice(0, 10).localeCompare(b.id.slice(0, 10)) || a.mtime - b.mtime);
   return out;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--filename') {
