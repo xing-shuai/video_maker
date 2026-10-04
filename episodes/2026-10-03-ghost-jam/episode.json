@@ -1,0 +1,254 @@
+{
+  "date": "2026-10-03",
+  "title": "没有事故，为什么也会堵车？",
+  "tag": "国庆返程",
+  "origin": "日常",
+  "why": "国庆假期返程高峰（10 月 6–8 日），高速拥堵是当下人人都在经历的事",
+  "field": "交通",
+  "principle": "密集车流中，一次轻微减速被后车逐级放大，形成向后传播的停车波",
+  "keywords": [
+    "堵车",
+    "幽灵堵车",
+    "停车波",
+    "车距",
+    "跟车",
+    "刹车"
+  ],
+  "theme": "sunset",
+  "mood": "curious",
+  "sources": [
+    {
+      "title": "Sugiyama et al., Traffic jams without bottlenecks — experimental evidence for the physical mechanism of the formation of a jam, New Journal of Physics 10 (2008) 033001",
+      "url": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/93262/"
+    },
+    {
+      "title": "ScienceDaily: Traffic jam mystery solved by mathematicians / shockwave traffic jam recreated (2008)",
+      "url": "https://sciencedaily.com/releases/2008/03/080304075707.htm"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "kicker": "国庆返程特辑",
+        "title": "没有事故，\n为什么也会*堵车*？",
+        "sub": "堵了半小时，前面却什么都没有",
+        "motif": "particles",
+        "draw": "road"
+      },
+      "cues": [
+        {
+          "say": "国庆返程，高速上堵了半小时。"
+        },
+        {
+          "say": "可等你开到前面才发现：没有事故，也没有施工。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "jam",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "*幽灵堵车*是怎么来的",
+            "steps": [
+              {
+                "icon": "🚗",
+                "label": "车流很密",
+                "desc": "车与车之间几乎没有余量"
+              },
+              {
+                "icon": "🛑",
+                "label": "一脚轻刹",
+                "desc": "只是轻轻点了一下"
+              },
+              {
+                "icon": "📈",
+                "label": "逐级放大",
+                "desc": "后车一辆比一辆踩得重"
+              },
+              {
+                "icon": "🌊",
+                "label": "停车波",
+                "desc": "像涟漪一样向后传"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "这种堵，叫幽灵堵车。"
+        },
+        {
+          "say": "车流很密的时候，只要有一辆车，轻轻点了一下刹车，"
+        },
+        {
+          "say": "后面的车就得踩得更重一点，再后面，更重。"
+        },
+        {
+          "say": "于是一道停车波，像涟漪一样向后传。而带头刹车的那辆，早就开走了。",
+          "sub": "于是一道“停车波”，像涟漪一样向后传。带头刹车的那辆，早就开走了。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "track",
+        "fallback": {
+          "type": "stat",
+          "props": {
+            "heading": "2008 年，日本的一场实验",
+            "value": 20,
+            "unit": "km/h",
+            "valueAt": 1,
+            "caption": "停车波*向后*移动的速度",
+            "facts": [
+              {
+                "k": "车辆",
+                "v": "22 辆"
+              },
+              {
+                "k": "跑道",
+                "v": "230 米环形"
+              },
+              {
+                "k": "事故 / 障碍",
+                "v": "没有"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "二〇〇八年，日本的研究者让二十二辆车，在环形跑道上匀速绕圈。",
+          "sub": "2008 年，日本的研究者让 22 辆车，在环形跑道上匀速绕圈。"
+        },
+        {
+          "say": "没有任何障碍，堵车还是自己出现了，并且以每小时二十公里左右的速度，向后移动。",
+          "sub": "没有任何障碍，堵车还是自己出现了，并以约 20 km/h 的速度向后移动。"
+        }
+      ]
+    },
+    {
+      "type": "bullets",
+      "props": {
+        "heading": "想少堵一点？记住*三件事*",
+        "variant": "cards",
+        "items": [
+          {
+            "icon": "📏",
+            "title": "保持车距",
+            "desc": "前车刹车，你有缓冲",
+            "draw": "gap"
+          },
+          {
+            "icon": "🎯",
+            "title": "匀速行驶",
+            "desc": "少急刹，少猛加速",
+            "draw": "steady"
+          },
+          {
+            "icon": "🚫",
+            "title": "别频繁变道",
+            "desc": "一次加塞，就是一道波",
+            "draw": "lane"
+          }
+        ]
+      },
+      "cues": [
+        {
+          "say": "所以，想少堵一点，记住三件事。"
+        },
+        {
+          "say": "一，保持车距，给自己留出缓冲。"
+        },
+        {
+          "say": "二，匀速行驶，少急刹，少猛加速。"
+        },
+        {
+          "say": "三，别频繁变道。每一次加塞，都可能是下一道波的起点。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "堵住你的，可能只是十分钟前\n某个人的*一脚刹车*。",
+        "motif": "rings"
+      },
+      "cues": [
+        {
+          "say": "堵住你的，可能只是十分钟前，某个人的一脚刹车。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "takeaways": [
+          "没有事故，车流*自己*也会堵",
+          "一脚轻刹，被后车*逐级放大*"
+        ],
+        "sources": "参考：Sugiyama et al., New J. Phys. 10 (2008) 033001"
+      },
+      "cues": [
+        {
+          "say": "返程路上，慢一点，稳一点，反而更快到家。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.62,
+      "type": "brake"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.1,
+      "type": "brake",
+      "note": 50
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.55,
+      "type": "brake",
+      "note": 48
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.0,
+      "type": "rise",
+      "dur": 2.0
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.55,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.45,
+      "type": "bloom"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.1,
+      "type": "rise",
+      "dur": 1.6
+    }
+  ]
+}

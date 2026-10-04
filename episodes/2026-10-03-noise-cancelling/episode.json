@@ -1,0 +1,216 @@
+{
+  "date": "2026-10-03",
+  "title": "降噪耳机是怎么“抵消”声音的？",
+  "tag": "主动降噪",
+  "origin": "日常",
+  "why": "自由选题：当天热搜没有找到适合画成动画的原理题；国庆假期高铁、飞机上人人都在用降噪耳机，“一按开关世界就安静了”有强体感，而它其实是靠再发出一个声音来实现的，两道波相加变平正好能画成动画",
+  "field": "数码",
+  "principle": "麦克风采集环境噪音，芯片生成一道波形相反的声波由喇叭放出，两者在耳道内叠加相消；处理有延迟，所以只对波长长的低频噪音有效，高频主要靠耳罩耳塞物理隔音",
+  "keywords": [
+    "降噪耳机",
+    "主动降噪",
+    "声波叠加",
+    "反相",
+    "低频噪音"
+  ],
+  "theme": "mint",
+  "mood": "warm",
+  "sources": [
+    {
+      "title": "Wikipedia: Active noise control（反相声波相消；主动降噪最适合低频，高频靠被动隔音）",
+      "url": "https://en.wikipedia.org/wiki/Active_noise_control"
+    },
+    {
+      "title": "Soundly: How noise-canceling headphones work（外侧前馈麦克风、耳内反馈麦克风、处理延迟）",
+      "url": "https://soundly.com/blog/how-noise-canceling-headphones-work"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "kicker": "耳机里的物理",
+        "title": "降噪耳机，\n是怎么*抵消*声音的？",
+        "sub": "它没有挡住噪音，而是又发出一个声音",
+        "motif": "wave",
+        "draw": "hum"
+      },
+      "cues": [
+        {
+          "say": "高铁上戴好降噪耳机，一按开关，轰隆声一下就没了。"
+        },
+        {
+          "say": "可它不是把耳朵堵得更严，而是自己又发出了一个声音。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "cancel",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "*主动降噪*的四步",
+            "steps": [
+              {
+                "icon": "ncMic",
+                "label": "麦克风听",
+                "desc": "采集周围的噪音"
+              },
+              {
+                "icon": "ncChip",
+                "label": "芯片算",
+                "desc": "生成一道相反的波"
+              },
+              {
+                "icon": "ncSpk",
+                "label": "喇叭放",
+                "desc": "把相反的波放出来"
+              },
+              {
+                "icon": "ncEar",
+                "label": "耳内相消",
+                "desc": "一正一反，叠加变平"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "声音是空气的波动，压力一会儿高，一会儿低。"
+        },
+        {
+          "say": "耳机外面有个小麦克风，一直在听周围的噪音。"
+        },
+        {
+          "say": "芯片马上算出一个刚好相反的波：你高，我就低。"
+        },
+        {
+          "say": "喇叭把它放出来，两道波在耳朵里相遇，"
+        },
+        {
+          "say": "一正一反，叠在一起，就抹平了。这叫主动降噪。"
+        }
+      ]
+    },
+    {
+      "type": "flow",
+      "props": {
+        "heading": "一条不停转的*回路*",
+        "nodes": [
+          { "id": "out", "icon": "ncMic", "label": "外麦克风", "x": 90, "y": 160 },
+          { "id": "chip", "icon": "ncChip", "label": "芯片", "x": 400, "y": 160 },
+          { "id": "spk", "icon": "ncSpk", "label": "喇叭", "x": 710, "y": 160 },
+          { "id": "ear", "icon": "ncEar", "label": "耳朵", "x": 960, "y": 480 },
+          { "id": "in", "icon": "ncMic", "label": "内麦克风", "x": 640, "y": 820 }
+        ],
+        "links": [
+          { "from": "out", "to": "chip", "label": "噪音", "at": 0, "color": "hot", "bend": 0 },
+          { "from": "chip", "to": "spk", "label": "相反的波", "at": [0, 0.4], "bend": 0 },
+          { "from": "spk", "to": "ear", "label": "抵消", "at": [0, 0.75], "bend": -0.15 },
+          { "from": "ear", "to": "in", "label": "残余", "at": [1, 0.35], "color": "accent2", "bend": -0.15 },
+          { "from": "in", "to": "chip", "label": "修正", "at": [1, 0.75], "color": "accent2", "bend": -0.12 }
+        ]
+      },
+      "cues": [
+        {
+          "say": "外面的麦克风收噪音，芯片算出相反的波，喇叭放出来；"
+        },
+        {
+          "say": "不少耳机里面还有一个麦克风，专门听没抵消干净的残余，再送回去修正。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "delay",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "同样*晚一点点*，结果差很多",
+            "left": {
+              "label": "低频",
+              "title": "发动机的嗡嗡声",
+              "tone": "good",
+              "points": [
+                "波又长又慢",
+                "晚一点点，还对得上",
+                "几乎能抵消"
+              ]
+            },
+            "right": {
+              "label": "高频",
+              "title": "说话、尖叫",
+              "tone": "bad",
+              "points": [
+                "波又短又快",
+                "晚一点点，就错开了",
+                "主要靠耳罩硬挡"
+              ]
+            }
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "但它有个弱点：从听见噪音到发出声音，总要花一点点时间。"
+        },
+        {
+          "say": "低频的波又长又慢，晚这一点点，几乎还是对得上。"
+        },
+        {
+          "say": "高频的波又短又快，晚同样一点点，就错开了，硬要去抵，反而越叠越响。"
+        },
+        {
+          "say": "所以它主要对付发动机那种低沉的嗡嗡声；"
+        },
+        {
+          "say": "人说话、尖叫这些高音，更多靠耳罩和耳塞硬挡。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "不是把声音挡在外面，\n而是用声音*抵消*声音。",
+        "motif": "grid",
+        "draw": "sum"
+      },
+      "cues": [
+        {
+          "say": "主动降噪，不是把声音挡在外面，而是用声音，抵消声音。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "takeaways": [
+          "麦克风听噪音，喇叭放*相反的波*",
+          "对*低沉的嗡嗡声*最有效",
+          "高音主要靠*耳罩和耳塞*挡"
+        ],
+        "motif": "rings",
+        "draw": "cup",
+        "sources": "参考：Wikipedia, Active noise control"
+      },
+      "cues": [
+        {
+          "say": "下次一按开关，世界安静了，那其实是两个声音在同时响。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "blip", "note": 72 },
+    { "scene": 1, "cue": 2, "at": 0.1, "type": "tick", "dur": 0.8 },
+    { "scene": 1, "cue": 3, "at": 0.05, "type": "whoosh" },
+    { "scene": 1, "cue": 4, "at": 0.45, "type": "bloom" },
+    { "scene": 3, "cue": 0, "at": 0.5, "type": "pop" },
+    { "scene": 3, "cue": 2, "at": 0.3, "type": "rise", "dur": 1.8 },
+    { "scene": 3, "cue": 4, "at": 0.55, "type": "thud" }
+  ]
+}

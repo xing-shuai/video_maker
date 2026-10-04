@@ -1,0 +1,147 @@
+{
+  "date": "2026-10-04",
+  "title": "充电为什么越充越慢？",
+  "publishTitle": "电池越满越难充，像一栋快停满的停车楼",
+  "tag": "国庆充电",
+  "origin": "日常",
+  "why": "日常 + 应时：手机和电动车充电，人人都见过最后 20% 特别慢。今天的热点正好是它：国庆高速服务区充电排长队、叫号充电，有的服务区高峰时把充电上限设到 80%（新浪新能源汽车热点小时报 10 月 4 日、微博话题“国庆高速充电排队”）。背后有一个看不见但画得出的过程：锂离子一个个嵌进石墨层，越满越难进，硬塞会析锂，所以电池管理系统主动降电流。今天还看过的候选：保温杯怎么保温（日常，应冷空气降温，但不如充电贴今天的热点）、ETC 怎么不停车扣费（返程节点，但和最近两期交通/导航太近）、露水怎么凝出来（寒露，自然领域刚做过）、天龙座流星雨（10 月 8–9 日，离日常较远）。",
+  "field": "数码",
+  "principle": "充电是把锂离子嵌进负极石墨层间；电量越高空位越少、电压逼近上限，再用大电流锂会在石墨表面析出成金属锂，所以电池管理系统在后段主动降低电流，功率一路下降",
+  "keywords": ["充电", "锂离子电池", "石墨负极", "析锂", "恒流恒压", "限充80%"],
+  "theme": "sunset",
+  "mood": "warm",
+  "voice": "bestie",
+  "transition": "mix",
+  "sources": [
+    { "title": "Battery University BU-409: Charging Lithium-ion（恒流—恒压两段式充电；电压到上限后电流逐渐下降，饱和段耗时长）", "url": "https://batteryuniversity.com/article/bu-409-charging-lithium-ion" },
+    { "title": "Battery University BU-410: Charging at High and Low Temperatures（快充只允许在 5–45°C；0°C 以下充电会在负极析出金属锂）", "url": "https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures" },
+    { "title": "University of Michigan 博士论文：Operando Analysis of Li Plating on Graphite Anodes During Fast Charging（快充时负极过电位大，锂在石墨表面析出，是容量衰减和安全隐患的主要来源之一）", "url": "https://deepblue.lib.umich.edu/handle/2027.42/174321" },
+    { "title": "Wikipedia: Graphite intercalation compound（锂嵌入石墨层间形成 LiC6，是几乎所有锂离子电池的负极材料；嵌锂过程颜色由蓝到红到金）", "url": "https://en.wikipedia.org/wiki/Graphite_intercalation_compound" },
+    { "title": "什么值得买：高速服务区充电开启叫号模式，限充 80% 应对假期补能高峰（2026 年国庆，湖北枣阳北等服务区）", "url": "https://post.smzdm.com/p/ad7mxwzx" },
+    { "title": "凤凰网科技：湖南高速部分服务区国庆高峰时段充电上限设为 80%（2025 年国庆）", "url": "https://tech.ifeng.com/c/8n9PafGqaVj" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "search",
+        "kicker": "国庆充电",
+        "title": "充电为什么越充越*慢*？",
+        "sub": "不是充电器在*偷懒*",
+        "motif": "grid"
+      },
+      "cues": [
+        { "say": "手机也好，电动车也好，最后那百分之二十的电，总是充得特别慢。", "sub": "手机也好，电动车也好，最后那 20% 的电，总是充得特别慢。" },
+        { "say": "是充电器在偷懒吗？其实，是电池自己踩了刹车。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "lattice",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "充电：把*锂离子*停进石墨层",
+            "nodes": [
+              { "id": "a", "icon": "🔌", "label": "正极", "x": 80, "y": 480 },
+              { "id": "b", "icon": "🟠", "label": "锂离子", "x": 380, "y": 480 },
+              { "id": "c", "icon": "🅿️", "label": "石墨层空位", "x": 680, "y": 480 },
+              { "id": "d", "icon": "⚠️", "label": "太满会析锂", "x": 940, "y": 480 }
+            ],
+            "links": [
+              { "from": "a", "to": "b", "at": 1, "bend": 0 },
+              { "from": "b", "to": "c", "at": 2, "bend": 0 },
+              { "from": "c", "to": "d", "at": 4, "color": "hot", "bend": 0 }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "把电池的负极放大来看，是一层一层的石墨，像一栋空着的停车楼。" },
+        { "say": "充电，就是把锂离子从正极赶过来，一个一个停进石墨层的中间。" },
+        { "say": "刚开始，空位到处都是，离子一到就能停进去，所以可以大电流猛充。" },
+        { "say": "越往后，空位越少，新来的离子要找地方挤进去，速度就慢了下来。" },
+        { "say": "这时候要是还硬塞，离子来不及进去，就会在石墨表面堆成金属锂。" },
+        { "say": "这会损伤电池，严重的时候还有安全隐患。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "curtain",
+      "props": {
+        "name": "curve",
+        "fallback": {
+          "type": "chart",
+          "props": {
+            "heading": "越到后面，充电功率*越低*（示意）",
+            "kind": "line",
+            "labels": ["0", "20%", "40%", "60%", "80%", "100%"],
+            "data": [100, 100, 100, 100, 62, 3],
+            "unit": "%",
+            "yMin": 0,
+            "yMax": 110,
+            "notes": [ { "i": 3, "text": "电压到上限", "at": 0 }, { "i": 4, "text": "功率一路下降", "at": 1 } ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "所以电池的管理系统会一直盯着电压，快到上限了，就主动把电流降下来。" },
+        { "say": "画成曲线就是这样：前面功率很高，过了某个点，就一路往下掉。" },
+        { "say": "最后这一小段电，花的时间往往格外长。" }
+      ]
+    },
+    {
+      "type": "stat",
+      "props": {
+        "heading": "高峰时，有的服务区*限充*",
+        "value": 80,
+        "unit": "%",
+        "valueAt": 0,
+        "caption": "充到这儿，就请让给下一辆",
+        "draw": "queue",
+        "sideAt": 0
+      },
+      "cues": [
+        { "say": "这个国庆，有的高速服务区在高峰时段，只让充到百分之八十。", "sub": "这个国庆，有的高速服务区在高峰时段，只让充到 80%。" },
+        { "say": "同样的时间，大家都充到八成就走，就能多送走几辆车。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "越充越慢，不是充电桩小气，\n是电池在*保护自己*。",
+        "motif": "rings",
+        "draw": "batt"
+      },
+      "cues": [
+        { "say": "充电越充越慢，不是充电桩小气，是电池在保护自己。" }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "quiz",
+        "motif": "particles",
+        "takeaway": "赶时间？\n充到*八成*就走",
+        "question": "天冷的时候，快充会*变快*还是*变慢*？",
+        "options": ["变快", "变慢", "没区别"],
+        "sources": "参考：Battery University BU-409 / BU-410 · Wikipedia: Graphite intercalation compound"
+      },
+      "cues": [
+        { "say": "赶时间的话，充到八成就走，往往最划算。" },
+        { "say": "留个问题给你：天冷的时候，快充会变快，还是变慢？" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.35, "type": "blip", "note": 72 },
+    { "scene": 1, "cue": 1, "at": 0.6, "type": "blip", "note": 76 },
+    { "scene": 1, "cue": 2, "at": 0.2, "type": "rise", "dur": 2.0 },
+    { "scene": 1, "cue": 4, "at": 0.45, "type": "brake" },
+    { "scene": 1, "cue": 4, "at": 0.8, "type": "thud" },
+    { "scene": 2, "cue": 0, "at": 0.75, "type": "brake" },
+    { "scene": 2, "cue": 2, "at": 0.3, "type": "tick", "dur": 1.5 }
+  ]
+}

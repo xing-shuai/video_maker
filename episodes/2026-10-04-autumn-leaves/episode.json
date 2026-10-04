@@ -1,0 +1,136 @@
+{
+  "date": "2026-10-04",
+  "title": "树叶为什么会变黄、变红？",
+  "tag": "秋叶的颜色",
+  "origin": "日常",
+  "why": "自由选题（应季）：当天热搜没有查到适合画成动画的原理题；国庆假期正是各地开始看红叶、银杏的时候，“黄色是露出来的、红色是现造的”反直觉，色素的消退与生成正好能画成动画",
+  "field": "自然",
+  "principle": "入秋后叶绿素停止补充并被分解回收，一直存在的黄色类胡萝卜素显露出来；红色则是被困在叶片里的糖在光照下新合成的花青素",
+  "keywords": ["秋叶", "红叶", "叶绿素", "类胡萝卜素", "花青素", "银杏"],
+  "theme": "forest",
+  "mood": "bright",
+  "sources": [
+    { "title": "Harvard Forest: The Process of Leaf Color Change（叶绿素有序分解并回收氮；类胡萝卜素被遮盖；花青素秋季新合成）", "url": "https://harvardforest.fas.harvard.edu/leaf-process" },
+    { "title": "Minnesota DNR: When and why leaves change color（晴暖白天 + 凉夜使颜色更艳；糖被留在叶内）", "url": "https://www.dnr.state.mn.us/fall_colors/typical_peak.html" },
+    { "title": "Purdue Extension FNR-FAQ-5: Why leaves change color（离层切断韧皮部运糖通道，糖滞留用于合成花青素）", "url": "https://www.extension.purdue.edu/extmedia/FNR/FNR-FAQ-5.pdf" },
+    { "title": "Wikipedia: Autumn leaf color", "url": "https://en.wikipedia.org/wiki/Autumn_leaf_color" },
+    { "title": "BMC Plant Biology (2022) 22:525: 银杏秋季叶色变黄的色素研究", "url": "https://bmcplantbiol.biomedcentral.com/articles/10.1186/s12870-022-03854-9" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "kicker": "秋天的化学",
+        "title": "树叶为什么会\n变*黄*、变*红*？",
+        "sub": "黄色不是染上去的，它一直都在",
+        "motif": "rings",
+        "draw": "fall"
+      },
+      "cues": [
+        { "say": "秋天一到，满山的树叶，有的变黄，有的变红。" },
+        { "say": "可你知道吗？黄色不是新染上去的，它一直藏在叶子里。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "unmask",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "*黄色*是怎么露出来的",
+            "steps": [
+              { "icon": "🌿", "label": "夏天", "desc": "叶绿素盖住了黄色" },
+              { "icon": "🌤️", "label": "白天变短", "desc": "树不再补充叶绿素" },
+              { "icon": "♻️", "label": "回收养分", "desc": "叶绿素被拆掉运回枝干" },
+              { "icon": "🍂", "label": "黄色显露", "desc": "类胡萝卜素一直都在" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "夏天的叶子里，装满了绿色的叶绿素，负责用阳光造糖。" },
+        { "say": "同时，叶子里还有一种黄色的色素，叫类胡萝卜素，只是被绿色盖住了。" },
+        { "say": "入秋以后，白天变短，气温下降，树不再补充叶绿素，还把它拆掉，养分收回枝干。" },
+        { "say": "绿色一退，藏了一整个夏天的黄色，就露了出来。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "redden",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "*红色*是秋天现造的",
+            "steps": [
+              { "icon": "🚧", "label": "叶柄封口", "desc": "根部长出一层隔离带" },
+              { "icon": "🍬", "label": "糖被困住", "desc": "运不出去，越积越多" },
+              { "icon": "☀️", "label": "阳光照射", "desc": "糖变成红色的花青素" },
+              { "icon": "🍁", "label": "叶子变红", "desc": "不造花青素的树只黄不红" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "红色不一样，它是秋天现造的。" },
+        { "say": "这时候，叶柄根部长出一层隔离带，叶子造的糖运不出去，越积越多。" },
+        { "say": "糖在阳光下，变成红色的花青素。" },
+        { "say": "所以枫叶会红。而银杏不造花青素，就只黄不红。" }
+      ]
+    },
+    {
+      "type": "bullets",
+      "props": {
+        "heading": "红叶红不红，*看天气*",
+        "variant": "list",
+        "items": [
+          { "icon": "☀️", "title": "白天*晴*", "desc": "糖造得多", "draw": "sunny", "at": [0, 0.45] },
+          { "icon": "🌙", "title": "夜里*凉*，不结冰", "desc": "糖留在叶子里", "draw": "cool" },
+          { "icon": "🌧️", "title": "阴雨或暖夜", "desc": "颜色偏淡", "draw": "rain" }
+        ]
+      },
+      "cues": [
+        { "say": "红叶红不红，要看天气。" },
+        { "say": "白天晴，阳光足，糖造得多。" },
+        { "say": "夜里凉，但不结冰，糖运走得慢，都留在叶子里。" },
+        { "say": "要是连着阴雨，或者夜里太暖，颜色就淡得多。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "黄色是*露*出来的，\n红色是*造*出来的。",
+        "motif": "particles",
+        "draw": "pair"
+      },
+      "cues": [
+        { "say": "黄色是露出来的，红色是造出来的。" }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "takeaways": [
+          "绿色退场，*黄色*才被看见",
+          "糖 + 阳光，现造出*红色*",
+          "晴天多、夜里凉，红叶最艳"
+        ],
+        "sources": "参考：Harvard Forest · Minnesota DNR · Purdue Extension",
+        "motif": "grid",
+        "draw": "sway"
+      },
+      "cues": [
+        { "say": "这个秋天去看红叶，记得挑一个晴天多、夜里凉的时候。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "pop" },
+    { "scene": 1, "cue": 2, "at": 0.45, "type": "whoosh" },
+    { "scene": 1, "cue": 3, "at": 0.5, "type": "bloom" },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "thud" },
+    { "scene": 2, "cue": 2, "at": 0.2, "type": "rise", "dur": 1.6 },
+    { "scene": 2, "cue": 3, "at": 0.45, "type": "pop" }
+  ]
+}

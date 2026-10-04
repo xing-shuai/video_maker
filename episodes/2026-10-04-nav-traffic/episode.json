@@ -1,0 +1,164 @@
+{
+  "date": "2026-10-04",
+  "title": "导航是怎么知道前面堵了的？",
+  "publishTitle": "99 部手机装进小推车，空荡荡的街在地图上堵红了",
+  "tag": "国庆返程",
+  "origin": "日常",
+  "why": "日常 + 应时：开车、打车的人天天看导航上的红黄绿；今天是国庆假期第 4 天，热搜上是景区周边拥堵（无锡惠山古镇、莫高窟客流），各地预报返程高峰在 10 月 5–6 日，calendar 的“国庆返程”节点（10 月 8 日）也列了这个题。背后有一个看不见但画得出的过程：手机上报位置 → 算车速 → 对到路上 → 取平均 → 上色。",
+  "field": "网络通信",
+  "principle": "路上开着导航的手机和营运车辆不断上报位置，系统由前后位置算出车速、匹配到具体路段、对同一路段取平均，再按快慢给路段上色，并结合历史规律推算未来路况",
+  "keywords": ["导航", "实时路况", "浮动车数据", "手机定位", "路段平均车速", "众包"],
+  "theme": "ice",
+  "mood": "curious",
+  "voice": "gentleman",
+  "transition": "mix",
+  "sources": [
+    { "title": "Google 官方博客：Google Maps 101 — How AI helps predict traffic and determine routes（汇总位置数据判断实时路况；历史规律 + 机器学习做预测）", "url": "https://blog.google/products/maps/google-maps-101-how-ai-helps-predict-traffic-and-determine-routes/" },
+    { "title": "Wikipedia: Floating car data（浮动车数据：手机、出租车等作为移动探测器）", "url": "https://en.wikipedia.org/wiki/Floating_car_data" },
+    { "title": "中山大学学报（自然科学版）：基于多源速度数据的动态权重融合方法研究（高德路段速度 + 出租车、公交、网约车、货运车辆的浮动车 GPS 数据）", "url": "https://xuebaozr.sysu.edu.cn/rc-pub/front/front-article/download/22750980/lowqualitypdf/Research%20on%20dynamic%20weight%20fusion%20method%20based%20on%20multi-source%20speed%20data.pdf" },
+    { "title": "Simon Weckert: Google Maps Hacks（2020，99 部二手手机 + 手推车，绿色街道变红）", "url": "https://www.simonweckert.com/googlemapshacks.html" },
+    { "title": "Android Authority：Google 对该实验的回应（已能在部分国家区分汽车和摩托车，手推车还不行）", "url": "https://www.androidauthority.com/google-maps-hack-1079604/" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "hero": "probe",
+        "from": 20.3,
+        "kicker": "国庆返程",
+        "title": "导航怎么知道\n前面*堵*了？",
+        "sub": "路上并没有人在数车"
+      },
+      "cues": [
+        { "say": "打开导航，前面那段路，红了。" },
+        { "say": "可路上并没有人在数车，它是怎么知道堵了的？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "probe",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "路况是*手机*报上来的",
+            "nodes": [
+              { "id": "a", "icon": "📱", "label": "上报位置", "x": 60, "y": 480 },
+              { "id": "b", "icon": "📏", "label": "算出车速", "x": 350, "y": 480 },
+              { "id": "c", "icon": "🛣️", "label": "对到路段", "x": 650, "y": 480 },
+              { "id": "d", "icon": "🚦", "label": "按快慢上色", "x": 940, "y": 480 }
+            ],
+            "links": [
+              { "from": "a", "to": "b", "at": 1, "bend": 0 },
+              { "from": "b", "to": "c", "at": 2, "bend": 0 },
+              { "from": "c", "to": "d", "at": 4, "bend": 0 }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "答案，就在路上每一部开着导航的手机里。" },
+        { "say": "手机不断报告自己的位置，前后两个位置一比，就知道车开得多快。" },
+        { "say": "系统先把这些点，对到地图上的某一条路，" },
+        { "say": "再把同一段路上所有车的速度，取一个平均。" },
+        { "say": "车速正常，这段路是绿色；慢下来，变黄；几乎走不动，就标红。" },
+        { "say": "出租车、货车、网约车上的定位，也在一起上报。" }
+      ]
+    },
+    {
+      "type": "flow",
+      "props": {
+        "heading": "不只看*现在*，还要算*待会儿*",
+        "nodes": [
+          { "id": "live", "icon": "📍", "label": "实时车速", "x": 60, "y": 130 },
+          { "id": "hist", "icon": "📅", "label": "历史规律", "x": 60, "y": 830 },
+          { "id": "calc", "icon": "🧮", "label": "合并推算", "x": 400, "y": 480 },
+          { "id": "soon", "icon": "🔮", "label": "待会儿的路况", "x": 680, "y": 480 },
+          { "id": "eta", "icon": "⏱️", "label": "到达时间", "x": 950, "y": 130 },
+          { "id": "alt", "icon": "↪️", "label": "绕行建议", "x": 950, "y": 830 }
+        ],
+        "links": [
+          { "from": "live", "to": "calc", "at": 0, "bend": 0.1 },
+          { "from": "hist", "to": "calc", "at": [0, 0.5], "color": "accent2", "bend": -0.1 },
+          { "from": "calc", "to": "soon", "at": 1, "bend": 0 },
+          { "from": "soon", "to": "eta", "at": 2, "bend": 0.1 },
+          { "from": "soon", "to": "alt", "at": [2, 0.45], "bend": -0.1 }
+        ]
+      },
+      "cues": [
+        { "say": "光知道现在还不够。系统还记着这条路每天各个时段的规律，" },
+        { "say": "两样合在一起，推算等你开到那儿的时候，路上会是什么样。" },
+        { "say": "预计到达时间和绕行建议，就是这么算出来的。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "curtain",
+      "props": {
+        "name": "cart",
+        "fallback": {
+          "type": "stat",
+          "props": {
+            "heading": "2020 年，柏林街头的一场实验",
+            "value": 99,
+            "unit": "部手机",
+            "valueAt": 1,
+            "caption": "装在一辆*小推车*里慢慢走",
+            "facts": [
+              { "k": "街上的车", "v": "几乎没有" },
+              { "k": "地图显示", "v": "红色拥堵" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "二〇二〇年，柏林一位艺术家做了个实验。", "sub": "2020 年，柏林一位艺术家做了个实验。" },
+        { "say": "他把九十九部开着导航的手机装进一辆小推车，拉着在街上慢慢走。", "sub": "他把 99 部开着导航的手机装进一辆小推车，拉着在街上慢慢走。" },
+        { "say": "街上几乎没有车，地图却把它标成了一片红。" },
+        { "say": "开着导航路过的车，就可能被引去绕路。" },
+        { "say": "谷歌回应说：有些国家已经能分清汽车和摩托车，小推车，还没搞定。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "导航看见的不是路，\n是路上的*一部部手机*。",
+        "motif": "lines",
+        "draw": "pings"
+      },
+      "cues": [
+        { "say": "所以导航看见的不是路，而是路上的一部部手机。" }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "recap",
+        "motif": "bokeh",
+        "items": [
+          { "draw": "r1", "label": "两个位置算*车速*" },
+          { "draw": "r2", "label": "一段路取*平均*" },
+          { "draw": "r3", "label": "按快慢*上色*" }
+        ],
+        "sources": "参考：Google Maps 官方博客 · S. Weckert, Google Maps Hacks (2020)"
+      },
+      "cues": [
+        { "say": "返程路上你看到的每一段红色，都是前面的人替你探出来的。" },
+        { "say": "而你，也在替后面的人探路。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "blip", "note": 72 },
+    { "scene": 1, "cue": 1, "at": 0.45, "type": "blip", "note": 76 },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "pop" },
+    { "scene": 1, "cue": 4, "at": 0.3, "type": "rise", "dur": 2.2 },
+    { "scene": 1, "cue": 4, "at": 0.8, "type": "brake" },
+    { "scene": 3, "cue": 1, "at": 0.25, "type": "pop" },
+    { "scene": 3, "cue": 2, "at": 0.45, "type": "brake" },
+    { "scene": 3, "cue": 3, "at": 0.4, "type": "whoosh" },
+    { "scene": 3, "cue": 4, "at": 0.85, "type": "thud" }
+  ]
+}
