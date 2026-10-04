@@ -24,8 +24,22 @@ episodes/<id>/out/<发布标题>.mp4
 | `docs/ROUTINE.md` | 每日流程（选题优先级、查证、预检、交付、标题和文案的写法） |
 | `docs/AUTHORING.md` | `episode.json` 和主场景 `hero.js` 的写法、模板参数、绘图 API |
 | `docs/TASK_PROMPT.md` | 定时任务提示词的副本 |
+| `.claude/skills/make-episode/` | 给 agent 用的入口技能；`AGENTS.md` 是给不支持技能的 agent 看的同一份指引 |
 | `demo/` | 范例：`ghost-jam`（2D）、`showcase`（3D + 公开授权素材）、`gallery`（各种样式的静帧检查） |
 | `episodes/<日期>-<slug>/` | 每一期。仓库里只有 `episode.json`（往期记录，查重用）；主场景、文案、成片只在出片的那台机器上 |
+
+## 让 agent 做一期
+
+在项目目录里打开 Claude Code（或其他支持 skill 的 agent）：
+
+```
+/make-episode                          自动选题（日常相关 > 热点和节日 > 自由发挥）
+/make-episode 微波炉为什么不能放金属      做指定的题目
+```
+
+直接说“做一期视频”“做一期讲 X 的”也会触发。不支持 skill 的 agent 会读到 `AGENTS.md`，它指向同一个入口
+（`.claude/skills/make-episode/SKILL.md`）。agent 需要能执行命令、读写文件、看图片、联网搜索，一期大约跑半小时。
+规则只写在 `docs/ROUTINE.md` 和 `docs/AUTHORING.md` 里，想改出片的要求就改这两份文档。
 
 ## 在一台新机器上部署
 
@@ -63,6 +77,7 @@ MINIMAX_API_KEY=你的密钥
 ### 4. 试跑
 
 ```bash
+tools/doctor.sh                 # 环境自检，输出 READY 才算装好
 tools/build.sh demo/showcase
 ```
 
@@ -72,8 +87,8 @@ tools/build.sh demo/showcase
 ### 5. 定时任务
 
 定时任务存在 Claude 桌面应用里，不在仓库里。在新机器的 Claude 里打开这个项目目录，新建一个每天 16:00 的定时任务，
-提示词用 `docs/TASK_PROMPT.md` 分隔线之后的全部内容。项目路径不是 `/home/xingshuai/code/make_video` 的话，
-改提示词里的路径和 `docs/ROUTINE.md` 开头那一行。建好后先手动运行一次，把它需要的工具权限批准掉。
+提示词用 `docs/TASK_PROMPT.md` 分隔线之后的全部内容（它只是调用 `make-episode` 技能）。项目路径不是
+`/home/xingshuai/code/make_video` 的话，改提示词里的路径。建好后先手动运行一次，把它需要的工具权限批准掉。
 
 ### 注意
 

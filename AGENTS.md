@@ -1,0 +1,25 @@
+# 给 agent 的说明
+
+这个仓库是一条出片流水线：每次运行产出一支约 90 秒的中文科普短片「每日一问」（分镜 → 代码绘制的动画 → AI 配音 → 渲染 → 发布标题和文案）。
+只生成，不发布。
+
+## 要做一期视频
+
+入口是 `.claude/skills/make-episode/SKILL.md`。支持 skill 的工具里直接调用 `make-episode`（可以带一个题目，不带就自动选题）；
+不支持的话，把那份文件读一遍并照它做。它会让你：
+
+1. 运行 `tools/doctor.sh` 确认环境可用；
+2. 完整阅读 `docs/ROUTINE.md`（流程和边界）和 `docs/AUTHORING.md`（写法和 API）；
+3. 按 `docs/ROUTINE.md` 的第 0–7 步执行并汇报。
+
+## 要改这个项目本身
+
+- `engine/` 是画面引擎，`tools/` 是流水线脚本，`docs/` 是给出片的 agent 读的规则；改了行为要同步改文档。
+- 规则只写在 `docs/` 里一份。skill、`docs/TASK_PROMPT.md`（定时任务提示词的副本）都只是入口，不要在里面重复规则。
+- 改完用一期范例验证：`node tools/timeline.mjs demo/showcase && node tools/render.mjs demo/showcase --check`，再看 `demo/showcase/build/check/` 里的图。
+- 提交用 `tools/snapshot.sh "<说明>"`。不要 `git push`，同步到服务器由用户决定。
+- `episodes/` 下只有每期的 `episode.json` 入库（往期记录）；不要改动往期。
+
+## 任何情况下都不做
+
+不上传或发布视频，不登录任何平台，不读取或打印 `.env`，不从 `tools/assets.mjs` 以外的途径下载文件。
