@@ -1,0 +1,308 @@
+{
+  "date": "2026-10-05",
+  "title": "嘴唇为什么越舔越干？",
+  "publishTitle": "嘴唇干了别舔：口水一蒸发，它比刚才还干",
+  "tag": "换季",
+  "origin": "日常",
+  "why": "用户要看“手写白板”风格的完整效果，题目由我定：寒露前后天干风大，嘴唇起皮、忍不住去舔是这几天人人都有的事",
+  "field": "人体",
+  "principle": "嘴唇的皮比别处薄，而且没有皮脂腺，本来就留不住水；口水很快蒸发，嘴唇反而更干，口水里的消化酶还会让它更干，于是越干越舔、越舔越干；真正有用的是在表面盖一层油膜把水锁住",
+  "keywords": [
+    "嘴唇",
+    "舔嘴唇",
+    "起皮",
+    "皮脂腺",
+    "润唇膏"
+  ],
+  "look": "memo",
+  "art": "doodle",
+  "theme": "ocean",
+  "mood": "playful",
+  "music": {
+    "groove": "swing"
+  },
+  "voice": "hunyin",
+  "transition": "mix",
+  "format": "portrait",
+  "cover": {
+    "title": "越舔\n*越干*",
+    "style": "outline",
+    "badge": "别舔",
+    "hero": "loop",
+    "at": 6,
+    "pos": "top",
+    "zoom": 1.5,
+    "dy": 810,
+    "badgeAt": [
+      800,
+      330
+    ]
+  },
+  "sources": [
+    {
+      "title": "American Academy of Dermatology · 7 dermatologists' tips for healing dry, chapped lips",
+      "url": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/heal-dry-chapped-lips"
+    },
+    {
+      "title": "Cleveland Clinic · Chapped Lips",
+      "url": "https://my.clevelandclinic.org/health/diseases/22005-chapped-lips"
+    },
+    {
+      "title": "UT Austin · Think Twice: Does licking your lips make them drier?",
+      "url": "https://sites.utexas.edu/think-twice/2019/06/25/does-licking-your-lips-make-them-drier/"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "center",
+        "kicker": "每日一问",
+        "title": "嘴唇为什么*越舔越干*？",
+        "sub": "湿一下，不等于补水",
+        "motif": "wave"
+      },
+      "cues": [
+        {
+          "say": "嘴唇一干，就忍不住舔一下。"
+        },
+        {
+          "say": "可是为什么越舔越干？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "wall",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "嘴唇的皮更薄\n而且*没有皮脂腺*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "先看嘴唇和脸上的皮肤有什么不一样。"
+        },
+        {
+          "say": "脸上的皮肤，最外面有一层角质，像一堵砖墙。"
+        },
+        {
+          "say": "它是一层层叠起来的，叠得越厚，水越难跑出去。"
+        },
+        {
+          "say": "还有皮脂腺不停地出油，在表面盖一层膜，把水锁住。"
+        },
+        {
+          "say": "嘴唇的这堵墙薄得多，而且没有皮脂腺。"
+        },
+        {
+          "say": "所以它留不住水，比别处干得快。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "loop",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "口水一蒸发\n嘴唇*反而更干*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "舔一下，口水让嘴唇暂时湿了。"
+        },
+        {
+          "say": "可口水很快就蒸发，嘴唇反而比刚才更干。"
+        },
+        {
+          "say": "口水里还有消化食物用的酶，"
+        },
+        {
+          "say": "沾在本来就很薄的唇皮上，会让它更干。"
+        },
+        {
+          "say": "于是更干，更想舔，越舔越干，成了一个圈。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "seal",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "有用的是补上那层油\n*把水锁住*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "真正有用的，是补上它缺的那层油。"
+        },
+        {
+          "say": "润唇膏做的就是这件事：在表面盖一层膜，把水留在里面。"
+        },
+        {
+          "say": "凡士林这类油膏，原理也一样。"
+        },
+        {
+          "say": "秋冬天又干又冷，水跑得更快，所以这时候最容易起皮。"
+        },
+        {
+          "say": "皮肤科医生的建议也很简单：别舔，别撕。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "湿一下不是补水\n*锁住才是*"
+      },
+      "cues": [
+        {
+          "say": "湿一下不是补水，锁住才是。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "qa",
+        "answer": "口水一蒸发嘴唇更干，*越干越想舔*",
+        "sources": "American Academy of Dermatology · Cleveland Clinic · UT Austin"
+      },
+      "cues": [
+        {
+          "say": "下次想舔的时候，想想这个圈。"
+        },
+        {
+          "say": "忍住，涂点润唇膏。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.4,
+      "type": "tick",
+      "dur": 1.2,
+      "every": 0.24
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.5,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.3,
+      "type": "pour",
+      "dur": 1.4,
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.6,
+      "type": "fail"
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.4,
+      "type": "rise",
+      "dur": 1.0
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.2,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.35,
+      "type": "rise",
+      "dur": 1.2
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.8,
+      "type": "drop"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.5,
+      "type": "bubble",
+      "n": 5
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.5,
+      "type": "click"
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.5,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.6,
+      "type": "pop"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.3,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.75,
+      "type": "success"
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.2,
+      "type": "wind",
+      "dur": 2,
+      "amp": 0.06
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.6,
+      "type": "stamp"
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.4,
+      "type": "pop"
+    }
+  ]
+}
