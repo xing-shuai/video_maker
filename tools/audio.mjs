@@ -124,7 +124,20 @@ export const MOODS = {
     lead: ['epiano', 'pluck'], pad: ['warm'], grooves: ['boombap', 'reggae', 'halftime', 'swing', 'bossa', 'shuffle'], arp: ['slow', 'bounce'] },
 };
 export const SFX_TYPES = ['blip', 'pop', 'thud', 'whoosh', 'sweep', 'rise', 'swell', 'shutter', 'bloom', 'ding', 'chime', 'sparkle', 'tick', 'count', 'click', 'tap',
-  'brake', 'drop', 'up', 'zap', 'bubble', 'pour', 'wind', 'heartbeat', 'stamp', 'success', 'fail'];
+  'brake', 'drop', 'up', 'zap', 'bubble', 'pour', 'wind', 'heartbeat', 'stamp', 'success', 'fail',
+  'swish', 'swoosh', 'puff', 'suck', 'hiss', 'flip', 'swipe', 'knock', 'tok', 'clack', 'snap', 'switch', 'key', 'ratchet', 'zip', 'camera', 'thump', 'punch', 'slam', 'boom',
+  'glitch', 'static', 'spark', 'buzz', 'servo', 'drip', 'splash', 'fizz', 'thock', 'bloop', 'hum', 'swellpad', 'appear', 'select', 'accent', 'good', 'bad'];
+// what the automatic sounds are made of: a point appearing, an option popping up, a title or statement landing, right, wrong
+export const PACKS = {
+  chime: { note: '提示音：有音高、清脆，跟着和弦走（原来的“叮叮当当”）', appear: ['blip'], select: ['pop'], accent: ['bloom'], good: ['success'], bad: ['fail'] },
+  air: { note: '气流：嗖、噗，没有音高', appear: ['swish', 'puff'], select: ['puff'], accent: ['swoosh+thump'], good: ['swish+puff'], bad: ['suck'] },
+  wood: { note: '木头：笃、嗒、敲桌子', appear: ['tok', 'knock'], select: ['knock'], accent: ['thump+tok'], good: ['clack'], bad: ['thump'] },
+  paper: { note: '纸张：翻页、划过', appear: ['flip', 'swipe'], select: ['swipe'], accent: ['flip+thump'], good: ['flip'], bad: ['swipe+thump'] },
+  click: { note: '机械：按键、开关、咔哒', appear: ['key', 'click'], select: ['switch'], accent: ['clack+thump'], good: ['switch'], bad: ['buzz'] },
+  water: { note: '水：滴、冒泡、溅', appear: ['drip', 'bubble'], select: ['drip'], accent: ['splash'], good: ['bubble'], bad: ['bloop'] },
+  soft: { note: '闷而软：低低的“咚”“噗”，和弦慢慢涨起来', appear: ['thock', 'bloop'], select: ['bloop'], accent: ['swellpad+thump'], good: ['thock'], bad: ['hum'] },
+  glitch: { note: '电子：毛刺、电火花、静电', appear: ['glitch', 'spark'], select: ['key'], accent: ['static+boom'], good: ['zap'], bad: ['buzz'] },
+};
 const LEADS = ['pluck', 'marimba', 'bell', 'epiano', 'square'], PADS = ['warm', 'glass', 'strings'], ARPS = ['weave', 'updown', 'bounce', 'slow', 'sixteen', 'off'];
 export const MUSIC_OPTIONS = { groove: Object.keys(GROOVES), lead: LEADS, pad: PADS, arp: ARPS };
 
@@ -136,7 +149,8 @@ const LEVELS = {
   hero: [1, 0.85, 0.8, 1], bullets: [0.95, 0.8, 0.7, 1], steps: [0.95, 0.85, 0.75, 1], compare: [0.95, 0.7, 0.6, 1], stat: [1, 0.6, 0.5, 1],
 };
 
-function mixdown(TL, ep, { narration = true } = {}) {
+// score: false leaves the music out (sound-effect demos). sfxGain: a fixed level for the effects instead of one set from the loudest of them
+function mixdown(TL, ep, { narration = true, score = true, sfxGain = 0, leadGain = 4 } = {}) {
   const N = Math.ceil(TL.total * SR);
   const bus = () => [new Float32Array(N), new Float32Array(N)];
   // music: bass · pads: sustained chords · drum: the kit · keys: chord comping · echo: plucked leads (ping-pong delay) · wet: bells, e-piano, melody (reverb) · sfx
@@ -205,16 +219,19 @@ function mixdown(TL, ep, { narration = true } = {}) {
       out[0][n] += v * gl; out[1][n] += v * gr;
     }
   }
-  function noiseBurst(out, t0, dur, amp, pan, { f0 = 800, f1 = 800, qv = 2, shape = 'hann', decay = 0, grow = false } = {}) {
+  // mode: which output of the filter (bp band-pass, lp low-pass: dull, hp high-pass: airy). pan1: where the sound ends up, if it moves
+  function noiseBurst(out, t0, dur, amp, pan, { f0 = 800, f1 = 800, qv = 2, shape = 'hann', decay = 0, grow = false, mode = 'bp', pan1 = null } = {}) {
     const a = Math.max(0, Math.floor(t0 * SR)), b = Math.min(N, Math.floor((t0 + dur) * SR));
-    const gl = Math.cos(pan * Math.PI / 4 + Math.PI / 4), gr = Math.sin(pan * Math.PI / 4 + Math.PI / 4);
+    let gl = Math.cos(pan * Math.PI / 4 + Math.PI / 4), gr = Math.sin(pan * Math.PI / 4 + Math.PI / 4);
     let lp = 0, bp = 0;
     for (let n = a; n < b; n++) {
       const u = (n - a) / (b - a), fc = f0 * Math.pow(f1 / f0, shape === 'hann' ? Math.sin(u * Math.PI) : u);
       const f = 2 * Math.sin(Math.PI * Math.min(fc, 10000) / SR), x = rnd() * 2 - 1;
       const hp = x - lp - bp / qv; bp += f * hp; lp += f * bp;
       const env = decay ? Math.exp(-(n - a) / SR / decay) : grow ? u * u * Math.min(1, (1 - u) * 30) : Math.sin(u * Math.PI) ** 2;
-      out[0][n] += bp * env * amp * gl; out[1][n] += bp * env * amp * gr;
+      const y = mode === 'lp' ? lp : mode === 'hp' ? hp : bp;
+      if (pan1 != null) { const pp = pan + (pan1 - pan) * u; gl = Math.cos(pp * Math.PI / 4 + Math.PI / 4); gr = Math.sin(pp * Math.PI / 4 + Math.PI / 4); }
+      out[0][n] += y * env * amp * gl; out[1][n] += y * env * amp * gr;
     }
   }
 
@@ -303,7 +320,7 @@ function mixdown(TL, ep, { narration = true } = {}) {
 
   // ---- score
   const drumOn = t => drumLvl(t) * fadeOut(t), compLvl = t => clamp(arpLvl(t) * 1.2) * fadeOut(t);
-  for (let k = 0; k * CH < TL.total; k++) {
+  for (let k = 0; score && k * CH < TL.total; k++) {
     const [bass, pad, iv] = chord(progAt(k)), t0 = k * CH, cyc = Math.floor(k / 4), isB = cyc % 4 === 2;
     pad.forEach((m, i) => PAD[R.pad](t0, m, i, t => padLvl(t) * G.pad * fadeOut(t) * (0.85 + 0.15 * Math.sin(t * 0.9 + i))));
     // arpeggio, on an eighth-note grid whatever the metre
@@ -348,10 +365,10 @@ function mixdown(TL, ep, { narration = true } = {}) {
       }
     }
   }
-  if (gName === 'boombap') for (let t = 0; t < TL.total; t += 0.03 + 0.25 * rnd()) { const lv = drumOn(t); if (lv > 0.1) noiseBurst(drum, t, 0.004, 0.012 * lv * rnd(), rnd() * 2 - 1, { f0: 3500, f1: 3500, qv: 1, decay: 0.001 }); }      // record crackle
+  if (score && gName === 'boombap') for (let t = 0; t < TL.total; t += 0.03 + 0.25 * rnd()) { const lv = drumOn(t); if (lv > 0.1) noiseBurst(drum, t, 0.004, 0.012 * lv * rnd(), rnd() * 2 - 1, { f0: 3500, f1: 3500, qv: 1, decay: 0.001 }); }      // record crackle
 
   // ---- sound design. Tonal effects follow the chord under them, so they never clash with the score.
-  const top = t => chordAt(t)[1];
+  const top = t => chordAt(t)[1], A = (o, x) => (o.amp ?? x), P = o => o.pan ?? 0;
   const FX = {
     blip: (t, o) => lead(t, o.note ?? top(t)[(o.step || 0) % 4] + 12 + 12 * Math.floor((o.step || 0) / 4), (o.amp ?? 0.09) * 1.1, o.pan ?? 0),
     pop: (t, o) => tone(sfx, t, 0.08, hz(o.note ?? 79), o.amp ?? 0.16, o.pan ?? 0, { attack: 0.002, decay: 0.035, release: 0.05, glide: 0.5 }),
@@ -380,7 +397,52 @@ function mixdown(TL, ep, { narration = true } = {}) {
     stamp: (t, o) => { tone(sfx, t, 0.22, 70, o.amp ?? 0.36, 0, { attack: 0.001, decay: 0.08, release: 0.12, glide: 2 }); noiseBurst(sfx, t, 0.06, 0.24, 0, { f0: 2600, f1: 2600, qv: 0.8, decay: 0.015 }); },
     success: (t, o) => { LEAD.pluck(t, o.note ?? top(t)[1] + 24, o.amp ?? 0.1, -0.2); LEAD.pluck(t + 0.11, (o.note ?? top(t)[1] + 24) + 5, (o.amp ?? 0.1) * 1.1, 0.2); },
     fail: (t, o) => { for (const [dt, m] of [[0, 51], [0.16, 50]]) tone(sfx, t + dt, 0.14, hz(o.note ?? m), o.amp ?? 0.12, 0, { harm: [1, 0, 0.4, 0, 0.2], attack: 0.006, release: 0.06 }); },
+    // ---- sounds with no pitch to them: air, wood, paper, switches, water, impacts. `A(o, x)` is the level, `P(o)` the pan.
+    // air
+    swish: (t, o) => noiseBurst(sfx, t - 0.08, o.dur ?? 0.2, A(o, 0.24), o.pan ?? -0.5, { f0: 1500, f1: 6500, qv: 1.2, pan1: -(o.pan ?? -0.5) }),
+    swoosh: (t, o) => { noiseBurst(sfx, t - 0.3, 0.6, A(o, 0.26), -0.7, { f0: 300, f1: 1600, qv: 1, pan1: 0.7 }); noiseBurst(sfx, t - 0.25, 0.5, A(o, 0.18), -0.7, { f0: 2000, f1: 7000, qv: 1.3, pan1: 0.7 }); },
+    puff: (t, o) => noiseBurst(sfx, t, 0.18, A(o, 0.5), P(o), { f0: 900, f1: 320, qv: 0.7, shape: 'ramp', decay: 0.04, mode: 'lp' }),
+    suck: (t, o) => noiseBurst(sfx, t - (o.dur ?? 0.35), o.dur ?? 0.35, A(o, 0.26), P(o), { f0: 350, f1: 1900, qv: 1.4, shape: 'ramp', grow: true }),            // air being drawn in, cut off at t
+    hiss: (t, o) => noiseBurst(sfx, t, o.dur ?? 0.7, A(o, 0.1), P(o), { f0: 8500, f1: 6000, qv: 0.8, shape: 'ramp', decay: (o.dur ?? 0.7) / 3, mode: 'hp' }),
+    // paper
+    flip: (t, o) => { noiseBurst(sfx, t, 0.07, A(o, 0.16), -0.2, { f0: 2500, f1: 5500, qv: 1.5 }); noiseBurst(sfx, t + 0.06, 0.05, A(o, 0.2), 0.2, { f0: 3800, f1: 3800, qv: 1.2, decay: 0.012 }); },
+    swipe: (t, o) => { noiseBurst(sfx, t - 0.07, 0.15, A(o, 0.22), -0.4, { f0: 900, f1: 3800, qv: 1.6, shape: 'ramp', pan1: 0.4 }); noiseBurst(sfx, t + 0.07, 0.012, A(o, 0.1), 0.4, { f0: 3000, f1: 3000, qv: 2, decay: 0.004 }); },
+    // wood and switches
+    knock: (t, o) => { tone(sfx, t, 0.05, 185, A(o, 0.36), P(o), { harm: [1, 0.5, 0, 0.25], attack: 0.001, decay: 0.022, release: 0.02 }); noiseBurst(sfx, t, 0.012, A(o, 0.1), P(o), { f0: 1500, f1: 1500, qv: 1, decay: 0.004 }); },
+    tok: (t, o) => { tone(sfx, t, 0.03, 950, A(o, 0.2), P(o), { harm: [1, 0, 0.4], attack: 0.001, decay: 0.014, release: 0.015 }); tone(sfx, t, 0.02, 1620, A(o, 0.08), P(o), { attack: 0.001, decay: 0.008, release: 0.01 }); },
+    clack: (t, o) => { for (const [dt, f] of [[0, 2600], [0.035, 3400]]) noiseBurst(sfx, t + dt, 0.02, A(o, 0.24), P(o), { f0: f, f1: f, qv: 2.5, decay: 0.005 }); },
+    snap: (t, o) => { noiseBurst(sfx, t - 0.012, 0.006, A(o, 0.08), P(o), { f0: 3000, f1: 3000, qv: 2, decay: 0.002 }); noiseBurst(sfx, t, 0.05, A(o, 0.28), P(o), { f0: 2300, f1: 2300, qv: 1.8, decay: 0.012 }); },
+    switch: (t, o) => { noiseBurst(sfx, t, 0.012, A(o, 0.2), P(o), { f0: 3500, f1: 3500, qv: 2, decay: 0.004 }); tone(sfx, t + 0.012, 0.03, 240, A(o, 0.24), P(o), { attack: 0.001, decay: 0.012, release: 0.015 }); },
+    key: (t, o) => { noiseBurst(sfx, t, 0.015, A(o, 0.15), P(o), { f0: 3000, f1: 3000, qv: 2, decay: 0.006 }); tone(sfx, t, 0.03, 140, A(o, 0.13), P(o), { attack: 0.001, decay: 0.012, release: 0.015 }); },
+    ratchet: (t, o) => { let x = t; for (let i = 0; i < (o.n ?? 7); i++) { noiseBurst(sfx, x, 0.012, A(o, 0.13), P(o), { f0: 2800, f1: 2800, qv: 2.5, decay: 0.004 }); x += 0.065 - i * 0.006; } },
+    zip: (t, o) => { for (let i = 0; i < 16; i++) noiseBurst(sfx, t + i * (o.dur ?? 0.3) / 16, 0.01, A(o, 0.09), P(o), { f0: 1500 + i * 230, f1: 1500 + i * 230, qv: 3, decay: 0.003 }); },
+    camera: (t, o) => { noiseBurst(sfx, t, 0.03, A(o, 0.2), P(o), { f0: 5000, f1: 5000, qv: 1, decay: 0.008 }); noiseBurst(sfx, t + 0.07, 0.04, A(o, 0.22), P(o), { f0: 3500, f1: 3500, qv: 1.2, decay: 0.012 }); tone(sfx, t + 0.07, 0.03, 300, A(o, 0.1), P(o), { attack: 0.001, decay: 0.01, release: 0.01 }); },
+    // impacts
+    thump: (t, o) => { tone(sfx, t, 0.16, 78, A(o, 0.44), P(o), { attack: 0.003, decay: 0.07, release: 0.1, glide: 0.8 }); noiseBurst(sfx, t, 0.05, A(o, 0.2), P(o), { f0: 300, f1: 300, qv: 0.7, decay: 0.02, mode: 'lp' }); },
+    punch: (t, o) => { tone(sfx, t, 0.08, 140, A(o, 0.32), P(o), { attack: 0.001, decay: 0.035, release: 0.04, glide: 0.6 }); noiseBurst(sfx, t, 0.04, A(o, 0.2), P(o), { f0: 900, f1: 900, qv: 0.8, decay: 0.02 }); },
+    slam: (t, o) => { tone(sfx, t, 0.25, 64, A(o, 0.46), 0, { attack: 0.001, decay: 0.1, release: 0.15, glide: 1.8 }); noiseBurst(sfx, t, 0.12, A(o, 0.3), 0, { f0: 1200, f1: 1200, qv: 0.7, decay: 0.05 }); noiseBurst(sfx, t, 0.03, A(o, 0.12), 0, { f0: 4000, f1: 4000, qv: 1, decay: 0.01 }); },
+    boom: (t, o) => { tone(sfx, t, 0.9, 44, A(o, 0.5), 0, { harm: [1, 0.3], attack: 0.004, decay: 0.42, release: 0.4, glide: 1.2 }); noiseBurst(sfx, t, 0.9, A(o, 0.5), 0, { f0: 220, f1: 70, qv: 0.8, shape: 'ramp', decay: 0.3, mode: 'lp' }); },
+    // electric
+    glitch: (t, o) => { for (let i = 0; i < (o.n ?? 6); i++) { const x = t + rnd() * 0.2, f = 800 + rnd() * 5200; if (rnd() < 0.6) noiseBurst(sfx, x, 0.015 + rnd() * 0.02, A(o, 0.16), rnd() * 1.6 - 0.8, { f0: f, f1: f, qv: 4, decay: 0.01 }); else tone(sfx, x, 0.02, 200 + rnd() * 900, A(o, 0.06), rnd() * 1.6 - 0.8, { harm: [1, 0, 0.33, 0, 0.2], attack: 0.001, release: 0.004 }); } },
+    static: (t, o) => { for (let x = t; x < t + (o.dur ?? 0.35); x += 0.004 + rnd() * 0.02) noiseBurst(sfx, x, 0.004, A(o, 0.14) * rnd(), rnd() * 2 - 1, { f0: 3500 + rnd() * 3000, f1: 4000, qv: 1.5, decay: 0.0012 }); },
+    spark: (t, o) => { for (let i = 0; i < 3; i++) noiseBurst(sfx, t + rnd() * 0.05, 0.008, A(o, 0.22), rnd() - 0.5, { f0: 6000, f1: 6000, qv: 1.5, decay: 0.003 }); noiseBurst(sfx, t + 0.02, 0.16, A(o, 0.05), 0, { f0: 8000, f1: 6000, qv: 0.8, shape: 'ramp', decay: 0.05, mode: 'hp' }); },
+    buzz: (t, o) => tone(sfx, t, o.dur ?? 0.22, 98, A(o, 0.08), P(o), { harm: [1, 0.5, 0.33, 0.25, 0.2, 0.17, 0.14, 0.12, 0.11, 0.1], attack: 0.005, release: 0.03 }),
+    servo: (t, o) => { tone(sfx, t, o.dur ?? 0.28, 170, A(o, 0.06), P(o), { harm: [1, 0.5, 0.33, 0.25, 0.2], attack: 0.02, release: 0.04, bend: 0.6 }); noiseBurst(sfx, t, o.dur ?? 0.28, A(o, 0.05), P(o), { f0: 2000, f1: 3200, qv: 2, shape: 'ramp' }); },
+    // water
+    drip: (t, o) => { tone(sfx, t, 0.045, 520 * (0.9 + 0.2 * rnd()), A(o, 0.18), P(o), { attack: 0.002, release: 0.02, bend: 1.4 }); tone(sfx, t + 0.11, 0.035, 760, A(o, 0.07), P(o), { attack: 0.002, release: 0.02, bend: 1 }); },
+    splash: (t, o) => { noiseBurst(sfx, t, 0.4, A(o, 0.28), 0, { f0: 1200, f1: 4500, qv: 0.8, decay: 0.09 }); for (let i = 0; i < 4; i++) tone(sfx, t + 0.06 + rnd() * 0.25, 0.05, hz(64 + rnd() * 16), A(o, 0.06), rnd() - 0.5, { attack: 0.004, release: 0.02, bend: 0.8 }); },
+    fizz: (t, o) => { for (let x = t; x < t + (o.dur ?? 0.8); x += 0.004 + rnd() * 0.012) noiseBurst(sfx, x, 0.006, A(o, 0.09) * rnd() * Math.sin(Math.PI * (x - t) / (o.dur ?? 0.8)), rnd() * 2 - 1, { f0: 5000 + rnd() * 3000, f1: 6000, qv: 3, decay: 0.002 }); },
+    // soft and low: tonal, but dull rather than bright
+    thock: (t, o) => { tone(sfx, t, 0.07, 196, A(o, 0.28), P(o), { harm: [1, 0.3], attack: 0.002, decay: 0.035, release: 0.04 }); noiseBurst(sfx, t, 0.01, A(o, 0.06), P(o), { f0: 1200, f1: 1200, qv: 1, decay: 0.004 }); },
+    bloop: (t, o) => tone(sfx, t, 0.09, 330, A(o, 0.17), P(o), { attack: 0.004, release: 0.03, bend: -0.7 }),
+    hum: (t, o) => tone(sfx, t, o.dur ?? 0.5, 110, A(o, 0.11), P(o), { harm: [1, 0.3, 0.1], attack: 0.2, release: 0.4 }),
+    swellpad: (t, o) => top(t).forEach((m, i) => tone(wet, t, o.dur ?? 0.9, hz(m + 12), A(o, 0.03), (i - 1.5) * 0.4, { harm: [1, 0.3, 0.12], attack: 0.5, release: 0.7 })),            // a chord that breathes in: no attack to ring
   };
+  // The sounds the templates make by themselves — a point appearing, an option popping up, a title landing — come from the
+  // episode's pack (episode.sfxPack), so they are not the same bright pings in every film. "a+b" plays two sounds at once;
+  // a list is taken in turn. These five names can also be used in episode.sfx.
+  const pack = PACKS[TL.meta.sfxPack] || PACKS.chime;
+  for (const ev of ['appear', 'select', 'accent', 'good', 'bad']) FX[ev] = (t, o) => { const alts = pack[ev]; for (const name of alts[(o.step || 0) % alts.length].split('+')) FX[name](t, o); };
   // the sound of each transition (engine/styles.js), centred on the cut; each has two takes, dealt out so cuts do not all sound alike
   const CUT = {
     none: [() => {}],
@@ -398,17 +460,17 @@ function mixdown(TL, ep, { narration = true } = {}) {
   for (const s of TL.scenes) {
     const cues = s.cues.map(id => TL.cues[id]);
     if (s.idx > 0) { const takes = CUT[s.transition] || CUT.wipe; takes[(seed0 + s.idx) % takes.length](s.t0); }
-    if ((s.type === 'title' && !['search', 'kinetic', 'cold'].includes(s.props.style)) || s.type === 'statement') FX.bloom(s.t0 + 0.45, {});
+    if ((s.type === 'title' && !['search', 'kinetic', 'cold'].includes(s.props.style)) || s.type === 'statement') FX.accent(s.t0 + 0.45, {});
     if (s.type === 'title' && s.props.style === 'search') { const dd = Math.min(2.8, Math.max(1.2, (cues[0] ? cues[0].dur : 3) * 0.55)); FX.tick(s.t0 + 0.55, { dur: dd, every: 0.09 }); FX.pop(s.t0 + 0.6 + dd, { note: 84 }); }
     if (s.type === 'title' && s.props.style === 'kinetic') String(s.props.title || '').split('\n').flatMap(l => l.split('*').filter(Boolean)).forEach((_, i) => FX.thud(s.t0 + 0.3 + i * 0.3, { amp: 0.22 }));
     if (s.type === 'title' && s.props.style === 'cold') {      // the title lands on the preview (same moment as coldHold in engine/styles.js)
       const dd = s.t1 - s.t0, hold = Math.min(Math.max(s.props.hold ?? Math.min(dd * 0.42, 3.2), 1.4), Math.max(1.4, dd - 2.6));
       FX.rise(s.t0 + hold - 0.5, { dur: 0.5, amp: 0.12 }); FX.thud(s.t0 + hold + 0.08, { amp: 0.3 }); FX.bloom(s.t0 + hold + 0.12, {});
     }
-    if (s.type === 'outro' && s.props.style === 'quiz') { const q0 = s.props.takeaway && cues.length > 1 ? cues[cues.length - 1].t0 : s.t0; (s.props.options || []).forEach((_, i) => FX.pop(q0 + 1.0 + i * 0.35, { note: 76 + i * 3 })); }
+    if (s.type === 'outro' && s.props.style === 'quiz') { const q0 = s.props.takeaway && cues.length > 1 ? cues[cues.length - 1].t0 : s.t0; (s.props.options || []).forEach((_, i) => FX.select(q0 + 1.0 + i * 0.35, { note: 76 + i * 3, step: i })); }
     if (s.type === 'outro' && s.props.style === 'qa') FX.chime(s.t0 + 1.05, { amp: 0.08 });
     if (s.type === 'photo') FX.shutter(s.t0 + 0.12, { amp: 0.12 });
-    if (['bullets', 'steps', 'compare', 'stat'].includes(s.type)) cues.forEach((c, i) => { if (i || cues.length === 1) FX.blip(c.t0 + 0.02, { step: i, pan: cues.length > 1 ? i / (cues.length - 1) - 0.5 : 0 }); });
+    if (['bullets', 'steps', 'compare', 'stat'].includes(s.type)) cues.forEach((c, i) => { if (i || cues.length === 1) FX.appear(c.t0 + 0.02, { step: i, pan: cues.length > 1 ? i / (cues.length - 1) - 0.5 : 0 }); });
   }
   // explicit cues from episode.json: { scene, cue, at (fraction of the cue), dt (seconds), type, ... }
   for (const e of TL.sfx || []) {
@@ -463,7 +525,7 @@ function mixdown(TL, ep, { narration = true } = {}) {
   const peak = b => { let m = 1e-6; for (let ch = 0; ch < 2; ch++) for (let n = 0; n < N; n++) { const v = Math.abs(b[ch][n]); if (v > m) m = v; } return m; };
   const loud = narration ? 0 : 7;                                                  // the sampler has no voice to stay under
   // the lead group's gain is capped: when it holds only a sparse melody, normalising it would turn the melody up, not keep it level
-  const gM = Math.pow(10, (-25.5 + loud) / 20) / rms(music), gE = Math.min(Math.pow(10, (-30 + loud) / 20) / rms(echo), LEAD_CAP * Math.pow(10, loud / 20)), gD = DRUM_GAIN * Math.pow(10, loud / 20), gS = 0.25 / peak(sfx);
+  const gM = score ? Math.pow(10, (-25.5 + loud) / 20) / rms(music) : 0, gE = !score ? leadGain : Math.min(Math.pow(10, (-30 + loud) / 20) / rms(echo), LEAD_CAP * Math.pow(10, loud / 20)), gD = DRUM_GAIN * Math.pow(10, loud / 20), gS = sfxGain || 0.25 / peak(sfx);
   const out = new Int16Array(N * 2);
   let duck = 0, vSq = 0, bSq = 0, sN = 0;
   const kd = 1 - Math.exp(-1 / (0.22 * SR));
@@ -520,6 +582,46 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     '听完后告诉 Claude 哪些律动、情绪、乐器或音效不好听，就从池子里去掉（`tools/audio.mjs` 的 `GROOVES` / `MOODS`）。');
   fs.writeFileSync(path.join(dir, 'README.md'), lines.join('\n') + '\n');
   console.log(`sampler -> ${dir} (${Object.keys(GROOVES).length} grooves + ${Object.keys(MOODS).length} moods + sfx.mp3 + README.md)`);
+} else if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '--sfx-demo') {
+  // sound effects on their own, with no music under them: every effect by family, and the same little scene played with each pack
+  const dir = path.resolve(process.argv[3] || path.join(ROOT, 'demo/sound/sfx'));
+  fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
+  const mp3 = (name, out) => { const r = spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'wav', '-i', 'pipe:0', '-b:a', '160k', path.join(dir, name + '.mp3')], { input: wav(out) }); if (r.status !== 0) throw new Error(String(r.stderr)); };
+  // every file is brought to the same peak level, so a family of short clicks is not judged quieter than a family of ringing tones
+  const render = (id, total, sfx, sfxPack) => {
+    const out = mixdown({ total, meta: { id, mood: 'bright', sfxPack }, cues: {}, sfx, scenes: [{ idx: 0, type: 'hero', t0: 0, t1: total, props: {}, cues: [], transition: 'none' }] }, '', { narration: false, score: false, sfxGain: 0.5, leadGain: 1.6 }).out;
+    let pk = 1; for (let i = 0; i < out.length; i++) { const v = Math.abs(out[i]); if (v > pk) pk = v; }
+    let sq = 0; for (let i = 0; i < out.length; i++) sq += (out[i] / pk) ** 2;
+    const lift = clamp(0.035 / Math.sqrt(sq / out.length), 1, 2);          // hissy families peak high but sound quiet: lift them, and round off what then overshoots
+    for (let i = 0; i < out.length; i++) out[i] = Math.round(Math.tanh(out[i] / pk * lift * 0.9) / Math.tanh(0.9 * lift) * 0.7 * 32767);
+    return out;
+  };
+  const FAMILIES = [
+    ['fx-1-tonal', '现在用得最多的那一类：有音高、清脆（“叮叮当当”）', ['blip', 'pop', 'bloom', 'ding', 'chime', 'sparkle', 'count', 'success', 'fail', 'bubble', 'drop', 'up']],
+    ['fx-2-air-paper', '气流和纸张：没有音高', ['swish', 'swoosh', 'puff', 'suck', 'hiss', 'whoosh', 'sweep', 'swell', 'wind', 'flip', 'swipe']],
+    ['fx-3-wood-mech', '木头、按键和机械', ['knock', 'tok', 'clack', 'snap', 'tap', 'click', 'switch', 'key', 'ratchet', 'zip', 'camera', 'shutter', 'tick']],
+    ['fx-4-impact', '撞击：从轻到重', ['thump', 'punch', 'thud', 'stamp', 'slam', 'boom', 'heartbeat']],
+    ['fx-5-water-electric', '水和电', ['drip', 'splash', 'fizz', 'pour', 'spark', 'zap', 'glitch', 'static', 'buzz', 'servo']],
+    ['fx-6-soft', '闷而软：有一点音高，但不清脆', ['thock', 'bloop', 'hum', 'swellpad', 'brake']],
+  ];
+  const mmss = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, gap = 2.4;
+  const lines = ['# 音效试听（没有配乐）', '', '`node tools/audio.mjs --sfx-demo` 生成。', '', '## 一、按类别听单个音效（`fx-*.mp3`）', '', `每个音效连响两次（间隔 0.9 秒），每 ${gap} 秒换下一个。表里是它第一次响的时间。`, ''];
+  for (const [file, title, list] of FAMILIES) {
+    mp3(file, render(file, list.length * gap + 0.8, list.flatMap((type, i) => [{ scene: 0, at: 0.5 + i * gap, type }, { scene: 0, at: 1.4 + i * gap, type }])));
+    lines.push(`**\`${file}.mp3\`** — ${title}`, '', list.map((x, i) => `${mmss(0.5 + i * gap)} \`${x}\``).join('　'), '');
+    console.log(`${file}.mp3  ${list.join(' ')}`);
+  }
+  const SCRIPT = [[1.0, 'appear', 0], [1.8, 'appear', 1], [2.6, 'appear', 2], [3.4, 'appear', 3], [4.9, 'accent', 0], [6.3, 'select', 0], [6.65, 'select', 1], [7.0, 'select', 2], [8.3, 'good', 0], [9.5, 'bad', 0], [10.7, 'accent', 0]];
+  lines.push('## 二、音效包：同一小段，换不同的包（`pack-*.mp3`）', '', '片子里自动出现的音效（列表项一条条出现、选项弹出、标题或结论落定、对 / 错）由“音效包”决定。',
+    '下面每个文件都是同一段 12 秒：**0:01 起四个列表项依次出现 → 0:05 结论落定 → 0:06 三个选项弹出 → 0:08 对 → 0:09 错 → 0:11 再落定一次**。', '', '| 文件 | 音效包 | 出现 | 选项 | 落定 | 对 / 错 |', '|---|---|---|---|---|---|');
+  for (const [name, pk] of Object.entries(PACKS)) {
+    mp3(`pack-${name}`, render(`pack-${name}`, 12.2, SCRIPT.map(([at, type, step]) => ({ scene: 0, at, type, step, pan: type === 'appear' ? step / 3 - 0.5 : 0 })), name));
+    lines.push(`| \`pack-${name}.mp3\` | ${pk.note} | ${pk.appear.join(' / ')} | ${pk.select.join(' / ')} | ${pk.accent.join(' / ')} | ${pk.good.join(' / ')} · ${pk.bad.join(' / ')} |`);
+    console.log(`pack-${name}.mp3  ${pk.note}`);
+  }
+  lines.push('', '听完可以这样告诉 Claude：哪些音效留、哪些删；哪几个包可以用、默认用哪个（现在默认还是 `chime`，成片没有任何变化）；', '或者“落定的声音用 A 包的、出现的声音用 B 包的”这样自己拼一个包。');
+  fs.writeFileSync(path.join(dir, 'README.md'), lines.join('\n') + '\n');
+  console.log(`sfx demo -> ${dir}`);
 } else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ep = path.resolve(process.argv[2] || '');
   const TL = JSON.parse(fs.readFileSync(path.join(ep, 'build/timeline.json'), 'utf8'));
