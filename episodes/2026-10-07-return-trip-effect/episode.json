@@ -2,10 +2,21 @@
   "format": "portrait",
   "date": "2026-10-07",
   "title": "回去的路，为什么总感觉比来时短？",
+  "publishTitle": "去的路怎么还没到，回的路这就到了？路其实一样长",
+  "tag": "国庆返程",
+  "cover": {
+    "title": "回去的路\n*怎么变短了*",
+    "style": "outline",
+    "hero": "trip",
+    "at": 34.5,
+    "pos": "top",
+    "zoom": 0.84,
+    "dy": 390
+  },
   "origin": "日常",
-  "why": "用户指定：国庆系列（占位，正在制作）",
+  "why": "用户指定：国庆系列第 4 期。10 月 7 日是假期最后一天，大多数人正在回程路上或刚到家，“回来怎么这么快”是这一天最普遍的感受。",
   "field": "心理",
-  "principle": "返程效应：去程往往比预期的长，于是人对返程的预期被调高，实际走完发现没那么久，对比之下就觉得回程更短；它和路是否熟悉关系不大",
+  "principle": "返程效应：去程往往比出发前预期的长，于是人对返程的预期被调高，实际走完发现没那么久，对比之下就觉得回程更短；它和路是否熟悉关系不大，而且主要出现在事后回想时",
   "keywords": [
     "返程效应",
     "时间感知",
@@ -14,5 +25,230 @@
     "主观时间",
     "旅途"
   ],
-  "scenes": []
+  "theme": "violet",
+  "mood": "calm",
+  "music": {
+    "groove": "sixeight"
+  },
+  "voice": "senior",
+  "transition": "mix",
+  "sources": [
+    {
+      "title": "van de Ven, van Rijswijk & Roy (2011), The return trip effect, Psychonomic Bulletin & Review — 回程感觉平均短 17%–22%；换一条等距的路回来效应仍在；原因是预期被打破而非熟悉",
+      "url": "https://sciencedaily.com/releases/2011/08/110825123106.htm"
+    },
+    {
+      "title": "Association for Psychological Science: Why the Drive Home Really Does Feel Shorter",
+      "url": "https://www.psychologicalscience.org/?p=118996"
+    },
+    {
+      "title": "Ozawa, Fujii & Kouzaki (2015), The return trip is felt shorter only postdictively, PLoS ONE（京都大学）",
+      "url": "https://repository.kulib.kyoto-u.ac.jp/dspace/handle/2433/210582"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "center",
+        "kicker": "每日一问",
+        "title": "回去的路，为什么*更短*？",
+        "sub": "路没变，变的是心里那把尺",
+        "motif": "stars",
+        "draw": "twobars"
+      },
+      "cues": [
+        {
+          "say": "出去玩的时候，去的路总是特别长；回来的路，好像一下就到了。",
+          "sub": "去的路总是特别长；回来的路，好像一下就到了"
+        },
+        {
+          "say": "同一条路，同样的时间，差在哪儿？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "curtain",
+      "props": {
+        "name": "trip",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "left": {
+              "label": "去程",
+              "title": "以为*很近*",
+              "tone": "bad",
+              "points": [
+                "出发前想得太短",
+                "一路盼着：怎么还没到"
+              ]
+            },
+            "right": {
+              "label": "回程",
+              "title": "以为*很远*",
+              "points": [
+                "预期被调长了",
+                "走完发现：这就到了"
+              ]
+            },
+            "verdict": "路一样长，*预期*不一样"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "先排除一个猜测：不是因为回来的路更熟。"
+        },
+        {
+          "say": "研究者让人去的时候走一条路，回来换一条同样远的生路，回程照样觉得更短。",
+          "sub": "去走一条路，回来换一条同样远的生路，回程照样觉得更短"
+        },
+        {
+          "say": "真正的原因在出发之前：我们总是把去的路想得太近。"
+        },
+        {
+          "say": "结果一路都在盼，怎么还没到。越盼，时间过得越慢。"
+        },
+        {
+          "say": "就像盯着一壶水，等它烧开。"
+        },
+        {
+          "say": "回来的时候，你已经知道它有多远，心里的预期调长了。"
+        },
+        {
+          "say": "实际走完，发现也没那么久，于是觉得：回来真快。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "gauge",
+        "fallback": {
+          "type": "stat",
+          "props": {
+            "heading": "回程感觉短了多少",
+            "value": 20,
+            "prefix": "约",
+            "unit": "%",
+            "caption": "实验里平均短 17%–22%",
+            "note": "主要出现在事后回想时"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "三百五十个人参加了这组实验。回程感觉起来，平均要短百分之十七到二十二。",
+          "sub": "350 人参加了这组实验：回程感觉起来平均短 17%–22%"
+        },
+        {
+          "say": "更有意思的是，出发前就被告知，这趟路会显得很长的人，错觉消失了。",
+          "sub": "出发前被告知“这趟路会显得很长”的人，错觉消失了"
+        },
+        {
+          "say": "还有研究发现，这种感觉主要出现在事后回想的时候，人在路上，其实并不明显。",
+          "sub": "还有研究发现：这种感觉主要出现在事后回想时，路上并不明显"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "回程没有变短，是去程*被你想短了*",
+        "motif": "stars"
+      },
+      "cues": [
+        {
+          "say": "回程没有变短，是去程被你想短了。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "quiz",
+        "takeaway": "路一样长，变的是出发前的*预期*",
+        "question": "换一条*同样远*的路回去，还会觉得更短吗？",
+        "options": [
+          "会，照样觉得短",
+          "不会，路不熟就不短",
+          "反而觉得更长"
+        ],
+        "sources": "来源：van de Ven 等 2011 · Ozawa 等 2015"
+      },
+      "cues": [
+        {
+          "say": "路一样长，变的是出发前的预期。"
+        },
+        {
+          "say": "留个问题：换一条同样远的路回去，还会觉得更短吗？"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.6,
+      "type": "fail"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.55,
+      "type": "sweep",
+      "amp": 0.14
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.6,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.3,
+      "type": "tick",
+      "dur": 2.4,
+      "every": 0.4,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.6,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 6,
+      "at": 0.55,
+      "type": "success"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.45,
+      "type": "count",
+      "n": 5,
+      "dur": 1.2,
+      "amp": 0.05
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.45,
+      "type": "bloom",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.7,
+      "type": "pop"
+    }
+  ]
 }
