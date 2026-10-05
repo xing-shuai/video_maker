@@ -36,6 +36,7 @@ function sceneContext(sc, t) {
 }
 
 function hud(t, sc) {
+  if (FX.hud) return FX.hud(t, sc);
   const M = TL.meta, a = prog(t, 0.4, 1.2) * 0.95;
   ctx.save(); ctx.globalAlpha = a;
   // portrait: below the platform's own top bar, on the content column's edges
@@ -58,13 +59,14 @@ function subtitles(t) {
     if (PORTRAIT) {          // larger type, wrapped into two even lines
       const L = fitLines(plain(c.sub), SUB_P.w, [50, 46, 42], 2, { weight: 500, color: FX.sub[1] || COL.ink }), lh = L.size * 1.34, n = L.lines.length;
       const bw = Math.max(...L.lines.map(l => segsW(l, { size: L.size, weight: 500 }))) + 60, bh = n * lh + 26, top = SUB_P.y - bh / 2;
-      fillR({ x: W / 2 - bw / 2, y: top, w: bw, h: bh }, FX.sub[0], FX.sub[2]);
-      L.lines.forEach((ln, i) => segsA(ln, W / 2, top + 13 + (i + 0.5) * lh + L.size * 0.36, { size: L.size, weight: 500, align: 'center' }));
+      if (FX.sub[0]) fillR({ x: W / 2 - bw / 2, y: top, w: bw, h: bh }, FX.sub[0], FX.sub[2]);
+      const so = FX.sub[0] ? { size: L.size, weight: 500, align: 'center' } : { size: L.size, weight: 700, align: 'center', outline: COL.bg, outlineW: 16 };
+      L.lines.forEach((ln, i) => segsA(ln, W / 2, top + 13 + (i + 0.5) * lh + L.size * 0.36, so));
       ctx.restore(); continue;
     }
     const size = fitSize(c.sub, 1640, 40, { weight: 500 }), w = tw(c.sub, { size, weight: 500 }) + 64;
-    fillR({ x: W / 2 - w / 2, y: SUB.y + 4, w, h: SUB.h - 8 }, FX.sub[0], Math.min(14, FX.sub[2]));
-    txt(c.sub, W / 2, SUB.y + SUB.h / 2 + 2, { size, weight: 500, align: 'center', base: 'middle', color: FX.sub[1] || COL.ink });
+    if (FX.sub[0]) fillR({ x: W / 2 - w / 2, y: SUB.y + 4, w, h: SUB.h - 8 }, FX.sub[0], Math.min(14, FX.sub[2]));
+    txt(c.sub, W / 2, SUB.y + SUB.h / 2 + 2, { size, weight: FX.sub[0] ? 500 : 700, align: 'center', base: 'middle', color: FX.sub[1] || COL.ink, ...(FX.sub[0] ? {} : { outline: COL.bg, outlineW: 14 }) });
     ctx.restore();
   }
 }

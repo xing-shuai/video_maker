@@ -82,6 +82,12 @@ const LOOKS = {
     themes: th3('#008A68', '#C88700', '#DC3620', '#1F55E0', '#008A68', '#DC4A20', '#DC4A20', '#BE8000', '#D21E50', '#D2261F', '#BE8000', '#DC5820', '#563AE0', '#008A68', '#DC3620', '#32851A', '#BE8000', '#DC5020', '#087F9E', '#6448E0', '#DC3A3A'),
     card: { rad: 14, lw: 2.5, heavy: true, border: 'faint', shadow: [0, 6, 16, 'rgba(0,0,0,0.12)'] },
   },
+  notebook: {   // a hand-drawn page: dotted notebook paper, pen-black serif type, marker colours, highlighter on the key words
+    dark: false, on: '#FCFAF3', veil: '245,240,227', marker: true,
+    col: { bg: '#F5F0E3', ink: '#23262D', dim: '#6E7078', faint: '#B9B2A1', line: '#DCD4C1', panel: '#FCFAF3', mint: '#3F9B6C', hot: '#D7263D', sun: '#F2B134', violet: '#7A5CA8', blue: '#2E7DAF' },
+    themes: th3('#3F9B6C', '#E4572E', '#D7263D', '#2E7DAF', '#E4572E', '#D7263D', '#E4572E', '#2E7DAF', '#D7263D', '#D7263D', '#2E7DAF', '#E4572E', '#7A5CA8', '#E4572E', '#D7263D', '#3F9B6C', '#2E7DAF', '#D7263D', '#2E8DA6', '#E4572E', '#D7263D'),
+    card: { rad: 0, lw: 3, rough: true }, fonts: { sans: '"Noto Serif CJK SC"', disp: '"Noto Serif CJK SC"' },
+  },
   cream: {      // soft pastel ground, round white cards, no hard edges anywhere
     dark: false, on: '#FFFFFF', veil: '255,246,238',
     col: { bg: '#FFF4EA', ink: '#4A3A36', dim: '#9A857C', faint: '#DCCBC0', line: '#F0DFD3', panel: '#FFFFFF', mint: '#2FB894', hot: '#EC5A6A', sun: '#F0A21E', violet: '#8C6CF0', blue: '#4C8DF0' },
@@ -191,7 +197,8 @@ function txt(s, x, y, o = {}) {
   if (o.ls != null) ctx.letterSpacing = o.ls + 'px';
   const w = ctx.measureText(s).width;
   // the pixel art style redraws type sharp after it has blocked up the picture
-  if (G.later && (o.fam || F.sans) !== F.emoji) G.later.push([s, x, y, o, ctx.getTransform(), ctx.globalAlpha]); else ctx.fillText(s, x, y);
+  if (G.later && (o.fam || F.sans) !== F.emoji) G.later.push([s, x, y, o, ctx.getTransform(), ctx.globalAlpha]);
+  else { if (o.outline) { ctx.strokeStyle = o.outline; ctx.lineWidth = o.outlineW || 12; ctx.lineJoin = 'round'; ctx.strokeText(s, x, y); } ctx.fillText(s, x, y); }
   if (G.counting && ctx.globalAlpha > 0.2) G.chars += Array.from(String(s)).filter(ch => ch.trim()).length;
   ctx.restore();
   return w;
@@ -210,7 +217,12 @@ function segs(list, x, y, o = {}, n = Infinity) {
   for (const [s, c] of list) {
     if (left <= 0) break;
     const part = left >= s.length ? s : Array.from(s).slice(0, Math.floor(left)).join('');
-    cx += txt(part, cx, y, { ...o, color: c || o.color });
+    if (LOOK.marker && c === COL.accent && (o.size || 32) >= 44 && part.trim()) {      // the look marks big key words with a highlighter instead of colouring them
+      const z = o.size || 32, w = tw(part, o), my = y - (o.base === 'middle' ? 0 : z * 0.34);
+      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= 0.6 * (o.alpha ?? 1); ctx.strokeStyle = COL.sun; ctx.lineWidth = z * 0.62;
+      ctx.beginPath(); ctx.moveTo(cx - 6, my + z * 0.04); ctx.lineTo(cx + w + 6, my - z * 0.02); ctx.stroke(); ctx.restore();
+      cx += txt(part, cx, y, { ...o, color: COL.ink });
+    } else cx += txt(part, cx, y, { ...o, color: c || o.color });
     left -= Array.from(s).length;
   }
   return cx;
@@ -315,10 +327,26 @@ function reveal(r, p, draw, seed = 0) {
 }
 
 // ---------- panels ----------
+// a rectangle the way a pen draws it: four separate strokes that overshoot the corners, gone over twice
+function roughBox(r, color, lw = 3, a = 1) {
+  const k = Math.min(7, r.w * 0.06, r.h * 0.06), e = [[r.x - k, r.y, r.x + r.w + k, r.y], [r.x + r.w, r.y - k, r.x + r.w, r.y + r.h + k], [r.x + r.w + k, r.y + r.h, r.x - k, r.y + r.h], [r.x, r.y + r.h + k, r.x, r.y - k]];
+  ctx.save(); ctx.globalAlpha *= a; ctx.strokeStyle = color; ctx.lineCap = 'round';
+  for (let pass = 0; pass < 2; pass++) {
+    ctx.lineWidth = pass ? lw * 0.55 : lw; if (pass) ctx.globalAlpha *= 0.6;
+    e.forEach(([x1, y1, x2, y2], i) => { const d = pass ? (i % 2 ? 1.6 : -1.4) : 0; ctx.beginPath(); ctx.moveTo(x1 + d, y1 + d * 0.8); ctx.lineTo(x2 - d * 0.6, y2 + d); ctx.stroke(); });
+  }
+  ctx.restore();
+}
 // a card in the look's manner: o.bg, o.border, o.lw, o.rad override it; o.flat skips the look's shadow
 function card(r, o = {}) {
   const K = LOOK.card, rad = o.rad ?? K.rad, plain_ = !o.border || o.border === COL.line, bc = plain_ ? (K.border ? COL[K.border] || K.border : COL.line) : o.border;
   const lw = K.heavy ? Math.max(o.lw || 0, K.lw) + (plain_ ? 0 : 1.5) : o.lw || K.lw;
+  if (K.rough) {      // a sheet of paper with a flat offset shadow, edged by hand
+    const art = G.art; G.art = false;
+    ctx.save(); ctx.globalAlpha *= 0.16; ctx.fillStyle = COL.ink; ctx.fillRect(r.x + 10, r.y + 10, r.w, r.h); ctx.restore();
+    fillR(r, o.bg || COL.panel, 0); roughBox(r, plain_ ? COL.ink : o.border, Math.max(3, o.lw || 0));
+    G.art = art; return;
+  }
   const [dx, dy, blur, sc] = (!o.flat && K.shadow) || [];
   if (sc && !blur) {      // a hard shadow: only the part that shows beside the card, so a faded card does not turn grey
     ctx.save(); ctx.beginPath(); ctx.rect(r.x - 40, r.y - 40, r.w + 80 + dx, r.h + 80 + dy); ctx.roundRect(r.x, r.y, r.w, r.h, rad); ctx.clip('evenodd');

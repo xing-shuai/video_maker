@@ -131,6 +131,36 @@ const LOOK_FX = {
     },
     finish() {},
   },
+  notebook: {
+    sub: [null, null, 0],      // no box: the type carries an outline in the paper's colour
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const r = mulberry(5);
+      for (let i = 0; i < 26000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '120,100,70' : '255,255,255'},${0.03 + r() * 0.05})`; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2); }
+      g.fillStyle = 'rgba(70,90,130,0.16)';      // dotted notebook grid
+      for (let y = 30; y < H; y += 60) for (let x = 30; x < W; x += 60) { g.beginPath(); g.arc(x, y, 1.6, 0, 7); g.fill(); }
+      const v = g.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1300); v.addColorStop(0, 'rgba(120,90,40,0)'); v.addColorStop(1, 'rgba(120,90,40,0.16)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    },
+    // a circled scene number and the series name, underlined; a pencil line along the bottom that grows, one tick per scene
+    hud(t, sc) {
+      const M = TL.meta, a = prog(t, 0.4, 1.2), tints = [COL.accent, COL.accent2, COL.mint, COL.sun, COL.hot], tint = tints[sc.idx % tints.length];
+      const x = PORTRAIT ? SAFE.x : 56, y = PORTRAIT ? 196 : 58, k = PORTRAIT ? 1.15 : 1;
+      ctx.save(); ctx.globalAlpha = a; ctx.lineCap = 'round';
+      ctx.fillStyle = rgba(tint, 0.75); ell(x + 26 * k + 3, y + 2, 25 * k, 25 * k);
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x + 26 * k, y, 26 * k, 0.3, 6.9); ctx.stroke();
+      txt(String(sc.idx + 1), x + 26 * k, y + 2, { size: 26 * k, weight: 800, align: 'center', base: 'middle' });
+      const w = txt(M.series || '', x + 66 * k, y + 10 * k, { size: 26 * k, weight: 700 });
+      line(x + 64 * k, y + 22 * k, x + 70 * k + w, y + 21 * k, tint, 3);
+      txt((M.date || '').replace(/-/g, '.'), x + 82 * k + w, y + 9 * k, { size: 18 * k, fam: F.mono, weight: 500, color: COL.dim });
+      if (M.tag) txt(M.tag, W - x, y + 9 * k, { size: 22 * k, weight: 600, color: COL.dim, align: 'right' });
+      const x0 = 56, x1 = W - 56, py = H - 26, px = lerp(x0, x1, t / TL.total);
+      line(x0, py, x1, py, COL.faint, 2); line(x0, py, Math.max(x0 + 2, px), py + 1, COL.ink, 4);
+      for (const s of TL.scenes) if (s.idx) { const tx = lerp(x0, x1, s.t0 / TL.total); line(tx, py - 8, tx + 1, py + 8, s.t0 <= t ? COL.ink : COL.faint, 2.5); }
+      ctx.fillStyle = tint; ell(px, py, 8, 8);
+      ctx.restore();
+    },
+    finish() {},
+  },
   cream: {
     sub: ['rgba(74,58,54,0.9)', '#FFF8F1', 30],
     back(g) {
@@ -237,6 +267,31 @@ const ART_STYLE = {
       for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 17, boil + 3)) * amp, y, W, band);
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 17, boil + 5)) * amp, band, H);
+    },
+  },
+  // pen: the reference hand-drawn manner — marker fill that sits a little off its outline, a pen line gone over twice round every
+  // solid shape and along every stroke, the whole drawing wavering and re-settling a few times a second; type stays sharp
+  pen: {
+    pre() { G.later = []; },
+    fill(f, a) {
+      if (ctx.globalAlpha < 0.6 || !solid(ctx.fillStyle)) return f(...a);
+      const p = a[0] instanceof Path2D ? [a[0]] : [];
+      ctx.save(); ctx.shadowColor = ctx.fillStyle; ctx.shadowBlur = 0; ctx.shadowOffsetX = 5; ctx.shadowOffsetY = 4; f(...a);      // the marker pass, off-register
+      ctx.shadowColor = rgba(COL.ink, 0.5); ctx.shadowOffsetX = 1.8; ctx.shadowOffsetY = 1.3;                                       // the pen, and its second pass
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 3.5 / unit(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.setLineDash([]); ctx.stroke(...p);
+      ctx.restore();
+    },
+    stroke(f, a) {
+      if (ctx.globalAlpha < 0.5 || !solid(ctx.strokeStyle) || ctx.lineWidth * unit() > 14) return f(...a);
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1.8; ctx.shadowOffsetY = 1.3; f(...a); ctx.restore();
+    },
+    post() {
+      const boil = Math.floor(G.f / 8), amp = 2.8, per = 52, band = 6, list = G.later || []; G.later = null;
+      SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
+      for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 19, boil + 3)) * amp, y, W, band);
+      SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
+      for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 19, boil + 5)) * amp, band, H);
+      for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
     },
   },
   // comic: a dark outline around every solid shape
