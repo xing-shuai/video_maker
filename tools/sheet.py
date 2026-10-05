@@ -1,5 +1,6 @@
 """Contact sheets for visual review: python3 tools/sheet.py <dir> <png> <label> <png> <label> ...
-Writes <dir>/sheet-1.png, sheet-2.png ... with four labelled 960x540 tiles each."""
+Writes <dir>/sheet-1.png, sheet-2.png ... with four labelled tiles each: 960x540 in a 2x2 grid for landscape films,
+540x960 in one row for portrait films."""
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont
 
@@ -9,16 +10,21 @@ try:
     font = ImageFont.truetype("/usr/share/fonts/google-noto-sans-cjk-vf-fonts/NotoSansCJK-VF.ttc", 22)
 except OSError:
     font = ImageFont.load_default()
+portrait = False
+if pairs:
+    with Image.open(pairs[0][0]) as first:
+        portrait = first.height > first.width
+tw, th, cols = (540, 960, 4) if portrait else (960, 540, 2)
 for n in range(0, len(pairs), 4):
     chunk = pairs[n:n + 4]
-    sheet = Image.new("RGB", (1920, 540 * ((len(chunk) + 1) // 2)))
+    sheet = Image.new("RGB", (tw * cols, th * ((len(chunk) + cols - 1) // cols)))
     d = ImageDraw.Draw(sheet)
     for i, (f, label) in enumerate(chunk):
-        x, y = (i % 2) * 960, (i // 2) * 540
-        sheet.paste(Image.open(f).convert("RGB").resize((960, 540), Image.LANCZOS), (x, y))
+        x, y = (i % cols) * tw, (i // cols) * th
+        sheet.paste(Image.open(f).convert("RGB").resize((tw, th), Image.LANCZOS), (x, y))
         w = d.textlength(label, font=font)
-        d.rectangle([x + 960 - w - 24, y + 36, x + 960, y + 70], fill=(255, 210, 63))
-        d.text((x + 960 - w - 12, y + 38), label, fill=(0, 0, 0), font=font)
+        d.rectangle([x + tw - w - 24, y + 36, x + tw, y + 70], fill=(255, 210, 63))
+        d.text((x + tw - w - 12, y + 38), label, fill=(0, 0, 0), font=font)
     name = out / f"sheet-{n // 4 + 1}.png"
     sheet.save(name)
     print(name)

@@ -10,7 +10,7 @@
 // the scene time on each frame. Never accumulate (no `rotation.y += ...`).
 
 const G3 = (() => {
-  const MAXW = 1920, MAXH = 1080, DEG = Math.PI / 180;
+  const MAXW = W, MAXH = H, DEG = Math.PI / 180;
   let renderer = null, glc = null;
   const col = c => new THREE.Color(COL[c] || c);
   const v = (x, y, z) => (x && x.isVector3 ? x : Array.isArray(x) ? new THREE.Vector3(x[0], x[1], x[2]) : new THREE.Vector3(x, y, z));
@@ -47,7 +47,7 @@ const G3 = (() => {
   // build(st) runs once; whatever it returns is kept as st.o for the per-frame code. o: fov, lights: false, key, fill, rim ...
   function stage(build, o = {}) {
     if (typeof THREE === 'undefined') throw new Error('three.js is not loaded');
-    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(o.fov || 35, 16 / 9, 0.1, 4000);
+    const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(o.fov || 35, W / H, 0.1, 4000);
     const st = { scene, camera, o: {}, rect: { x: 0, y: 0, w: W, h: H } };
     orbit(st, 30, 25, 12);
     if (o.lights !== false) st.lights = lights(scene, o);

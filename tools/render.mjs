@@ -13,6 +13,7 @@ const ep = path.resolve(process.argv[2] || '');
 const TL = JSON.parse(fs.readFileSync(path.join(ep, 'build/timeline.json'), 'utf8'));
 const args = Object.fromEntries(process.argv.slice(3).join(' ').split('--').filter(Boolean).map(s => { const [k, ...v] = s.trim().split(' '); return [k, v.join(' ') || true]; }));
 const FPS = TL.fps;
+const [VW, VH] = TL.meta.format === 'portrait' ? [1080, 1920] : [1920, 1080];
 
 // Chrome's scratch profile: removing it must never fail a render (a just-killed Chrome can still be writing into it)
 const rmrf = dir => { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 }); } catch { /* wiped on the next launch */ } };
@@ -21,7 +22,7 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
   const profile = path.join(ep, 'build', 'chrome-' + tag);
   rmrf(profile);
   const chrome = spawn('google-chrome', [
-    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, '--window-size=1920,1080',
+    '--headless=new', '--remote-debugging-port=0', `--user-data-dir=${profile}`, `--window-size=${VW},${VH}`,
     '--hide-scrollbars', '--force-device-scale-factor=1', '--no-first-run', '--disable-extensions', '--mute-audio',
     '--allow-file-access-from-files', ...(gpu ? ['--use-angle=gl-egl', '--ignore-gpu-blocklist'] : TL.meta.three ? ['--enable-unsafe-swiftshader'] : []), 'about:blank',
   ], { stdio: ['ignore', 'ignore', 'pipe'] });
@@ -42,7 +43,7 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
   };
   const send = (method, params = {}) => new Promise((res, rej) => { pending.set(++id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
   await send('Page.enable'); await send('Runtime.enable');
-  await send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+  await send('Emulation.setDeviceMetricsOverride', { width: VW, height: VH, deviceScaleFactor: 1, mobile: false });
   const rel = path.relative(path.join(ROOT, 'engine'), ep);
   await send('Page.navigate', { url: 'file://' + path.join(ROOT, 'engine/film.html') + '?ep=' + encodeURIComponent(rel) });
   const pageErrors = () => events.filter(e => e.method === 'Runtime.exceptionThrown').map(e => { const d = e.params.exceptionDetails; return `${(d.exception && d.exception.description) || d.text} (${(d.url || '').split('/').pop()}:${d.lineNumber + 1})`; });

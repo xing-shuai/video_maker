@@ -5,7 +5,7 @@
 // ---------- more animated backdrops ----------
 MOTIF.stars = (S, a) => {
   for (let i = 0; i < 220; i++) {
-    const x = h1(i * 1.3) * W, y = h1(i * 2.9) * 900, z = 1 + h1(i * 4.1) * 2.6;
+    const x = h1(i * 1.3) * W, y = h1(i * 2.9) * (H - 180), z = 1 + h1(i * 4.1) * 2.6;
     ctx.globalAlpha = a * (0.2 + 0.6 * h1(i * 6.7)) * (0.55 + 0.45 * Math.sin(S.t * (0.8 + h1(i) * 2) + i));
     ctx.fillStyle = i % 9 === 0 ? COL.accent : i % 13 === 0 ? COL.accent2 : COL.ink; ell((x + S.t * 3 * z) % W, y, z, z);
   }
@@ -21,7 +21,7 @@ MOTIF.bokeh = (S, a) => {
 MOTIF.lines = (S, a) => {
   ctx.lineCap = 'round';
   for (let i = 0; i < 26; i++) {
-    const sp = 500 + h1(i * 2.7) * 900, len = 160 + h1(i * 3.9) * 420, y = h1(i * 1.1) * 900 + 40, x = ((S.t * sp + h1(i * 7.3) * 3000) % (W + len * 2)) - len;
+    const sp = 500 + h1(i * 2.7) * 900, len = 160 + h1(i * 3.9) * 420, y = h1(i * 1.1) * (H - 180) + 40, x = ((S.t * sp + h1(i * 7.3) * 3000) % (W + len * 2)) - len;
     ctx.globalAlpha = a * (0.08 + 0.2 * h1(i * 5.5)); ctx.strokeStyle = i % 4 ? COL.ink : COL.accent; ctx.lineWidth = 2 + h1(i * 8.1) * 3;
     ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + len, y - len * 0.12); ctx.stroke();
   }
@@ -126,7 +126,7 @@ function titleBackdrop(S, fallback) {
   const p = S.props;
   if (p.image && ASSETS[p.image]) return;                  // the photo backdrop was already drawn
   motif(S, p.motif || fallback);
-  if (p.draw) { ctx.save(); ctx.globalAlpha *= 0.4; vis(p.draw, { x: 0, y: 0, w: W, h: 930 }, S, E.out(prog(S.u, 0, 1.2))); ctx.restore(); }
+  if (p.draw) { ctx.save(); ctx.globalAlpha *= 0.4; vis(p.draw, { x: 0, y: 0, w: W, h: PORTRAIT ? 1340 : 930 }, S, E.out(prog(S.u, 0, 1.2))); ctx.restore(); }
 }
 const subTime = S => (S.cues.length > 1 ? S.beat(1) : S.t0 + 1.8);
 
@@ -254,7 +254,7 @@ TEMPLATES.title = S => {
     media(p.image, { x: 0, y: 0, w: W, h: H }, S, { zoom: [1.04, 1.16] });
     const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(7,8,12,0.78)'); g.addColorStop(0.5, 'rgba(7,8,12,0.5)'); g.addColorStop(1, 'rgba(7,8,12,0.92)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    credit(p.image, W - 48, 884);
+    credit(p.image, W - 48, PORTRAIT ? 1322 : 884);
   }
   TITLE[style](S);
 };
@@ -352,7 +352,7 @@ function photoNotes(S, notes, b, r) {
     const k = E.back(S.p(S.at(i, notes.length, nt), 0.5)); if (k <= 0 || !b) return;
     const x = b.x + nt.x / 1000 * b.w, y = b.y + nt.y / 1000 * b.h;
     if (x < r.x + 30 || x > r.x + r.w - 30 || y < r.y + 30 || y > r.y + r.h - 30) { G.errors['photo:note:' + nt.text] = 'this note points outside the visible part of the picture: move x / y, or change focus / zoom'; return; }
-    const dir = x > r.x + r.w * 0.68 ? -1 : 1, up = y < r.y + 190 ? -1 : 1;
+    const dir = x > r.x + r.w * (PORTRAIT ? 0.5 : 0.68) ? -1 : 1, up = y < r.y + 190 ? -1 : 1;
     const lx = x + dir * 96, ly = y - up * 78, pulse = (S.t * 0.9 + i * 0.3) % 1;
     ctx.save(); ctx.globalAlpha *= clamp(k);
     ctx.strokeStyle = rgba(COL.accent, 0.7 * (1 - pulse)); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 20 + pulse * 30, 0, 7); ctx.stroke();
@@ -365,11 +365,14 @@ function photoNotes(S, notes, b, r) {
 TEMPLATES.photo = S => {
   const p = S.props;
   if (p.items) {
-    const items = p.items.slice(0, 3), n = items.length, gap = 32, cw = (1700 - gap * (n - 1)) / n, top = p.heading ? 250 : 160, ch = 860 - top;
-    motif(S, p.motif || 'bokeh', 0.6); heading(S, p.heading);
+    const items = p.items.slice(0, 3), n = items.length, gap = PORTRAIT ? 24 : 32;
+    motif(S, p.motif || 'bokeh', 0.6);
+    const hy = heading(S, p.heading), top = PORTRAIT ? (p.heading ? hy : 260) : p.heading ? 250 : 160;
+    // landscape: side by side; portrait: stacked
+    const cw = PORTRAIT ? SAFE.w : (1700 - gap * (n - 1)) / n, ch = PORTRAIT ? (1320 - top - gap * (n - 1)) / n : 860 - top;
     items.forEach((it, i) => {                              // every picture is there from the start, dimmed; each lights up at its beat
       const a = E.out5(prog(S.u, 0.1 + i * 0.15, 0.9 + i * 0.15)), on = E.out(S.p(S.at(i, n, it), 0.5)); if (a <= 0) return;
-      const r = { x: 110 + i * (cw + gap), y: top + (1 - a) * 50, w: cw, h: ch };
+      const r = PORTRAIT ? { x: SAFE.x, y: top + i * (ch + gap) + (1 - a) * 50, w: cw, h: ch } : { x: 110 + i * (cw + gap), y: top + (1 - a) * 50, w: cw, h: ch };
       ctx.save(); ctx.globalAlpha *= clamp(a * 1.6);
       media(it.src, r, S, { rad: 20, zoom: it.zoom, focus: it.focus, tint: `rgba(7,8,12,${0.55 * (1 - on)})` }); strokeR(r, rgba(COL.accent, 0.25 + 0.6 * on), 2 + 2 * on, 20);
       if (it.caption && on > 0) { ctx.save(); ctx.translate(r.x + 20, r.y + 46); ctx.scale(0.7 + 0.3 * E.back(on), 0.7 + 0.3 * E.back(on)); pill(it.caption, 0, 0, { size: 30, weight: 800, bg: COL.accent, color: COL.bg, h: 56, rad: 10, alpha: clamp(on * 2) }); ctx.restore(); }
@@ -379,16 +382,21 @@ TEMPLATES.photo = S => {
     return;
   }
   const full = (p.layout || 'full') === 'full', a = E.out5(prog(S.u, 0.05, 0.9));
-  const r = full ? { x: 0, y: 0, w: W, h: H } : { x: 210, y: p.heading ? 240 : 150, w: 1500, h: p.heading ? 620 : 710 };
+  let r = full ? { x: 0, y: 0, w: W, h: H } : { x: 210, y: p.heading ? 240 : 150, w: 1500, h: p.heading ? 620 : 710 };
   ctx.save();
   if (!full) {
-    motif(S, p.motif || 'bokeh', 0.6); heading(S, p.heading);
+    motif(S, p.motif || 'bokeh', 0.6);
+    const hy = heading(S, p.heading);
+    if (PORTRAIT) {       // the frame takes the picture's own shape (a landscape photo is not cropped to a tall slot)
+      const top = p.heading ? hy : 260, a = ASSETS[p.src], fh = clamp(a && a.w ? SAFE.w * a.h / a.w : 700, 480, 1320 - top);
+      r = { x: SAFE.x, y: top + (1320 - top - fh) * 0.35, w: SAFE.w, h: fh };
+    }
     ctx.globalAlpha *= clamp(a * 1.5); ctx.translate(0, (1 - a) * 40);
     ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; fillR(r, COL.panel, 22); ctx.shadowColor = 'transparent';
   }
   const b = media(p.src, r, S, { rad: full ? 0 : 22, zoom: p.zoom, focus: p.focus, focusTo: p.focusTo, speed: p.speed, fit: p.fit });
   if (full) {
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(7,8,12,0.7)'); g.addColorStop(0.2, 'rgba(7,8,12,0)'); g.addColorStop(0.68, 'rgba(7,8,12,0)'); g.addColorStop(1, 'rgba(7,8,12,0.85)');
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(7,8,12,0.7)'); g.addColorStop(0.2, 'rgba(7,8,12,0)'); g.addColorStop(PORTRAIT ? 0.55 : 0.68, 'rgba(7,8,12,0)'); g.addColorStop(PORTRAIT ? 0.8 : 1, 'rgba(7,8,12,0.85)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     heading(S, p.heading);
   } else strokeR(r, rgba(COL.accent, 0.6), 2, 22);
@@ -396,10 +404,11 @@ TEMPLATES.photo = S => {
   if (p.caption) {
     const k = E.out5(prog(S.u, 0.5, 1.2));
     ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * -40, 0);
-    if (full) { fillR({ x: 110, y: 792, w: 10, h: 64 }, COL.accent, 5); segs(rich(p.caption), 144, 844, { size: fitSize(p.caption, 1200, 58, { weight: 900 }), weight: 900 }); }
+    if (full && PORTRAIT) { fillR({ x: SAFE.x, y: 1206, w: 10, h: 64 }, COL.accent, 5); segs(rich(p.caption), SAFE.x + 34, 1258, { size: fitSize(p.caption, 880, 56, { weight: 900 }), weight: 900 }); }
+    else if (full) { fillR({ x: 110, y: 792, w: 10, h: 64 }, COL.accent, 5); segs(rich(p.caption), 144, 844, { size: fitSize(p.caption, 1200, 58, { weight: 900 }), weight: 900 }); }
     else pill(plain(p.caption), r.x + 24, r.y + r.h - 50, { size: 32, weight: 800, bg: 'rgba(7,8,12,0.78)', color: COL.ink, h: 60, rad: 10 });
     ctx.restore();
   }
-  credit(p.src, r.x + r.w - (full ? 48 : 16), r.y + r.h - (full ? 196 : 16));
+  credit(p.src, r.x + r.w - (full ? (PORTRAIT ? SAFE.x : 48) : 16), full && PORTRAIT ? 1320 : r.y + r.h - (full ? 196 : 16));
   ctx.restore();
 };

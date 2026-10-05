@@ -2,9 +2,15 @@
 // Drawing primitives shared by every template and hero scene. Everything is a pure function of time,
 // so any frame can be rendered independently (the renderer splits the film across workers).
 
-const W = 1920, H = 1080, FPS = 30;
 const TL = window.TIMELINE;
+// "format": "portrait" in episode.json makes a 1080×1920 film for short-video platforms; the default is 1920×1080
+const PORTRAIT = !!(TL && TL.meta && TL.meta.format === 'portrait');
+const W = PORTRAIT ? 1080 : 1920, H = PORTRAIT ? 1920 : 1080, FPS = 30;
+// where a scene may put its content. Portrait keeps clear of the platform's own top bar and bottom caption,
+// and of the subtitle strip (landscape: y > 930, portrait: y 1350..1490).
+const SAFE = PORTRAIT ? { x: 70, y: 240, w: 940, h: 1080 } : { x: 100, y: 110, w: 1720, h: 820 };
 const cv = document.getElementById('c');
+cv.width = W; cv.height = H;
 const ctx = cv.getContext('2d');
 const G = { t: 0, f: 0 };
 
@@ -249,9 +255,10 @@ function segsA(list, x, y, o = {}, n = Infinity) {
 function fitSize(s, maxW, size, o = {}) { const w = tw(plain(s), { ...o, size }); return w > maxW ? size * maxW / w : size; }
 // break rich segments into lines no wider than maxW (CJK breaks anywhere, latin words stay whole)
 const NO_START = '，。！？、；：）》”’%…·,.!?;:)';
+const WORDS = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh', { granularity: 'word' }) : null;
 function wrapSegs(list, maxW, o = {}) {
-  const units = [];
-  for (const [s, c] of list) for (const u of s.match(/[A-Za-z0-9_.\-+#@$%&/×]+|\s+|[\s\S]/gu) || []) units.push([u, c]);
+  const units = [];        // o.words: break between words (headlines, subtitles) rather than between any two characters
+  for (const [s, c] of list) for (const u of (o.words && WORDS ? Array.from(WORDS.segment(s), x => x.segment) : s.match(/[A-Za-z0-9_.\-+#@$%&/×]+|\s+|[\s\S]/gu) || [])) units.push([u, c]);
   const lines = [[]]; let w = 0;
   for (const [u, c] of units) {
     if (u === '\n') { lines.push([]); w = 0; continue; }
@@ -273,3 +280,59 @@ function para(s, x, y, maxW, o = {}) {
 }
 const paraLines = (s, maxW, o = {}) => wrapSegs(rich(s), maxW, o).length;
 function emoji(e, x, y, size, a = 1) { txt(e, x, y, { size, fam: F.emoji, align: 'center', base: 'middle', alpha: a }); }
+
+// Split rich text into exactly n lines of similar width. A break right after punctuation is preferred, a break inside an
+// emphasised phrase is avoided. Returns null when no split fits maxW.
+const BREAK_AFTER = '，。、；：！？,;:!?';
+function evenLines(list, n, maxW, o, base) {
+  const units = [];
+  for (const [s, c] of list) for (const u of Array.from(WORDS.segment(s), x => x.segment)) units.push([u, c, tw(u, o)]);
+  const N = units.length, pre = [0], INF = 1e9;
+  for (const u of units) pre.push(pre[pre.length - 1] + u[2]);
+  if (N < n) return null;
+  const target = pre[N] / n;
+  const cost = (i, j) => {
+    const w = pre[j] - pre[i];
+    if ((w > maxW && j - i > 1) || NO_START.includes(units[i][0][0]) || !units[i][0].trim()) return INF;
+    let c = ((w - target) / maxW) ** 2;
+    if (j < N) { if (BREAK_AFTER.includes(units[j - 1][0].slice(-1))) c -= 0.08; if (units[j - 1][1] === units[j][1] && units[j][1] !== base) c += 0.1; }
+    return c;
+  };
+  const best = Array.from({ length: n + 1 }, () => new Array(N + 1).fill(INF)), from = Array.from({ length: n + 1 }, () => new Array(N + 1).fill(0));
+  best[0][0] = 0;
+  for (let k = 1; k <= n; k++) for (let j = k; j <= N; j++) for (let i = k - 1; i < j; i++) {
+    if (best[k - 1][i] >= INF) continue;
+    const c = best[k - 1][i] + cost(i, j);
+    if (c < best[k][j]) { best[k][j] = c; from[k][j] = i; }
+  }
+  if (best[n][N] >= INF) return null;
+  const lines = []; lines.cost = best[n][N];
+  for (let k = n, j = N; k > 0; k--) {
+    const i = from[k][j], line = [];
+    for (const [u, c] of units.slice(i, j)) { if (line.length && line[line.length - 1][1] === c) line[line.length - 1][0] += u; else line.push([u, c]); }
+    lines.unshift(line); j = i;
+  }
+  return lines;
+}
+// Wrap rich text into at most `max` lines no wider than maxW, at the largest of `sizes` that allows it. Lines break between
+// words and are evened out, so a headline never ends on one stray character. Returns { size, lines }; draw each line with
+// segs / segsA(line, x, y, { size, ... }). o: weight, fam, color, hi
+const FIT_CACHE = new Map();
+function fitLines(s, maxW, sizes, max = 2, o = {}) {
+  const key = [s, maxW, sizes, max, o.weight, o.fam, o.color, o.hi].join('|');
+  if (FIT_CACHE.has(key)) return FIT_CACHE.get(key);
+  const list = rich(s, o.color || COL.ink, o.hi || COL.accent), at = (z, w) => wrapSegs(list, w, { ...o, size: z, words: true });
+  let size = sizes[sizes.length - 1], lines = at(size, maxW);
+  for (const z of sizes) { const l = at(z, maxW); if (l.length <= max) { size = z; lines = l; break; } }
+  if (lines.length > 1) {
+    // one more line than strictly needed is worth it when that keeps an emphasised phrase whole or lands a break on a comma
+    const ev = n => (WORDS && !String(s).includes('\n') && n <= max ? evenLines(list, n, maxW, { ...o, size }, o.color || COL.ink) : null);
+    const e1 = ev(lines.length), e2 = ev(lines.length + 1), even = e1 && e2 ? (e2.cost + 0.03 < e1.cost ? e2 : e1) : e1 || e2;
+    if (even) lines = even;
+    else for (let w = maxW * 0.96; w > maxW * 0.45; w -= maxW * 0.04) { const l = at(size, w); if (l.length > lines.length) break; lines = l; }
+  }
+  const widest = Math.max(1, ...lines.map(l => segsW(l, { ...o, size })));
+  const out = { size: widest > maxW ? size * maxW / widest : size, lines };      // one unbreakable word wider than the column
+  FIT_CACHE.set(key, out);
+  return out;
+}

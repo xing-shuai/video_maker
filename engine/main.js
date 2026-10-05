@@ -17,6 +17,7 @@ const DOTS = (() => {
   return c;
 })();
 const SUB = bx([900, 120, 968, 880]);
+const SUB_P = { y: 1420, w: 880 };       // portrait: up to two lines centred on this height
 
 function sceneContext(sc, t) {
   const cues = sc.cues.map(id => TL.cues[id]), last = cues.length - 1;
@@ -50,9 +51,11 @@ function background(t) {
 function hud(t, sc) {
   const M = TL.meta, a = prog(t, 0.4, 1.2) * 0.95;
   ctx.save(); ctx.globalAlpha = a;
-  const w = txt(M.series || '', 48, 56, { size: 24, weight: 900, fam: F.serif, color: COL.accent });
-  txt('  ' + (M.date || '').replace(/-/g, '.'), 48 + w, 55, { size: 18, fam: F.mono, weight: 500, color: COL.dim });
-  if (M.tag) txt(M.tag, W - 48, 55, { size: 20, weight: 700, color: COL.dim, align: 'right', ls: 2 });
+  // portrait: below the platform's own top bar, on the content column's edges
+  const x = PORTRAIT ? SAFE.x : 48, y = PORTRAIT ? 204 : 56, k = PORTRAIT ? 1.2 : 1;
+  const w = txt(M.series || '', x, y, { size: 24 * k, weight: 900, fam: F.serif, color: COL.accent });
+  txt('  ' + (M.date || '').replace(/-/g, '.'), x + w, y - 1, { size: 18 * k, fam: F.mono, weight: 500, color: COL.dim });
+  if (M.tag) txt(M.tag, W - x, y - 1, { size: 20 * k, weight: 700, color: COL.dim, align: 'right', ls: 2 });
   ctx.restore();
   ctx.fillStyle = COL.line; ctx.fillRect(0, H - 4, W, 4);
   ctx.fillStyle = COL.accent; ctx.globalAlpha = 0.85; ctx.fillRect(0, H - 4, W * t / TL.total, 4); ctx.globalAlpha = 1;
@@ -64,8 +67,15 @@ function subtitles(t) {
     const end = c.t1 - 0.1;
     if (t < c.t0 - 0.06 || t > end + 0.12) continue;
     const a = prog(t, c.t0 - 0.06, c.t0 + 0.1) * (1 - prog(t, end - 0.02, end + 0.12));
-    const size = fitSize(c.sub, 1640, 40, { weight: 500 }), w = tw(c.sub, { size, weight: 500 }) + 64;
     ctx.save(); ctx.globalAlpha = a;
+    if (PORTRAIT) {          // larger type, wrapped into two even lines
+      const L = fitLines(plain(c.sub), SUB_P.w, [50, 46, 42], 2, { weight: 500 }), lh = L.size * 1.34, n = L.lines.length;
+      const bw = Math.max(...L.lines.map(l => segsW(l, { size: L.size, weight: 500 }))) + 60, bh = n * lh + 26, top = SUB_P.y - bh / 2;
+      fillR({ x: W / 2 - bw / 2, y: top, w: bw, h: bh }, 'rgba(7,8,12,0.8)', 16);
+      L.lines.forEach((ln, i) => segsA(ln, W / 2, top + 13 + (i + 0.5) * lh + L.size * 0.36, { size: L.size, weight: 500, align: 'center' }));
+      ctx.restore(); continue;
+    }
+    const size = fitSize(c.sub, 1640, 40, { weight: 500 }), w = tw(c.sub, { size, weight: 500 }) + 64;
     fillR({ x: W / 2 - w / 2, y: SUB.y + 4, w, h: SUB.h - 8 }, 'rgba(7,8,12,0.8)', 14);
     txt(c.sub, W / 2, SUB.y + SUB.h / 2 + 2, { size, weight: 500, align: 'center', base: 'middle' });
     ctx.restore();

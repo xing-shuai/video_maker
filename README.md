@@ -2,6 +2,8 @@
 
 每天自动产出一支约 90 秒的中文科普短片：选题 → 查证 → 写分镜 → 写主场景动画 → 配音 → 渲染 → 写发布标题和文案。
 **只生成，不发布**，成片由人看过后手动上传。
+默认出横屏 1920×1080；在 `episode.json` 里写 `"format": "portrait"`（或对 agent 说“做一期竖屏的”）就出 1080×1920 的竖屏，
+想让每日运行都出竖屏，把 `engine/series.json` 的 `format` 改成 `portrait`。
 
 整条流水线没有 npm 依赖，画面是浏览器里的 Canvas（可选 three.js 的 3D），逐帧截图后用 ffmpeg 合成：
 
@@ -25,7 +27,7 @@ episodes/<id>/out/<发布标题>.mp4
 | `docs/AUTHORING.md` | `episode.json` 和主场景 `hero.js` 的写法、模板参数、绘图 API |
 | `docs/TASK_PROMPT.md` | 定时任务提示词的副本 |
 | `.claude/skills/make-episode/` | 给 agent 用的入口技能；`AGENTS.md` 是给不支持技能的 agent 看的同一份指引 |
-| `demo/` | 范例：`ghost-jam`（2D）、`showcase`（3D + 公开授权素材）、`gallery`（各种样式的静帧检查） |
+| `demo/` | 范例：`ghost-jam`（2D）、`showcase`（3D + 公开授权素材）、`gallery` / `gallery-portrait`（横屏 / 竖屏各种样式的静帧检查） |
 | `episodes/<日期>-<slug>/` | 每一期。仓库里只有 `episode.json`（往期记录，查重用）；主场景、文案、成片只在出片的那台机器上 |
 
 ## 让 agent 做一期
@@ -35,6 +37,7 @@ episodes/<id>/out/<发布标题>.mp4
 ```
 /make-episode                          自动选题（日常相关 > 热点和节日 > 自由发挥）
 /make-episode 微波炉为什么不能放金属      做指定的题目
+/make-episode 竖屏，微波炉为什么不能放金属  同一个题目，出竖屏（短视频平台）
 ```
 
 直接说“做一期视频”“做一期讲 X 的”也会触发。不支持 skill 的 agent 会读到 `AGENTS.md`，它指向同一个入口

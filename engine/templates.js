@@ -23,7 +23,9 @@ function vis(name, r, S, k = 1) {
 }
 
 // ---------- shared bits ----------
+// In portrait it may wrap to two lines, and returns the y below which the scene's content can start.
 function heading(S, s, o = {}) {
+  if (PORTRAIT) return headingP(S, s);
   if (!s) return;
   const a = E.out(prog(S.u, 0.05, 0.6)), size = fitSize(s, 1600, o.size || 58, { weight: 800 });
   ctx.save(); ctx.globalAlpha *= a; ctx.translate((1 - a) * -30, 0);
@@ -58,20 +60,20 @@ const MOTIF = {
     for (let i = 0; i < 7; i++) {
       const k = ((S.t * 0.09 + i / 7) % 1), r = 80 + k * 1100;
       ctx.globalAlpha = a * 0.3 * (1 - k); ctx.strokeStyle = i % 2 ? COL.accent : COL.accent2;
-      ctx.beginPath(); ctx.arc(W / 2, H / 2 - 20, r, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.arc(W / 2, H / 2 - (PORTRAIT ? 190 : 20), r, 0, 7); ctx.stroke();
     }
   },
   wave(S, a) {
     for (let k = 0; k < 6; k++) {
       ctx.globalAlpha = a * (0.1 + 0.05 * k); ctx.strokeStyle = k % 2 ? COL.accent : COL.accent2; ctx.lineWidth = 2;
       ctx.beginPath();
-      for (let x = 0; x <= W; x += 24) { const y = 760 + k * 34 + Math.sin(x * 0.004 + S.t * (0.5 + k * 0.1) + k) * (50 - k * 5) + Math.sin(x * 0.011 - S.t * 0.7) * 14; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      for (let x = 0; x <= W; x += 24) { const y = (PORTRAIT ? 1120 : 760) + k * 34 + Math.sin(x * 0.004 + S.t * (0.5 + k * 0.1) + k) * (50 - k * 5) + Math.sin(x * 0.011 - S.t * 0.7) * 14; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
       ctx.stroke();
     }
   },
   grid(S, a) {
     ctx.strokeStyle = COL.accent; ctx.lineWidth = 1.5;
-    const hz = 560, off = (S.t * 0.25) % 1;
+    const hz = PORTRAIT ? 1000 : 560, off = (S.t * 0.25) % 1;
     for (let i = 0; i < 14; i++) { const k = Math.pow((i + off) / 14, 2.2), y = hz + k * (H - hz); ctx.globalAlpha = a * 0.3 * k + 0.02; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
     for (let i = -12; i <= 12; i++) { ctx.globalAlpha = a * 0.14; ctx.beginPath(); ctx.moveTo(W / 2 + i * 60, hz); ctx.lineTo(W / 2 + i * 420, H); ctx.stroke(); }
   },
@@ -290,6 +292,7 @@ TEMPLATES.statement = S => {
 // ---------- outro: takeaways + end card ----------
 // The end card (series name, title, disclaimers, sources, picture credits) closes every outro style.
 function endCard(S, y = 728) {
+  if (PORTRAIT) return endCardP(S);
   const p = S.props, M = TL.meta, a = E.out(S.p(S.t1 - Math.min(3.2, S.dur * 0.45), 0.8)), used = Object.values(TL.assets || {});
   ctx.save(); ctx.globalAlpha *= a;
   line(110, y, 1810, y, COL.line, 2);
@@ -352,22 +355,23 @@ TEMPLATES.hero = S => {
 //        unit, yMax, yMin, notes: [{ i (data index), text, at (cue), series }]
 TEMPLATES.chart = S => {
   const p = S.props, series = (p.series || [{ data: p.data || [] }]).slice(0, 3), n = Math.max(...series.map(s => s.data.length));
-  heading(S, p.heading);
-  const R_ = { x: 220, y: 300, w: 1500, h: 500 }, all = series.flatMap(s => s.data);
+  const hy = heading(S, p.heading);
+  const R_ = PORTRAIT ? { x: 180, y: hy + 110, w: 810, h: 1130 - hy } : { x: 220, y: 300, w: 1500, h: 500 }, all = series.flatMap(s => s.data);
   // round axis: four equal steps of 1 / 2 / 2.5 / 5 x 10^k
   const yMin = p.yMin ?? Math.min(0, ...all), raw = (Math.max(...all) * 1.05 - yMin) / 4 || 1, mag = Math.pow(10, Math.floor(Math.log10(raw)));
   const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= raw), yMax = p.yMax ?? yMin + step * 4;
   const X = i => R_.x + (p.kind === 'bars' ? (i + 0.5) / n : n > 1 ? i / (n - 1) : 0.5) * R_.w, Y = v => R_.y + R_.h - (v - yMin) / (yMax - yMin) * R_.h;
   const colors = [COL.accent, COL.accent2, COL.hot], axis = E.out(prog(S.u, 0.15, 0.8));
+  const PF = PORTRAIT ? 1.2 : 1;      // small chart type is scaled up on the phone-sized frame
   ctx.save(); ctx.globalAlpha *= axis;
   for (let k = 0; k <= 4; k++) {
     const v = yMin + (yMax - yMin) * k / 4, y = Y(v);
     line(R_.x, y, R_.x + R_.w, y, COL.line, k ? 1.5 : 3);
-    txt(String(+v.toFixed(2)), R_.x - 18, y + 7, { size: 22, fam: F.mono, color: COL.dim, align: 'right' });
-    if (k === 4 && p.unit) txt(p.unit, R_.x - 18, y - 24, { size: 20, color: COL.dim, align: 'right' });
+    txt(String(+v.toFixed(2)), R_.x - 18, y + 7, { size: 22 * PF, fam: F.mono, color: COL.dim, align: 'right' });
+    if (k === 4 && p.unit) txt(p.unit, R_.x - 18, y - (PORTRAIT ? 28 : 24), { size: 20 * PF, color: COL.dim, align: 'right' });
   }
-  const every = Math.ceil(n / 10);
-  (p.labels || []).forEach((lb, i) => { if (i % every === 0 || i === n - 1) txt(String(lb), X(i), R_.y + R_.h + 44, { size: 24, color: COL.dim, align: 'center' }); });
+  const every = Math.ceil(n / (PORTRAIT ? 6 : 10));
+  (p.labels || []).forEach((lb, i) => { if (i % every === 0 || i === n - 1) txt(String(lb), X(i), R_.y + R_.h + 44, { size: 24 * PF, color: COL.dim, align: 'center' }); });
   ctx.restore();
   const grow = E.io(prog(S.t, S.t0 + 0.6, S.t0 + 0.6 + Math.min(3.2, S.dur * 0.45)));
   series.forEach((s, si) => {
@@ -377,7 +381,7 @@ TEMPLATES.chart = S => {
       s.data.forEach((v, i) => {
         const g = E.out5(clamp(grow * 1.6 - i / n * 0.6)), x = X(i) + (si - (series.length - 1) / 2) * bw - bw / 2 + 3, y = Y(yMin + (v - yMin) * g);
         fillR({ x, y, w: bw - 6, h: Y(yMin) - y }, c, 6, 0.95);
-        if (g > 0.9 && n <= 12 && series.length === 1) txt(String(v), x + (bw - 6) / 2, y - 12, { size: 24, fam: F.mono, weight: 700, align: 'center', alpha: (g - 0.9) * 10 });
+        if (g > 0.9 && n <= 12 && series.length === 1) txt(String(v), x + (bw - 6) / 2, y - 12, { size: 24 * PF, fam: F.mono, weight: 700, align: 'center', alpha: (g - 0.9) * 10 });
       });
     } else {
       const head = grow * (s.data.length - 1), k = Math.floor(head), fr = head - k;
@@ -390,14 +394,14 @@ TEMPLATES.chart = S => {
       }
       const hp = pts[pts.length - 1];
       if (hp) { ctx.fillStyle = COL.bg; ell(hp[0], hp[1], 12, 12); ctx.fillStyle = c; ell(hp[0], hp[1], 8, 8); }
-      if (s.name) { const lx = R_.x + R_.w - si * 260; ctx.fillStyle = c; ctx.globalAlpha *= axis; ell(lx - tw(s.name, { size: 24, weight: 700 }) - 18, R_.y - 30, 8, 8); ctx.globalAlpha /= axis || 1; txt(s.name, lx, R_.y - 22, { size: 24, weight: 700, color: c, align: 'right', alpha: axis }); }
+      if (s.name) { const lx = R_.x + R_.w - si * 260 * PF; ctx.fillStyle = c; ctx.globalAlpha *= axis; ell(lx - tw(s.name, { size: 24 * PF, weight: 700 }) - 18, R_.y - 32, 8, 8); ctx.globalAlpha /= axis || 1; txt(s.name, lx, R_.y - 22, { size: 24 * PF, weight: 700, color: c, align: 'right', alpha: axis }); }
     }
   });
   (p.notes || []).slice(0, 4).forEach((nt, i) => {
     const tm = S.at(i, (p.notes || []).length, nt), a = E.back(S.p(Math.max(tm, S.t0 + 1.2), 0.5)); if (a <= 0) return;
     const s = series[nt.series || 0], x = X(nt.i), y = Y(s.data[nt.i]);
     line(x, y, x, y - 70, COL.ink, 2, clamp(a), [5, 5]);
-    ctx.save(); ctx.translate(clamp(x, 320, 1620), y - 96); ctx.scale(a, a);
+    ctx.save(); ctx.translate(clamp(x, R_.x + (PORTRAIT ? 110 : 100), R_.x + R_.w - (PORTRAIT ? 110 : 100)), y - 96); ctx.scale(a, a);
     pill(nt.text, 0, 0, { size: 28, weight: 800, bg: COL.ink, color: COL.bg, align: 'center', h: 52, rad: 10 });
     ctx.restore();
     ctx.strokeStyle = COL.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 16 * clamp(a), 0, 7); ctx.stroke();
@@ -408,8 +412,8 @@ TEMPLATES.chart = S => {
 // props: heading, total (<= 300), unit ("每个点 = 1 个人"), groups: [{ count, label, color: accent | accent2 | hot | dim, at }]
 TEMPLATES.dots = S => {
   const p = S.props, total = clamp(p.total || 100, 1, 300), groups = (p.groups || []).slice(0, 4);
-  heading(S, p.heading);
-  const area = { x: 130, y: 290, w: 1040, h: 570 }, cols = p.cols || Math.ceil(Math.sqrt(total * area.w / area.h)), rows = Math.ceil(total / cols);
+  const hy = heading(S, p.heading);
+  const area = PORTRAIT ? { x: 90, y: hy + 20, w: 900, h: 520 } : { x: 130, y: 290, w: 1040, h: 570 }, cols = p.cols || Math.ceil(Math.sqrt(total * area.w / area.h)), rows = Math.ceil(total / cols);
   const cell = Math.min(area.w / cols, area.h / rows), r = cell * 0.36, ox = area.x + (area.w - cols * cell) / 2, oy = area.y + (area.h - rows * cell) / 2;
   const times = groups.map((g, i) => S.at(i, groups.length, g));
   let idx = 0; const owner = new Array(total).fill(-1);
@@ -423,14 +427,16 @@ TEMPLATES.dots = S => {
   }
   groups.forEach((g, gi) => {
     const a = E.out5(S.p(times[gi], 0.7)); if (a <= 0) return;
-    const c = COL[g.color] || [COL.accent, COL.accent2, COL.hot, COL.dim][gi], y = 380 + gi * Math.min(170, 520 / groups.length);
+    // landscape: a column on the right; portrait: a 2-column grid under the dots
+    const c = COL[g.color] || [COL.accent, COL.accent2, COL.hot, COL.dim][gi], gx = PORTRAIT ? 96 + (gi % 2) * 470 : 1250;
+    const y = PORTRAIT ? area.y + area.h + 150 + Math.floor(gi / 2) * 180 : 380 + gi * Math.min(170, 520 / groups.length), lw = PORTRAIT ? 430 : 540;
     ctx.save(); ctx.globalAlpha *= clamp(a * 1.5); ctx.translate((1 - a) * 50, 0);
-    const wn = txt(String(Math.round(g.count * a)), 1250, y, { size: 110, fam: F.disp, weight: 900, color: c });
-    txt('/ ' + total, 1250 + wn + 16, y, { size: 34, fam: F.mono, color: COL.dim, weight: 600 });
-    segs(rich(g.label || '', COL.ink, c), 1254, y + 52, { size: fitSize(g.label || '', 540, 34, { weight: 700 }), weight: 700 });
+    const wn = txt(String(Math.round(g.count * a)), gx, y, { size: PORTRAIT ? 96 : 110, fam: F.disp, weight: 900, color: c });
+    txt('/ ' + total, gx + wn + 16, y, { size: 34, fam: F.mono, color: COL.dim, weight: 600 });
+    segs(rich(g.label || '', COL.ink, c), gx + 4, y + 52, { size: fitSize(g.label || '', lw, 34, { weight: 700 }), weight: 700 });
     ctx.restore();
   });
-  if (p.unit) txt(p.unit, area.x, 896, { size: 22, color: COL.faint, alpha: E.out(prog(S.u, 1, 1.6)) });
+  if (p.unit) txt(p.unit, area.x, PORTRAIT ? area.y + area.h + 44 : 896, { size: PORTRAIT ? 27 : 22, color: COL.faint, alpha: E.out(prog(S.u, 1, 1.6)) });
 };
 
 // ---------- flow: parts and what moves between them ----------
@@ -438,8 +444,8 @@ TEMPLATES.dots = S => {
 //        links: [{ from, to, label, at, color }]  — each link switches on at its beat and packets travel along it
 TEMPLATES.flow = S => {
   const p = S.props, nodes = (p.nodes || []).slice(0, 8), links = (p.links || []).slice(0, 10);
-  heading(S, p.heading);
-  const st = { x: 160, y: 300, w: 1600, h: 520 }, pos = {};
+  const hy = heading(S, p.heading);
+  const st = PORTRAIT ? { x: 180, y: hy + 90, w: 720, h: 1100 - hy } : { x: 160, y: 300, w: 1600, h: 520 }, pos = {};
   nodes.forEach(nd => { pos[nd.id] = [st.x + nd.x / 1000 * st.w, st.y + nd.y / 1000 * st.h]; });
   const times = links.map((l, i) => S.at(i, links.length, l)), lit = {};
   links.forEach((l, i) => {
@@ -463,7 +469,7 @@ TEMPLATES.flow = S => {
     ctx.fillStyle = mix(COL.panel, COL.accent, 0.14 * on); ell(0, 0, 76, 76);
     ctx.strokeStyle = on > 0 ? mix('#3A4050', COL.accent, on) : COL.faint; ctx.lineWidth = 3 + on; ctx.beginPath(); ctx.arc(0, 0, 76, 0, 7); ctx.stroke();
     icon(nd.icon || String(i + 1), 0, 0, 100);
-    if (nd.label) segsA(rich(nd.label), 0, 124, { size: fitSize(nd.label, 300, 32, { weight: 800 }), weight: 800, align: 'center' });
+    if (nd.label) segsA(rich(nd.label), 0, 124, { size: fitSize(nd.label, PORTRAIT ? 250 : 300, 32, { weight: 800 }), weight: 800, align: 'center' });
     ctx.restore();
   });
 };

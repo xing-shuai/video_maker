@@ -20,13 +20,16 @@ const TRANSITIONS = ['wipe', 'curtain', 'iris', 'blinds', 'dots', 'shutter', 'fl
 const TITLE_STYLES = ['center', 'search', 'kinetic', 'split', 'cold'], OUTRO_STYLES = ['list', 'recap', 'quiz', 'qa'];
 const assetsFile = path.join(ep, 'assets/assets.json'), assets = fs.existsSync(assetsFile) ? JSON.parse(fs.readFileSync(assetsFile, 'utf8')) : {};
 const needAsset = (where, key) => { if (key && !assets[key]) errors.push(`${where}: asset "${key}" is not in assets/assets.json (fetch it with: node tools/assets.mjs add <ep> ${key} <id>)`); };
+// picture format: landscape 1920×1080 (default) or portrait 1080×1920 for short-video platforms
+const format = episode.format || series.format || 'landscape', portrait = format === 'portrait';
+if (!['landscape', 'portrait'].includes(format)) errors.push(`unknown format "${format}"; use "landscape" or "portrait"`);
 const long = (where, s, max) => { if (len(s) > max) warns.push(`${where}: "${s}" is ${len(s)} chars (max ${max} before it shrinks)`); };
 if (!Array.isArray(episode.scenes) || !episode.scenes.length) errors.push('episode.scenes is empty');
 (episode.scenes || []).forEach((sc, i) => {
   const at = `scene ${i} (${sc.type})`, p = sc.props || {};
   if (!TYPES.includes(sc.type)) errors.push(`${at}: unknown type; use one of ${TYPES.join(', ')}`);
   if (!Array.isArray(sc.cues) || !sc.cues.length) errors.push(`${at}: needs at least one cue`);
-  (sc.cues || []).forEach((c, k) => { if (!c.say || !c.say.trim()) errors.push(`${at} cue ${k}: empty "say"`); long(`${at} cue ${k} subtitle`, c.sub || c.say, 38); });
+  (sc.cues || []).forEach((c, k) => { if (!c.say || !c.say.trim()) errors.push(`${at} cue ${k}: empty "say"`); long(`${at} cue ${k} subtitle`, c.sub || c.say, portrait ? 32 : 38); });
   if (sc.transition && !TRANSITIONS.includes(sc.transition)) errors.push(`${at}: unknown transition "${sc.transition}"; use one of ${TRANSITIONS.join(', ')}`);
   if (sc.type === 'title' && p.style && !TITLE_STYLES.includes(p.style)) errors.push(`${at}: unknown title style "${p.style}"; use one of ${TITLE_STYLES.join(', ')}`);
   if (sc.type === 'title') needAsset(at, p.image);
@@ -44,7 +47,8 @@ if (!Array.isArray(episode.scenes) || !episode.scenes.length) errors.push('episo
     if (p.items) { const n = p.items.length; if (n < 2 || n > 3) errors.push(`${at}: photo items must be 2-3, has ${n}`); p.items.forEach(it => { needAsset(at, it.src); if (!it.src) errors.push(`${at}: every item needs src`); if (it.caption) long(`${at} caption`, it.caption, 10); }); }
     else { if (!p.src) errors.push(`${at}: props.src (an asset key) missing`); needAsset(at, p.src); if (p.caption) long(`${at} caption`, p.caption, 18); (p.notes || []).forEach(nt => { long(`${at} note`, nt.text, 10); if (!(nt.x >= 0 && nt.x <= 1000 && nt.y >= 0 && nt.y <= 1000)) errors.push(`${at}: note "${nt.text}" needs x, y between 0 and 1000 (position on the picture)`); }); }
   }
-  if (sc.type === 'title') { if (!p.title) errors.push(`${at}: props.title missing`); String(p.title || '').split('\n').forEach(l => long(`${at} title line`, l, 13)); if (String(p.title || '').split('\n').length > 2) errors.push(`${at}: title has more than 2 lines`); }
+  if (sc.type === 'title' && portrait) { if (!p.title) errors.push(`${at}: props.title missing`); long(`${at} title (portrait titles wrap by themselves into 2-3 short lines)`, String(p.title || '').replace(/\n/g, ''), 16); }
+  else if (sc.type === 'title') { if (!p.title) errors.push(`${at}: props.title missing`); String(p.title || '').split('\n').forEach(l => long(`${at} title line`, l, 13)); if (String(p.title || '').split('\n').length > 2) errors.push(`${at}: title has more than 2 lines`); }
   if (sc.type === 'bullets') { const n = (p.items || []).length; if (n < 2 || n > 4) errors.push(`${at}: needs 2-4 items, has ${n}`); (p.items || []).forEach(it => { long(`${at} item title`, it.title, p.variant === 'cards' ? 9 : 18); if (it.desc) long(`${at} item desc`, it.desc, p.variant === 'cards' ? 28 : 30); }); }
   if (sc.type === 'steps') { const n = (p.steps || []).length; if (n < 3 || n > 5) errors.push(`${at}: needs 3-5 steps, has ${n}`); (p.steps || []).forEach(st => { long(`${at} step label`, st.label, 8); if (st.desc) long(`${at} step desc`, st.desc, 22); }); }
   if (sc.type === 'compare') { if (!p.left || !p.right) errors.push(`${at}: needs props.left and props.right`); for (const sd of [p.left, p.right]) if (sd) { long(`${at} side title`, sd.title, 12); if ((sd.points || []).length > 4) errors.push(`${at}: at most 4 points per side`); (sd.points || []).forEach(pt => long(`${at} point`, pt, 20)); } }
@@ -104,7 +108,7 @@ const LEAD = 0.7, TAIL = 1.6, PRE = 0.45;
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],
-  meta: { id: path.basename(ep), date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', series: series.series,
+  meta: { id: path.basename(ep), format, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', series: series.series,
     hero: hasHero, three: /\b(G3|THREE)\./.test(heroSrc), voice: episode.voice || '' },
   sfx: episode.sfx || [], assets,
 };
@@ -150,5 +154,6 @@ console.log(`visual budget: hero ${(heroShare * 100).toFixed(0)}%  visual ${(vis
 
 fs.writeFileSync(path.join(ep, 'build/timeline.json'), JSON.stringify(tl, null, 1));
 fs.writeFileSync(path.join(ep, 'build/timeline.js'), 'window.TIMELINE = ' + JSON.stringify(tl) + ';\n');
+console.log(`format ${format} ${portrait ? '1080x1920' : '1920x1080'}`);
 console.log(`total ${tl.total.toFixed(2)}s  ` + tl.scenes.map(s => `${s.idx}:${s.type}@${s.t0.toFixed(1)}`).join('  '));
 if (warns.length) console.log('WARNINGS:\n  ' + warns.join('\n  '));

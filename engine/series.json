@@ -1,6 +1,7 @@
 {
   "series": "每日一问",
   "targetSeconds": 90,
+  "format": "landscape",
   "voice": {
     "engine": "minimax",
     "model": "speech-2.8-turbo",
