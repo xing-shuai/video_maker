@@ -52,7 +52,7 @@
     }
   },
   "looks": {
-    "sky": "晴空：淡蓝的天、白卡片、清亮的强调色，最清爽",
+    "sky": "晴空：淡蓝的天、白卡片、深一档的强调色",
     "white": "极简白：米白底、细线、一种鲜亮的颜色",
     "night": "深色霓虹：近黑底、发光的强调色、点阵（最初的样子）",
     "paper": "纸面：米色方格纸、宋体、墨蓝字，像笔记本",
@@ -137,50 +137,50 @@
   "styleByField": {
     "数码": {
       "look": [
-        "white",
         "blueprint",
-        "crt"
+        "crt",
+        "white"
       ],
       "art": [
-        "flat",
         "line",
-        "pixel"
+        "pixel",
+        "flat"
       ]
     },
     "网络通信": {
       "look": [
-        "sky",
+        "night",
         "blueprint",
-        "night"
+        "sky"
       ],
       "art": [
+        "neon",
         "line",
-        "flat",
-        "neon"
+        "flat"
       ]
     },
     "数学": {
       "look": [
-        "white",
         "chalk",
-        "paper"
+        "paper",
+        "white"
       ],
       "art": [
-        "flat",
         "sketch",
+        "flat",
         "comic"
       ]
     },
     "物理": {
       "look": [
-        "sky",
         "chalk",
-        "blueprint"
+        "blueprint",
+        "sky"
       ],
       "art": [
-        "flat",
         "sketch",
-        "line"
+        "line",
+        "flat"
       ]
     },
     "天文历法": {
@@ -197,13 +197,13 @@
     },
     "自然": {
       "look": [
-        "sky",
         "ink",
-        "paper"
+        "paper",
+        "sky"
       ],
       "art": [
-        "flat",
         "sketch",
+        "flat",
         "cutout"
       ]
     },
@@ -211,19 +211,19 @@
       "look": [
         "paper",
         "cream",
-        "sky"
+        "kraft"
       ],
       "art": [
         "sketch",
         "cutout",
-        "flat"
+        "comic"
       ]
     },
     "人体": {
       "look": [
         "cream",
-        "sky",
-        "paper"
+        "paper",
+        "pop"
       ],
       "art": [
         "cutout",
@@ -233,8 +233,8 @@
     },
     "厨房": {
       "look": [
-        "cream",
         "kraft",
+        "cream",
         "pop"
       ],
       "art": [
@@ -245,33 +245,33 @@
     },
     "交通": {
       "look": [
-        "sky",
         "blueprint",
-        "pop"
+        "pop",
+        "sky"
       ],
       "art": [
-        "flat",
         "line",
-        "comic"
+        "comic",
+        "flat"
       ]
     },
     "工程": {
       "look": [
-        "white",
         "blueprint",
-        "kraft"
+        "kraft",
+        "paper"
       ],
       "art": [
         "line",
         "cutout",
-        "flat"
+        "sketch"
       ]
     },
     "消费": {
       "look": [
         "pop",
         "cream",
-        "white"
+        "kraft"
       ],
       "art": [
         "comic",
@@ -281,9 +281,9 @@
     },
     "心理": {
       "look": [
-        "cream",
         "dusk",
-        "sky"
+        "cream",
+        "pop"
       ],
       "art": [
         "flat",
@@ -293,26 +293,26 @@
     },
     "声音": {
       "look": [
-        "sky",
         "dusk",
-        "white"
+        "night",
+        "chalk"
       ],
       "art": [
-        "flat",
         "neon",
-        "line"
+        "flat",
+        "sketch"
       ]
     },
     "材料": {
       "look": [
-        "white",
         "kraft",
-        "paper"
+        "blueprint",
+        "white"
       ],
       "art": [
         "cutout",
         "line",
-        "sketch"
+        "flat"
       ]
     }
   }

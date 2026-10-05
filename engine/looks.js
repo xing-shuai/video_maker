@@ -110,13 +110,13 @@ const LOOK_FX = {
   sky: {
     sub: ['rgba(29,42,57,0.88)', '#FFFFFF', 24],
     back(g) {
-      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#D9ECFA'); gr.addColorStop(0.55, '#EAF4FB'); gr.addColorStop(1, '#F8FCFF');
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#CFE4F6'); gr.addColorStop(0.55, '#E2EEF8'); gr.addColorStop(1, '#EEF6FC');
       g.fillStyle = gr; g.fillRect(0, 0, W, H);
       const r = mulberry(53);      // a few soft clouds, and the theme's colour as a far glow
       const far = g.createRadialGradient(W * 0.85, H * 0.1, 0, W * 0.85, H * 0.1, 700); far.addColorStop(0, rgba(COL.accent, 0.14)); far.addColorStop(1, rgba(COL.accent, 0)); g.fillStyle = far; g.fillRect(0, 0, W, H);
       for (let i = 0; i < 7; i++) {
         const cx = r() * W, cy = r() * H, w = 300 + r() * 420;
-        for (let k = 0; k < 5; k++) { const x = cx + (k - 2) * w * 0.2, y = cy + Math.sin(k * 1.9) * 16, rad = w * (0.2 + 0.08 * Math.sin(k * 2.3 + i)), b = g.createRadialGradient(x, y, 0, x, y, rad); b.addColorStop(0, 'rgba(255,255,255,0.75)'); b.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = b; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+        for (let k = 0; k < 5; k++) { const x = cx + (k - 2) * w * 0.2, y = cy + Math.sin(k * 1.9) * 16, rad = w * (0.2 + 0.08 * Math.sin(k * 2.3 + i)), b = g.createRadialGradient(x, y, 0, x, y, rad); b.addColorStop(0, 'rgba(255,255,255,0.5)'); b.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = b; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
       }
     },
     finish() {},
@@ -126,7 +126,7 @@ const LOOK_FX = {
     back(g) {
       g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
       const b = g.createRadialGradient(W * 0.9, H * 0.08, 0, W * 0.9, H * 0.08, 760); b.addColorStop(0, rgba(COL.accent, 0.1)); b.addColorStop(1, rgba(COL.accent, 0)); g.fillStyle = b; g.fillRect(0, 0, W, H);
-      g.fillStyle = 'rgba(21,23,26,0.07)';
+      g.fillStyle = 'rgba(21,23,26,0.1)';
       for (let y = 30; y < H; y += 60) for (let x = 30; x < W; x += 60) g.fillRect(x - 1, y - 1, 2, 2);
     },
     finish() {},
