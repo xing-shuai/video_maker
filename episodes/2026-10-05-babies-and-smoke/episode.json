@@ -1,0 +1,348 @@
+{
+  "date": "2026-10-05",
+  "title": "二手烟、三手烟，为什么最伤小宝宝？",
+  "publishTitle": "换个房间抽也没用：烟会跟着衣服回到宝宝身边",
+  "tag": "家有宝宝",
+  "origin": "日常",
+  "why": "用户指定（接着上一期“二手烟、三手烟是什么”，这一期只讲它为什么对婴儿伤害最大）。家里有人抽烟、又有小宝宝的家庭都会遇到：大人觉得去另一个房间抽、开着窗抽就没事了",
+  "field": "人体",
+  "principle": "同一间屋子里婴儿拿到的剂量比大人大：呼吸频率是大人的两三倍，按体重算吸进的空气更多，肺和大脑还在发育；烟落在地面、织物和衣服上之后，婴儿贴地爬、手往嘴里放、被大人抱着，又把残留吃进去；二手烟会增加婴儿猝死综合征、肺炎、中耳炎和哮喘的风险",
+  "keywords": [
+    "婴儿",
+    "被动吸烟",
+    "呼吸频率",
+    "婴儿猝死综合征",
+    "中耳炎",
+    "手口接触"
+  ],
+  "look": "memo",
+  "art": "doodle",
+  "theme": "forest",
+  "mood": "calm",
+  "music": {
+    "groove": "waltz"
+  },
+  "voice": "senior",
+  "transition": "mix",
+  "format": "portrait",
+  "cover": {
+    "title": "大人抽烟\n*宝宝买单*",
+    "style": "band",
+    "badge": "躲不开",
+    "hero": "dose",
+    "at": 4,
+    "pos": "top"
+  },
+  "sources": [
+    {
+      "title": "CDC · Health Problems Caused by Secondhand Smoke",
+      "url": "https://www.cdc.gov/tobacco/secondhand-smoke/health.html"
+    },
+    {
+      "title": "U.S. EPA · Environmental Tobacco Smoke and Children's Health",
+      "url": "https://19january2025snapshot.epa.gov/childcare/environmental-tobacco-smoke-and-childrens-health"
+    },
+    {
+      "title": "American Academy of Pediatrics, Julius B. Richmond Center · Thirdhand smoke: A Threat to Child Health",
+      "url": "https://downloads.aap.org/HC/Thirdhand_smoke_A_Threat_to_Child_Health.pdf"
+    },
+    {
+      "title": "Burton A. Does the Smoke Ever Really Clear? Thirdhand Smoke Exposure Raises New Concerns. Environ Health Perspect, 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3040625/"
+    },
+    {
+      "title": "MedlinePlus · Rapid shallow breathing（成人与婴儿的正常呼吸频率）",
+      "url": "https://medlineplus.gov/ency/article/007198.htm"
+    },
+    {
+      "title": "WHO · Tobacco fact sheet（2026-06-26 更新）",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "split",
+        "kicker": "每日一问",
+        "title": "二手烟、三手烟\n为什么*最伤小宝宝*？",
+        "sub": "同样的烟，不一样的量",
+        "draw": "t_baby"
+      },
+      "cues": [
+        {
+          "say": "家里有人抽烟，最吃亏的是谁？"
+        },
+        {
+          "say": "二手烟、三手烟，为什么最伤小宝宝？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "dose",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "个头小，喘得快\n按体重算*吸进去的更多*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "同一间屋子，同样的烟，宝宝和大人吸进去的不一样多。"
+        },
+        {
+          "say": "大人一分钟呼吸十二到二十次，小宝宝是三十到六十次。",
+          "sub": "大人一分钟呼吸 12–20 次，小宝宝是 30–60 次。"
+        },
+        {
+          "say": "个头小，喘得快，按体重算，宝宝吸进去的烟更多。"
+        },
+        {
+          "say": "而且宝宝的肺还在长，烟会拖慢它的发育。"
+        },
+        {
+          "say": "他们自己还躲不开：不会走，也不会说。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "harm",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "肺炎、中耳炎、哮喘\n还有*婴儿猝死综合征*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "美国疾控中心列过二手烟对孩子的影响。"
+        },
+        {
+          "say": "更容易得支气管炎和肺炎，"
+        },
+        {
+          "say": "更容易得中耳炎，哮喘也发作得更勤、更重。"
+        },
+        {
+          "say": "最重的一条落在婴儿身上：婴儿猝死综合征的风险会升高。"
+        },
+        {
+          "say": "烟里的化学物质，可能会干扰宝宝大脑对呼吸的调节。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "floor",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "落下来的残留叫三手烟\n宝宝*贴着地爬、往嘴里放*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "烟散了也没完。落在沙发、地毯和衣服上的残留，叫三手烟。"
+        },
+        {
+          "say": "宝宝贴着地爬，摸到什么都往嘴里放，"
+        },
+        {
+          "say": "一天吃进去的灰尘，能到大人的两倍。"
+        },
+        {
+          "say": "被抽过烟的大人抱着，衣服和头发上的残留也会蹭过去。"
+        },
+        {
+          "say": "所以换个房间抽、开着窗抽、开风扇，都挡不住它。"
+        },
+        {
+          "say": "它的长期影响还在研究，但接触得最多的，就是宝宝。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "对宝宝来说\n*没有安全的那一点点*"
+      },
+      "cues": [
+        {
+          "say": "对宝宝来说，烟没有安全的那一点点。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "list",
+        "takeaways": [
+          "家里和车里*都不抽*",
+          "不在孩子身边抽",
+          "最彻底的办法：*戒掉*"
+        ],
+        "draw": "o_home",
+        "sources": "CDC · EPA · 美国儿科学会 · EHP 2011 · MedlinePlus · WHO"
+      },
+      "cues": [
+        {
+          "say": "能做的很具体：家里和车里都不抽，不在孩子身边抽。"
+        },
+        {
+          "say": "最彻底的办法只有一个：戒掉。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.3,
+      "type": "wind",
+      "dur": 2,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.25,
+      "type": "count",
+      "n": 4,
+      "dur": 1.2
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.6,
+      "type": "up"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.45,
+      "type": "bloom"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.85,
+      "type": "drop"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.25,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.75,
+      "type": "thud"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.5,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.5,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.25,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.7,
+      "type": "tap"
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.55,
+      "type": "brake"
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.4,
+      "type": "blip"
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.85,
+      "type": "drop"
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.45,
+      "type": "sparkle",
+      "dur": 1.2,
+      "n": 8
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.2,
+      "type": "tap"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.7,
+      "type": "click"
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.6,
+      "type": "ding"
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.5,
+      "type": "rise",
+      "dur": 1
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.2,
+      "type": "click"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.75,
+      "type": "stamp"
+    },
+    {
+      "scene": 3,
+      "cue": 5,
+      "at": 0.6,
+      "type": "bloom"
+    }
+  ]
+}
