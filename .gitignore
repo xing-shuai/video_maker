@@ -21,3 +21,8 @@ demo/*/assets/*/
 
 # the first film (FLUX intro): a separate one-off, kept on this machine only
 flux3/
+
+# the optional handwriting font is fetched per machine (see README), not stored in the repository
+engine/fonts/*.ttf
+engine/fonts/*.otf
+engine/fonts/*.woff2
