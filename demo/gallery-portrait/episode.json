@@ -1,5 +1,6 @@
 {
   "format": "portrait",
+  "cover": { "title": "地球\n*歪着*转", "style": "band", "pos": "bottom", "badge": "样式检查", "hero": "g3test", "at": 3 },
   "date": "2026-10-05", "title": "手机充电为什么越充越慢？", "tag": "竖屏样式", "field": "演示", "principle": "竖屏样式检查用，不是正式节目", "keywords": ["竖屏甲", "竖屏乙", "竖屏丙"],
   "theme": "ocean", "mood": "bright", "transition": "mix", "allowTextHeavy": true,
   "scenes": [

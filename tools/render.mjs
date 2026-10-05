@@ -2,6 +2,7 @@
 //
 //   node tools/render.mjs episodes/<id> --check                 stills of every cue -> <ep>/build/check/sheet-*.png
 //   node tools/render.mjs episodes/<id> --stills 3.5,12,40      -> <ep>/build/stills/t0003.50.png ...
+//   node tools/render.mjs episodes/<id> --cover                 the cover (the film's first frame) -> <ep>/out/封面.png
 //   node tools/render.mjs episodes/<id> --from 0 --to 30 --out build/seg0.mp4   (video only, used by build.sh)
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -76,7 +77,16 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
 }
 const report = errs => { const k = Object.keys(errs); if (k.length) console.log('FILM ERRORS:\n' + k.map(x => `  ${x}: ${errs[x]}`).join('\n')); return k.length; };
 
-if (args.stills || args.check) {
+if (args.cover) {
+  if (!TL.meta.cover) { console.log('no cover in episode.json: nothing to save'); process.exit(0); }
+  const b = await launch('cover'), out = path.join(ep, 'out', '封面.png');
+  fs.mkdirSync(path.dirname(out), { recursive: true });
+  fs.writeFileSync(out, await b.frame(0, 'png'));
+  const bad = report(await b.errors());
+  b.close();
+  console.log('COVER ' + out);
+  process.exit(bad ? 2 : 0);
+} else if (args.stills || args.check) {
   const dir = path.join(ep, 'build', args.check ? 'check' : 'stills');
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   let shots;
@@ -85,13 +95,14 @@ if (args.stills || args.check) {
     shots = [];
     for (const s of TL.scenes) s.cues.forEach((id, i) => { const c = TL.cues[id]; shots.push({ type: s.type, t: Math.min(c.t0 + Math.max(c.dur * 0.8, 1.2), s.t1 - 0.35), label: `scene ${s.idx} ${s.type} · cue ${i} · ` }); });
     shots.push({ type: 'outro', t: TL.total - 1.2, label: 'end · ' });
+    if (TL.meta.cover) shots.unshift({ type: 'cover', t: 0, label: 'COVER（第 0 帧）· ' });
   } else shots = String(args.stills).split(',').map(s => ({ t: parseFloat(s), label: '' }));
   const b = await launch('stills');
   const files = [];
   for (const s of shots) {
     const f = path.join(dir, `t${s.t.toFixed(2).padStart(7, '0')}.png`);
     fs.writeFileSync(f, await b.frame(s.t, 'png'));
-    if (args.check) { s.chars = (await b.stats()).chars; s.label += `${s.chars}字 · `; }
+    if (args.check) { s.chars = s.type === 'cover' ? 0 : (await b.stats()).chars; s.label += s.type === 'cover' ? '' : `${s.chars}字 · `; }
     files.push(f, s.label + s.t.toFixed(1) + 's');
     if (!args.check) console.log(f);
   }

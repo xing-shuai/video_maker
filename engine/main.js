@@ -115,8 +115,10 @@ function renderAt(t) {
   hud(t, sc);
   subtitles(t);
   grain();
-  const k = 1 - prog(t, 0, 0.7) + prog(t, TL.total - 0.9, TL.total - 0.1);
+  // the film fades in from black, unless it opens on its cover (which lifts off instead)
+  const k = (COVER ? 0 : 1 - prog(t, 0, 0.7)) + prog(t, TL.total - 0.9, TL.total - 0.1);
   if (k > 0) { ctx.fillStyle = `rgba(0,0,0,${clamp(k)})`; ctx.fillRect(0, 0, W, H); }
+  coverFrame(t);
 }
 window.renderAt = renderAt;
 // what the renderer calls: waits for photos, and for any video-clip frames this moment needs, then draws

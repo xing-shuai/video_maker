@@ -1,7 +1,7 @@
 {
   "series": "每日一问",
   "targetSeconds": 90,
-  "format": "landscape",
+  "format": "portrait",
   "voice": {
     "engine": "minimax",
     "model": "speech-2.8-turbo",
@@ -32,15 +32,6 @@
         355,
         420
       ]
-    },
-    "narrator": {
-      "voice_id": "Chinese_pangban_male",
-      "note": "男声 Chinese_pangban_male：题材不限，按轮换使用",
-      "chars": [
-        290,
-        345
-      ],
-      "speed": 1.1
     },
     "hunyin": {
       "voice_id": "hunyin_6",

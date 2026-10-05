@@ -18,6 +18,7 @@ const len = s => Array.from(String(s || '').replace(/\*/g, '')).length;
 const TYPES = ['title', 'bullets', 'compare', 'steps', 'stat', 'statement', 'outro', 'hero', 'chart', 'dots', 'flow', 'photo'];
 const TRANSITIONS = ['wipe', 'curtain', 'iris', 'blinds', 'dots', 'shutter', 'flash', 'zoom', 'push', 'none'];
 const TITLE_STYLES = ['center', 'search', 'kinetic', 'split', 'cold'], OUTRO_STYLES = ['list', 'recap', 'quiz', 'qa'];
+const COVER_STYLES = ['block', 'outline', 'band'], COVER_POS = { portrait: ['top', 'bottom', 'center'], landscape: ['left', 'bottom', 'center'] };
 const assetsFile = path.join(ep, 'assets/assets.json'), assets = fs.existsSync(assetsFile) ? JSON.parse(fs.readFileSync(assetsFile, 'utf8')) : {};
 const needAsset = (where, key) => { if (key && !assets[key]) errors.push(`${where}: asset "${key}" is not in assets/assets.json (fetch it with: node tools/assets.mjs add <ep> ${key} <id>)`); };
 // picture format: landscape 1920×1080 (default) or portrait 1080×1920 for short-video platforms
@@ -83,6 +84,22 @@ else {
   else if (/为什么|怎么/.test(pub) && recent.slice(-1).some(r => /为什么|怎么/.test(r))) warns.push('publishTitle is another 为什么 / 怎么 title right after one: try a different angle');
   console.log(`film file: ${filmName(episode)}.mp4`);
 }
+// the cover: the film's first frame (the thumbnail on short-video platforms), also saved as out/封面.png
+const cover = episode.cover;
+if (!cover || !cover.title) warns.push('episode.cover is missing: give the film a cover — { title: "两三行的封面标题", style, hero, at } (docs/AUTHORING.md "封面")');
+else {
+  const cl = String(cover.title).split('\n'), heroes = (episode.scenes || []).filter(x => x.type === 'hero' && !(x.props || {}).useFallback).map(x => (x.props || {}).name);
+  if (cl.length > 3) errors.push('cover.title has more than 3 lines');
+  cl.forEach(l => long('cover title line', l, 7));
+  if (len(cover.title.replace(/\n/g, '')) > 14) warns.push(`cover.title is ${len(cover.title.replace(/\n/g, ''))} chars: a cover reads in a glance, keep it within 14`);
+  if ([episode.title, episode.publishTitle].some(x => x && norm(x) === norm(cover.title))) warns.push('cover.title just repeats the title: a cover needs its own hook');
+  if (cover.style && !COVER_STYLES.includes(cover.style)) errors.push(`unknown cover.style "${cover.style}"; use one of ${COVER_STYLES.join(', ')}`);
+  if (cover.pos && !COVER_POS[portrait ? 'portrait' : 'landscape'].includes(cover.pos)) errors.push(`unknown cover.pos "${cover.pos}" for a ${format} film; use one of ${COVER_POS[portrait ? 'portrait' : 'landscape'].join(', ')}`);
+  if (cover.hero && !heroes.includes(cover.hero)) errors.push(`cover.hero "${cover.hero}" is not one of the hero scenes (${heroes.join(', ') || 'none'})`);
+  if (cover.badge) long('cover badge', cover.badge, 6);
+  const prev = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();
+  if (prev && prev.cover && (prev.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the previous episode (${prev.id}): pick another`);
+}
 const mine = new Set((episode.keywords || []).map(norm));
 for (const e of pastEpisodes(ep)) {
   const shared = (e.keywords || []).map(norm).filter(k => mine.has(k));
@@ -108,7 +125,7 @@ const LEAD = 0.7, TAIL = 1.6, PRE = 0.45;
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],
-  meta: { id: path.basename(ep), format, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', series: series.series,
+  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', series: series.series,
     hero: hasHero, three: /\b(G3|THREE)\./.test(heroSrc), voice: episode.voice || '' },
   sfx: episode.sfx || [], assets,
 };

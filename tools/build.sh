@@ -37,5 +37,8 @@ rm -f "$EP"/build/seg*.mp4
 NAME=$(node tools/topics.mjs --filename "$EP")
 rm -f "$EP"/out/*.mp4
 mv "$EP/build/film.mp4" "$EP/out/$NAME.mp4"
+# the cover is the film's first frame; a copy as a picture, for platforms where the cover is uploaded separately
+rm -f "$EP/out/封面.png"
+node tools/render.mjs "$EP" --cover
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$EP/out/$NAME.mp4"
 echo "BUILD OK $EP/out/$NAME.mp4"

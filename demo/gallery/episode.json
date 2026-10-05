@@ -1,4 +1,5 @@
 {
+  "format": "landscape",
   "date": "2026-10-04", "title": "为什么会有四季？", "tag": "样式检查", "field": "演示", "principle": "样式检查用，不是正式节目", "keywords": ["演示甲", "演示乙", "演示丙"],
   "theme": "ocean", "mood": "bright", "transition": "mix", "allowTextHeavy": true,
   "scenes": [
