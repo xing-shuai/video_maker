@@ -1,0 +1,71 @@
+{
+  "format": "portrait",
+  "date": "2026-10-05",
+  "title": "保温杯是怎么保温的？",
+  "publishTitle": "保温杯里没有任何加热的东西，靠的是一层“什么都没有”",
+  "tag": "天凉了",
+  "origin": "日常",
+  "why": "保温杯是人人手边的东西；国庆假期后半段冷空气过后早晚明显转凉（中央气象台：假期有两次中等强度冷空气，降温 4–7℃，后期昼夜温差拉大），正是大家把保温杯翻出来的时候。用户要求这一期出竖屏，杯子的剖面本身是竖长的，适合竖屏构图。",
+  "field": "物理",
+  "principle": "热量靠传导、对流、辐射三种方式散失；保温杯是只在杯口相连的双层杯，夹层抽成真空断掉传导和对流，朝向夹层的镜面把红外辐射反射回去，剩下的热量主要从杯口和杯盖漏走",
+  "keywords": ["保温杯", "真空夹层", "热传导", "热对流", "热辐射", "杜瓦瓶"],
+  "theme": "festive",
+  "mood": "curious",
+  "voice": "hunyin",
+  "transition": "mix",
+  "sources": [
+    { "title": "Wikipedia: Vacuum flask（杜瓦 1892 年发明；两层瓶在瓶颈处相连，夹层近真空；镀银减少辐射；热量主要经瓶颈和开口传递）", "url": "https://en.wikipedia.org/wiki/Vacuum_flask" },
+    { "title": "Encyclopaedia Britannica: Vacuum flask（瓶颈是两层壁唯一的连接处，也是热量进出的主要通道）", "url": "https://www.britannica.com/technology/vacuum-flask" },
+    { "title": "经济日报：什么样的保温杯安全保温（2026-03-03；按 GB/T 29606，20℃ 室温下 500ml 杯装 95℃ 热水，6 小时后不低于 60℃ 可视为达标；避免撞击以防真空层受损）", "url": "https://m.gmw.cn/2026-03/03/content_38624267.htm" },
+    { "title": "澎湃号·政务：保温杯消费提示（2026-01-09；注入开水旋紧杯盖，2–3 分钟后手握无明显升温说明保温性能好）", "url": "https://www.thepaper.cn/newsDetail_forward_32348985" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "hero": "flask", "from": 18.5, "kicker": "每日一问", "title": "保温杯是怎么*保温*的？" },
+      "cues": [
+        { "say": "早上灌的开水，到下午还烫嘴。" },
+        { "say": "保温杯又没插电，它凭什么这么能扛？" }
+      ] },
+    { "type": "hero", "transition": "iris", "props": { "name": "escape", "fallback": { "type": "bullets", "props": { "heading": "热量的*三条路*", "items": [ { "icon": "🤚", "title": "传导", "desc": "杯壁把热交给空气" }, { "icon": "🌬️", "title": "对流", "desc": "热空气上升带走热" }, { "icon": "☀️", "title": "辐射", "desc": "红外线直接飞出去" } ] } } },
+      "cues": [
+        { "say": "一杯热水要变凉，热量有三条路可以走。" },
+        { "say": "第一条叫传导：杯壁被烫热，再把热交给外面的空气。" },
+        { "say": "第二条叫对流：热空气往上跑，冷空气补进来，把热带走。" },
+        { "say": "第三条叫辐射：热的东西会发出看不见的红外线，热量直接飞出去。" },
+        { "say": "三条路全开，水很快就凉了。" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "flask", "fallback": { "type": "steps", "props": { "heading": "保温杯*堵路*", "steps": [ { "icon": "🫙", "label": "双层杯", "desc": "只在杯口相连" }, { "icon": "🕳️", "label": "夹层真空", "desc": "断掉传导和对流" }, { "icon": "🪞", "label": "镜面", "desc": "把红外线反射回去" } ] } } },
+      "cues": [
+        { "say": "保温杯的办法，就是把这三条路一条一条堵上。" },
+        { "say": "它其实是两层杯子套在一起，只在杯口相连。" },
+        { "say": "夹层里的空气被抽走，成了真空。" },
+        { "say": "传导和对流，都要靠分子一个传一个。" },
+        { "say": "真空里几乎没有分子，这两条路就断了。" },
+        { "say": "辐射不靠分子，真空拦不住。" },
+        { "say": "所以朝着夹层的表面做成了镜面，把红外线反射回去。" },
+        { "say": "剩下的缺口在杯口和杯盖，热量主要从这里一点点漏走。" }
+      ] },
+    { "type": "hero", "props": { "name": "check", "fallback": { "type": "stat", "props": { "heading": "国标怎么算*达标*", "value": 60, "prefix": "≥", "unit": "℃", "caption": "95℃ 的水，放 6 小时之后", "note": "500 毫升杯，室温 20℃" } } },
+      "cues": [
+        { "say": "国家标准是这样测的：二十度的房间里，往杯子里装九十五度的水。", "sub": "国家标准这样测：20℃ 的房间里，装进 95℃ 的水" },
+        { "say": "常见的五百毫升杯子，六小时后不低于六十度，才算达标。", "sub": "常见的 500 毫升杯子，6 小时后不低于 60℃ 才算达标" },
+        { "say": "自己的杯子还行不行？倒满开水拧紧，等两三分钟摸杯身。" },
+        { "say": "不热，说明真空还在；明显发热，就是夹层漏气了。" }
+      ] },
+    { "type": "statement", "props": { "text": "保温杯不制造热量，它只是让热量*无路可走*", "draw": "sealed", "motif": "bokeh" },
+      "cues": [ { "say": "所以保温杯并不制造热量，它只是让热量无路可走。" } ] },
+    { "type": "outro", "props": { "style": "quiz", "takeaway": "真空断掉传导和对流，*镜面*挡回辐射", "question": "夏天往保温杯里装*冰水*，它还管用吗？", "options": ["管用，道理一样", "不管用，只能保热", "只能管一小会儿"], "sources": "来源：Wikipedia · Britannica · 经济日报 · 澎湃号政务" },
+      "cues": [
+        { "say": "真空断掉传导和对流，镜面挡回辐射。" },
+        { "say": "留个问题：夏天往里面装冰水，它还管用吗？" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "blip", "note": 64 },
+    { "scene": 1, "cue": 2, "at": 0.1, "type": "blip", "note": 67 },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "blip", "note": 71 },
+    { "scene": 2, "cue": 2, "at": 0.2, "type": "whoosh" },
+    { "scene": 2, "cue": 4, "at": 0.5, "type": "thud" },
+    { "scene": 2, "cue": 6, "at": 0.5, "type": "bloom" },
+    { "scene": 3, "cue": 3, "at": 0.1, "type": "pop" }
+  ]
+}
