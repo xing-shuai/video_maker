@@ -150,183 +150,187 @@
   "styleByField": {
     "数码": {
       "look": [
+        "notebook",
         "blueprint",
-        "crt",
-        "white"
+        "crt"
       ],
       "art": [
+        "pen",
         "line",
-        "pixel",
-        "flat"
+        "pixel"
       ]
     },
     "网络通信": {
       "look": [
+        "notebook",
         "night",
-        "blueprint",
-        "sky"
+        "blueprint"
       ],
       "art": [
+        "pen",
         "neon",
-        "line",
-        "flat"
+        "line"
       ]
     },
     "数学": {
       "look": [
+        "notebook",
         "chalk",
-        "paper",
-        "white"
+        "paper"
       ],
       "art": [
+        "pen",
         "sketch",
-        "flat",
-        "comic"
+        "flat"
       ]
     },
     "物理": {
       "look": [
+        "notebook",
         "chalk",
-        "blueprint",
-        "sky"
+        "blueprint"
       ],
       "art": [
+        "pen",
         "sketch",
-        "line",
-        "flat"
+        "line"
       ]
     },
     "天文历法": {
       "look": [
         "night",
         "dusk",
-        "ink"
+        "notebook"
       ],
       "art": [
         "neon",
         "flat",
-        "sketch"
+        "pen"
       ]
     },
     "自然": {
       "look": [
+        "notebook",
         "ink",
-        "paper",
-        "sky"
+        "paper"
       ],
       "art": [
+        "pen",
         "sketch",
-        "flat",
-        "cutout"
+        "flat"
       ]
     },
     "生物": {
       "look": [
+        "notebook",
         "paper",
-        "cream",
-        "kraft"
+        "cream"
       ],
       "art": [
+        "pen",
         "sketch",
-        "cutout",
-        "comic"
+        "cutout"
       ]
     },
     "人体": {
       "look": [
+        "notebook",
         "cream",
-        "paper",
-        "pop"
+        "paper"
       ],
       "art": [
+        "pen",
         "cutout",
-        "flat",
-        "comic"
+        "flat"
       ]
     },
     "厨房": {
       "look": [
+        "notebook",
         "kraft",
-        "cream",
-        "pop"
+        "cream"
       ],
       "art": [
+        "pen",
         "cutout",
-        "sketch",
-        "comic"
+        "sketch"
       ]
     },
     "交通": {
       "look": [
+        "notebook",
         "blueprint",
-        "pop",
-        "sky"
+        "pop"
       ],
       "art": [
+        "pen",
         "line",
-        "comic",
-        "flat"
+        "comic"
       ]
     },
     "工程": {
       "look": [
+        "notebook",
         "blueprint",
-        "kraft",
-        "paper"
+        "kraft"
       ],
       "art": [
+        "pen",
         "line",
-        "cutout",
-        "sketch"
+        "cutout"
       ]
     },
     "消费": {
       "look": [
+        "notebook",
         "pop",
-        "cream",
-        "kraft"
+        "cream"
       ],
       "art": [
+        "pen",
         "comic",
-        "cutout",
-        "flat"
+        "cutout"
       ]
     },
     "心理": {
       "look": [
+        "notebook",
         "dusk",
-        "cream",
-        "pop"
+        "cream"
       ],
       "art": [
+        "pen",
         "flat",
-        "cutout",
-        "comic"
+        "cutout"
       ]
     },
     "声音": {
       "look": [
+        "notebook",
         "dusk",
-        "night",
-        "chalk"
+        "night"
       ],
       "art": [
+        "pen",
         "neon",
-        "flat",
-        "sketch"
+        "flat"
       ]
     },
     "材料": {
       "look": [
+        "notebook",
         "kraft",
-        "blueprint",
-        "white"
+        "blueprint"
       ],
       "art": [
+        "pen",
         "cutout",
-        "line",
-        "flat"
+        "line"
       ]
     }
+  },
+  "defaultStyle": {
+    "look": "notebook",
+    "art": "pen"
   }
 }
