@@ -129,7 +129,7 @@ node tools/assets.mjs add episodes/<id> <键名> <commons:ID | nasa:ID>
 - **画面优先**（详见 `docs/AUTHORING.md` 开头）：主场景合计 ≥ 40%，可视化场景合计 ≥ 60%，纯文字场景 ≤ 15%；能画的不写。
 - 骨架：`title`（钩子，配 `draw` 背景动画）→ `hero`（核心原理，30–45 秒）→ 第二个 `hero` 或一个可视化模板
   （`chart` / `dots` / `flow` / `photo`，或每项都配了 `draw` 小动画的 `bullets` / `compare`）→ `statement`（一句落点）→ `outro`。
-- **每期都要有变化**：`theme`、`mood`（配乐情绪，9 种，按题目气质选，不和最近 2 期相同）、`motif`、辅助模板的种类和顺序，都要和 `node tools/topics.mjs` 列出的最近 3 期不同；
+- **每期都要有变化**：`theme`、`mood` 和 `music.groove`（配乐的情绪和律动：情绪按题目气质选、不和最近 2 期相同，**律动不和最近 3 期相同**，见 `docs/AUTHORING.md` 的“配乐”）、`motif`、辅助模板的种类和顺序，都要和 `node tools/topics.mjs` 列出的最近 3 期不同；
   另外这四样也要轮换——**音色** `voice`（不和上一期相同，按题目气质选）、**开头样式** `title.style`
   （`center` / `search` / `kinetic` / `split` / `cold`）、**结尾样式** `outro.style`（`list` / `recap` / `quiz` / `qa`）、
   **转场** `transition`（一般写 `"mix"`，进入主场景的那一次可以单独指定）。和上一期撞了，`timeline.mjs` 会给 WARNING。

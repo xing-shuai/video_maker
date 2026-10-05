@@ -51,7 +51,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     if (e.cover && e.cover.title) console.log(`    封面: ${String(e.cover.title).replace(/\n/g, ' / ').replace(/\*/g, '')}（${e.cover.style || 'block'}）`);
     console.log(`    类型: ${e.origin || '?'}   领域: ${e.field || '?'}   原理: ${e.principle || '?'}`);
     console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   theme/mood: ${e.theme}/${e.mood}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
-    console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   音色: ${e.voice || 'teacher'}   转场: ${e.transition || 'wipe'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? '用了' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
+    console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   配乐: ${e.mood || 'curious'}${e.music && e.music.groove ? ' / ' + e.music.groove : ''}   音色: ${e.voice || 'teacher'}   转场: ${e.transition || 'wipe'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? '用了' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
   }
   const fields = eps.slice(-3).map(e => e.field).filter(Boolean);
   if (fields.length) console.log(`\n最近 ${fields.length} 期的领域: ${fields.join(' → ')}（新一期换一个领域）`);
@@ -66,9 +66,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   console.log(`日常题目 ${Object.values(bank).flat().length} 条在 engine/calendar.json 的 evergreen 里（按领域分组，可以直接用，也可以自己想新的）。`);
   const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/series.json'), 'utf8'));
   console.log(`\n默认画幅: ${series.format === 'portrait' ? '竖屏 1080×1920' : '横屏 1920×1080'}（episode.json 的 "format" 必须写明；用户要求${series.format === 'portrait' ? '横屏时写 landscape' : '竖屏时写 portrait'}）`);
-  const { MOODS } = await import('./audio.mjs');
-  console.log(`\n最近 3 期的配乐: ${eps.slice(-3).map(e => e.mood || 'curious').join(' → ')}（换一种）。可选配乐（episode.json 的 "mood"）:`);
-  for (const [k, v] of Object.entries(MOODS)) console.log(`    ${k.padEnd(9)} ${v.note}`);
+  const { MOODS, GROOVES } = await import('./audio.mjs');
+  console.log(`\n最近 3 期的配乐（情绪 / 律动）: ${eps.slice(-3).map(e => (e.mood || 'curious') + ' / ' + ((e.music || {}).groove || '自动')).join(' → ')}（情绪和律动都换一种）。`);
+  console.log('可选情绪（episode.json 的 "mood"）和它常用的律动（"music": { "groove": … }）:');
+  for (const [k, v] of Object.entries(MOODS)) console.log(`    ${k.padEnd(9)} ${v.note}\n              律动: ${v.grooves.join(' / ')}`);
+  console.log('律动是什么感觉:');
+  for (const [k, v] of Object.entries(GROOVES)) console.log(`    ${k.padEnd(10)} ${v.note}`);
   console.log('\n可选音色（episode.json 的 "voice"，和上一期不同）:');
   for (const [k, v] of Object.entries(series.voices || {})) console.log(`    ${k.padEnd(11)} ${v.note}${v.rotate === false ? '' : `   旁白 ${v.chars[0]}–${v.chars[1]} 字`}`);
 }

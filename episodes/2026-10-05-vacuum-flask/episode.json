@@ -12,6 +12,7 @@
   "keywords": ["保温杯", "真空夹层", "热传导", "热对流", "热辐射", "杜瓦瓶"],
   "theme": "festive",
   "mood": "curious",
+  "music": { "groove": "bossa" },
   "voice": "hunyin",
   "transition": "mix",
   "sources": [

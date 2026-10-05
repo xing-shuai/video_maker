@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pastEpisodes, topicBank, ORIGINS, filmName } from './topics.mjs';
-import { MOODS, SFX_TYPES, MUSIC_OPTIONS } from './audio.mjs';
+import { MOODS, GROOVES, SFX_TYPES, MUSIC_OPTIONS } from './audio.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ep = path.resolve(process.argv[2] || '');
@@ -108,6 +108,13 @@ for (const [k, v] of Object.entries(episode.music || {})) if (MUSIC_OPTIONS[k] &
 {
   const used = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-2).map(e => e.mood || 'curious');
   if (used.includes(episode.mood || 'curious')) warns.push(`mood "${episode.mood || 'curious'}" was used in one of the last two episodes (${used.join(', ')}): pick another of ${Object.keys(MOODS).join(', ')}`);
+  // the groove is what makes one score feel different from the next: say which one, and not the one just used
+  const groove = (episode.music || {}).groove, mood = MOODS[episode.mood] || MOODS.curious, lately = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-3).map(e => (e.music || {}).groove).filter(Boolean);
+  if (!groove) warns.push(`episode.music.groove is missing: pick the rhythm for this film — for mood "${episode.mood || 'curious'}": ${mood.grooves.join(', ')}${lately.length ? ` (recent episodes used ${lately.join(', ')})` : ''}`);
+  else if (GROOVES[groove]) {
+    if (lately.includes(groove)) warns.push(`groove "${groove}" was used in one of the last three episodes (${lately.join(', ')}): pick another`);
+    if (!mood.grooves.includes(groove)) warns.push(`groove "${groove}" is not one of the usual ones for mood "${episode.mood || 'curious'}" (${mood.grooves.join(', ')}): fine if that is what you want`);
+  }
   const kinds = new Set((episode.sfx || []).map(e => e.type));
   if ((episode.scenes || []).some(x => x.type === 'hero') && kinds.size < 3) warns.push(`only ${kinds.size} kind(s) of sound effect on the hero scenes: give the things that happen on screen their own sounds (docs/AUTHORING.md "音效")`);
 }
