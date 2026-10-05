@@ -18,6 +18,7 @@
 - `engine/` 是画面引擎，`tools/` 是流水线脚本，`docs/` 是给出片的 agent 读的规则；改了行为要同步改文档。
 - 规则只写在 `docs/` 里一份。skill、`docs/TASK_PROMPT.md`（定时任务提示词的副本）都只是入口，不要在里面重复规则。
 - 改完用一期范例验证：`node tools/timeline.mjs demo/showcase && node tools/render.mjs demo/showcase --check`，再看 `demo/showcase/build/check/` 里的图。
+  动了风格或画风（`engine/core.js` 的 `LOOKS`、`engine/looks.js`）时，用 `--look <名> --art <名>` 把改到的那几种各看一遍，并确认 `night` + `flat` 的画面没变；`engine/series.json` 里的名单要和引擎里的一致。
   动了模板或排版时，横屏和竖屏都要看：`demo/gallery` 和 `demo/gallery-portrait` 各有一份每种模板的检查片（`build/cues.timed.json` 不入库，
   按 `demo/gallery-portrait/README.md` 里的一行命令生成）。
 - 提交用 `tools/snapshot.sh "<说明>"`，它提交后会自己把 `main` 推到 GitHub（`origin`）。不要另外运行 `git push`，不要推别的分支。

@@ -34,7 +34,9 @@
   "field": "交通",                            // 领域：用 engine/calendar.json 题库里的领域名（数码 / 网络通信 / 数学 / 物理 / 天文历法 / 自然 / 生物 / 人体 / 厨房 / 交通 / 工程 / 消费 / 心理 / 声音 / 材料）
   "principle": "密集车流中，一次轻微减速被后车逐级放大，形成向后传播的停车波",   // 一句话的核心原理
   "keywords": ["堵车", "幽灵堵车", "停车波", "车距"],    // 3–6 个，用来和往期比对查重
-  "theme": "sunset",       // mint | ocean | sunset | festive | violet | forest | ice，或 {"name":"mint","accent":"#..","accent2":"#.."}
+  "look": "blueprint",     // 必写：风格（整片的底色、字体、卡片、质感），按题目的领域选，见“风格和画风”
+  "art": "line",           // 必写：画风（图形本身怎么画），按领域选、并且要和 look 相配，见“风格和画风”
+  "theme": "sunset",       // 强调色的色系：mint | ocean | sunset | festive | violet | forest | ice（每种风格有自己的一套配色），或 {"name":"mint","accent":"#..","accent2":"#.."}
   "mood": "curious",       // 配乐的情绪：curious | bright | calm | warm | playful | tech | wonder | mystery | lofi，见“配乐”
   "music": { "groove": "bossa" },   // 配乐的律动（鼓型和节奏感觉），每期写明、每期换；还可以指定乐器、速度等，见“配乐”
   "voice": "senior",       // 旁白音色：engine/series.json 里 voices 的键（teacher | senior | bestie | gentleman | hunyin），见“音色”
@@ -137,6 +139,69 @@
 - `--check` 的第一格就是封面，先看它：标题有没有压住主体、主体是不是偏小或被裁掉、整张图缩成拇指大时还认不认得出来。
   只想看封面：`node tools/render.mjs episodes/<id> --cover`，然后 Read `out/封面.png`。
 - 封面上的字不计入单帧文字量。
+
+### 风格和画风（`look` / `art`）
+
+**风格**决定整片画在什么上面：底色和背景、正文和强调色、字体、卡片的样子、最后盖的一层质感。**画风**决定图形本身怎么画。
+两样都**按题目的领域选**（用户明确要求），不是轮换：`node tools/topics.mjs` 会列出每个领域的候选（数据在 `engine/series.json` 的 `styleByField`）。
+
+| look | 样子 | 明暗 |
+|---|---|---|
+| `sky` | 晴空：淡蓝的天、几朵淡云、白卡片、清亮的强调色（最清爽的一种） | 浅 |
+| `white` | 极简白：米白底、细线、一种鲜亮的颜色 | 浅 |
+| `night` | 深色霓虹：近黑底、发光的强调色、点阵（最初的样子） | 深 |
+| `paper` | 纸面：米色方格纸、全片宋体、墨蓝字，像笔记本 | 浅 |
+| `chalk` | 黑板：墨绿底、粉笔质感（线和字上有粉笔灰的颗粒），卡片只有边框 | 深 |
+| `blueprint` | 蓝图：深蓝底、白线、工程网格，卡片带角标 | 深 |
+| `pop` | 撞色贴纸：按主题着色的亮底、粗黑边、硬投影 | 浅 |
+| `cream` | 奶油：柔和粉彩底、大圆角白卡、软阴影 | 浅 |
+| `kraft` | 牛皮纸：牛皮纸底、白标签卡片 | 浅 |
+| `ink` | 水墨：宣纸、墨色宋体、朱红或矿物色，底部有远山 | 浅 |
+| `dusk` | 晚霞：紫到橙的渐变天空、半透明玻璃卡 | 深 |
+| `crt` | 复古终端：荧光字、扫描线、全部等宽字体 | 深 |
+
+| art | 效果 | 相配的 look |
+|---|---|---|
+| `flat` | 平涂：色块干净，没有额外处理 | 全部 |
+| `sketch` | 手绘：整幅画面的线条轻微抖动，每秒变几次，像逐帧手画（渲染慢约七成） | paper、chalk、kraft、ink、cream、sky |
+| `comic` | 漫画描边：每个实心形状外加一圈粗黑边 | pop、cream、paper、kraft、white、sky |
+| `cutout` | 剪纸叠层：每个实心形状带投影，像一层层纸叠着 | cream、kraft、paper、pop、dusk、sky、white |
+| `line` | 线稿：实心形状只画轮廓，里面是它自己颜色的淡底 | blueprint、chalk、paper、ink、crt、white、sky |
+| `neon` | 霓虹光管：每条线带自己颜色的辉光 | night、dusk、crt、blueprint、chalk |
+| `pixel` | 像素：画面变成大像素块，文字在上面保持清晰 | crt、night、dusk |
+
+**怎么选**：
+
+1. `look` 取该领域候选里的第一个；它和这个题目的气质明显不合时取后面的（节气、传统节日的题目优先 `ink`；AI 特别节目用 `night` 或 `crt`）。
+   候选的顺序是浅色、干净的在前：深色风格只留给对象本身就在暗处的题目（星空、屏幕、夜里的事）。
+2. `art` 取该领域候选里第一个和这个 `look` 相配的（上表第三列；`flat` 配任何风格）。
+3. 结果和上一期的 `look`、`art` **两项都相同**时，把其中一项换成候选里的下一个。`timeline.mjs` 会对缺失、不相配、和上一期完全相同给 WARNING。
+4. `theme` 照旧每期换：它只决定强调色的色系，每种风格里同一个主题名对应的是适合那种底色的颜色。
+
+**画面要清新清爽**（用户明确要求），不管选了哪种风格：
+
+- **留白**：主体占画面的一半到三分之二，四周留空；元素之间留出间距，宁可少放一样东西，也不要把安全区塞满。
+- **颜色少**：一屏里除了正文色，最多再用 3 种颜色（从 `accent`、`accent2`、`hot` 和对象自己的颜色里挑），同一种东西从头到尾一个颜色。
+- **线条和色块干净**：不叠多层半透明、不堆辉光和渐变；背景动效 `motif` 一场只用一种，它是衬底不是主角。
+- **不用大面积的深色块**压在浅色底上（要表示“空的”“暗的”，用 `COL.faint` 的淡色或描边）；浅色风格里的照片、3D 也要亮。
+- 预检时每一格都问一句：这一屏第一眼干净吗？乱就删东西，不是缩小。
+
+**主场景要按选定的风格和画风来画**（预检时看的就是它们）：
+
+- **颜色只用 `COL` 里的**，不要写死 `'#0D1017'`、`'rgba(7,8,12,0.8)'` 这类深色或 `'#fff'` 这类浅色：同一段代码在浅色风格里底是米色、字是深色。
+  正文和线条用 `COL.ink`，次要的用 `COL.dim` / `COL.faint`，面板用 `COL.panel`，压在强调色块上的字用 `COL.on`，
+  需要按明暗分支时看 `COL.dark`。画面里确实是某种颜色的东西（牛奶、火、叶子）可以写它自己的颜色，但要在这种底色上看得清。
+- 要在一张热闹的画面上压字，中间垫一层 `veil(a)`（该风格的遮罩色，a 是不透明度），不要垫黑色。
+- 卡片用 `card(rect, {bg, border, lw, rad})`：它按风格画（圆角、粗细、投影、只描边还是填实）。自己用 `fillR` + `strokeR` 拼的卡片不会跟着风格变。
+- 浅色风格里“发光”不成立：`ctx.shadowBlur` 的辉光、`globalCompositeOperation = 'lighter'` 在浅底上看不出来或者发灰，改用实色和描边。
+- `comic` / `cutout` / `line` 会接管每一次 `ctx.fill()`（不透明度 ≥ 0.6 的纯色填充）：
+  不要用“填一块底色把后面的东西盖住”的画法（`line` 里它盖不住，`comic` 里它会多出一圈边），要遮挡就用 `ctx.clip()`；
+  成片的小圆点（粒子、气泡）会各自带边或带影，数量多时把它们的不透明度降到 0.6 以下，或者换成描边的小圈。
+- `neon` 接管 `ctx.stroke()`：线条会比写的粗一圈光晕，密集的细线之间留出间距。
+- `pixel`：画面按 6 像素一格取样，小于 12 像素的细节会糊掉——形状画大、画粗；`txt` 等文字函数写的字不受影响。
+- `sketch`：整幅画面抖动约 3 像素，细而密的平行线会搅在一起，间距留到 12 像素以上。
+
+想在已有的一期上试别的风格（不改 `episode.json`）：`node tools/render.mjs episodes/<id> --check --look paper --art sketch`（`--stills`、`--cover` 也可以带）。
 
 ### 转场
 
@@ -288,8 +353,9 @@
 
 - 画布 `ctx`（Canvas 2D），尺寸 `W`=1920、`H`=1080（竖屏时 `W`=1080、`H`=1920，`PORTRAIT` 为 true），帧率 `FPS`=30。
   `SAFE` 是内容安全区的矩形 `{x, y, w, h}`（横屏 100,110,1720,820；竖屏 70,240,940,1080）。
-- 颜色 `COL`：`accent`、`accent2`（随主题变）、`ink`（正文白）、`dim`、`faint`、`line`、`panel`、`bg`、`hot`，以及固定色 `mint` `sun` `violet` `blue`。
-  `rgba(hex, a)`、`mix(hexA, hexB, t)`。
+- 颜色 `COL`（随风格和主题变，见“风格和画风”）：`accent`、`accent2`、`hot`（强调色）、`ink`（正文色：深色风格里是白，浅色风格里是墨色）、`dim`、`faint`、`line`、`panel`、`bg`，
+  几种固定色相 `mint` `sun` `violet` `blue`（每种风格里是适合它底色的版本），`on`（压在强调色块上的字色），`dark`（这种风格是不是深色底）。
+  `rgba(hex, a)`、`mix(hexA, hexB, t)`、`veil(a)`（该风格的遮罩色）。
 - 字体 `F`：`sans`、`serif`、`disp`（Montserrat，适合大数字和英文）、`mono`、`emoji`。
 - 数学：`clamp(x,a,b)`、`lerp(a,b,t)`、`prog(t,a,b)`（区间内 0→1）、缓动 `E.out` `E.out5` `E.in` `E.io` `E.sm` `E.back`（带回弹）、
   `mulberry(seed)`（返回随机数函数）、`h1(n)`（确定性的 0–1 伪随机）。
@@ -301,7 +367,7 @@
   `emoji(e, x, y, size)`。
 - 形状：`fillR({x,y,w,h}, color, 圆角, alpha)`、`strokeR(rect, color, lw, 圆角, alpha)`、`line(x1,y1,x2,y2,color,lw,alpha,dash)`、
   `ell(x,y,rx,ry)`（用当前 fillStyle 填充椭圆）、`tri(...)`、`arrow(x1,y1,x2,y2,color,lw,alpha,head)`、`rr(rect, 圆角)`（只建路径）、
-  `pill(s, x, y, {size, bg, border, color, align, h, rad, alpha})`（标签）、`panel(rect, 标题)`（带标题栏的面板）、
+  `pill(s, x, y, {size, bg, border, color, align, h, rad, alpha})`（标签）、`card(rect, {bg, border, lw, rad})`（按风格画的卡片）、`panel(rect, 标题)`（带标题栏的面板）、
   `wire(rect, 标签, {p, color, alpha, dash})`（带角标的线框，p 是描边进度）。
 - 布局：`bx([top,left,bottom,right])` 把 0–1000 的归一化框换成像素矩形；`sub(rect, bbox)` 在矩形内再取归一化子框；
   `fit(rect, 原始宽, 原始高, 绘制函数, 'center'|'bottom')` 把一个按原始尺寸画的图形等比放进矩形。
@@ -447,9 +513,13 @@ node tools/assets.mjs list episodes/<id>                                     # �
 hero.js 或 VIS 里只要用到 `G3.` 或 `THREE.`，引擎就会自动加载 three.js（r159，`engine/vendor/`）并让渲染走 GPU。
 3D 画面渲染到透明背景上，再合成进 2D 画面，所以 **2D 的文字、标签、图表可以照常叠在上面或放在旁边**。
 
-**什么时候用**：对象本身是立体的、空间关系是重点时——天体轨道和倾角、地球上的经纬和昼夜、分子和晶体结构、
-地形和波面、一个物体的内部构造、三维数据。平面上就能讲清楚的（曲线、流程、排队、比例），2D 更清楚，不要为了炫而用 3D。
-一期最多一个 3D 主场景；另一个主场景用 2D，画面才有变化。
+**什么时候用**（用户明确要求：需要立体展示的题目要有 3D）：对象本身是立体的、空间关系是重点时——天体轨道和倾角、地球上的经纬和昼夜、
+分子和晶体结构、地形和波面、一个物体的内部构造（器官、机器、建筑的剖面）、三维数据——**主场景就用 3D 做**，不要把它压成一张平面示意图。
+平面上就能讲清楚的（曲线、流程、排队、比例），2D 更清楚，不要为了炫而用 3D。一期最多一个 3D 主场景；另一个主场景用 2D，画面才有变化。
+
+**3D 和风格**：3D 画在透明背景上，后面就是所选风格的底。浅色风格里要把场景打亮（物体背光的一面不能是一团黑：调高环境光，或者用浅色材质），
+不用 `glow: true` 的光晕（浅底上是一圈脏色）；对象本身在暗处的题目（太空）直接选深色风格。画风里 `comic` / `cutout` / `line` / `neon` 只作用于 2D 图形，
+`sketch` 和 `pixel` 会连 3D 一起处理。
 
 ```js
 'use strict';

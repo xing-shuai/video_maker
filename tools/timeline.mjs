@@ -108,6 +108,20 @@ for (const [k, v] of Object.entries(episode.music || {})) if (MUSIC_OPTIONS[k] &
 {
   const used = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-2).map(e => e.mood || 'curious');
   if (used.includes(episode.mood || 'curious')) warns.push(`mood "${episode.mood || 'curious'}" was used in one of the last two episodes (${used.join(', ')}): pick another of ${Object.keys(MOODS).join(', ')}`);
+  // look and art style go by the topic's field (engine/series.json "styleByField"; the engine's own lists are LOOKS in core.js and ART_STYLE in looks.js)
+  {
+    const SER = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/series.json'), 'utf8')), LK = SER.looks || {}, AR = SER.arts || {};
+    const by = (SER.styleByField || {})[episode.field], look = episode.look, art = episode.art, before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();
+    const hint = by ? ` — for field "${episode.field}": look ${by.look.join(' / ')}, art ${by.art.join(' / ')}` : ` — looks: ${Object.keys(LK).join(', ')}; arts: ${Object.keys(AR).join(', ')}`;
+    if (!look || !art) warns.push(`episode.${!look ? 'look' : 'art'} is missing: choose the look and the art style by the topic's field${hint} (docs/AUTHORING.md "风格和画风")`);
+    if (look && !LK[look]) warns.push(`unknown look "${look}": it will fall back to night (${Object.keys(LK).join(', ')})`);
+    if (art && !AR[art]) warns.push(`unknown art style "${art}": it will fall back to flat (${Object.keys(AR).join(', ')})`);
+    if (look && art && LK[look] && AR[art]) {
+      if (AR[art].looks && !AR[art].looks.includes(look)) warns.push(`art style "${art}" does not suit look "${look}" (it is made for ${AR[art].looks.join(', ')}): change one of them`);
+      if (by && !by.look.includes(look)) warns.push(`look "${look}" is not one of the usual ones for field "${episode.field}" (${by.look.join(', ')}): fine if the topic calls for it, say why in the report`);
+      if (before && before.look === look && before.art === art) warns.push(`same look and art style as the previous episode (${before.id}: ${look} / ${art}): take the field's next choice for one of them${hint}`);
+    }
+  }
   // the groove is what makes one score feel different from the next: say which one, and not the one just used
   const groove = (episode.music || {}).groove, mood = MOODS[episode.mood] || MOODS.curious, lately = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-3).map(e => (e.music || {}).groove).filter(Boolean);
   if (!groove) warns.push(`episode.music.groove is missing: pick the rhythm for this film — for mood "${episode.mood || 'curious'}": ${mood.grooves.join(', ')}${lately.length ? ` (recent episodes used ${lately.join(', ')})` : ''}`);

@@ -70,6 +70,18 @@ const LOOKS = {
     },
     card: { rad: 14, lw: 4, heavy: true, border: 'ink', shadow: [9, 9, 0, '#16161A'] }, fonts: { serif: '"Noto Sans CJK SC"' },
   },
+  sky: {        // a clear morning: pale blue air, white cards, fresh saturated accents — the lightest, cleanest look
+    dark: false, on: '#FFFFFF', veil: '236,245,252',
+    col: { bg: '#EAF4FB', ink: '#1D2A39', dim: '#6B7C8F', faint: '#B5C5D3', line: '#D2E0EA', panel: '#FFFFFF', mint: '#12B594', hot: '#F0564E', sun: '#F5A623', violet: '#7C6CF0', blue: '#2E8BF0' },
+    themes: th3('#12B594', '#F5A623', '#F0564E', '#2E8BF0', '#12B594', '#F5774A', '#F5774A', '#F5A623', '#F0527C', '#EE5146', '#F5A623', '#F5804A', '#7C6CF0', '#12B594', '#F0564E', '#4FAE3A', '#F5A623', '#F5774A', '#18A8C8', '#7C6CF0', '#F0564E'),
+    card: { rad: 24, lw: 1.5, shadow: [0, 8, 26, 'rgba(60,110,160,0.16)'] },
+  },
+  white: {      // almost nothing: off-white, hairlines, one vivid colour
+    dark: false, on: '#FFFFFF', veil: '250,250,248',
+    col: { bg: '#FAFAF8', ink: '#15171A', dim: '#7A7D82', faint: '#C6C8CB', line: '#E5E6E7', panel: '#FFFFFF', mint: '#00A67E', hot: '#F0442E', sun: '#F2A900', violet: '#6C4CF0', blue: '#2A66F5' },
+    themes: th3('#00A67E', '#F2A900', '#F0442E', '#2A66F5', '#00A67E', '#F0552E', '#F0562E', '#E09A00', '#E5265A', '#E5302A', '#E09A00', '#F0682E', '#6C4CF0', '#00A67E', '#F0442E', '#3E9B1F', '#E09A00', '#F0602E', '#0A93B5', '#7A5CF0', '#F04848'),
+    card: { rad: 16, lw: 1.5, shadow: [0, 6, 20, 'rgba(0,0,0,0.07)'] },
+  },
   cream: {      // soft pastel ground, round white cards, no hard edges anywhere
     dark: false, on: '#FFFFFF', veil: '255,246,238',
     col: { bg: '#FFF4EA', ink: '#4A3A36', dim: '#9A857C', faint: '#DCCBC0', line: '#F0DFD3', panel: '#FFFFFF', mint: '#2FB894', hot: '#EC5A6A', sun: '#F0A21E', violet: '#8C6CF0', blue: '#4C8DF0' },

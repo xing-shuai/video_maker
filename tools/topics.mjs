@@ -50,7 +50,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     if (e.publishTitle) console.log(`    发布标题: ${e.publishTitle}`);
     if (e.cover && e.cover.title) console.log(`    封面: ${String(e.cover.title).replace(/\n/g, ' / ').replace(/\*/g, '')}（${e.cover.style || 'block'}）`);
     console.log(`    类型: ${e.origin || '?'}   领域: ${e.field || '?'}   原理: ${e.principle || '?'}`);
-    console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   theme/mood: ${e.theme}/${e.mood}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
+    console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   风格/画风: ${e.look || 'night'}/${e.art || 'flat'}   theme/mood: ${e.theme}/${e.mood}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
     console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   配乐: ${e.mood || 'curious'}${e.music && e.music.groove ? ' / ' + e.music.groove : ''}   音色: ${e.voice || 'teacher'}   转场: ${e.transition || 'wipe'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? '用了' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
   }
   const fields = eps.slice(-3).map(e => e.field).filter(Boolean);
@@ -72,6 +72,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   for (const [k, v] of Object.entries(MOODS)) console.log(`    ${k.padEnd(9)} ${v.note}\n              律动: ${v.grooves.join(' / ')}`);
   console.log('律动是什么感觉:');
   for (const [k, v] of Object.entries(GROOVES)) console.log(`    ${k.padEnd(10)} ${v.note}`);
+  const last = eps[eps.length - 1] || {};
+  console.log(`\n风格和画风按题目的领域选（episode.json 的 "look" 和 "art"；上一期是 ${last.look || 'night'} / ${last.art || 'flat'}，两项都和它相同时换成该领域的下一个）:`);
+  for (const [f, v] of Object.entries(series.styleByField || {})) console.log(`    ${f.padEnd(5, '　')} look: ${v.look.join(' / ').padEnd(28)} art: ${v.art.join(' / ')}`);
+  console.log('风格（look）是什么样:');
+  for (const [k, v] of Object.entries(series.looks || {})) console.log(`    ${k.padEnd(10)} ${v}`);
+  console.log('画风（art）是什么样，适合配哪些风格:');
+  for (const [k, v] of Object.entries(series.arts || {})) console.log(`    ${k.padEnd(10)} ${v.note}${v.looks ? '   配: ' + v.looks.join(' / ') : ''}`);
   console.log('\n可选音色（episode.json 的 "voice"，和上一期不同）:');
   for (const [k, v] of Object.entries(series.voices || {})) console.log(`    ${k.padEnd(11)} ${v.note}${v.rotate === false ? '' : `   旁白 ${v.chars[0]}–${v.chars[1]} 字`}`);
 }

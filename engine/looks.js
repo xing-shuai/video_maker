@@ -107,6 +107,30 @@ const LOOK_FX = {
     },
     finish() {},
   },
+  sky: {
+    sub: ['rgba(29,42,57,0.88)', '#FFFFFF', 24],
+    back(g) {
+      const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#D9ECFA'); gr.addColorStop(0.55, '#EAF4FB'); gr.addColorStop(1, '#F8FCFF');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const r = mulberry(53);      // a few soft clouds, and the theme's colour as a far glow
+      const far = g.createRadialGradient(W * 0.85, H * 0.1, 0, W * 0.85, H * 0.1, 700); far.addColorStop(0, rgba(COL.accent, 0.14)); far.addColorStop(1, rgba(COL.accent, 0)); g.fillStyle = far; g.fillRect(0, 0, W, H);
+      for (let i = 0; i < 7; i++) {
+        const cx = r() * W, cy = r() * H, w = 300 + r() * 420;
+        for (let k = 0; k < 5; k++) { const x = cx + (k - 2) * w * 0.2, y = cy + Math.sin(k * 1.9) * 16, rad = w * (0.2 + 0.08 * Math.sin(k * 2.3 + i)), b = g.createRadialGradient(x, y, 0, x, y, rad); b.addColorStop(0, 'rgba(255,255,255,0.75)'); b.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = b; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+      }
+    },
+    finish() {},
+  },
+  white: {
+    sub: ['rgba(21,23,26,0.9)', '#FFFFFF', 12],
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const b = g.createRadialGradient(W * 0.9, H * 0.08, 0, W * 0.9, H * 0.08, 760); b.addColorStop(0, rgba(COL.accent, 0.1)); b.addColorStop(1, rgba(COL.accent, 0)); g.fillStyle = b; g.fillRect(0, 0, W, H);
+      g.fillStyle = 'rgba(21,23,26,0.07)';
+      for (let y = 30; y < H; y += 60) for (let x = 30; x < W; x += 60) g.fillRect(x - 1, y - 1, 2, 2);
+    },
+    finish() {},
+  },
   cream: {
     sub: ['rgba(74,58,54,0.9)', '#FFF8F1', 30],
     back(g) {
@@ -129,10 +153,10 @@ const LOOK_FX = {
       g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
       const r = mulberry(13);
       for (let y = 0; y < H; y += 7) { g.fillStyle = `rgba(90,60,20,${0.02 + r() * 0.05})`; g.fillRect(0, y, W, 2); }      // the paper's laid lines
-      for (let i = 0; i < 5200; i++) { const x = r() * W, y = r() * H, a = r() * 6.3, l = 4 + r() * 20; g.strokeStyle = r() < 0.55 ? `rgba(70,45,15,${0.06 + r() * 0.12})` : 'rgba(255,240,210,0.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+      for (let i = 0; i < 2600; i++) { const x = r() * W, y = r() * H, a = r() * 6.3, l = 4 + r() * 20; g.strokeStyle = r() < 0.55 ? `rgba(70,45,15,${0.04 + r() * 0.08})` : 'rgba(255,240,210,0.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
     },
     over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 5, 0.5)), 1, 0, true); },
-    finish() { tileOver(NOISE_MONO, 0.03, 2); vignette('rgba(70,40,10,0.28)', 620, 1300); },
+    finish() { vignette('rgba(70,40,10,0.14)', 660, 1300); },
   },
   ink: {
     sub: ['rgba(27,27,27,0.9)', '#F5F1E6', 4],
@@ -150,7 +174,7 @@ const LOOK_FX = {
       }
     },
     over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 4, 0.5)), 1, 0, true); },
-    finish() { tileOver(NOISE_MONO, 0.02, 2); vignette('rgba(90,80,50,0.14)', 640, 1300); },
+    finish() { vignette('rgba(90,80,50,0.07)', 660, 1300); },
   },
   dusk: {
     sub: ['rgba(20,11,40,0.78)', null, 22],

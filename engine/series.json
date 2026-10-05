@@ -50,5 +50,270 @@
         435
       ]
     }
+  },
+  "looks": {
+    "sky": "晴空：淡蓝的天、白卡片、清亮的强调色，最清爽",
+    "white": "极简白：米白底、细线、一种鲜亮的颜色",
+    "night": "深色霓虹：近黑底、发光的强调色、点阵（最初的样子）",
+    "paper": "纸面：米色方格纸、宋体、墨蓝字，像笔记本",
+    "chalk": "黑板：墨绿底、粉笔质感的字和线，卡片只有边框",
+    "blueprint": "蓝图：深蓝底、白线、工程网格，卡片带角标",
+    "pop": "撞色贴纸：按主题着色的亮底、粗黑边、硬投影",
+    "cream": "奶油：柔和粉彩底、大圆角白卡、软阴影",
+    "kraft": "牛皮纸：牛皮纸底、白标签卡片",
+    "ink": "水墨：宣纸、墨色宋体、朱红或矿物色，底部远山",
+    "dusk": "晚霞：紫到橙的渐变天空、半透明玻璃卡",
+    "crt": "复古终端：荧光字、扫描线、全部等宽字体"
+  },
+  "arts": {
+    "flat": {
+      "note": "平涂：色块干净，没有额外处理（任何风格都能配）"
+    },
+    "sketch": {
+      "note": "手绘：线条轻微抖动、每秒变几次，像逐帧手画；渲染慢约七成",
+      "looks": [
+        "paper",
+        "chalk",
+        "kraft",
+        "ink",
+        "cream",
+        "sky"
+      ]
+    },
+    "comic": {
+      "note": "漫画描边：每个实心形状外加一圈粗黑边",
+      "looks": [
+        "pop",
+        "cream",
+        "paper",
+        "kraft",
+        "white",
+        "sky"
+      ]
+    },
+    "cutout": {
+      "note": "剪纸叠层：每个实心形状带投影，像一层层纸叠着",
+      "looks": [
+        "cream",
+        "kraft",
+        "paper",
+        "pop",
+        "dusk",
+        "sky",
+        "white"
+      ]
+    },
+    "line": {
+      "note": "线稿：实心形状只画轮廓，里面是它自己颜色的淡底",
+      "looks": [
+        "blueprint",
+        "chalk",
+        "paper",
+        "ink",
+        "crt",
+        "white",
+        "sky"
+      ]
+    },
+    "neon": {
+      "note": "霓虹光管：每条线带自己颜色的辉光",
+      "looks": [
+        "night",
+        "dusk",
+        "crt",
+        "blueprint",
+        "chalk"
+      ]
+    },
+    "pixel": {
+      "note": "像素：画面变成大像素块，文字保持清晰",
+      "looks": [
+        "crt",
+        "night",
+        "dusk"
+      ]
+    }
+  },
+  "styleByField": {
+    "数码": {
+      "look": [
+        "white",
+        "blueprint",
+        "crt"
+      ],
+      "art": [
+        "flat",
+        "line",
+        "pixel"
+      ]
+    },
+    "网络通信": {
+      "look": [
+        "sky",
+        "blueprint",
+        "night"
+      ],
+      "art": [
+        "line",
+        "flat",
+        "neon"
+      ]
+    },
+    "数学": {
+      "look": [
+        "white",
+        "chalk",
+        "paper"
+      ],
+      "art": [
+        "flat",
+        "sketch",
+        "comic"
+      ]
+    },
+    "物理": {
+      "look": [
+        "sky",
+        "chalk",
+        "blueprint"
+      ],
+      "art": [
+        "flat",
+        "sketch",
+        "line"
+      ]
+    },
+    "天文历法": {
+      "look": [
+        "night",
+        "dusk",
+        "ink"
+      ],
+      "art": [
+        "neon",
+        "flat",
+        "sketch"
+      ]
+    },
+    "自然": {
+      "look": [
+        "sky",
+        "ink",
+        "paper"
+      ],
+      "art": [
+        "flat",
+        "sketch",
+        "cutout"
+      ]
+    },
+    "生物": {
+      "look": [
+        "paper",
+        "cream",
+        "sky"
+      ],
+      "art": [
+        "sketch",
+        "cutout",
+        "flat"
+      ]
+    },
+    "人体": {
+      "look": [
+        "cream",
+        "sky",
+        "paper"
+      ],
+      "art": [
+        "cutout",
+        "flat",
+        "comic"
+      ]
+    },
+    "厨房": {
+      "look": [
+        "cream",
+        "kraft",
+        "pop"
+      ],
+      "art": [
+        "cutout",
+        "sketch",
+        "comic"
+      ]
+    },
+    "交通": {
+      "look": [
+        "sky",
+        "blueprint",
+        "pop"
+      ],
+      "art": [
+        "flat",
+        "line",
+        "comic"
+      ]
+    },
+    "工程": {
+      "look": [
+        "white",
+        "blueprint",
+        "kraft"
+      ],
+      "art": [
+        "line",
+        "cutout",
+        "flat"
+      ]
+    },
+    "消费": {
+      "look": [
+        "pop",
+        "cream",
+        "white"
+      ],
+      "art": [
+        "comic",
+        "cutout",
+        "flat"
+      ]
+    },
+    "心理": {
+      "look": [
+        "cream",
+        "dusk",
+        "sky"
+      ],
+      "art": [
+        "flat",
+        "cutout",
+        "comic"
+      ]
+    },
+    "声音": {
+      "look": [
+        "sky",
+        "dusk",
+        "white"
+      ],
+      "art": [
+        "flat",
+        "neon",
+        "line"
+      ]
+    },
+    "材料": {
+      "look": [
+        "white",
+        "kraft",
+        "paper"
+      ],
+      "art": [
+        "cutout",
+        "line",
+        "sketch"
+      ]
+    }
   }
 }
