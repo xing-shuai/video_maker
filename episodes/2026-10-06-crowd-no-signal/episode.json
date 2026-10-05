@@ -2,10 +2,26 @@
   "format": "portrait",
   "date": "2026-10-06",
   "title": "景区人一多，手机为什么就没网了？",
+  "publishTitle": "信号满格却发不出照片：你看的那几格，说的不是这件事",
+  "tag": "国庆出游",
+  "cover": {
+    "title": "信号满格\n*就是没网*",
+    "style": "band",
+    "badge": "人太多",
+    "hero": "cell",
+    "at": 30,
+    "pos": "top",
+    "zoom": 0.9,
+    "dy": 330,
+    "badgeAt": [
+      850,
+      700
+    ]
+  },
   "origin": "日常",
-  "why": "用户指定：国庆系列（占位，正在制作）",
+  "why": "用户指定：国庆系列第 6 期。假期后半段景区、车站人最多，“满格发不出朋友圈”是这几天人人遇到的事。",
   "field": "网络通信",
-  "principle": "一个基站小区的无线资源是有限的，由同时在线的用户分时分频共享；人数暴增时每人分到的资源变少，上行还会互相抬高干扰，所以信号满格却发不出消息",
+  "principle": "信号格数反映的是基站信号到达手机的强弱；能不能上网取决于基站小区有限的无线资源怎么在同时在线的用户之间分配，人数暴增时每人分到的份额变小，上行还会互相干扰，所以信号满格却发不出消息",
   "keywords": [
     "基站",
     "小区容量",
@@ -14,5 +30,270 @@
     "人多卡顿",
     "景区"
   ],
-  "scenes": []
+  "theme": "ice",
+  "mood": "curious",
+  "music": {
+    "groove": "breakbeat"
+  },
+  "voice": "hunyin",
+  "transition": "mix",
+  "sources": [
+    {
+      "title": "Selectra: No signal at festivals — why（覆盖说的是信号到不到，容量说的是同时能服务多少人）",
+      "url": "https://selectra.co.uk/mobile/news/no-signal-at-festivals-why-and-what-to-do"
+    },
+    {
+      "title": "APWiP: Network Coverage vs. Network Capacity",
+      "url": "https://www.apwip.com/?p=11800"
+    },
+    {
+      "title": "IT之家：人多的地方手机为什么上不了网（基站负载与用户数）",
+      "url": "https://www.ithome.com/0/418/189.htm"
+    },
+    {
+      "title": "CommScope: Three known capacity robbers of wireless networks（干扰与信噪比决定速率）",
+      "url": "https://www.commscope.com/Blog/Stuck-In-Line--Three-Known-Capacity-Robbers-Of-Wireless-Networks"
+    },
+    {
+      "title": "Wikipedia: LTE (telecommunication) — 调度的时间单位（TTI）为 1 毫秒",
+      "url": "https://en.wikipedia.org/wiki/LTE_(telecommunication)"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "split",
+        "kicker": "每日一问",
+        "title": "信号满格，为什么*发不出去*？",
+        "sub": "景区里人挤人的时候",
+        "draw": "fullbars",
+        "motif": "bokeh"
+      },
+      "cues": [
+        {
+          "say": "景区里人挤人，手机明明信号满格，照片就是发不出去。"
+        },
+        {
+          "say": "信号没骗你，只是那几格说的，不是这件事。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "cell",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "left": {
+              "label": "信号格数",
+              "title": "听得*清不清*",
+              "tone": "neutral",
+              "points": [
+                "基站的信号到你这儿有多强"
+              ]
+            },
+            "right": {
+              "label": "能不能上网",
+              "title": "蛋糕*怎么分*",
+              "tone": "bad",
+              "points": [
+                "容量是固定的",
+                "人越多，每人越少"
+              ]
+            }
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "信号格数，量的是基站的声音传到你这儿有多响。"
+        },
+        {
+          "say": "可上网靠的是另一样东西：基站每一刻能收发的数据就那么多，像一块大小固定的蛋糕。",
+          "sub": "上网靠的是另一样：基站每一刻能收发的数据，就这么大一块蛋糕"
+        },
+        {
+          "say": "平时人不多，每个人都能分到一大块。"
+        },
+        {
+          "say": "分的规矩是轮流：基站每隔千分之一秒，就重新排一次，这一下轮到谁。",
+          "sub": "分的规矩是轮流：基站每隔 1 毫秒重新排一次，这一下轮到谁"
+        },
+        {
+          "say": "假期一下涌进来十倍、几十倍的人，蛋糕还是那么大，你那一块，就只剩一条缝。",
+          "sub": "假期涌进来十倍、几十倍的人，蛋糕没变大，你那块只剩一条缝"
+        },
+        {
+          "say": "所以信号还是满格，网却挤不动了。"
+        },
+        {
+          "say": "连打开一个网页的那点数据，都要排上半天队。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "uplink",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "发照片为什么*更难*",
+            "items": [
+              {
+                "icon": "📣",
+                "title": "是手机在喊话",
+                "desc": "上传靠手机往基站发"
+              },
+              {
+                "icon": "👂",
+                "title": "一起喊就听不清",
+                "desc": "互相干扰"
+              },
+              {
+                "icon": "🚐",
+                "title": "应急通信车",
+                "desc": "临时多架几口耳朵"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "发照片还要更难一些，因为那是手机在朝基站喊话。"
+        },
+        {
+          "say": "手机个头小，力气也小，喊出去的声音本来就弱。"
+        },
+        {
+          "say": "成百上千部手机挤在一起同时喊，声音互相盖住，基站就听不清谁是谁了。",
+          "sub": "成百上千部手机同时喊，互相盖住，基站就听不清谁是谁了"
+        },
+        {
+          "say": "所以大型活动和热门景区，运营商会开来应急通信车，临时多架几口耳朵。",
+          "sub": "所以热门景区会开来应急通信车，临时多架几口“耳朵”"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "满格只说明*听得见*，不说明*轮得到你*",
+        "motif": "rings"
+      },
+      "cues": [
+        {
+          "say": "满格只说明听得见，不说明轮得到你。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "list",
+        "heading": "三句话带走",
+        "takeaways": [
+          "格数量的是*信号强弱*",
+          "网速看的是*蛋糕怎么分*",
+          "人越多，每人*分到越少*"
+        ],
+        "sources": "来源：蜂窝网络覆盖与容量的公开科普资料"
+      },
+      "cues": [
+        {
+          "say": "格数看的是信号强弱，网速看的是蛋糕怎么分。"
+        },
+        {
+          "say": "下次发不出去，往人少的地方走几步试试。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.4,
+      "type": "blip",
+      "note": 72
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.6,
+      "type": "thud",
+      "amp": 0.2
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.4,
+      "type": "count",
+      "n": 6,
+      "dur": 1.2,
+      "amp": 0.05
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.15,
+      "type": "rise",
+      "dur": 2.2,
+      "amp": 0.09
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.75,
+      "type": "drop"
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.5,
+      "type": "fail"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.6,
+      "type": "up",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.2,
+      "type": "tick",
+      "dur": 2.6,
+      "every": 0.05,
+      "amp": 0.04
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.4,
+      "type": "whoosh",
+      "amp": 0.18
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.75,
+      "type": "success"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.4,
+      "type": "tick",
+      "dur": 2.0,
+      "every": 0.08,
+      "amp": 0.04
+    }
+  ]
 }
