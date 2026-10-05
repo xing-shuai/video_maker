@@ -139,11 +139,13 @@ if ((episode.scenes || []).some(s => s.type === 'hero') && !hasHero) errors.push
 if (errors.length) { console.error('EPISODE ERRORS:\n  ' + errors.join('\n  ')); process.exit(1); }
 
 // ---- timeline
-const LEAD = 0.7, TAIL = 1.6, PRE = 0.45;
+// a film with a cover holds on it first (series.json coverHold, seconds); the narration starts as the cover lifts, not underneath it
+const coverHold = cover && cover.title ? series.coverHold ?? 0.8 : 0;
+const LEAD = Math.max(0.7, coverHold ? coverHold + 0.3 : 0), TAIL = 1.6, PRE = 0.45;
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],
-  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', music: episode.music || null, series: series.series,
+  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, coverHold, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', music: episode.music || null, series: series.series,
     hero: hasHero, three: /\b(G3|THREE)\./.test(heroSrc), voice: episode.voice || '' },
   sfx: episode.sfx || [], assets,
 };

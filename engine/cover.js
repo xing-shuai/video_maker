@@ -8,7 +8,8 @@
 // The picture is the hero scene itself, drawn at the chosen moment (S.cover is true while it is, so a scene can leave
 // small labels out); the title is set big on top of it. Cover text never counts as on-screen text.
 
-const COVER = (TL.meta && TL.meta.cover) || null, COVER_HOLD = 0.4, COVER_OUT = 0.32;
+// how long the cover stays before it lifts: engine/series.json "coverHold" (tools/timeline.mjs starts the narration just after)
+const COVER = (TL.meta && TL.meta.cover) || null, COVER_HOLD = (TL.meta && TL.meta.coverHold) || 0.8, COVER_OUT = 0.32;
 // where the title goes and how the picture is reframed to leave room for it. scrim: a dark gradient [x0, y0, x1, y1] under the title
 const COVER_POS = PORTRAIT ? {
   top: { x: W / 2, y: 520, w: 940, h: 520, align: 'center', zoom: 0.8, dx: 0, dy: 330, scrim: [0, 0, 0, 1050] },

@@ -394,7 +394,7 @@ function mixdown(TL, ep, { narration = true } = {}) {
     flash: [t => { FX.shutter(t - 0.03, {}); FX.bloom(t, { amp: 0.08 }); }, t => { FX.swell(t, { dur: 0.3, amp: 0.16 }); FX.chime(t, { amp: 0.08 }); }],
     zoom: [t => { FX.rise(t - 0.3, { dur: 0.3, amp: 0.16 }); FX.whoosh(t + 0.05, { amp: 0.2 }); }, t => { FX.up(t - 0.3, { dur: 0.3, amp: 0.08 }); FX.thud(t + 0.02, { amp: 0.16 }); }],
   };
-  if (TL.meta.cover) { FX.sweep(0.56, { amp: 0.18 }); FX.pop(0.42, { note: 76, amp: 0.1 }); }                 // the cover lifts off
+  if (TL.meta.cover) { const hold = TL.meta.coverHold || 0.4; FX.sweep(hold + 0.16, { amp: 0.18 }); FX.pop(hold + 0.02, { note: 76, amp: 0.1 }); }                 // the cover lifts off
   for (const s of TL.scenes) {
     const cues = s.cues.map(id => TL.cues[id]);
     if (s.idx > 0) { const takes = CUT[s.transition] || CUT.wipe; takes[(seed0 + s.idx) % takes.length](s.t0); }

@@ -2,6 +2,7 @@
   "series": "每日一问",
   "targetSeconds": 90,
   "format": "portrait",
+  "coverHold": 0.8,
   "voice": {
     "engine": "minimax",
     "model": "speech-2.8-turbo",
