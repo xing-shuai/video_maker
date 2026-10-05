@@ -35,7 +35,8 @@
   "principle": "密集车流中，一次轻微减速被后车逐级放大，形成向后传播的停车波",   // 一句话的核心原理
   "keywords": ["堵车", "幽灵堵车", "停车波", "车距"],    // 3–6 个，用来和往期比对查重
   "theme": "sunset",       // mint | ocean | sunset | festive | violet | forest | ice，或 {"name":"mint","accent":"#..","accent2":"#.."}
-  "mood": "curious",       // 配乐：curious（小调，好奇）| bright（大调，明快）| calm（慢，安静）| warm（暖，节日）
+  "mood": "curious",       // 配乐情绪：curious | bright | calm | warm | playful | tech | wonder | mystery | lofi，见“配乐”
+  "music": { "lead": "bell" },   // 可选：指定配乐里的某一样（乐器、鼓、速度……），一般不用写，见“配乐”
   "voice": "senior",       // 旁白音色：engine/series.json 里 voices 的键（teacher | senior | bestie | gentleman | hunyin），见“音色”
   "transition": "mix",     // 转场：mix（每个切换都不同）或某一种，见“转场”；单个场景可以用自己的 "transition" 覆盖
   "format": "portrait",    // 必写：画幅。"portrait" 竖屏 1080×1920（默认，用户没说就是它）| "landscape" 横屏 1920×1080（用户要求横屏时）。见“画幅”一节
@@ -164,11 +165,52 @@
 其他情况平均分布。任何一项都可以写 `"at": 2`（第 3 句开始时出现）或 `"at": [2, 0.5]`（第 3 句念到一半时出现）来指定。
 `compare`：≥ 4 句时第 1 句是引子，然后左、右、结论各一句；3 句时左、右、结论。
 
+### 配乐
+
+配乐是合成的，不用选曲。`mood` 只定一个“情绪家族”（速度范围、和声、适合的乐器），家族内部由这一期的 id 自动决定调、速度、和弦进行、
+主奏乐器、铺底、低音线、鼓、琶音和一段旋律——**同一个 mood 的两期听起来也不一样**。`tools/audio.mjs` 最后一行会打印这一期的搭配
+（`score: mood=tech bpm=108 lead=square drums=four …`），把它写进汇报。
+
+| mood | 气质 | 适合 |
+|---|---|---|
+| `curious` | 好奇，小调，轻快 | 大多数“为什么”类题目 |
+| `bright` | 明快，大调 | 生活小窍门、轻松的题目 |
+| `calm` | 安静，慢 | 自然、人体、夜晚 |
+| `warm` | 温暖 | 节日、家里的事、吃的 |
+| `playful` | 俏皮，带摇摆 | 反常识的小实验、动物、好玩的题目 |
+| `tech` | 科技感，脉冲低音 | 数码、网络、AI、工程 |
+| `wonder` | 辽阔，慢，钟声 | 天文、地理、很大或很久的东西 |
+| `mystery` | 悬疑，稀疏 | 谜题、错觉、“其实不是你想的那样” |
+| `lofi` | 松弛，慵懒的鼓和电钢 | 消费、心理、慢慢聊的题目 |
+
+按题目的气质选，并且**不和最近 2 期相同**（`node tools/topics.mjs` 会列出往期用过的和全部可选的；撞了 `timeline.mjs` 给 WARNING）。
+想指定某一样时写 `"music": { … }`，没写的仍然自动搭配：`lead`（主奏：`pluck` 拨弦 | `marimba` 马林巴 | `bell` 钟 | `epiano` 电钢 | `square` 芯片音）、
+`pad`（铺底：`warm` | `glass` | `strings`）、`bass`（`sustain` 长音 | `pulse` 八分脉冲 | `octave` 八度跳）、
+`drums`（`none` | `soft` | `four` | `backbeat` | `shaker` | `clap` | `rim` | `brush` | `lofi` | `toms` | `clock`）、`arp`（`weave` | `updown` | `bounce` | `slow` | `sixteen`）、
+`bpm`、`key`（移调的半音数，-6…6）、`melody`（旋律音量 0–1，0 是不要旋律）、`seed`（换一个数字 = 同一种情绪重新摇一次搭配）。
+用户说某一期的音乐不好听时，先改 `seed` 重摇，或换 `mood`，然后 `tools/build.sh episodes/<id> --audio`（只换声音，不重渲画面，几十秒）。
+
+你听不到声音，所以不要凭感觉微调乐器音量；配乐在旁白下的响度是按平均值自动定的，旁白在每一期也是同一个响度。
+`node tools/audio.mjs --sampler` 会在 `demo/sound/` 生成每种情绪两段、全部音效一条的试听文件，给用户听了之后再决定去掉哪些。
+
 ### 音效
 
-场景切换（每种转场各有自己的声音）、列表项出现、搜索框打字、照片出现都已自带音效。主场景需要的音效写在顶层 `sfx` 里：
-`{ "scene": 场景序号, "cue": 句序号, "at": 该句的进度 0–1, "dt": 再偏移几秒, "type": … }`
-`type`：`blip`（提示音，可加 `note` MIDI 音高）、`pop`、`thud`（重击）、`whoosh`、`rise`（上扬噪声，可加 `dur`）、`shutter`、`bloom`（一声泛音）、`tick`（连续打字声，`dur`）、`brake`（低沉短音）。
+场景切换（每种转场有两种声音，轮流用）、封面掀开、列表项出现、搜索框打字、照片出现都已自带音效。**主场景里发生的事要自己配音效**，
+写在顶层 `sfx` 里，一个画面事件一个声音，种类至少 3 种（少了 `timeline.mjs` 给 WARNING）——不要全片只有 `blip` 和 `pop`：
+
+`{ "scene": 场景序号, "cue": 句序号, "at": 该句的进度 0–1, "dt": 再偏移几秒, "type": …, "amp": 音量, "pan": -1…1 }`
+
+| 用在什么时候 | `type` |
+|---|---|
+| 东西出现、被点亮、被标出来 | `blip`（跟着和弦走的提示音，可加 `note` MIDI 音高）、`pop`、`ding`（一声钟）、`chime`（三连钟）、`bloom`（一声泛音）、`sparkle`（一串细碎的高音，`dur`、`n`） |
+| 落下、撞上、盖章、关上 | `thud`（重击）、`stamp`（盖章）、`tap`（轻敲）、`click`（咔哒）、`shutter`（快门） |
+| 移动、扫过、抽走 | `whoosh`（由低到高再回落）、`sweep`（由高到低）、`rise`（上扬，`dur`）、`swell`（倒放的镲，在 `t` 处收尾，`dur`）、`wind`（一阵风，`dur`） |
+| 数值变化 | `up`（音高上滑）、`drop`（音高下滑：下降、变凉、失败）、`count`（`n` 声音高递增的滴答，`dur`）、`tick`（连续打字 / 齿轮声，`dur`、`every`） |
+| 质感 | `bubble`（冒泡，`n`）、`pour`（倒水，`dur`）、`zap`（电 / 射线）、`heartbeat`（心跳）、`brake`（低沉短音） |
+| 对错 | `success`（上行两声）、`fail`（下行两声） |
+
+音效要**对上画面事件发生的那一刻**（用 `at` 对齐那句话里的那个词），持续性的声音（`wind`、`pour`、`sweep`）音量给小一点（`amp` 0.05–0.1），
+不要盖住旁白。同一种音效连用三次以上就换一种。范例：`demo/flask/episode.json`。
 
 ## 主场景 hero.js
 

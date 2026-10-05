@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // the finished film: out/video.mp4, or whatever name it was given afterwards
 const hasFilm = dir => fs.existsSync(dir) && fs.readdirSync(dir).some(f => f.endsWith('.mp4'));
@@ -65,6 +66,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   console.log(`日常题目 ${Object.values(bank).flat().length} 条在 engine/calendar.json 的 evergreen 里（按领域分组，可以直接用，也可以自己想新的）。`);
   const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/series.json'), 'utf8'));
   console.log(`\n默认画幅: ${series.format === 'portrait' ? '竖屏 1080×1920' : '横屏 1920×1080'}（episode.json 的 "format" 必须写明；用户要求${series.format === 'portrait' ? '横屏时写 landscape' : '竖屏时写 portrait'}）`);
+  const { MOODS } = await import('./audio.mjs');
+  console.log(`\n最近 3 期的配乐: ${eps.slice(-3).map(e => e.mood || 'curious').join(' → ')}（换一种）。可选配乐（episode.json 的 "mood"）:`);
+  for (const [k, v] of Object.entries(MOODS)) console.log(`    ${k.padEnd(9)} ${v.note}`);
   console.log('\n可选音色（episode.json 的 "voice"，和上一期不同）:');
   for (const [k, v] of Object.entries(series.voices || {})) console.log(`    ${k.padEnd(11)} ${v.note}${v.rotate === false ? '' : `   旁白 ${v.chars[0]}–${v.chars[1]} 字`}`);
 }

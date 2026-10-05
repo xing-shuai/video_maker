@@ -11,7 +11,7 @@
 episode.json + hero.js
    │  tools/tts.py        每句旁白一段配音（MiniMax，没有密钥时退回 Edge）
    │  tools/timeline.mjs  校验、查重、画面预算，把旁白排成时间轴
-   │  tools/audio.mjs     生成配乐和音效，和旁白混音
+   │  tools/audio.mjs     合成配乐（9 种情绪，每期自动换调、速度、乐器、鼓和旋律）和音效，和旁白混音
    │  tools/render.mjs    无头 Chrome 逐帧渲染 engine/film.html
    ▼
 episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
@@ -110,6 +110,17 @@ tools/build.sh episodes/<id>                        # 出片
 ```
 
 写法见 `docs/AUTHORING.md`，完整流程见 `docs/ROUTINE.md`。
+
+## 配乐和音效
+
+配乐和音效都是 `tools/audio.mjs` 现场合成的，没有外部音乐文件，也就没有版权问题。想听听都有什么：
+
+```bash
+node tools/audio.mjs --sampler
+```
+
+会在 `demo/sound/` 生成每种配乐情绪两段、全部音效一条的 mp3 和一份对照表。某种情绪或乐器不好听，从 `tools/audio.mjs` 的 `MOODS` 里删掉即可。
+只想给已经出好的片子换声音：`tools/build.sh episodes/<id> --audio`。
 
 ## 素材和授权
 

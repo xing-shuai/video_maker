@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pastEpisodes, topicBank, ORIGINS, filmName } from './topics.mjs';
+import { MOODS, SFX_TYPES, MUSIC_OPTIONS } from './audio.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ep = path.resolve(process.argv[2] || '');
@@ -100,6 +101,16 @@ else {
   const prev = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();
   if (prev && prev.cover && (prev.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the previous episode (${prev.id}): pick another`);
 }
+// the score and the sound effects
+if (episode.mood && !MOODS[episode.mood]) errors.push(`unknown mood "${episode.mood}"; use one of ${Object.keys(MOODS).join(', ')}`);
+for (const [k, v] of Object.entries(episode.music || {})) if (MUSIC_OPTIONS[k] && !MUSIC_OPTIONS[k].includes(v)) errors.push(`music.${k} "${v}" is not one of ${MUSIC_OPTIONS[k].join(', ')}`);
+(episode.sfx || []).forEach((e, i) => { if (!SFX_TYPES.includes(e.type)) errors.push(`sfx ${i}: unknown type "${e.type}"; use one of ${SFX_TYPES.join(', ')}`); if (!(episode.scenes || [])[e.scene]) errors.push(`sfx ${i}: scene ${e.scene} does not exist`); });
+{
+  const used = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-2).map(e => e.mood || 'curious');
+  if (used.includes(episode.mood || 'curious')) warns.push(`mood "${episode.mood || 'curious'}" was used in one of the last two episodes (${used.join(', ')}): pick another of ${Object.keys(MOODS).join(', ')}`);
+  const kinds = new Set((episode.sfx || []).map(e => e.type));
+  if ((episode.scenes || []).some(x => x.type === 'hero') && kinds.size < 3) warns.push(`only ${kinds.size} kind(s) of sound effect on the hero scenes: give the things that happen on screen their own sounds (docs/AUTHORING.md "音效")`);
+}
 const mine = new Set((episode.keywords || []).map(norm));
 for (const e of pastEpisodes(ep)) {
   const shared = (e.keywords || []).map(norm).filter(k => mine.has(k));
@@ -125,7 +136,7 @@ const LEAD = 0.7, TAIL = 1.6, PRE = 0.45;
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],
-  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', series: series.series,
+  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', music: episode.music || null, series: series.series,
     hero: hasHero, three: /\b(G3|THREE)\./.test(heroSrc), voice: episode.voice || '' },
   sfx: episode.sfx || [], assets,
 };
