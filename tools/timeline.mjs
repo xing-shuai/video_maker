@@ -143,7 +143,7 @@ const LEAD = 0.7, TAIL = 1.6, PRE = 0.45;
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],
-  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', music: episode.music || null, sfxPack: episode.sfxPack || null, series: series.series,
+  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', mood: episode.mood || 'curious', music: episode.music || null, series: series.series,
     hero: hasHero, three: /\b(G3|THREE)\./.test(heroSrc), voice: episode.voice || '' },
   sfx: episode.sfx || [], assets,
 };
