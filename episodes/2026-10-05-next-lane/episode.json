@@ -2,17 +2,63 @@
   "format": "portrait",
   "date": "2026-10-05",
   "title": "堵车时，为什么旁边车道总是更快？",
+  "publishTitle": "堵车时旁边那条道总是更快？变过去它又不动了",
+  "tag": "国庆返程",
+  "cover": { "title": "旁边车道\n*总是更快*？", "style": "outline", "badge": "先别变道", "hero": "lanes", "at": 17, "zoom": 1.12, "dx": 230, "dy": 330 },
   "origin": "日常",
-  "why": "用户指定：国庆系列（占位，正在制作）",
+  "why": "用户指定：国庆系列第 1 期。10 月 6 日、7 日 14:00–20:00 是预测的最强返程高峰，堵在路上的人都会有“旁边车道更快”的感觉；和点击率好的“导航怎么知道堵车”是同一类场景。",
   "field": "心理",
   "principle": "两条车道平均速度相同时，车在走得快时拉开间距、走得慢时挤在一起，所以每个司机被别人超过的时间比超过别人的时间长，加上只往前看、损失比收益更扎眼，就觉得邻道更快",
-  "keywords": [
-    "邻道更快",
-    "车道错觉",
-    "变道",
-    "被超车",
-    "选择性注意",
-    "Redelmeier"
+  "keywords": ["邻道更快", "车道错觉", "变道", "被超车", "选择性注意", "Redelmeier"],
+  "theme": "ocean",
+  "mood": "mystery",
+  "music": { "groove": "halftime" },
+  "voice": "teacher",
+  "transition": "mix",
+  "sources": [
+    { "title": "Redelmeier & Tibshirani, Why cars in the next lane seem to go faster, Nature 401, 35 (1999-09-02)", "url": "https://www.nature.com/articles/43360" },
+    { "title": "ScienceDaily / Stanford: 120 名学车者看录像，70% 认为邻道更快（实际略慢），65% 表示会变道", "url": "https://www.sciencedaily.com/releases/1999/08/990830184718.htm" },
+    { "title": "Science News: Highway Relativity（被超的时间比超车的时间长；被超的车留在视野里更久）", "url": "https://www.sciencenews.org/?p=25793" },
+    { "title": "Plus Magazine: Cars in the next lane really do go faster（三条心理学解释，以及 Bostrom 的另一种解释）", "url": "https://plus.maths.org/content/cars-next-lane-really-do-go-faster" }
   ],
-  "scenes": []
+  "scenes": [
+    { "type": "title", "props": { "style": "kinetic", "kicker": "每日一问", "title": "旁边车道\n为什么*总是更快*？", "sub": "变过去，它又不动了", "motif": "lines" },
+      "cues": [
+        { "say": "堵在路上，你有没有觉得，旁边那条车道总是比你快？" },
+        { "say": "变过去之后，它又不动了。" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "lanes", "fallback": { "type": "compare", "props": { "left": { "label": "你超别人", "title": "*一小会儿*", "points": ["堵着的车挤在一起", "一下超过好几辆"] }, "right": { "label": "别人超你", "title": "*很久*", "tone": "bad", "points": ["走起来的车拉开距离", "一辆一辆慢慢过"] }, "verdict": "超的和被超的*一样多*，时间不一样长" } } },
+      "cues": [
+        { "say": "做个实验：两条车道，车一样多，平均速度也一样，只是走走停停的节奏错开了。", "sub": "两条车道，车一样多，平均速度一样，只是走走停停错开了" },
+        { "say": "盯住蓝色这辆车。它动起来的时候，一下就超过旁边好几辆，因为堵着的车挤在一起。", "sub": "盯住蓝色这辆。它动起来，一下超过好几辆：堵着的车挤在一起" },
+        { "say": "轮到它停下，旁边开始走。可走起来的车拉开了距离，只能一辆一辆慢慢从它身边过去。", "sub": "轮到它停下。旁边走起来的车拉开了距离，一辆一辆慢慢过" },
+        { "say": "超过的和被超的，数量差不多。但超车只花一小会儿，被超却要持续很久。", "sub": "数量差不多。但超车只花一小会儿，被超却要持续很久" },
+        { "say": "一路上大部分时间，你都在看着别人超你。" }
+      ] },
+    { "type": "hero", "props": { "name": "bias", "fallback": { "type": "stat", "props": { "heading": "一段录像的实验", "value": 70, "unit": "%", "caption": "的人觉得旁边车道更快", "note": "实际上那条车道略慢" } } },
+      "cues": [
+        { "say": "还有两件事在帮倒忙。你只往前看：被你超过的车转眼就落到身后，超过你的车却一直晃在眼前。", "sub": "你只往前看：被你超的车转眼不见，超你的车一直晃在眼前" },
+        { "say": "而且人对吃亏更敏感，被超一次的不爽，比超一次的痛快记得更牢。", "sub": "人对吃亏更敏感：被超一次，比超一次记得更牢" },
+        { "say": "研究者给一百二十个学车的人看了一段录像，百分之七十的人觉得旁边车道更快。", "sub": "研究者给 120 个学车的人看录像，70% 觉得旁边车道更快" },
+        { "say": "其实录像里旁边那条，还要略慢一点。" }
+      ] },
+    { "type": "statement", "props": { "text": "不是你选错了车道，是*看的方式*骗了你", "motif": "lines" },
+      "cues": [ { "say": "所以多数时候，不是你选错了车道，是看的方式骗了你。" } ] },
+    { "type": "outro", "props": { "style": "qa", "answer": "两条道差不多快，只是你*被超的时间*更长", "sources": "来源：Redelmeier & Tibshirani, Nature 1999" },
+      "cues": [
+        { "say": "两条道差不多快，只是你被超的时间更长。" },
+        { "say": "下次想变道之前，先忍一忍。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.25, "type": "whoosh", "amp": 0.2 },
+    { "scene": 1, "cue": 1, "at": 0.35, "type": "tick", "dur": 2.6, "every": 0.5, "amp": 0.06 },
+    { "scene": 1, "cue": 2, "at": 0.05, "type": "brake" },
+    { "scene": 1, "cue": 3, "at": 0.55, "type": "thud", "amp": 0.25 },
+    { "scene": 1, "cue": 4, "at": 0.4, "type": "rise", "dur": 1.2, "amp": 0.08 },
+    { "scene": 2, "cue": 0, "at": 0.45, "type": "sweep", "amp": 0.14 },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "thud", "amp": 0.22 },
+    { "scene": 2, "cue": 2, "at": 0.45, "type": "count", "n": 7, "dur": 1.6, "amp": 0.05 },
+    { "scene": 2, "cue": 3, "at": 0.5, "type": "drop" }
+  ]
 }

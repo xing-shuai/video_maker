@@ -263,7 +263,7 @@ function wrapSegs(list, maxW, o = {}) {
   for (const [u, c] of units) {
     if (u === '\n') { lines.push([]); w = 0; continue; }
     const uw = tw(u, o), line = lines[lines.length - 1];
-    if (w + uw > maxW && line.length && !NO_START.includes(u) && u.trim()) { lines.push([]); w = 0; }
+    if (w + uw > maxW + 0.5 && line.length && !NO_START.includes(u) && u.trim()) { lines.push([]); w = 0; }      // half a pixel of slack: ten 92px characters measure 920.0001
     const cur = lines[lines.length - 1];
     if (!cur.length && !u.trim()) continue;
     if (cur.length && cur[cur.length - 1][1] === c) cur[cur.length - 1][0] += u; else cur.push([u, c]);
@@ -293,7 +293,7 @@ function evenLines(list, n, maxW, o, base) {
   const target = pre[N] / n;
   const cost = (i, j) => {
     const w = pre[j] - pre[i];
-    if ((w > maxW && j - i > 1) || NO_START.includes(units[i][0][0]) || !units[i][0].trim()) return INF;
+    if ((w > maxW + 0.5 && j - i > 1) || NO_START.includes(units[i][0][0]) || !units[i][0].trim()) return INF;
     let c = ((w - target) / maxW) ** 2;
     if (j < N) { if (BREAK_AFTER.includes(units[j - 1][0].slice(-1))) c -= 0.08; if (units[j - 1][1] === units[j][1] && units[j][1] !== base) c += 0.1; }
     return c;
@@ -323,7 +323,11 @@ function fitLines(s, maxW, sizes, max = 2, o = {}) {
   if (FIT_CACHE.has(key)) return FIT_CACHE.get(key);
   const list = rich(s, o.color || COL.ink, o.hi || COL.accent), at = (z, w) => wrapSegs(list, w, { ...o, size: z, words: true });
   let size = sizes[sizes.length - 1], lines = at(size, maxW);
-  for (const z of sizes) { const l = at(z, maxW); if (l.length <= max) { size = z; lines = l; break; } }
+  // a size fits when the text takes few enough lines and none of them overhangs (the greedy wrap lets a comma hang past the edge)
+  const fits = (l, z) => l.length <= max && Math.max(...l.map(x => segsW(x, { ...o, size: z }))) <= maxW + 1;
+  for (const z of sizes) { const l = at(z, maxW); if (fits(l, z)) { size = z; lines = l; break; } }
+  // a slightly smaller size that needs one line fewer reads better than a big one broken mid-phrase
+  for (const z of sizes) { if (z >= size || z < size * 0.82) continue; const l = at(z, maxW); if (l.length < lines.length && fits(l, z)) { size = z; lines = l; break; } }
   if (lines.length > 1) {
     // one more line than strictly needed is worth it when that keeps an emphasised phrase whole or lands a break on a comma
     const ev = n => (WORDS && !String(s).includes('\n') && n <= max ? evenLines(list, n, maxW, { ...o, size }, o.color || COL.ink) : null);

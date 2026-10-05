@@ -2,17 +2,69 @@
   "format": "portrait",
   "date": "2026-10-06",
   "title": "电车一上高速，续航为什么缩水？",
+  "publishTitle": "时速 120 的电车，三分之二的力气在推空气",
+  "tag": "国庆返程",
+  "cover": { "title": "一上高速\n续航*缩水*", "style": "band", "badge": "不是虚标", "hero": "drag", "at": 24, "pos": "top", "zoom": 1.0, "dx": 40, "dy": 360, "badgeAt": [165, 478] },
   "origin": "日常",
-  "why": "用户指定：国庆系列（占位，正在制作）",
+  "why": "用户指定：国庆系列第 2 期。今年国庆高速车流里新能源车约占 27%（交通运输部口径），高速续航和服务区充电排队年年是话题；返程最强高峰在 10 月 6 日、7 日下午。",
   "field": "物理",
-  "principle": "空气阻力和车速的平方成正比，高速行驶时每公里克服风阻消耗的能量大幅增加；电动车没有发动机余热可用、电机在各种速度下效率都高，所以风阻的增加直接体现在续航上",
-  "keywords": [
-    "电动车",
-    "高速续航",
-    "风阻",
-    "速度平方",
-    "能耗",
-    "续航打折"
+  "principle": "空气阻力和车速的平方成正比，高速行驶时每公里克服风阻消耗的能量大幅增加；而标称续航按平均时速不到 30 公里的工况测得，城市走走停停时还能靠制动回收拿回一部分电，高速上两头都不占",
+  "keywords": ["电动车", "高速续航", "风阻", "速度平方", "CLTC", "能量回收"],
+  "theme": "mint",
+  "mood": "tech",
+  "music": { "groove": "four" },
+  "voice": "gentleman",
+  "transition": "mix",
+  "sources": [
+    { "title": "Wikipedia: Drag (physics) — 阻力 F = ½ρv²·Cd·A，与速度的平方成正比", "url": "https://en.wikipedia.org/wiki/Drag_(physics)" },
+    { "title": "Wikipedia: China Light-Duty Vehicle Test Cycle — CLTC-P 平均车速 28.96 km/h，最高 114 km/h，时长 1800 秒（GB/T 38146.1-2019）", "url": "https://en.wikipedia.org/wiki/China_Light-Duty_Vehicle_Test_Cycle" },
+    { "title": "fueleconomy.gov: Where the Energy Goes — Electric Cars（制动回收：城市工况约 32%，高速工况约 6%）", "url": "https://www.fueleconomy.gov/feg/atv-ev.shtml" },
+    { "title": "光明网：国庆长假观察（新能源车约占高速日均车流的 27%）", "url": "https://m.gmw.cn/2026-10/01/content_1304570713.htm" }
   ],
-  "scenes": []
+  "scenes": [
+    { "type": "title", "props": { "style": "search", "kicker": "每日一问", "title": "电车上高速，续航为什么*缩水*？", "sub": "不全是虚标，是*空气*在拦你", "motif": "grid" },
+      "cues": [
+        { "say": "电车一上高速，续航掉得比路程快得多。" },
+        { "say": "这不全是虚标，是空气在拦你。" }
+      ] },
+    { "type": "hero", "transition": "iris", "props": { "name": "drag", "fallback": { "type": "stat", "props": { "heading": "风阻按速度的*平方*涨", "value": 2.25, "decimals": 2, "unit": "倍", "caption": "时速 80 提到 120，风阻变成这么多", "note": "速度只是 1.5 倍" } } },
+      "cues": [
+        { "say": "车往前开，要一直把前面的空气推开。" },
+        { "say": "车越快，每秒撞上的空气越多，每一团还撞得更狠。" },
+        { "say": "这股阻力不是跟着车速一点点涨，而是按速度的平方涨。" },
+        { "say": "时速从八十提到一百二，速度是一点五倍，风阻却是两倍多。", "sub": "时速 80 → 120：速度 1.5 倍，风阻 2.25 倍" },
+        { "say": "按一辆普通轿车估算，时速一百二的时候，大约三分之二的力气，都花在推空气上。", "sub": "按普通轿车估算：时速 120 时，约三分之二的力气在推空气" }
+      ] },
+    { "type": "hero", "props": { "name": "cycle", "fallback": { "type": "compare", "props": { "left": { "label": "标称续航", "title": "平均时速*不到 30*", "tone": "neutral", "points": ["走走停停", "刹车能回收电"] }, "right": { "label": "高速", "title": "一路 *120*", "tone": "bad", "points": ["风阻大", "不刹车，没得回收"] } } } },
+      "cues": [
+        { "say": "那标称续航是怎么测的？它跑的那套工况，平均时速还不到三十公里。", "sub": "标称续航怎么测？那套工况平均时速 28.96 km/h" },
+        { "say": "而且走走停停的时候，每次减速，电机还能把一部分电收回来。" },
+        { "say": "高速正好反过来：速度高，风阻大，一路不踩刹车，也就没什么电可收。" }
+      ] },
+    { "type": "chart", "props": { "heading": "同一辆车，每百公里*多少度电*", "kind": "bars", "labels": ["60", "80", "100", "120"], "data": [10.0, 12.2, 15.1, 18.8], "unit": "度", "notes": [ { "i": 3, "text": "多耗一半以上", "at": 1 }, { "i": 2, "text": "慢 20，省两成", "at": 3 } ] },
+      "cues": [
+        { "say": "同一辆车，用这个算法估一下每百公里的电耗。" },
+        { "say": "时速一百二比八十，要多耗一半以上。" },
+        { "say": "所以高速上想多跑一段，最管用的办法，就是慢一点。" },
+        { "say": "从一百二降到一百，大约能省下两成电。", "sub": "从 120 降到 100，大约能省下两成电" }
+      ] },
+    { "type": "statement", "props": { "text": "续航没有被偷走，是被*空气*吃掉了", "motif": "wave" },
+      "cues": [ { "say": "续航没有被偷走，是被空气吃掉了。" } ] },
+    { "type": "outro", "props": { "style": "list", "heading": "三句话带走", "takeaways": ["风阻按速度的*平方*涨", "标称续航按*平均时速不到 30* 测", "高速想多跑，*慢一点*最管用"], "sources": "来源：CLTC-P 工况 · fueleconomy.gov · 电耗为估算" },
+      "cues": [
+        { "say": "风阻按速度的平方涨，标称续航又是按低速工况测的。" },
+        { "say": "下次上高速，把这笔账算进去。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.3, "type": "wind", "dur": 2.4, "amp": 0.06 },
+    { "scene": 1, "cue": 2, "at": 0.55, "type": "up", "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "rise", "dur": 1.6, "amp": 0.08 },
+    { "scene": 1, "cue": 3, "at": 0.75, "type": "thud", "amp": 0.24 },
+    { "scene": 1, "cue": 4, "at": 0.5, "type": "stamp", "amp": 0.22 },
+    { "scene": 2, "cue": 0, "at": 0.6, "type": "tick", "dur": 1.6, "every": 0.12, "amp": 0.05 },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "success" },
+    { "scene": 2, "cue": 2, "at": 0.35, "type": "wind", "dur": 2.2, "amp": 0.06 },
+    { "scene": 2, "cue": 2, "at": 0.8, "type": "drop" }
+  ]
 }
