@@ -1,0 +1,310 @@
+{
+  "date": "2026-10-05",
+  "title": "满 300 减 50，为什么反而多花钱？",
+  "publishTitle": "为了省那 50 块，购物车里多了一件 59 的",
+  "tag": "凑单",
+  "origin": "日常",
+  "why": "用户要看“拼贴剪纸”风格的完整效果，题目由我定：网购、外卖、超市天天遇到满减，凑单凑到最后花得更多是人人有过的事；十月中下旬各平台的年终大促又要开始预售，正是算这笔账的时候",
+  "field": "消费",
+  "principle": "满减把“省多少”变成一条要够到的线：离线越近人越想凑（目标梯度），为了够线加进来的是原本不打算买的东西，凑进去的钱一旦比减掉的多，实付就比原计划高；而且折扣率在门槛处最高，超过门槛越多越低",
+  "keywords": [
+    "满减",
+    "凑单",
+    "目标梯度",
+    "优惠券门槛",
+    "折扣率",
+    "购物车"
+  ],
+  "look": "collage",
+  "art": "cutout",
+  "theme": "festive",
+  "mood": "bright",
+  "music": {
+    "groove": "dembow"
+  },
+  "voice": "bestie",
+  "transition": "mix",
+  "format": "portrait",
+  "cover": {
+    "title": "减了 50\n*多花 9 块*",
+    "style": "block",
+    "badge": "算笔账",
+    "hero": "gap",
+    "at": 20,
+    "pos": "top",
+    "zoom": 1.15,
+    "dy": 430
+  },
+  "sources": [
+    {
+      "title": "Lee L., Ariely D. Shopping Goals, Goal Concreteness, and Conditional Promotions. Journal of Consumer Research 33(1), 2006, 60–70",
+      "url": "https://ideas.repec.org/a/oup/jconrs/v33y2006i1p60-70.html"
+    },
+    {
+      "title": "University of Chicago Press Journals 新闻稿（对 Lee & Ariely 2006 的说明）：We're most susceptible to outside influence in the earliest stages of shopping",
+      "url": "https://innovations-report.com/?p=61605"
+    },
+    {
+      "title": "Kivetz R., Urminsky O., Zheng Y. The Goal-Gradient Hypothesis Resurrected: Purchase Acceleration, Illusionary Goal Progress, and Customer Retention. Journal of Marketing Research 43(1), 2006, 39–58",
+      "url": "https://business.columbia.edu/faculty/research/goal-gradient-hypothesis-resurrected-purchase-acceleration-illusionary-goal"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "center",
+        "kicker": "每日一问",
+        "title": "满 300 减 50\n为什么*多花钱*？",
+        "sub": "省下的，和多花的，不是同一笔",
+        "draw": "t_tag",
+        "motif": "particles"
+      },
+      "cues": [
+        {
+          "say": "满三百减五十，听着是省钱。",
+          "sub": "满 300 减 50，听着是省钱。"
+        },
+        {
+          "say": "可为什么一凑单，花得反而更多？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "gap",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "减了 50\n却*多花了 9 块*",
+            "note": "256 → 凑一件 59 → 315 − 50 = 265"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "购物车里两百五十六块，页面提醒你：再买四十四，就能减五十。",
+          "sub": "购物车里 256 块，页面提醒你：再买 44，就能减 50。"
+        },
+        {
+          "say": "于是你回头去逛，挑了件五十九的凑上。",
+          "sub": "于是你回头去逛，挑了件 59 的凑上。"
+        },
+        {
+          "say": "三百一十五减五十，实付两百六十五。",
+          "sub": "315 减 50，实付 265。"
+        },
+        {
+          "say": "感觉省了五十，其实比原计划多花了九块，",
+          "sub": "感觉省了 50，其实比原计划多花了 9 块，"
+        },
+        {
+          "say": "还多了一件本来没打算买的东西。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "pull",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "离那条线越近\n*人越想凑*",
+            "note": "心理学里叫目标梯度"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "为什么忍不住？因为满减在你面前画了一条线。"
+        },
+        {
+          "say": "心理学里有个说法叫目标梯度：离目标越近，人越使劲。"
+        },
+        {
+          "say": "咖啡店集章卡的研究发现，越接近免费那一杯，顾客来得越勤。"
+        },
+        {
+          "say": "便利店里也做过实验：进门时发一张有门槛的券，"
+        },
+        {
+          "say": "门槛比平时花的钱高，人就会花得更多。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "rate",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "刚好 300 是八三折\n凑到 599 *只剩九二折*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "再算一笔账。每满三百减五十，",
+          "sub": "再算一笔账。每满 300 减 50，"
+        },
+        {
+          "say": "刚好三百的时候，相当于八三折。",
+          "sub": "刚好 300 的时候，相当于八三折。"
+        },
+        {
+          "say": "可越往上凑，折扣越薄，"
+        },
+        {
+          "say": "买到五百九十九，只相当于九二折。",
+          "sub": "买到 599，只相当于九二折。"
+        },
+        {
+          "say": "折扣最厚的那一点，恰好就是门槛本身。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "凑的比减的少\n*才是真的省*",
+        "motif": "lines"
+      },
+      "cues": [
+        {
+          "say": "所以记一条：凑进去的钱比减掉的少，才是真的省。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "quiz",
+        "question": "购物车 280 元，满 300 减 50\n凑一件 30 元的，是多花还是少花？",
+        "options": [
+          "多花 20 元",
+          "少花 20 元",
+          "一样多"
+        ],
+        "sources": "Lee & Ariely, JCR 2006 · Kivetz, Urminsky & Zheng, JMR 2006"
+      },
+      "cues": [
+        {
+          "say": "留个题：购物车两百八，满三百减五十，",
+          "sub": "留个题：购物车 280，满 300 减 50，"
+        },
+        {
+          "say": "凑一件三十的，是多花还是少花？",
+          "sub": "凑一件 30 的，是多花还是少花？"
+        },
+        {
+          "say": "答案写在评论区。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.15,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.6,
+      "type": "ding"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.6,
+      "type": "thud"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.35,
+      "type": "shutter"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.75,
+      "type": "stamp"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.6,
+      "type": "fail"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.5,
+      "type": "tap"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.7,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.6,
+      "type": "rise",
+      "dur": 1.2
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.3,
+      "type": "count",
+      "n": 9,
+      "dur": 2.4
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.5,
+      "type": "click"
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.55,
+      "type": "up"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.55,
+      "type": "pop"
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.3,
+      "type": "drop"
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.6,
+      "type": "brake"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.6,
+      "type": "chime"
+    }
+  ]
+}
