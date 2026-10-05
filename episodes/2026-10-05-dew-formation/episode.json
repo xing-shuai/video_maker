@@ -1,0 +1,82 @@
+{
+  "format": "portrait",
+  "date": "2026-10-05",
+  "title": "露水是从哪儿来的？",
+  "publishTitle": "露水不是落下来的：草叶夜里比空气还凉，水汽就地现形",
+  "tag": "寒露将至",
+  "cover": { "title": "昨晚没下雨\n*水哪来的*？", "style": "outline", "badge": "寒露", "hero": "night", "at": 30 },
+  "origin": "日常",
+  "why": "清早草叶、车顶、栏杆上的露水人人见过，“没下雨怎么是湿的”是顺口就会问的事；10 月 8 日寒露（离今天 3 天），这个节气的名字说的就是露水，节前发布正应时。今天百度热搜上的话题多是涉案、明星和赛事，离日常远或在过滤范围内。",
+  "field": "自然",
+  "principle": "空气能容纳的水汽随温度降低而减少；晴朗无风的夜里，草叶等物体向夜空辐射散热、又得不到地里传来的热，变得比周围空气还凉，贴着它的空气降到露点以下，水汽就在表面凝结成露；有云或有风时表面凉不下去，露就少",
+  "keywords": ["露水", "露点", "凝结", "辐射冷却", "寒露", "饱和水汽"],
+  "look": "ink",
+  "art": "sketch",
+  "theme": "ocean",
+  "mood": "calm",
+  "music": { "groove": "ambient" },
+  "voice": "senior",
+  "transition": "mix",
+  "sources": [
+    { "title": "Wikipedia: Dew（表面辐射散热降到露点，水汽凝结；晴朗、无风、近地面潮湿的夜晚最易结露；草叶、栏杆、车顶等不受地热传导的物体最易结露；温度够低时成霜）", "url": "https://en.wikipedia.org/wiki/Dew" },
+    { "title": "美国国家气象局（NWS）培训资料：Dew and Frost（晴空让长波辐射最大限度散向太空，云会吸收并向地面回送；风大时露少；露点低于冰点时水汽直接凝华成霜）", "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/fog_stuff/Dew_Frost/Dew_Frost.htm" },
+    { "title": "HyperPhysics: Relative Humidity（饱和水汽密度：10℃ 约 9.4 克/立方米，20℃ 约 17.3 克/立方米）", "url": "http://hyperphysics.phy-astr.gsu.edu/hbase/Kinetic/relhum.html" },
+    { "title": "浙江工商大学：二十四节气 | 寒露（《月令七十二候集解》：“九月节，露气寒冷，将凝结也”）", "url": "https://sie.zjgsu.edu.cn/2023/1114/c3621a149034/page.htm" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "hero": "night", "from": 20, "kicker": "每日一问", "title": "露水是从*哪儿*来的？" },
+      "cues": [
+        { "say": "清早的草叶上挂满了水珠，可昨晚明明没下雨。" },
+        { "say": "这些露水，到底是从哪儿来的？" }
+      ] },
+    { "type": "hero", "props": { "name": "vapor", "fallback": { "type": "chart", "props": { "heading": "空气能装多少*水汽*", "kind": "line", "labels": ["0℃", "5℃", "10℃", "15℃", "20℃", "25℃"], "data": [4.8, 6.8, 9.4, 12.8, 17.3, 23], "unit": "克", "notes": [ { "i": 4, "text": "20℃ 约 17 克" }, { "i": 2, "text": "10℃ 约 9 克" } ] } } },
+      "cues": [
+        { "say": "它不是从天上掉下来的。水一直就藏在你身边的空气里，只是看不见。" },
+        { "say": "空气能装多少水汽，要看温度：越暖，装得越多。" },
+        { "say": "二十度的时候，一立方米空气最多能装十七克左右；降到十度，就只剩九克多。", "sub": "20℃ 时，1 立方米空气最多装约 17 克；10℃ 只剩 9 克多" },
+        { "say": "一路降温，降到刚好装满的那个温度，就叫露点。" },
+        { "say": "再冷一点，装不下的水汽，只能变回水。" }
+      ] },
+    { "type": "hero", "transition": "iris", "props": { "name": "night", "fallback": { "type": "steps", "props": { "heading": "草叶上的*一夜*", "steps": [ { "icon": "🌙", "label": "向夜空散热", "desc": "草叶不停往外散发热量" }, { "icon": "🌿", "label": "比空气还凉", "desc": "地里的热传不上来" }, { "icon": "💧", "label": "降到露点", "desc": "水汽在叶面凝成水珠" } ] } } },
+      "cues": [
+        { "say": "那夜里是谁最先冷到露点的？是草叶。" },
+        { "say": "太阳下山以后，草叶不停地向夜空散发热量，自己却没有热可以补。" },
+        { "say": "于是它变得比周围的空气还要凉。" },
+        { "say": "贴着叶面的那层空气跟着降到露点，水汽就在叶子上凝成了水珠。" },
+        { "say": "要是天上有云，就像盖了一层被子，热量被挡回来，草叶就凉不下去。" },
+        { "say": "风大也不行：风会把上面暖一些的空气，不断搅下来。" },
+        { "say": "所以晴朗、没风的夜晚，露水最重。" }
+      ] },
+    { "type": "photo", "props": { "src": "dewgrass", "layout": "framed", "caption": "清晨草叶上的*露珠*", "zoom": [1, 1.08], "notes": [ { "x": 620, "y": 520, "text": "叶片薄，存不住热", "at": 0 }, { "x": 300, "y": 280, "text": "不贴地，地热上不来", "at": [0, 0.5] } ] },
+      "cues": [
+        { "say": "露水偏爱草叶，因为它又薄又不贴着地，地里的热传不上来。" }
+      ] },
+    { "type": "compare", "props": { "left": { "label": "零度以上", "title": "凝成*露*", "draw": "dew" }, "right": { "label": "零度以下", "title": "结成*霜*", "draw": "frost" }, "verdict": "寒露之后，就是*霜降*" },
+      "cues": [
+        { "say": "叶面还在零度以上，凝出来的是露。" },
+        { "say": "要是冷到了零度以下，水汽就直接结成冰晶，那是霜。" },
+        { "say": "寒露之后的节气是霜降，说的正是这件事。" }
+      ] },
+    { "type": "statement", "props": { "text": "露水不是“降”下来的，是空气里的水*就地现了形*", "draw": "appear", "motif": "wave" },
+      "cues": [ { "say": "所以露水从来不是降下来的。它是空气里的水，在最凉的地方就地现了形。" } ] },
+    { "type": "outro", "props": { "style": "qa", "answer": "空气里的水汽，碰到比*露点*还凉的草叶，凝成了水", "draw": "appear", "sources": "来源：Wikipedia · 美国国家气象局 · HyperPhysics" },
+      "cues": [
+        { "say": "这几天就是寒露。" },
+        { "say": "哪天清早看见满地露水，你就知道：昨晚是个晴朗无风的夜。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.45, "type": "sparkle", "amp": 0.05 },
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "rise", "dur": 1.2, "amp": 0.08 },
+    { "scene": 1, "cue": 2, "at": 0.55, "type": "drop" },
+    { "scene": 1, "cue": 3, "at": 0.75, "type": "ding" },
+    { "scene": 1, "cue": 4, "at": 0.45, "type": "bubble", "n": 4 },
+    { "scene": 2, "cue": 0, "at": 0.8, "type": "pop" },
+    { "scene": 2, "cue": 1, "at": 0.35, "type": "swell", "dur": 1.4, "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.4, "type": "drop" },
+    { "scene": 2, "cue": 3, "at": 0.6, "type": "bubble", "n": 5 },
+    { "scene": 2, "cue": 4, "at": 0.15, "type": "sweep", "dur": 1.4, "amp": 0.08 },
+    { "scene": 2, "cue": 5, "at": 0.1, "type": "wind", "dur": 2.2, "amp": 0.07 },
+    { "scene": 2, "cue": 6, "at": 0.5, "type": "chime" }
+  ]
+}

@@ -233,7 +233,7 @@ function pill(s, x, y, o = {}) {
   const rx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
   const r = { x: rx, y: y - hgt / 2, w, h: hgt };
   ctx.save(); ctx.globalAlpha *= o.alpha ?? 1;
-  if (o.bg) fillR(r, o.bg, o.rad ?? hgt / 2);
+  if (o.bg) { const a = G.art; G.art = false; fillR(r, o.bg, o.rad ?? hgt / 2); G.art = a; }      // a label's ground stays solid in every art style: its text is set in a colour chosen against it
   if (o.border) strokeR(r, o.border, o.lw || 1.5, o.rad ?? hgt / 2);
   txt(s, rx + padX, y + 1, { size, weight: o.weight || 600, fam: o.fam || F.sans, color: o.color || COL.ink, base: 'middle', ls: o.ls });
   ctx.restore();
