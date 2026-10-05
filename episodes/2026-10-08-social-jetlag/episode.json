@@ -2,10 +2,23 @@
   "format": "portrait",
   "date": "2026-10-08",
   "title": "收假第一天，为什么这么困？",
+  "publishTitle": "闹钟七点响，可你身体里那只钟才走到五点半",
+  "tag": "收假第一天",
+  "cover": {
+    "title": "收假第一天\n*困成这样*",
+    "style": "band",
+    "badge": "不是懒",
+    "hero": "monday",
+    "at": 9,
+    "pos": "top",
+    "zoom": 0.86,
+    "dy": 450,
+    "badgeAt": [850, 85]
+  },
   "origin": "日常",
-  "why": "用户指定：国庆系列（占位，正在制作）",
+  "why": "用户指定：国庆系列第 9 期。10 月 8 日是收假第一个工作日，“睡够了还是困”是当天最普遍的感受。",
   "field": "人体",
-  "principle": "假期晚睡晚起让生物钟向后漂移，收假当天按原来的时间起床，相当于身体还在另一个时区，这叫社交时差；生物钟每天只能调回大约一小时，所以要难受好几天",
+  "principle": "人的生物钟固有周期略长于 24 小时，靠早晨的光每天校准；假期晚睡晚起使它向后漂移，收假当天按原来的时间起床就相当于身处另一个时区（社交时差）；生物钟往前拨比往后拖更难，所以要好几天才能调回来",
   "keywords": [
     "社交时差",
     "生物钟",
@@ -14,5 +27,261 @@
     "昼夜节律",
     "晚睡晚起"
   ],
-  "scenes": []
+  "theme": "festive",
+  "mood": "lofi",
+  "music": {
+    "groove": "boombap"
+  },
+  "voice": "bestie",
+  "transition": "mix",
+  "sources": [
+    {
+      "title": "Wikipedia: Social jetlag（Wittmann、Roenneberg 等 2006 年提出：工作日与休息日睡眠中点之差）",
+      "url": "https://en.wikipedia.org/wiki/Social_jetlag"
+    },
+    {
+      "title": "Czeisler 等 1999（Science）：人的生物钟固有周期平均约 24.18 小时",
+      "url": "https://drkumardiscovery.com/posts/stability-precision-near-24-hour-period-human-circadian-pacemaker/"
+    },
+    {
+      "title": "华盛顿大学：生物钟往前拨比往后拖难（Differences in jet lag severity…）",
+      "url": "https://washington.edu/news/2011/10/13/differences-in-jet-lag-severity-could-be-rooted-in-how-circadian-clock-sets-itself"
+    },
+    {
+      "title": "苏黎世大学时间生物学：人的昼夜节律与光的校准作用",
+      "url": "https://www.pharma.uzh.ch/en/research/chronobiology/areas/chronobiology/introduction0/inhuman.html"
+    },
+    {
+      "title": "Wikipedia: Circadian rhythm（体温、激素分泌、警觉度的昼夜起伏）",
+      "url": "https://en.wikipedia.org/wiki/Circadian_rhythm"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "search",
+        "kicker": "每日一问",
+        "title": "收假第一天，为什么*这么困*？",
+        "sub": "你的身体，还在另一个*时区*",
+        "motif": "stars"
+      },
+      "cues": [
+        {
+          "say": "明明睡够了时间，收假第一天还是困得睁不开眼。"
+        },
+        {
+          "say": "不是你懒，是你的身体，还留在另一个时区。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "drift",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "钟是怎么*溜走*的",
+            "steps": [
+              {
+                "icon": "🕰️",
+                "label": "天生偏慢",
+                "desc": "一圈约 24.2 小时"
+              },
+              {
+                "icon": "🌅",
+                "label": "靠晨光校准",
+                "desc": "每天早上拨回来"
+              },
+              {
+                "icon": "🌙",
+                "label": "假期晚睡晚起",
+                "desc": "一天天往后溜"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "身体里有一只钟，管着你几点困、几点醒。"
+        },
+        {
+          "say": "它不看手表，只认规律：天亮，天黑，一天一圈。"
+        },
+        {
+          "say": "这只钟天生走得偏慢，一圈大约二十四小时零十几分钟，全靠每天早上的光，把它拨回来。",
+          "sub": "这只钟天生偏慢：一圈约 24.2 小时，全靠早上的光拨回来"
+        },
+        {
+          "say": "假期里晚睡晚起，早上那道光没了，它就一天一天往后溜。"
+        },
+        {
+          "say": "七天下来，溜出去一个多小时，一点也不稀奇。"
+        },
+        {
+          "say": "这种没坐飞机、却像倒了时差的状态，科学家叫它社交时差。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "monday",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "left": {
+              "label": "闹钟",
+              "title": "早上 *7:00*",
+              "tone": "neutral",
+              "points": [
+                "该起床了"
+              ]
+            },
+            "right": {
+              "label": "身体里的钟",
+              "title": "才 *5:30*",
+              "tone": "bad",
+              "points": [
+                "还在深夜模式"
+              ]
+            },
+            "verdict": "往后拖容易，*往前拨难*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "假设它慢了一个半小时。收假那天闹钟七点响，对它来说，才五点半。",
+          "sub": "假设它慢了一个半小时：闹钟 7:00 响，对它来说才 5:30"
+        },
+        {
+          "say": "该醒的时候，身体还在深夜模式，当然困。"
+        },
+        {
+          "say": "体温、激素、反应速度，都还压在夜里的低谷。"
+        },
+        {
+          "say": "更麻烦的是，这只钟往后拖容易，往前拨难，要好几天才能对回来。"
+        },
+        {
+          "say": "它是靠光来对表的。早上多见见光，能帮它拨得快一点。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "你没有偷懒，是你的钟*还没回来*",
+        "motif": "bokeh"
+      },
+      "cues": [
+        {
+          "say": "所以你没有偷懒，是你的钟还没回来。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "recap",
+        "heading": "三格回顾",
+        "items": [
+          {
+            "draw": "r_slow",
+            "label": "这只钟天生*偏慢*"
+          },
+          {
+            "draw": "r_drift",
+            "label": "假期一天天*往后溜*"
+          },
+          {
+            "draw": "r_light",
+            "label": "早上的光把它*拨回来*"
+          }
+        ],
+        "sources": "来源：Wittmann 等 2006 · Czeisler 等 1999"
+      },
+      "cues": [
+        {
+          "say": "钟天生偏慢，假期让它往后溜，早上的光把它拨回来。"
+        },
+        {
+          "say": "给它几天，它会回来的。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.3,
+      "type": "tick",
+      "dur": 2.0,
+      "every": 0.5,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.75,
+      "type": "ding"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.5,
+      "type": "drop",
+      "amp": 0.09
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.2,
+      "type": "count",
+      "n": 7,
+      "dur": 2.4,
+      "amp": 0.05
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.7,
+      "type": "stamp",
+      "amp": 0.2
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.5,
+      "type": "tick",
+      "dur": 0.8,
+      "every": 0.09,
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.5,
+      "type": "fail"
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.4,
+      "type": "sweep",
+      "amp": 0.12
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.5,
+      "type": "bloom",
+      "amp": 0.08
+    }
+  ]
 }
