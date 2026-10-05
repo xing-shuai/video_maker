@@ -59,11 +59,10 @@
     {
       "type": "title",
       "props": {
-        "style": "cold",
-        "hero": "valve",
-        "from": 20,
+        "style": "split",
         "kicker": "每日一问",
-        "title": "宝宝为什么总*吐奶*？"
+        "title": "宝宝为什么总*吐奶*？",
+        "image": "formula"
       },
       "cues": [
         {
