@@ -161,6 +161,27 @@ const LOOK_FX = {
     },
     finish() {},
   },
+  memo: {
+    sub: [null, null, 0],
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const r = mulberry(8);
+      for (let i = 0; i < 18000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '110,100,80' : '255,255,255'},${0.03 + r() * 0.04})`; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2); }
+    },
+    finish() {},
+  },
+  collage: {
+    sub: ['#F7F1E3', '#1B1B1B', 4],
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const r = mulberry(21);
+      for (let i = 0; i < 60000; i++) { g.fillStyle = `rgba(${r() < 0.55 ? '70,45,15' : '255,240,205'},${0.04 + r() * 0.09})`; g.fillRect(r() * W, r() * H, 1 + r() * 2.5, 1 + r() * 2.5); }
+      for (let i = 0; i < 1400; i++) { const x = r() * W, y = r() * H, a = r() * 6.3, l = 6 + r() * 22; g.strokeStyle = `rgba(80,55,20,${0.05 + r() * 0.08})`; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    },
+    // paper grain over everything that was stuck on
+    over() { ctx.save(); exceptMedia(); ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.5; for (let y = 0; y < H; y += 512) for (let x = 0; x < W; x += 512) ctx.drawImage(NOISE_MONO, x, y); ctx.restore(); },
+    finish() { vignette('rgba(60,35,5,0.2)', 660, 1300); },
+  },
   cream: {
     sub: ['rgba(74,58,54,0.9)', '#FFF8F1', 30],
     back(g) {
@@ -240,6 +261,7 @@ const LOOK_FX = {
     finish() { tileOver(NOISE_MONO, 0.04, 1); vignette('rgba(0,0,0,0.72)', 560, 1200); },
   },
 };
+LOOK_FX.memo.hud = LOOK_FX.notebook.hud;
 const FX = LOOK_FX[LOOK_NAME] || LOOK_FX.night;
 let BACKDROP = null;
 function background(t) {
@@ -257,6 +279,11 @@ const solid = c => typeof c === 'string' && (c[0] === '#' || parseFloat((c.match
 const unit = () => { const m = ctx.getTransform(); return Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1; };      // screen px per drawing unit
 const smooth = (x, seed) => { const i = Math.floor(x), f = x - i, k = f * f * (3 - 2 * f); return lerp(h1(i + seed * 57.3), h1(i + 1 + seed * 57.3), k) * 2 - 1; };
 const SCRATCH = new OffscreenCanvas(W, H), SG = SCRATCH.getContext('2d');
+const HATCH = new Map();
+function hatch(c) {
+  if (!HATCH.has(c)) { const t = new OffscreenCanvas(18, 18), g = t.getContext('2d'); g.strokeStyle = c; g.lineWidth = 4; g.lineCap = 'square'; g.beginPath(); g.moveTo(-4, 22); g.lineTo(22, -4); g.moveTo(-13, 13); g.lineTo(5, -5); g.moveTo(13, 31); g.lineTo(31, 13); g.stroke(); HATCH.set(c, ctx.createPattern(t, 'repeat')); }
+  return HATCH.get(c);
+}
 const ART_STYLE = {
   flat: {},
   // hand-drawn: every line wavers a little, and the waver changes a few times a second, like frames drawn one by one
@@ -293,6 +320,21 @@ const ART_STYLE = {
       for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 19, boil + 5)) * amp, band, H);
       for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
     },
+  },
+  // doodle: a quick pen drawing — every solid shape becomes an outline, its colour only a diagonal hatching inside; the lines waver like pen
+  doodle: {
+    pre() { G.later = []; },
+    fill(f, a) {
+      if (ctx.globalAlpha < 0.6 || !solid(ctx.fillStyle)) return f(...a);
+      const c = ctx.fillStyle, n = c[0] === '#' ? parseInt(c.slice(1), 16) : 0x808080, lum = (0.3 * (n >> 16 & 255) + 0.59 * (n >> 8 & 255) + 0.11 * (n & 255)) / 255, p = a[0] instanceof Path2D ? [a[0]] : [];
+      ctx.save(); ctx.shadowColor = 'transparent';
+      ctx.fillStyle = lum < 0.2 ? c : COL.bg; f(...a);                    // paper under the shape, so it still hides what lies behind it
+      if (lum >= 0.2 && lum < 0.82) { ctx.fillStyle = hatch(c); f(...a); }
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 5 / unit(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.setLineDash([]); ctx.stroke(...p);
+      ctx.restore();
+    },
+    // type that was meant to sit on a solid colour now sits on paper: set it in ink
+    post() { for (const it of G.later || []) if (it[3] && it[3].color === COL.on) it[3] = { ...it[3], color: COL.ink }; ART_STYLE.pen.post(); },
   },
   // comic: a dark outline around every solid shape
   comic: {

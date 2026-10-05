@@ -107,8 +107,9 @@ function renderAt(t) {
 }
 window.renderAt = renderAt;
 // what the renderer calls: waits for photos, and for any video-clip frames this moment needs, then draws
+const FONTS = typeof document !== 'undefined' && document.fonts ? document.fonts.load('40px "Hand"').catch(() => {}) : Promise.resolve();
 window.renderFrame = async t => {
-  await MEDIA.ready;
+  await MEDIA.ready; await FONTS;
   renderAt(t);
   for (let pass = 0; MEDIA.pending.length && pass < 3; pass++) { await MEDIA.flush(); renderAt(t); }
 };

@@ -88,6 +88,18 @@ const LOOKS = {
     themes: th3('#3F9B6C', '#E4572E', '#D7263D', '#2E7DAF', '#E4572E', '#D7263D', '#E4572E', '#2E7DAF', '#D7263D', '#D7263D', '#2E7DAF', '#E4572E', '#7A5CA8', '#E4572E', '#D7263D', '#3F9B6C', '#2E7DAF', '#D7263D', '#2E8DA6', '#E4572E', '#D7263D'),
     card: { rad: 0, lw: 3, rough: true }, fonts: { sans: '"Noto Serif CJK SC"', disp: '"Noto Serif CJK SC"' },
   },
+  memo: {       // handwritten notes: plain off-white paper, one black pen, a red and a blue one; shapes are outlines with hatching (art "doodle")
+    dark: false, on: '#FBF9F2', veil: '246,243,234', marker: 'ring',
+    col: { bg: '#F6F3EA', ink: '#1F1F1F', dim: '#6B6B6B', faint: '#B8B4A8', line: '#D9D4C6', panel: '#FBF9F2', mint: '#2F9E6E', hot: '#E0474C', sun: '#F0B429', violet: '#7A5CA8', blue: '#3B7DDD' },
+    themes: th3('#2F9E6E', '#E0474C', '#E0474C', '#3B7DDD', '#E0474C', '#E0474C', '#E0474C', '#3B7DDD', '#E0474C', '#E0474C', '#3B7DDD', '#E0474C', '#7A5CA8', '#E0474C', '#E0474C', '#2F9E6E', '#3B7DDD', '#E0474C', '#3B7DDD', '#E0474C', '#E0474C'),
+    card: { rad: 0, lw: 4, rough: true, bare: true }, fonts: { sans: '"Hand","Noto Sans CJK SC"', serif: '"Hand","Noto Sans CJK SC"', disp: '"Hand","Noto Sans CJK SC"' },
+  },
+  collage: {    // cut-and-paste: cardboard ground, torn paper pieces, washi-tape labels, headline letters each on its own scrap
+    dark: false, on: '#F7F1E3', veil: '196,167,123', marker: 'ransom', tape: true,
+    col: { bg: '#C4A77B', ink: '#1B1B1B', dim: '#5A4830', faint: '#A68B62', line: '#B39669', panel: '#F7F1E3', mint: '#1E6B63', hot: '#D9442B', sun: '#F0B93B', violet: '#7C5C9C', blue: '#3F7FA6' },
+    themes: th3('#1E6B63', '#D9442B', '#D9442B', '#2F6F96', '#D9442B', '#D9442B', '#D9442B', '#1E6B63', '#C9302A', '#C9302A', '#1E6B63', '#D9442B', '#6B4E8A', '#D9442B', '#D9442B', '#2E6B3A', '#D9442B', '#D9442B', '#1E6B63', '#D9442B', '#D9442B'),
+    card: { rad: 0, lw: 2, torn: true },
+  },
   cream: {      // soft pastel ground, round white cards, no hard edges anywhere
     dark: false, on: '#FFFFFF', veil: '255,246,238',
     col: { bg: '#FFF4EA', ink: '#4A3A36', dim: '#9A857C', faint: '#DCCBC0', line: '#F0DFD3', panel: '#FFFFFF', mint: '#2FB894', hot: '#EC5A6A', sun: '#F0A21E', violet: '#8C6CF0', blue: '#4C8DF0' },
@@ -217,7 +229,23 @@ function segs(list, x, y, o = {}, n = Infinity) {
   for (const [s, c] of list) {
     if (left <= 0) break;
     const part = left >= s.length ? s : Array.from(s).slice(0, Math.floor(left)).join('');
-    if (LOOK.marker && c === COL.accent && (o.size || 32) >= 44 && part.trim()) {      // the look marks big key words with a highlighter instead of colouring them
+    if (LOOK.marker === 'ring' && c === COL.accent && (o.size || 32) >= 44 && part.trim()) {      // circled by hand in red
+      const z = o.size || 32, w = tw(part, o), my = y - (o.base === 'middle' ? 0 : z * 0.34);
+      ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.strokeStyle = COL.hot; ctx.lineCap = 'round';
+      for (let k = 0; k < 2; k++) { ctx.lineWidth = k ? 3 : 5; ctx.beginPath(); ctx.ellipse(cx + w / 2 + k * 3, my + k * 2, w / 2 + 22 + k * 4, z * 0.74 - k * 3, -0.03 + k * 0.03, 0.5 + k, 6.9 + k); ctx.stroke(); }
+      ctx.restore();
+      cx += txt(part, cx, y, { ...o, color: COL.hot });
+    } else if (LOOK.marker === 'ransom' && c === COL.accent && (o.size || 32) >= 60 && part.trim()) {      // every letter on its own scrap of paper
+      const z = o.size || 32, my = y - (o.base === 'middle' ? 0 : z * 0.34), TILE = [COL.sun, COL.panel, COL.hot, COL.mint, COL.panel, '#B9D7EA', COL.sun, COL.ink], art = G.art; G.art = false;
+      Array.from(part).forEach((ch, i) => {
+        const w = tw(ch, o), t = TILE[(i + Math.round(cx)) % TILE.length], dark = t === COL.ink || t === COL.mint || t === COL.hot;
+        ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.translate(cx + w / 2, my); ctx.rotate((h1(i * 3.7 + cx * 0.01) - 0.5) * 0.16);
+        ctx.shadowColor = 'rgba(40,25,5,0.35)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4; ctx.fillStyle = t; ctx.fillRect(-w * 0.5, -z * 0.6, w, z * 1.2); ctx.shadowColor = 'transparent';
+        txt(ch, 0, z * 0.34, { ...o, align: 'center', base: 'alphabetic', alpha: 1, fam: i % 2 ? '"Noto Sans CJK SC"' : '"Noto Serif CJK SC"', color: dark ? COL.panel : COL.ink });
+        ctx.restore(); cx += w;
+      });
+      G.art = art;
+    } else if (LOOK.marker && c === COL.accent && (o.size || 32) >= 44 && part.trim()) {      // the look marks big key words with a highlighter instead of colouring them
       const z = o.size || 32, w = tw(part, o), my = y - (o.base === 'middle' ? 0 : z * 0.34);
       ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= 0.6 * (o.alpha ?? 1); ctx.strokeStyle = COL.sun; ctx.lineWidth = z * 0.62;
       ctx.beginPath(); ctx.moveTo(cx - 6, my + z * 0.04); ctx.lineTo(cx + w + 6, my - z * 0.02); ctx.stroke(); ctx.restore();
@@ -244,6 +272,15 @@ function pill(s, x, y, o = {}) {
   const w = tw(s, { size, weight: o.weight || 600, fam: o.fam || F.sans, ls: o.ls }) + padX * 2;
   const rx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
   const r = { x: rx, y: y - hgt / 2, w, h: hgt };
+  if (LOOK.tape && (o.bg || o.border)) {      // a strip of washi tape, stuck on a little crooked
+    const hex = c => typeof c === 'string' && c[0] === '#', c = hex(o.border) ? o.border : hex(o.bg) ? o.bg : COL.sun, art = G.art; G.art = false;
+    ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; ctx.translate(rx + w / 2, y); ctx.rotate((h1(s.length * 7.3 + Math.round(x)) - 0.5) * 0.09);
+    ctx.save(); ctx.globalAlpha *= 0.84; ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-w / 2 - 10, -hgt / 2);
+    ctx.lineTo(w / 2 + 10, -hgt / 2); for (let i = 1; i <= 4; i++) ctx.lineTo(w / 2 + (i % 2 ? 4 : 10), -hgt / 2 + hgt * i / 4);
+    ctx.lineTo(-w / 2 - 10, hgt / 2); for (let i = 3; i >= 0; i--) ctx.lineTo(-w / 2 - (i % 2 ? 4 : 10), -hgt / 2 + hgt * i / 4); ctx.fill(); ctx.restore();
+    txt(s, -w / 2 + padX, 1, { size, weight: o.weight || 700, fam: o.fam || F.sans, color: c === COL.ink ? COL.panel : COL.ink, base: 'middle', ls: o.ls });
+    ctx.restore(); G.art = art; return w;
+  }
   ctx.save(); ctx.globalAlpha *= o.alpha ?? 1;
   if (o.bg) { const a = G.art; G.art = false; fillR(r, o.bg, o.rad ?? hgt / 2); G.art = a; }      // a label's ground stays solid in every art style: its text is set in a colour chosen against it
   if (o.border) strokeR(r, o.border, o.lw || 1.5, o.rad ?? hgt / 2);
@@ -341,10 +378,22 @@ function roughBox(r, color, lw = 3, a = 1) {
 function card(r, o = {}) {
   const K = LOOK.card, rad = o.rad ?? K.rad, plain_ = !o.border || o.border === COL.line, bc = plain_ ? (K.border ? COL[K.border] || K.border : COL.line) : o.border;
   const lw = K.heavy ? Math.max(o.lw || 0, K.lw) + (plain_ ? 0 : 1.5) : o.lw || K.lw;
-  if (K.rough) {      // a sheet of paper with a flat offset shadow, edged by hand
+  if (K.torn) {       // a piece of torn coloured paper: ragged edge, a white rim where it tore, a soft shadow, sometimes a strip of tape
     const art = G.art; G.art = false;
-    ctx.save(); ctx.globalAlpha *= 0.16; ctx.fillStyle = COL.ink; ctx.fillRect(r.x + 10, r.y + 10, r.w, r.h); ctx.restore();
-    fillR(r, o.bg || COL.panel, 0); roughBox(r, plain_ ? COL.ink : o.border, Math.max(3, o.lw || 0));
+    const seed = Math.round(r.x * 7 + r.y * 13 + r.w) | 0, rnd = mulberry(seed + 1), PAST = ['#B9D7EA', '#F0CFC8', '#F7F1E3', '#CFE3C3'];
+    const edge = (inset, amp) => { const pts = [], step = 24, add = (x, y, nx, ny) => { const d = (rnd() - 0.5) * 2 * amp; pts.push([x + nx * d, y + ny * d]); };
+      for (let x = r.x + inset; x < r.x + r.w - inset; x += step) add(x, r.y + inset, 0, 1); for (let y = r.y + inset; y < r.y + r.h - inset; y += step) add(r.x + r.w - inset, y, 1, 0);
+      for (let x = r.x + r.w - inset; x > r.x + inset; x -= step) add(x, r.y + r.h - inset, 0, 1); for (let y = r.y + r.h - inset; y > r.y + inset; y -= step) add(r.x + inset, y, 1, 0); return pts; };
+    const poly = (pts, c) => { ctx.fillStyle = c; ctx.beginPath(); pts.forEach((q, i) => ctx[i ? 'lineTo' : 'moveTo'](q[0], q[1])); ctx.closePath(); ctx.fill(); };
+    ctx.save(); ctx.shadowColor = 'rgba(40,25,5,0.38)'; ctx.shadowBlur = 16; ctx.shadowOffsetX = 3; ctx.shadowOffsetY = 7; poly(edge(-7, 4), '#FBF7EE'); ctx.restore();
+    poly(edge(0, 3), PAST[Math.abs(seed) % PAST.length]);
+    if (!plain_) { ctx.save(); ctx.translate(r.x + r.w * 0.5, r.y - 2); ctx.rotate(-0.035); ctx.globalAlpha *= 0.85; ctx.fillStyle = o.border; ctx.fillRect(-90, -18, 180, 36); ctx.restore(); }
+    G.art = art; return;
+  }
+  if (K.rough) {      // a sheet of paper with a flat offset shadow, edged by hand (bare: only the hand-drawn edge)
+    const art = G.art; G.art = false;
+    if (!K.bare) { ctx.save(); ctx.globalAlpha *= 0.16; ctx.fillStyle = COL.ink; ctx.fillRect(r.x + 10, r.y + 10, r.w, r.h); ctx.restore(); fillR(r, o.bg || COL.panel, 0); }
+    roughBox(r, plain_ ? COL.ink : o.border, Math.max(K.lw, o.lw || 0));
     G.art = art; return;
   }
   const [dx, dy, blur, sc] = (!o.flat && K.shadow) || [];
