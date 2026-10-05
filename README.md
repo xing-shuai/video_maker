@@ -18,6 +18,45 @@ episode.json + hero.js
 episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
 ```
 
+## 风格匹配表
+
+每期的风格（`look`，整片画在什么上面）和画风（`art`，图形怎么画）按题目的领域选。下表是现在的候选，从左到右是优先顺序：
+
+| 领域 | 风格候选 | 画风候选 |
+|---|---|---|
+| 数码 | 手绘笔记 `notebook` → 蓝图 `blueprint` → 复古终端 `crt` | 钢笔手绘 `pen` → 线稿 `line` → 像素 `pixel` |
+| 网络通信 | 手绘笔记 `notebook` → 深色霓虹 `night` → 蓝图 `blueprint` | 钢笔手绘 `pen` → 霓虹光管 `neon` → 线稿 `line` |
+| 数学 | 手绘笔记 `notebook` → 黑板 `chalk` → 纸面 `paper` | 钢笔手绘 `pen` → 手绘 `sketch` → 平涂 `flat` |
+| 物理 | 手绘笔记 `notebook` → 黑板 `chalk` → 蓝图 `blueprint` | 钢笔手绘 `pen` → 手绘 `sketch` → 线稿 `line` |
+| 天文历法 | 深色霓虹 `night` → 晚霞 `dusk` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 平涂 `flat` → 钢笔手绘 `pen` |
+| 自然 | 手绘笔记 `notebook` → 水墨 `ink` → 纸面 `paper` | 钢笔手绘 `pen` → 手绘 `sketch` → 平涂 `flat` |
+| 生物 | 手绘笔记 `notebook` → 纸面 `paper` → 奶油 `cream` | 钢笔手绘 `pen` → 手绘 `sketch` → 剪纸叠层 `cutout` |
+| 人体 | 手绘笔记 `notebook` → 手写白板 `memo` → 奶油 `cream` → 纸面 `paper` | 钢笔手绘 `pen` → 简笔线条 `doodle` → 剪纸叠层 `cutout` → 平涂 `flat` |
+| 厨房 | 手绘笔记 `notebook` → 手写白板 `memo` → 拼贴剪纸 `collage` → 牛皮纸 `kraft` → 奶油 `cream` | 钢笔手绘 `pen` → 简笔线条 `doodle` → 剪纸叠层 `cutout` → 手绘 `sketch` |
+| 交通 | 手绘笔记 `notebook` → 蓝图 `blueprint` → 撞色贴纸 `pop` | 钢笔手绘 `pen` → 线稿 `line` → 漫画描边 `comic` |
+| 工程 | 手绘笔记 `notebook` → 蓝图 `blueprint` → 牛皮纸 `kraft` | 钢笔手绘 `pen` → 线稿 `line` → 剪纸叠层 `cutout` |
+| 消费 | 手绘笔记 `notebook` → 手写白板 `memo` → 拼贴剪纸 `collage` → 撞色贴纸 `pop` → 奶油 `cream` | 钢笔手绘 `pen` → 简笔线条 `doodle` → 漫画描边 `comic` → 剪纸叠层 `cutout` |
+| 心理 | 手绘笔记 `notebook` → 手写白板 `memo` → 晚霞 `dusk` → 奶油 `cream` | 钢笔手绘 `pen` → 简笔线条 `doodle` → 平涂 `flat` → 剪纸叠层 `cutout` |
+| 声音 | 手绘笔记 `notebook` → 晚霞 `dusk` → 深色霓虹 `night` | 钢笔手绘 `pen` → 霓虹光管 `neon` → 平涂 `flat` |
+| 材料 | 手绘笔记 `notebook` → 牛皮纸 `kraft` → 蓝图 `blueprint` | 钢笔手绘 `pen` → 剪纸叠层 `cutout` → 线稿 `line` |
+
+怎么读这张表：
+
+- **默认是每行的第一个**：除了天文历法（深色霓虹 + 霓虹光管），所有领域都是手绘笔记 `notebook` + 钢笔手绘 `pen`。连着很多期用它是正常的。
+- **两种按题目类型选的风格**（不是轮换，题目合适才用）：
+
+  | 风格 + 画风 | 在哪些领域 | 什么题目用 | 什么题目不用 |
+  |---|---|---|---|
+  | 手写白板 `memo` + 简笔线条 `doodle` | 人体、心理、消费、厨房 | “一个习惯 / 一个误区 / 该怎么做”，画个小人、一个圈、几个箭头就能讲清 | 要靠颜色区分几组数据、需要 3D、要画精确结构 |
+  | 拼贴剪纸 `collage` + 剪纸叠层 `cutout` | 消费、厨房 | 主角是实物：商品、券、小票、食材、厨具 | 细线图表、数据密集、需要 3D |
+
+  讲“人怎么做”用白板，讲“东西怎么回事”用拼贴；两个都不明显合适时用默认的手绘笔记。
+  手写白板需要手写体文件 `engine/fonts/hand.ttf`（不入库），没有时改用手绘笔记。
+- **再往后的候选**只在题目用米色纸讲不清时才取（对象在暗处、要靠发光才看得见，或者用户点名）；画风跟着换成候选里第一个和那种风格相配的。
+- 不在表里的情况：节气、传统节日的题目可以用水墨 `ink`；AI 特别节目用深色霓虹 `night` 或复古终端 `crt`；晴空 `sky` 和极简白 `white` 不在任何领域的候选里，只在点名时用。
+
+这张表的数据在 `engine/series.json` 的 `styleByField`，`node tools/topics.mjs` 会打印当前的版本；每种风格的样子和主场景的画法见 `docs/AUTHORING.md` 的“风格和画风”。改了候选要同步改这里。
+
 ## 目录
 
 | 路径 | 内容 |
