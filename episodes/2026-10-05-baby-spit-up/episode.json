@@ -1,0 +1,380 @@
+{
+  "format": "portrait",
+  "date": "2026-10-05",
+  "title": "宝宝为什么总吐奶？",
+  "publishTitle": "宝宝吐奶，是胃口那道门还关不紧，胃又只有鸡蛋大",
+  "tag": "新手爸妈",
+  "cover": {
+    "title": "宝宝吐奶\n*怪这道门*",
+    "style": "block",
+    "badge": "十有七八",
+    "hero": "valve",
+    "at": 20,
+    "pos": "top",
+    "zoom": 0.9,
+    "dy": 380
+  },
+  "origin": "日常",
+  "why": "用户指定。家里有小宝宝的人几乎天天遇到：刚喂完的奶又从嘴角流出来，却很少有人说得清为什么。",
+  "field": "人体",
+  "principle": "婴儿食管和胃之间的括约肌（贲门）尚未发育成熟，会在不该松的时候松开；加上吃的全是液体、胃容量小、多数时间躺着、喝奶时吞进空气，胃里的奶容易倒流回食管溢出口外；随着括约肌成熟、能坐能站、吃固体食物，多数在一岁左右自行消失",
+  "keywords": [
+    "吐奶",
+    "溢奶",
+    "婴儿",
+    "贲门",
+    "胃食管反流",
+    "拍嗝"
+  ],
+  "theme": "sunset",
+  "mood": "warm",
+  "music": {
+    "groove": "waltz"
+  },
+  "voice": "senior",
+  "transition": "mix",
+  "sources": [
+    {
+      "title": "美国国立糖尿病、消化和肾病研究所（NIDDK）：婴儿胃食管反流的成因（食管下括约肌未发育完全、多躺着、吃液体、相对体重吃得多）",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-infants/symptoms-causes"
+    },
+    {
+      "title": "NIDDK：约 70%–85% 的婴儿在 2 个月大时每天都有反流；多数在 12–14 个月时不再有症状",
+      "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-infants/definition-facts"
+    },
+    {
+      "title": "妙佑医疗国际（Mayo Clinic）：Spitting up in babies: What's OK, what's not（吐奶与呕吐的区别；多数 12 个月前停止）",
+      "url": "https://www.mayoclinic.org/healthy-lifestyle/infant-and-toddler-health/in-depth/healthy-baby/art-20044329"
+    },
+    {
+      "title": "美国儿科学会 HealthyChildren.org：Why Babies Spit Up（吞进空气、胃小、拍嗝、喂后竖抱）",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Why-Babies-Spit-Up.aspx"
+    },
+    {
+      "title": "La Leche League Canada：Newborns Have Small Stomachs（满月时一顿 80–150 毫升，胃约一个大鸡蛋大小）",
+      "url": "https://lllc.ca/node/3523"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "hero": "valve",
+        "from": 20,
+        "kicker": "每日一问",
+        "title": "宝宝为什么总*吐奶*？"
+      },
+      "cues": [
+        {
+          "say": "刚喂完的奶，一转眼又从嘴角流了出来。"
+        },
+        {
+          "say": "两个月大的宝宝，十个里有七八个天天这样。",
+          "sub": "2 个月大的宝宝，10 个里有 7–8 个天天这样"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "valve",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "胃的入口有一道*阀门*",
+            "left": {
+              "label": "大人",
+              "title": "关得*紧*",
+              "tone": "good",
+              "points": [
+                "东西只进不出"
+              ]
+            },
+            "right": {
+              "label": "宝宝",
+              "title": "还*没长好*",
+              "tone": "bad",
+              "points": [
+                "不该开时也会松开",
+                "奶就倒流回来"
+              ]
+            },
+            "verdict": "轻轻溢出来的，就是*吐奶*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "原因在胃的入口。食管和胃之间有一圈肌肉，像一道阀门。"
+        },
+        {
+          "say": "大人的这道阀门，平时关得很紧，东西只进不出。"
+        },
+        {
+          "say": "宝宝的还没长好，力气小，还常在不该开的时候松开。"
+        },
+        {
+          "say": "它一松，胃里的奶就顺着食管倒流回来。"
+        },
+        {
+          "say": "轻轻溢出来的这种，就是吐奶。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "tilt",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "宝宝的条件*样样不利*",
+            "variant": "cards",
+            "items": [
+              {
+                "icon": "🍼",
+                "title": "全是液体",
+                "desc": "一晃就动"
+              },
+              {
+                "icon": "🥚",
+                "title": "胃只有鸡蛋大",
+                "desc": "一顿奶就满了"
+              },
+              {
+                "icon": "🛏️",
+                "title": "总躺着",
+                "desc": "奶面贴着阀门"
+              },
+              {
+                "icon": "🫧",
+                "title": "吞进空气",
+                "desc": "气泡把奶顶出来"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "偏偏宝宝的条件样样不利。吃的全是液体，一晃就动。"
+        },
+        {
+          "say": "胃又小：满月的时候也就一个鸡蛋大，一顿奶下去，就满到了口上。",
+          "sub": "胃又小：满月时也就一个鸡蛋大，一顿奶就满到了口上"
+        },
+        {
+          "say": "大部分时间还躺着，奶面正好贴着那道阀门。"
+        },
+        {
+          "say": "喝奶时还会吞进空气。气泡往外一冒，就把奶一起顶了出来。"
+        },
+        {
+          "say": "所以大人喂完总要竖着抱一会儿，拍拍嗝：让气先出来，奶留下。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "grow",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "它会*自己好*",
+            "steps": [
+              {
+                "icon": "💪",
+                "label": "阀门长结实",
+                "desc": "一天天关得更紧"
+              },
+              {
+                "icon": "🧍",
+                "label": "会坐会站",
+                "desc": "不再整天躺着"
+              },
+              {
+                "icon": "🥣",
+                "label": "开始吃辅食",
+                "desc": "不再全是液体"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "好消息是，它会自己好。阀门一天天长结实，宝宝学会坐、学会站，开始吃辅食。",
+          "sub": "好消息是它会自己好：阀门长结实，会坐会站，开始吃辅食"
+        },
+        {
+          "say": "大多数宝宝，一岁左右就不吐了。"
+        },
+        {
+          "say": "不过，要是喷着吐，或者宝宝很难受、不长体重，那是另一回事，得去问医生。",
+          "sub": "要是喷着吐，或者很难受、不长体重，那是另一回事，得问医生"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "吐奶，多半只是那道门*还没长好*",
+        "motif": "bokeh"
+      },
+      "cues": [
+        {
+          "say": "吐奶，多半只是那道门还没长好。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "list",
+        "heading": "三句话带走",
+        "takeaways": [
+          "胃口的阀门*还没长好*",
+          "液体、胃小、常躺着、*吞了气*",
+          "多数*一岁左右*自己好"
+        ],
+        "draw": "o_burp",
+        "sources": "来源：NIDDK · Mayo Clinic · 美国儿科学会"
+      },
+      "cues": [
+        {
+          "say": "阀门没长好，奶是液体，胃小，又常躺着。"
+        },
+        {
+          "say": "给它一点时间，它会长好的。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.6,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.36,
+      "type": "click",
+      "amp": 0.2
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.15,
+      "type": "drop",
+      "amp": 0.09
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.25,
+      "type": "pour",
+      "dur": 1.4,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.3,
+      "type": "stamp",
+      "amp": 0.18
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.5,
+      "type": "whoosh",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.1,
+      "type": "up",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.3,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.1,
+      "type": "sweep",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.5,
+      "type": "bubble",
+      "n": 5
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.42,
+      "type": "tap",
+      "amp": 0.16
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.42,
+      "dt": 0.3,
+      "type": "tap",
+      "amp": 0.16
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.7,
+      "type": "success",
+      "amp": 0.12
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.28,
+      "type": "pop"
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.55,
+      "type": "pop"
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.8,
+      "type": "pop"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.2,
+      "type": "bloom",
+      "amp": 0.1
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.15,
+      "type": "brake",
+      "amp": 0.14
+    }
+  ]
+}
