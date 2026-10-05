@@ -95,7 +95,7 @@ tools/build.sh demo/showcase
 
 ### 注意
 
-- **克隆前先在原机器上 `git push origin main`**。每日运行只在本机提交、不推送，GitHub 上的往期记录可能不是最新的。
+- **克隆前先确认原机器已经推送**。每次存档（`tools/snapshot.sh`）会自动把 `main` 推到 GitHub；如果那次没网，提交会留在本机，在原机器上 `git status` 看一眼有没有 ahead。
 - **不要两台机器同时跑**。两边互相不知道对方做过什么题目，会撞题。
 - 往期的成片、主场景代码、文案不在仓库里，需要的话把原机器的 `episodes/` 整个拷过去。
 

@@ -20,7 +20,7 @@
 - 改完用一期范例验证：`node tools/timeline.mjs demo/showcase && node tools/render.mjs demo/showcase --check`，再看 `demo/showcase/build/check/` 里的图。
   动了模板或排版时，横屏和竖屏都要看：`demo/gallery` 和 `demo/gallery-portrait` 各有一份每种模板的检查片（`build/cues.timed.json` 不入库，
   按 `demo/gallery-portrait/README.md` 里的一行命令生成）。
-- 提交用 `tools/snapshot.sh "<说明>"`。不要 `git push`，同步到服务器由用户决定。
+- 提交用 `tools/snapshot.sh "<说明>"`，它提交后会自己把 `main` 推到 GitHub（`origin`）。不要另外运行 `git push`，不要推别的分支。
 - `episodes/` 下只有每期的 `episode.json` 入库（往期记录）；不要改动往期。
 
 ## 任何情况下都不做
