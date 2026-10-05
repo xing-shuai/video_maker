@@ -2,10 +2,22 @@
   "format": "portrait",
   "date": "2026-10-07",
   "title": "排队时，为什么一条蛇形长队反而更快？",
+  "publishTitle": "看着吓人的蛇形长队，其实是在替你躲开最倒霉的那一队",
+  "tag": "国庆出游",
+  "cover": {
+    "title": "一条长队\n*反而更快*",
+    "style": "block",
+    "badge": "模拟给你看",
+    "hero": "queues",
+    "at": 20,
+    "pos": "top",
+    "zoom": 0.86,
+    "dy": 330
+  },
   "origin": "日常",
-  "why": "用户指定：国庆系列（占位，正在制作）",
+  "why": "用户指定：国庆系列第 8 期。假期最后几天，景区检票、车站安检、服务区到处在排队，蛇形围栏是这几天人人走过的东西。",
   "field": "数学",
-  "principle": "多个窗口各排一队时，某个窗口卡住会让整队人干等而别的窗口可能空着；合成一条队、谁空谁叫号，窗口不会闲着，等待时间的波动大幅减小，平均等待也更短",
+  "principle": "多个窗口各排一队时，某个窗口被慢的人卡住，他身后的人只能干等；合成一条队、谁空谁叫下一个，窗口不会在有人等的时候闲着，等待时间的波动大幅减小，平均等待也更短",
   "keywords": [
     "排队论",
     "蛇形队",
@@ -14,5 +26,229 @@
     "方差",
     "叫号"
   ],
-  "scenes": []
+  "theme": "forest",
+  "mood": "playful",
+  "music": {
+    "groove": "shuffle"
+  },
+  "voice": "teacher",
+  "transition": "mix",
+  "sources": [
+    {
+      "title": "Marketplace: The psychology behind lines（MIT 的 Richard Larson 谈蛇形单队：慢的人不会卡住一整队）",
+      "url": "https://www.marketplace.org/2012/10/19/psychology-behind-lines/"
+    },
+    {
+      "title": "99% Invisible: Queue Theory and Design",
+      "url": "https://99percentinvisible.org/episode/episode-49-queue-theory-and-design/transcript/"
+    },
+    {
+      "title": "Che & Tercieux, Optimal Queue Design（单条蛇形队的等待时间波动更小）",
+      "url": "https://arxiv.org/pdf/2307.07746"
+    },
+    {
+      "title": "Wikipedia: M/M/c queue（多服务台共用一条队的排队模型）",
+      "url": "https://en.wikipedia.org/wiki/M/M/c_queue"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "kinetic",
+        "kicker": "每日一问",
+        "title": "一条*长队*\n为什么更快？",
+        "sub": "看着吓人的蛇形围栏",
+        "motif": "lines"
+      },
+      "cues": [
+        {
+          "say": "景区、车站、银行，都爱让人排成一条弯弯曲曲的长队。"
+        },
+        {
+          "say": "看着吓人，其实比各排各的要快。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "queues",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "left": {
+              "label": "各排各的",
+              "title": "看*运气*",
+              "tone": "bad",
+              "points": [
+                "慢的人卡住一整队",
+                "旁边窗口空了也没用"
+              ]
+            },
+            "right": {
+              "label": "一条队",
+              "title": "谁空*叫谁*",
+              "points": [
+                "窗口不会闲着",
+                "没有人特别倒霉"
+              ]
+            }
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "做个对比。上面，四个窗口各排各的；下面，同样四个窗口，只排一条队。来的人一模一样。",
+          "sub": "上面四个窗口各排各的；下面只排一条队。来的人一模一样"
+        },
+        {
+          "say": "红色的是办得慢的人。在上面，他身后那一队全被卡住，旁边的窗口空了也没用。",
+          "sub": "红色是办得慢的人。上面，他身后那一队全被卡住"
+        },
+        {
+          "say": "在下面，谁空了就叫下一个。一个人慢，耽误不了整条队。"
+        },
+        {
+          "say": "你可以随便盯住一个人看：下面这条队，往前挪得是匀的。"
+        },
+        {
+          "say": "所以排一条队的时候，窗口不会闲着，也没有谁特别倒霉。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "tally",
+        "fallback": {
+          "type": "stat",
+          "props": {
+            "heading": "最倒霉的那个人",
+            "value": 2.1,
+            "decimals": 1,
+            "unit": "倍",
+            "caption": "各排各的，他等的时间是一条队的这么多",
+            "note": "来自片中这段模拟"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "把刚才这段里每个人等的时间算一算：平均下来，一条队要短一些。"
+        },
+        {
+          "say": "差得最多的，是最倒霉的那个人。各排各的时候，他等的时间要多出一倍还多。",
+          "sub": "差得最多的是最倒霉的那个人：各排各的，他要多等一倍还多"
+        },
+        {
+          "say": "各排各的，要等多久，很大程度上看你挑中了哪一队。"
+        },
+        {
+          "say": "这也是为什么你总觉得，隔壁那队更快。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "一条长队，把*运气*平摊给了每个人",
+        "motif": "wave"
+      },
+      "cues": [
+        {
+          "say": "一条长队，其实是把运气平摊给了每个人。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "list",
+        "heading": "三句话带走",
+        "takeaways": [
+          "谁空叫谁，窗口*不会闲着*",
+          "平均等的时间*短一些*",
+          "最倒霉的人*少等一大截*"
+        ],
+        "sources": "来源：排队论 · Larson（MIT）· 数字来自片中模拟"
+      },
+      "cues": [
+        {
+          "say": "谁空叫谁，窗口不闲着，最倒霉的人也少等一大截。"
+        },
+        {
+          "say": "下次看见蛇形围栏，放心排进去。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.3,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.6,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.1,
+      "type": "brake"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.7,
+      "type": "fail"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.25,
+      "type": "ding"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.6,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.6,
+      "type": "success"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.5,
+      "type": "count",
+      "n": 5,
+      "dur": 1.2,
+      "amp": 0.05
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.55,
+      "type": "thud",
+      "amp": 0.24
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.5,
+      "type": "bloom",
+      "amp": 0.07
+    }
+  ]
 }
