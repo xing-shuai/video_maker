@@ -239,7 +239,7 @@ TITLE.cold = S => {
     if (a <= 0) return;
     ctx.save(); ctx.globalAlpha *= clamp(a * 3);
     ctx.translate(W / 2, y - size * 0.36); ctx.scale(1 + (1 - e) * 0.5, 1 + (1 - e) * 0.5); ctx.translate(-W / 2, -(y - size * 0.36));
-    ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 28;
+    ctx.shadowColor = shade(0.55); ctx.shadowBlur = 28;
     segsA(rich(ln), W / 2, y, { size, weight: 900, align: 'center' });
     ctx.restore();
   });
@@ -252,7 +252,7 @@ TEMPLATES.title = S => {
   const p = S.props, style = TITLE[p.style] ? p.style : 'center';
   if (p.image && ASSETS[p.image] && style !== 'split' && style !== 'cold') {   // a photo or clip as the full-bleed backdrop
     media(p.image, { x: 0, y: 0, w: W, h: H }, S, { zoom: [1.04, 1.16] });
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(7,8,12,0.78)'); g.addColorStop(0.5, 'rgba(7,8,12,0.5)'); g.addColorStop(1, 'rgba(7,8,12,0.92)');
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, veil(0.78)); g.addColorStop(0.5, veil(0.5)); g.addColorStop(1, veil(0.92));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     credit(p.image, W - 48, PORTRAIT ? 1322 : 884);
   }
@@ -374,7 +374,7 @@ TEMPLATES.photo = S => {
       const a = E.out5(prog(S.u, 0.1 + i * 0.15, 0.9 + i * 0.15)), on = E.out(S.p(S.at(i, n, it), 0.5)); if (a <= 0) return;
       const r = PORTRAIT ? { x: SAFE.x, y: top + i * (ch + gap) + (1 - a) * 50, w: cw, h: ch } : { x: 110 + i * (cw + gap), y: top + (1 - a) * 50, w: cw, h: ch };
       ctx.save(); ctx.globalAlpha *= clamp(a * 1.6);
-      media(it.src, r, S, { rad: 20, zoom: it.zoom, focus: it.focus, tint: `rgba(7,8,12,${0.55 * (1 - on)})` }); strokeR(r, rgba(COL.accent, 0.25 + 0.6 * on), 2 + 2 * on, 20);
+      media(it.src, r, S, { rad: 20, zoom: it.zoom, focus: it.focus, tint: veil(0.55 * (1 - on)) }); strokeR(r, rgba(COL.accent, 0.25 + 0.6 * on), 2 + 2 * on, 20);
       if (it.caption && on > 0) { ctx.save(); ctx.translate(r.x + 20, r.y + 46); ctx.scale(0.7 + 0.3 * E.back(on), 0.7 + 0.3 * E.back(on)); pill(it.caption, 0, 0, { size: 30, weight: 800, bg: COL.accent, color: COL.bg, h: 56, rad: 10, alpha: clamp(on * 2) }); ctx.restore(); }
       credit(it.src, r.x + r.w - 12, r.y + r.h - 12, { size: 15 });
       ctx.restore();
@@ -392,11 +392,12 @@ TEMPLATES.photo = S => {
       r = { x: SAFE.x, y: top + (1320 - top - fh) * 0.35, w: SAFE.w, h: fh };
     }
     ctx.globalAlpha *= clamp(a * 1.5); ctx.translate(0, (1 - a) * 40);
-    ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; fillR(r, COL.panel, 22); ctx.shadowColor = 'transparent';
+    ctx.shadowColor = COL.dark ? 'rgba(0,0,0,0.6)' : 'rgba(40,30,10,0.3)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; fillR(r, COL.panel, 22); ctx.shadowColor = 'transparent';
   }
   const b = media(p.src, r, S, { rad: full ? 0 : 22, zoom: p.zoom, focus: p.focus, focusTo: p.focusTo, speed: p.speed, fit: p.fit });
+  const back = full ? photoPalette() : () => {};
   if (full) {
-    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(7,8,12,0.7)'); g.addColorStop(0.2, 'rgba(7,8,12,0)'); g.addColorStop(PORTRAIT ? 0.55 : 0.68, 'rgba(7,8,12,0)'); g.addColorStop(PORTRAIT ? 0.8 : 1, 'rgba(7,8,12,0.85)');
+    const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, veil(0.7)); g.addColorStop(0.2, veil(0)); g.addColorStop(PORTRAIT ? 0.55 : 0.68, veil(0)); g.addColorStop(PORTRAIT ? 0.8 : 1, veil(0.85));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     heading(S, p.heading);
   } else strokeR(r, rgba(COL.accent, 0.6), 2, 22);
@@ -406,9 +407,10 @@ TEMPLATES.photo = S => {
     ctx.save(); ctx.globalAlpha *= k; ctx.translate((1 - k) * -40, 0);
     if (full && PORTRAIT) { fillR({ x: SAFE.x, y: 1206, w: 10, h: 64 }, COL.accent, 5); segs(rich(p.caption), SAFE.x + 34, 1258, { size: fitSize(p.caption, 880, 56, { weight: 900 }), weight: 900 }); }
     else if (full) { fillR({ x: 110, y: 792, w: 10, h: 64 }, COL.accent, 5); segs(rich(p.caption), 144, 844, { size: fitSize(p.caption, 1200, 58, { weight: 900 }), weight: 900 }); }
-    else pill(plain(p.caption), r.x + 24, r.y + r.h - 50, { size: 32, weight: 800, bg: 'rgba(7,8,12,0.78)', color: COL.ink, h: 60, rad: 10 });
+    else pill(plain(p.caption), r.x + 24, r.y + r.h - 50, { size: 32, weight: 800, bg: veil(0.78), color: COL.ink, h: 60, rad: 10 });
     ctx.restore();
   }
   credit(p.src, r.x + r.w - (full ? (PORTRAIT ? SAFE.x : 48) : 16), full && PORTRAIT ? 1320 : r.y + r.h - (full ? 196 : 16));
   ctx.restore();
+  back();
 };

@@ -189,7 +189,7 @@ if (PORTRAIT) (() => {
       if (a <= 0) return;
       ctx.save(); ctx.globalAlpha *= clamp(a * 3);
       ctx.translate(CX, y - size * 0.36); ctx.scale(1 + (1 - e) * 0.5, 1 + (1 - e) * 0.5); ctx.translate(-CX, -(y - size * 0.36));
-      ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 28;
+      ctx.shadowColor = shade(0.55); ctx.shadowBlur = 28;
       segsA(ln, CX, y, { size, weight: 900, align: 'center' });
       ctx.restore();
     });

@@ -27,6 +27,7 @@ function drawMedia(src, sw, sh, r, o = {}) {
   ctx.save(); ctx.globalAlpha *= o.alpha ?? 1; rr(r, o.rad || 0); ctx.clip();
   ctx.imageSmoothingQuality = 'high';
   ctx.drawImage(src, b.x, b.y, b.w, b.h);
+  if (G.media) G.media.push([ctx.getTransform(), r]);      // looks.js keeps its texture pass off photographs
   if (o.tint) { ctx.fillStyle = o.tint; ctx.fillRect(r.x, r.y, r.w, r.h); }
   ctx.restore();
   return b;

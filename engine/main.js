@@ -1,5 +1,6 @@
 'use strict';
-// Frame composer: background -> active scene (template or hero) -> transition -> HUD -> subtitles -> grain.
+// Frame composer: backdrop -> active scene (template or hero) -> transition -> look's texture -> HUD -> subtitles -> look's finish.
+// (the backdrop and the two look passes are in looks.js)
 
 applyTheme(TL.meta.theme);
 G.errors = G.errors || {}; G.depth = 0;
@@ -10,12 +11,6 @@ G.errors = G.errors || {}; G.depth = 0;
   ctx.restore = () => { if (G.depth > 0) { G.depth--; restore(); } };
 }
 
-const DOTS = (() => {
-  const c = new OffscreenCanvas(W, H), g = c.getContext('2d');
-  g.fillStyle = 'rgba(241,238,230,0.06)';
-  for (let y = 24; y < H; y += 48) for (let x = 24; x < W; x += 48) g.fillRect(x - 1, y - 1, 2, 2);
-  return c;
-})();
 const SUB = bx([900, 120, 968, 880]);
 const SUB_P = { y: 1420, w: 880 };       // portrait: up to two lines centred on this height
 
@@ -40,14 +35,6 @@ function sceneContext(sc, t) {
   return S;
 }
 
-function background(t) {
-  ctx.fillStyle = COL.bg; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createRadialGradient(W / 2, -100, 50, W / 2, -100, 1300);
-  g.addColorStop(0, rgba(COL.accent, 0.12)); g.addColorStop(1, rgba(COL.accent, 0));
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.drawImage(DOTS, 0, 0);
-}
-
 function hud(t, sc) {
   const M = TL.meta, a = prog(t, 0.4, 1.2) * 0.95;
   ctx.save(); ctx.globalAlpha = a;
@@ -69,27 +56,17 @@ function subtitles(t) {
     const a = prog(t, c.t0 - 0.06, c.t0 + 0.1) * (1 - prog(t, end - 0.02, end + 0.12));
     ctx.save(); ctx.globalAlpha = a;
     if (PORTRAIT) {          // larger type, wrapped into two even lines
-      const L = fitLines(plain(c.sub), SUB_P.w, [50, 46, 42], 2, { weight: 500 }), lh = L.size * 1.34, n = L.lines.length;
+      const L = fitLines(plain(c.sub), SUB_P.w, [50, 46, 42], 2, { weight: 500, color: FX.sub[1] || COL.ink }), lh = L.size * 1.34, n = L.lines.length;
       const bw = Math.max(...L.lines.map(l => segsW(l, { size: L.size, weight: 500 }))) + 60, bh = n * lh + 26, top = SUB_P.y - bh / 2;
-      fillR({ x: W / 2 - bw / 2, y: top, w: bw, h: bh }, 'rgba(7,8,12,0.8)', 16);
+      fillR({ x: W / 2 - bw / 2, y: top, w: bw, h: bh }, FX.sub[0], FX.sub[2]);
       L.lines.forEach((ln, i) => segsA(ln, W / 2, top + 13 + (i + 0.5) * lh + L.size * 0.36, { size: L.size, weight: 500, align: 'center' }));
       ctx.restore(); continue;
     }
     const size = fitSize(c.sub, 1640, 40, { weight: 500 }), w = tw(c.sub, { size, weight: 500 }) + 64;
-    fillR({ x: W / 2 - w / 2, y: SUB.y + 4, w, h: SUB.h - 8 }, 'rgba(7,8,12,0.8)', 14);
-    txt(c.sub, W / 2, SUB.y + SUB.h / 2 + 2, { size, weight: 500, align: 'center', base: 'middle' });
+    fillR({ x: W / 2 - w / 2, y: SUB.y + 4, w, h: SUB.h - 8 }, FX.sub[0], Math.min(14, FX.sub[2]));
+    txt(c.sub, W / 2, SUB.y + SUB.h / 2 + 2, { size, weight: 500, align: 'center', base: 'middle', color: FX.sub[1] || COL.ink });
     ctx.restore();
   }
-}
-
-function grain() {
-  const ox = Math.floor(h1(G.f * 1.7) * 256), oy = Math.floor(h1(G.f * 2.9 + 4) * 256);
-  ctx.save(); ctx.globalAlpha = 0.028;
-  for (let y = -oy; y < H; y += 512) for (let x = -ox; x < W; x += 512) ctx.drawImage(NOISE_MONO, x, y);
-  ctx.restore();
-  const g = ctx.createRadialGradient(W / 2, H / 2, 600, W / 2, H / 2, 1250);
-  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.5)');
-  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
 
 function renderAt(t) {
@@ -97,6 +74,7 @@ function renderAt(t) {
   G.t = t; G.f = Math.round(t * FPS);
   while (G.depth > 0) ctx.restore();
   MEDIA.pending.length = 0;
+  G.media = [];
   const sc = TL.scenes.find(s => t >= s.t0 && t < s.t1) || TL.scenes[TL.scenes.length - 1];
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
   background(t);
@@ -112,9 +90,10 @@ function renderAt(t) {
   ctx.restore();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
   if (tr && tr[0].over) { ctx.save(); tr[0].over(tr[1]); ctx.restore(); }
+  if (FX.over) FX.over();
   hud(t, sc);
   subtitles(t);
-  grain();
+  FX.finish();
   // the film fades in from black, unless it opens on its cover (which lifts off instead)
   const k = (COVER ? 0 : 1 - prog(t, 0, 0.7)) + prog(t, TL.total - 0.9, TL.total - 0.1);
   if (k > 0) { ctx.fillStyle = `rgba(0,0,0,${clamp(k)})`; ctx.fillRect(0, 0, W, H); }

@@ -33,10 +33,6 @@ function heading(S, s, o = {}) {
   segs(rich(s), 144, 200, { size, weight: 800 });
   ctx.restore();
 }
-function card(r, o = {}) {
-  fillR(r, o.bg || COL.panel, o.rad ?? 18);
-  strokeR(r, o.border || COL.line, o.lw || 2, o.rad ?? 18);
-}
 // icon: an emoji, a key of ART (drawn by art.js / the episode's hero.js), or a 1-2 character label
 function icon(key, x, y, size, o = {}) {
   if (!key) return;
@@ -422,7 +418,7 @@ TEMPLATES.dots = S => {
     const cx = ox + (i % cols + 0.5) * cell, cy = oy + (Math.floor(i / cols) + 0.5) * cell;
     const pop = E.back(prog(S.u, 0.2 + i / total * 0.9, 0.6 + i / total * 0.9)), g = owner[i];
     let c = COL.faint, k = 0;
-    if (g >= 0) { const first = owner.indexOf(g); k = E.out(S.p(times[g] + (i - first) / Math.max(1, groups[g].count) * 0.8, 0.35)); c = mix('#3A4050', COL[groups[g].color] || [COL.accent, COL.accent2, COL.hot, COL.dim][g], k); }
+    if (g >= 0) { const first = owner.indexOf(g); k = E.out(S.p(times[g] + (i - first) / Math.max(1, groups[g].count) * 0.8, 0.35)); c = mix(COL.faint, COL[groups[g].color] || [COL.accent, COL.accent2, COL.hot, COL.dim][g], k); }
     ctx.fillStyle = c; ell(cx, cy, r * pop * (1 + 0.25 * Math.sin(Math.PI * k)), r * pop * (1 + 0.25 * Math.sin(Math.PI * k)));
   }
   groups.forEach((g, gi) => {
@@ -467,7 +463,7 @@ TEMPLATES.flow = S => {
     const [x, y] = pos[nd.id], a = E.back(prog(S.u, 0.2 + i * 0.12, 0.7 + i * 0.12)), on = lit[nd.id] || 0;
     ctx.save(); ctx.translate(x, y); ctx.scale(a, a);
     ctx.fillStyle = mix(COL.panel, COL.accent, 0.14 * on); ell(0, 0, 76, 76);
-    ctx.strokeStyle = on > 0 ? mix('#3A4050', COL.accent, on) : COL.faint; ctx.lineWidth = 3 + on; ctx.beginPath(); ctx.arc(0, 0, 76, 0, 7); ctx.stroke();
+    ctx.strokeStyle = on > 0 ? mix(COL.faint, COL.accent, on) : COL.faint; ctx.lineWidth = 3 + on; ctx.beginPath(); ctx.arc(0, 0, 76, 0, 7); ctx.stroke();
     icon(nd.icon || String(i + 1), 0, 0, 100);
     if (nd.label) segsA(rich(nd.label), 0, 124, { size: fitSize(nd.label, PORTRAIT ? 250 : 300, 32, { weight: 800 }), weight: 800, align: 'center' });
     ctx.restore();

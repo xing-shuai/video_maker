@@ -46,7 +46,7 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
   await send('Page.enable'); await send('Runtime.enable');
   await send('Emulation.setDeviceMetricsOverride', { width: VW, height: VH, deviceScaleFactor: 1, mobile: false });
   const rel = path.relative(path.join(ROOT, 'engine'), ep);
-  await send('Page.navigate', { url: 'file://' + path.join(ROOT, 'engine/film.html') + '?ep=' + encodeURIComponent(rel) });
+  await send('Page.navigate', { url: 'file://' + path.join(ROOT, 'engine/film.html') + '?ep=' + encodeURIComponent(rel) + (args.look ? '&look=' + encodeURIComponent(args.look) : '') });
   const pageErrors = () => events.filter(e => e.method === 'Runtime.exceptionThrown').map(e => { const d = e.params.exceptionDetails; return `${(d.exception && d.exception.description) || d.text} (${(d.url || '').split('/').pop()}:${d.lineNumber + 1})`; });
   for (let i = 0; ; i++) {
     const r = await send('Runtime.evaluate', { expression: 'typeof window.renderAt === "function" && document.readyState === "complete"' });

@@ -40,7 +40,7 @@ const COVER_STYLE = {
       const bw = l.w + pad * 2, bx = P.align === 'center' ? -bw / 2 : 0, r = { x: bx, y: y + 3, w: bw, h: lh(l) - 6 }, col = l.hi || (lines.every(z => !z.hi) && i === lines.length - 1) ? COL.accent2 : COL.ink;
       fillR({ x: r.x + 12, y: r.y + 12, w: r.w, h: r.h }, 'rgba(0,0,0,0.55)', 10);
       fillR(r, col, 10);
-      txt(l.text, bx + pad, y + lh(l) / 2 + l.size * 0.36, { size: l.size, weight: 900, color: '#07080C' });
+      txt(l.text, bx + pad, y + lh(l) / 2 + l.size * 0.36, { size: l.size, weight: 900, color: col === COL.ink ? COL.bg : COL.on });
       y += lh(l);
     });
     ctx.restore();
@@ -56,7 +56,7 @@ const COVER_STYLE = {
       const by = y + lh(l) / 2 + l.size * 0.36;
       ctx.font = font(l.size, 900, F.sans);
       const parts = rich(String(c.title).split('\n')[lines.indexOf(l)], COL.ink, COL.accent2);
-      ctx.strokeStyle = '#07080C'; ctx.lineWidth = l.size * 0.17; ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+      ctx.strokeStyle = COL.bg; ctx.lineWidth = l.size * 0.17; ctx.shadowColor = shade(0.6); ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
       let xx = x; for (const [s] of parts) { ctx.strokeText(s, xx, by); xx += ctx.measureText(s).width; }
       ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
       for (const [s, col] of parts) { ctx.fillStyle = col; ctx.fillText(s, x, by); x += ctx.measureText(s).width; }
@@ -74,7 +74,7 @@ const COVER_STYLE = {
       const col = l.hi || (lines.every(z => !z.hi) && i === 0) ? COL.accent2 : COL.ink;
       ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(-W, y + 14, W * 2, lh(l) - 8);
       ctx.fillStyle = col; ctx.fillRect(-W, y + 4, W * 2, lh(l) - 8);
-      txt(l.text, P.align === 'center' ? -l.w / 2 : P.x - W / 2, y + lh(l) / 2 + l.size * 0.36, { size: l.size, weight: 900, color: '#07080C' });
+      txt(l.text, P.align === 'center' ? -l.w / 2 : P.x - W / 2, y + lh(l) / 2 + l.size * 0.36, { size: l.size, weight: 900, color: col === COL.ink ? COL.bg : COL.on });
       y += lh(l);
     });
     ctx.restore();
@@ -101,14 +101,14 @@ function drawCover() {
   if (P.scrim) { const g = ctx.createLinearGradient(P.scrim[0], P.scrim[1], P.scrim[2], P.scrim[3]); g.addColorStop(0, rgba(COL.bg, 0.96)); g.addColorStop(0.45, rgba(COL.bg, 0.8)); g.addColorStop(1, rgba(COL.bg, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
   // the title
   const lines = coverLines(c, P), total = (COVER_STYLE[c.style] || COVER_STYLE.block)(c, P, lines), M = TL.meta, top = P.y - total / 2;
-  pill(M.series || '', P.x, top - 64, { size: PORTRAIT ? 34 : 30, weight: 800, bg: COL.accent, color: '#07080C', align: P.align === 'center' ? 'center' : 'left', h: PORTRAIT ? 64 : 56, rad: 10, padX: 24, ls: 2 });
+  pill(M.series || '', P.x, top - 64, { size: PORTRAIT ? 34 : 30, weight: 800, bg: COL.accent, color: COL.on, align: P.align === 'center' ? 'center' : 'left', h: PORTRAIT ? 64 : 56, rad: 10, padX: 24, ls: 2 });
   if (c.badge) {                                             // a round sticker with a short hook
     const R = PORTRAIT ? 104 : 96, wide = Math.max(...lines.map(l => l.w)) + 60;
     const bx = c.badgeAt ? c.badgeAt[0] / 1000 * W : P.align === 'center' ? Math.min(W - R - 40, P.x + wide / 2 - 20) : Math.min(P.x + wide + 20, P.x + P.w), by = c.badgeAt ? c.badgeAt[1] / 1000 * H : P.y + total / 2 + R * 0.75;
-    const B = fitLines(c.badge, R * 1.5, [54, 48, 42, 36, 30], 2, { weight: 900, color: '#07080C', hi: '#07080C' }), blh = B.size * 1.16;
+    const B = fitLines(c.badge, R * 1.5, [54, 48, 42, 36, 30], 2, { weight: 900, color: COL.on, hi: COL.on }), blh = B.size * 1.16;
     ctx.save(); ctx.translate(bx, by); ctx.rotate(0.2);
     ctx.fillStyle = 'rgba(0,0,0,0.5)'; ell(8, 10, R, R); ctx.fillStyle = COL.accent; ell(0, 0, R, R);
-    ctx.strokeStyle = '#07080C'; ctx.lineWidth = 3; ctx.setLineDash([10, 9]); ctx.beginPath(); ctx.arc(0, 0, R - 12, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = COL.on; ctx.lineWidth = 3; ctx.setLineDash([10, 9]); ctx.beginPath(); ctx.arc(0, 0, R - 12, 0, 7); ctx.stroke(); ctx.setLineDash([]);
     B.lines.forEach((ln, i) => segsA(ln, 0, B.size * 0.36 - (B.lines.length - 1) * blh / 2 + i * blh, { size: B.size, weight: 900, align: 'center' }));
     ctx.restore();
   }

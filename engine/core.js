@@ -28,14 +28,74 @@ const THEMES = {
   forest: { accent: '#8BE06A', accent2: '#FFD23F', hot: '#FF7A3D' },
   ice: { accent: '#7DE3F4', accent2: '#C4B5FD', hot: '#FF6B6B' },
 };
+// A look is the film's whole manner: what it is drawn on, with what, and how panels sit on it ("look" in episode.json).
+// The theme still picks the accent family; each look carries its own version of every theme so the accents read on its ground.
+//   col     base colours (replace COL's)         themes   theme name -> { accent, accent2, hot } (+ bg / panel for looks that tint the ground)
+//   on      text on an accent-coloured fill      veil     what dims the picture behind an overlaid title (r, g, b)
+//   card    how card() / panel() draw: rad, lw (heavy: at least that), fill (false = outline only), border (a COL key), shadow [dx, dy, blur, colour], ticks
+//   fonts   overrides for F (e.g. every sans becomes a serif)
+const th3 = (...v) => Object.fromEntries(['mint', 'ocean', 'sunset', 'festive', 'violet', 'forest', 'ice'].map((k, i) => [k, { accent: v[i * 3], accent2: v[i * 3 + 1], hot: v[i * 3 + 2] }]));
+const LOOKS = {
+  night: {      // near-black, glowing accents, dot grid: the original
+    dark: true, on: '#07080C', veil: '7,8,12', themes: THEMES,
+    col: { bg: '#07080C', ink: '#F1EEE6', dim: '#8A90A0', faint: '#3A4050', line: '#1E2433', panel: '#0D1017', mint: '#5CF2C8', hot: '#FF5C39', sun: '#FFD23F', violet: '#8B7CFF', blue: '#4DA3FF' },
+    card: { rad: 18, lw: 2 },
+  },
+  paper: {      // cream squared paper, ink-blue serif type: a notebook page
+    dark: false, on: '#FBF7EC', veil: '244,238,223',
+    col: { bg: '#F3ECDB', ink: '#1F2733', dim: '#6B6A63', faint: '#B9B19D', line: '#D6CCB6', panel: '#FCF8EE', mint: '#0E9477', hot: '#D2412A', sun: '#C28400', violet: '#6350D2', blue: '#1F63C4' },
+    themes: th3('#0E8F72', '#C97800', '#D2412A', '#1F63C4', '#0E8F72', '#D4532F', '#D4562B', '#B57A00', '#C92C52', '#C62E24', '#B57A00', '#D6601F', '#6648D6', '#0E8F72', '#D2412A', '#3A8A1F', '#B57A00', '#D45A2B', '#0C86A1', '#7460D2', '#D24646'),
+    card: { rad: 10, lw: 2, shadow: [0, 6, 18, 'rgba(60,45,20,0.16)'] }, fonts: { sans: '"Noto Serif CJK SC"' },
+  },
+  chalk: {      // a blackboard: chalk-white lines, dusty pastels, nothing filled in
+    dark: true, on: '#1C2A24', veil: '24,36,31',
+    col: { bg: '#1E2C26', ink: '#F3F0E6', dim: '#A6B3AA', faint: '#566860', line: '#3A4D44', panel: '#243630', mint: '#A5EBD3', hot: '#FF9E88', sun: '#FFE38F', violet: '#C8BDFF', blue: '#A3CFFF' },
+    themes: th3('#A5EBD3', '#FFE38F', '#FF9E88', '#A3CFFF', '#A5EBD3', '#FFAB91', '#FFB899', '#FFE38F', '#FF9BB0', '#FF9F97', '#FFDB8A', '#FFB98A', '#CDBEFF', '#A5EBD3', '#FF9E88', '#BFEDA6', '#FFE38F', '#FFB28F', '#B4EEF8', '#D6CBFF', '#FFA6A6'),
+    card: { rad: 6, lw: 3, heavy: true, fill: false, border: 'ink' },
+  },
+  blueprint: {  // an engineering drawing: white line work on blue, measured grid, monospaced labels
+    dark: true, on: '#0B2452', veil: '9,32,74',
+    col: { bg: '#0C2A5E', ink: '#EEF4FF', dim: '#A3B9DE', faint: '#4C6CA6', line: '#2B4D8C', panel: '#103270', mint: '#7FF0D0', hot: '#FF8A6B', sun: '#FFD95A', violet: '#C2B6FF', blue: '#8CC8FF' },
+    themes: th3('#7FF0D0', '#FFD95A', '#FF8A6B', '#8CD3FF', '#FFD95A', '#FF9273', '#FFB07A', '#FFD95A', '#FF7F96', '#FF8F80', '#FFD35A', '#FFAA6B', '#C9BBFF', '#7FF0D0', '#FF8A6B', '#A8EE86', '#FFD95A', '#FF9A6B', '#9BEAF8', '#D2C6FF', '#FF8E8E'),
+    card: { rad: 0, lw: 2, fill: false, border: 'dim', ticks: true }, fonts: { disp: '"JetBrains Mono","Noto Sans CJK SC"' },
+  },
+  pop: {        // flat bright ground, thick black outlines, hard shadows: sticker / poster
+    dark: false, on: '#FFFFFF', veil: '255,250,240',
+    col: { bg: '#FFF1D6', ink: '#16161A', dim: '#5E5A52', faint: '#B5AFA3', line: '#D2CCC0', panel: '#FFFFFF', mint: '#00A67E', hot: '#F0442E', sun: '#F2A900', violet: '#6C4CF0', blue: '#2A66F5' },
+    themes: {
+      mint: { accent: '#00A67E', accent2: '#F2A900', hot: '#F0442E', bg: '#DDF6EC' }, ocean: { accent: '#2A66F5', accent2: '#00A67E', hot: '#F0552E', bg: '#DCE9FF' },
+      sunset: { accent: '#F0562E', accent2: '#E09A00', hot: '#E5265A', bg: '#FFE6CC' }, festive: { accent: '#E5302A', accent2: '#E09A00', hot: '#F0682E', bg: '#FFE3D6' },
+      violet: { accent: '#6C4CF0', accent2: '#00A67E', hot: '#F0442E', bg: '#E9E2FF' }, forest: { accent: '#3E9B1F', accent2: '#E09A00', hot: '#F0602E', bg: '#E6F5D2' },
+      ice: { accent: '#0A93B5', accent2: '#7A5CF0', hot: '#F04848', bg: '#DAF3F8' },
+    },
+    card: { rad: 14, lw: 4, heavy: true, border: 'ink', shadow: [9, 9, 0, '#16161A'] }, fonts: { serif: '"Noto Sans CJK SC"' },
+  },
+};
+// ?look=<name> on the film's URL overrides the episode's own (tools/render.mjs --look, for trying a look on an existing episode)
+const LOOK_NAME = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('look')) || (TL && TL.meta && TL.meta.look) || 'night';
+const LOOK = LOOKS[LOOK_NAME] || LOOKS.night;
 // theme: a name from THEMES, or { name, accent, accent2, hot } to override individual colours
-function applyTheme(th) { Object.assign(COL, THEMES[(th && th.name) || th] || THEMES.mint, typeof th === 'object' && th ? th : {}); delete COL.name; }
+function applyTheme(th) {
+  const name = (th && th.name) || th; applyTheme.name_ = name;
+  Object.assign(COL, LOOK.col, LOOK.themes[name] || LOOK.themes.mint, typeof th === 'object' && th ? th : {}); delete COL.name;
+  COL.on = LOOK.on; COL.dark = LOOK.dark;
+}
 applyTheme(TL && TL.meta && TL.meta.theme);      // before any hero.js runs, so colours captured at load time are the episode's
+// the look's dimming colour at alpha a: put it between a busy picture and text laid over it
+const veil = a => `rgba(${LOOK.veil},${a})`;
+// Type laid straight onto a photograph needs light ink whatever the look: switch to the night palette, and back with the function returned.
+function photoPalette() {
+  if (LOOK === LOOKS.night) return () => {};
+  const keep = { ...COL }, v = LOOK.veil;
+  Object.assign(COL, LOOKS.night.col, THEMES[applyTheme.name_] || THEMES.mint); LOOK.veil = LOOKS.night.veil;
+  return () => { Object.assign(COL, keep); LOOK.veil = v; };
+}
 const F = {
   sans: '"Noto Sans CJK SC"', serif: '"Noto Serif CJK SC"',
   disp: 'Montserrat,"Noto Sans CJK SC"', mono: '"JetBrains Mono","Noto Sans Mono CJK SC"',
   emoji: '"Noto Color Emoji"',
 };
+Object.assign(F, LOOK.fonts || {});
 
 // ---------- math ----------
 const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);
@@ -163,7 +223,7 @@ function wire(r, label, o = {}) {
     const ly = o.inside ? r.y : r.y - hgt;
     ctx.globalAlpha *= clamp((p - 0.25) * 4);
     ctx.fillStyle = c; ctx.fillRect(r.x - lw / 2, ly, w, hgt);
-    txt(label, r.x - lw / 2 + 7, ly + hgt / 2 + 1, { size, weight: 600, fam: F.mono, color: '#07080C', base: 'middle' });
+    txt(label, r.x - lw / 2 + 7, ly + hgt / 2 + 1, { size, weight: 600, fam: F.mono, color: COL.on, base: 'middle' });
   }
   ctx.restore();
 }
@@ -212,10 +272,33 @@ function reveal(r, p, draw, seed = 0) {
 }
 
 // ---------- panels ----------
+// a card in the look's manner: o.bg, o.border, o.lw, o.rad override it; o.flat skips the look's shadow
+function card(r, o = {}) {
+  const K = LOOK.card, rad = o.rad ?? K.rad, plain_ = !o.border || o.border === COL.line, bc = plain_ ? (K.border ? COL[K.border] : COL.line) : o.border;
+  const lw = K.heavy ? Math.max(o.lw || 0, K.lw) + (plain_ ? 0 : 1.5) : o.lw || K.lw;
+  const [dx, dy, blur, sc] = (!o.flat && K.shadow) || [];
+  if (sc && !blur) {      // a hard shadow: only the part that shows beside the card, so a faded card does not turn grey
+    ctx.save(); ctx.beginPath(); ctx.rect(r.x - 40, r.y - 40, r.w + 80 + dx, r.h + 80 + dy); ctx.roundRect(r.x, r.y, r.w, r.h, rad); ctx.clip('evenodd');
+    fillR({ x: r.x + dx, y: r.y + dy, w: r.w, h: r.h }, sc, rad); ctx.restore();
+  }
+  if (K.fill !== false) {
+    ctx.save(); if (sc && blur) { ctx.shadowColor = sc; ctx.shadowBlur = blur; ctx.shadowOffsetX = dx; ctx.shadowOffsetY = dy; }
+    fillR(r, o.bg || COL.panel, rad); ctx.restore();
+  }
+  else if (o.bg && o.bg !== COL.panel) fillR(r, o.bg, rad, 0.35);
+  ctx.save(); if (K.dash) { ctx.setLineDash(K.dash); ctx.lineCap = 'round'; }
+  strokeR(r, bc, lw, rad, K.fill === false && plain_ ? 0.6 : 1);
+  ctx.restore();
+  if (K.ticks) {      // drawing-sheet corner marks
+    const k = Math.min(16, r.w / 4, r.h / 4);
+    ctx.save(); ctx.strokeStyle = plain_ ? COL.ink : o.border; ctx.lineWidth = lw + 2; ctx.beginPath();
+    for (const [cx, cy, sx, sy] of [[r.x, r.y, 1, 1], [r.x + r.w, r.y, -1, 1], [r.x, r.y + r.h, 1, -1], [r.x + r.w, r.y + r.h, -1, -1]]) { ctx.moveTo(cx + sx * k, cy); ctx.lineTo(cx, cy); ctx.lineTo(cx, cy + sy * k); }
+    ctx.stroke(); ctx.restore();
+  }
+}
 function panel(r, title, o = {}) {
   ctx.save(); ctx.globalAlpha *= o.alpha ?? 1;
-  fillR(r, o.bg || COL.panel, 14);
-  strokeR(r, o.border || COL.line, 1.5, 14);
+  card(r, { bg: o.bg, border: o.border, rad: LOOK === LOOKS.night ? 14 : undefined, lw: 1.5 });
   if (title) {
     for (let i = 0; i < 3; i++) { ctx.fillStyle = [COL.hot, COL.sun, COL.mint][i]; ctx.globalAlpha *= 0.85; ell(r.x + 26 + i * 20, r.y + 24, 5, 5); ctx.globalAlpha /= 0.85; }
     txt(title, r.x + 96, r.y + 30, { size: 17, fam: F.mono, color: COL.dim, weight: 500 });
