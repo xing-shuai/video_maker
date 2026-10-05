@@ -116,6 +116,7 @@ for (const [k, v] of Object.entries(episode.music || {})) if (MUSIC_OPTIONS[k] &
     if (!look || !art) warns.push(`episode.${!look ? 'look' : 'art'} is missing: choose the look and the art style by the topic's field${hint} (docs/AUTHORING.md "风格和画风")`);
     if (look && !LK[look]) warns.push(`unknown look "${look}": it will fall back to night (${Object.keys(LK).join(', ')})`);
     if (art && !AR[art]) warns.push(`unknown art style "${art}": it will fall back to flat (${Object.keys(AR).join(', ')})`);
+    if (look === 'memo' && !['ttf', 'otf', 'woff2'].some(x => fs.existsSync(path.join(ROOT, 'engine/fonts/hand.' + x)))) warns.push('look "memo" needs the handwriting font engine/fonts/hand.ttf, which is not on this machine (it is not in git): without it the film comes out in a plain sans — use notebook + pen instead');
     if (look && art && LK[look] && AR[art]) {
       if (AR[art].looks && !AR[art].looks.includes(look)) warns.push(`art style "${art}" does not suit look "${look}" (it is made for ${AR[art].looks.join(', ')}): change one of them`);
       if (by && !by.look.includes(look)) warns.push(`look "${look}" is not one of the usual ones for field "${episode.field}" (${by.look.join(', ')}): fine if the topic calls for it, say why in the report`);

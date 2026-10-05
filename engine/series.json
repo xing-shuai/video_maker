@@ -65,7 +65,7 @@
     "dusk": "晚霞：紫到橙的渐变天空、半透明玻璃卡",
     "crt": "复古终端：荧光字、扫描线、全部等宽字体",
     "notebook": "手绘笔记：带点阵的笔记本纸、钢笔黑的宋体、马克笔颜色，大字的重点用荧光笔划出来，字幕不带底框",
-    "memo": "手写白板（试用，不在候选里）：米白纸、手写体（engine/fonts/hand.ttf）、黑红蓝三支笔，重点词用红笔圈出",
+    "memo": "手写白板：米白纸、手写体（engine/fonts/hand.ttf，没有这个文件就不要用）、黑红蓝三支笔，重点词用红笔圈出。适合“一个习惯 / 一个误区 / 该怎么做”这类画个小人和几个箭头就能讲清的题目",
     "collage": "拼贴剪纸（试用，不在候选里）：纸板底、撕纸卡片、和纸胶带标签，大标题的重点字每个字一块彩纸"
   },
   "arts": {
@@ -150,7 +150,7 @@
       ]
     },
     "doodle": {
-      "note": "简笔线条（试用）：每个实心形状只剩黑色轮廓，颜色变成里面的斜线；线条会抖，文字保持清晰",
+      "note": "简笔线条：每个实心形状只剩黑色轮廓，颜色变成里面的斜线；线条会抖，文字保持清晰（渲染慢约七成）。和 memo 是一套",
       "looks": [
         "memo",
         "notebook",
@@ -247,11 +247,13 @@
     "人体": {
       "look": [
         "notebook",
+        "memo",
         "cream",
         "paper"
       ],
       "art": [
         "pen",
+        "doodle",
         "cutout",
         "flat"
       ]
@@ -259,11 +261,13 @@
     "厨房": {
       "look": [
         "notebook",
+        "memo",
         "kraft",
         "cream"
       ],
       "art": [
         "pen",
+        "doodle",
         "cutout",
         "sketch"
       ]
@@ -295,11 +299,13 @@
     "消费": {
       "look": [
         "notebook",
+        "memo",
         "pop",
         "cream"
       ],
       "art": [
         "pen",
+        "doodle",
         "comic",
         "cutout"
       ]
@@ -307,11 +313,13 @@
     "心理": {
       "look": [
         "notebook",
+        "memo",
         "dusk",
         "cream"
       ],
       "art": [
         "pen",
+        "doodle",
         "flat",
         "cutout"
       ]

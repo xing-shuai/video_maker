@@ -20,5 +20,6 @@ if command -v fc-list >/dev/null; then
     fc-list : family | grep -qi "$f" && ok "font: $f" || warn "font missing: $f (the film still builds, but its typography changes)"
   done
 else warn "fc-list not found: cannot check fonts"; fi
+[[ -f engine/fonts/hand.ttf || -f engine/fonts/hand.otf || -f engine/fonts/hand.woff2 ]] && ok "handwriting font (look memo)" || warn "no engine/fonts/hand.ttf (it is not in git): do not choose the look memo on this machine, use notebook + pen"
 git rev-parse --git-dir >/dev/null 2>&1 && ok "git repository (snapshots)" || warn "not a git repository: tools/snapshot.sh will skip"
 [[ $bad -eq 0 ]] && echo "READY" || { echo "NOT READY: fix the FAIL lines above (see README.md)"; exit 1; }
