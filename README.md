@@ -60,7 +60,7 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
 ### 2. 取代码
 
 ```bash
-git clone ssh://xingshuai@192.168.200.45:2222/xingshuai/video_maker.git make_video
+git clone git@github.com:xing-shuai/video_maker.git make_video
 cd make_video
 python3 -m venv .venv && .venv/bin/pip install edge-tts
 ```
@@ -95,7 +95,7 @@ tools/build.sh demo/showcase
 
 ### 注意
 
-- **克隆前先在原机器上 `git push origin main`**。每日运行只在本机提交、不推送，服务器上的往期记录可能不是最新的。
+- **克隆前先在原机器上 `git push origin main`**。每日运行只在本机提交、不推送，GitHub 上的往期记录可能不是最新的。
 - **不要两台机器同时跑**。两边互相不知道对方做过什么题目，会撞题。
 - 往期的成片、主场景代码、文案不在仓库里，需要的话把原机器的 `episodes/` 整个拷过去。
 
