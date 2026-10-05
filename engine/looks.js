@@ -107,6 +107,84 @@ const LOOK_FX = {
     },
     finish() {},
   },
+  cream: {
+    sub: ['rgba(74,58,54,0.9)', '#FFF8F1', 30],
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const r = mulberry(31), cs = [COL.accent, COL.accent2, COL.hot, COL.violet, COL.blue];
+      for (let i = 0; i < 9; i++) {      // big soft blobs of colour
+        const x = r() * W, y = r() * H, rad = 260 + r() * 380, gr = g.createRadialGradient(x, y, 0, x, y, rad), c = cs[i % cs.length];
+        gr.addColorStop(0, rgba(c, 0.2)); gr.addColorStop(1, rgba(c, 0)); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      }
+      for (let i = 0; i < 70; i++) {      // sprinkles
+        const x = r() * W, y = r() * H, a = r() * 6.3, c = cs[i % cs.length];
+        g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = rgba(c, 0.3); g.beginPath(); g.roundRect(-9, -3, 18, 6, 3); g.fill(); g.restore();
+      }
+    },
+    finish() {},
+  },
+  kraft: {
+    sub: ['rgba(42,29,17,0.9)', '#FBF4E6', 6],
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const r = mulberry(13);
+      for (let y = 0; y < H; y += 7) { g.fillStyle = `rgba(90,60,20,${0.02 + r() * 0.05})`; g.fillRect(0, y, W, 2); }      // the paper's laid lines
+      for (let i = 0; i < 5200; i++) { const x = r() * W, y = r() * H, a = r() * 6.3, l = 4 + r() * 20; g.strokeStyle = r() < 0.55 ? `rgba(70,45,15,${0.06 + r() * 0.12})` : 'rgba(255,240,210,0.16)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+    },
+    over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 5, 0.5)), 1, 0, true); },
+    finish() { tileOver(NOISE_MONO, 0.03, 2); vignette('rgba(70,40,10,0.28)', 620, 1300); },
+  },
+  ink: {
+    sub: ['rgba(27,27,27,0.9)', '#F5F1E6', 4],
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const r = mulberry(17);
+      for (let i = 0; i < 3200; i++) { const x = r() * W, y = r() * H, a = r() * 6.3, l = 8 + r() * 30; g.strokeStyle = r() < 0.5 ? 'rgba(90,80,60,0.045)' : 'rgba(255,255,255,0.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
+      // far hills in thinned ink along the bottom, a wash of mist over them
+      for (let k = 0; k < 4; k++) {
+        const base = H - (PORTRAIT ? 330 : 150) + k * (PORTRAIT ? 70 : 34), amp = 120 - k * 18, ph = r() * 9;
+        g.fillStyle = `rgba(40,44,48,${0.05 + k * 0.035})`; g.beginPath(); g.moveTo(0, H);
+        for (let x = 0; x <= W; x += 12) g.lineTo(x, base - (Math.sin(x * 0.0042 + ph) * 0.5 + 0.5) * amp - Math.sin(x * 0.013 + ph * 2) * amp * 0.22 - Math.sin(x * 0.031 + ph) * 8);
+        g.lineTo(W, H); g.fill();
+        const mist = g.createLinearGradient(0, base - 30, 0, base + 70); mist.addColorStop(0, 'rgba(241,237,225,0)'); mist.addColorStop(1, 'rgba(241,237,225,0.75)'); g.fillStyle = mist; g.fillRect(0, base - 30, W, 100);
+      }
+    },
+    over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 4, 0.5)), 1, 0, true); },
+    finish() { tileOver(NOISE_MONO, 0.02, 2); vignette('rgba(90,80,50,0.14)', 640, 1300); },
+  },
+  dusk: {
+    sub: ['rgba(20,11,40,0.78)', null, 22],
+    back(g) {
+      const gr = g.createLinearGradient(0, 0, W * 0.25, H);
+      gr.addColorStop(0, '#150E33'); gr.addColorStop(0.45, '#3A1B5E'); gr.addColorStop(0.78, '#8E2F66'); gr.addColorStop(1, '#E0703F');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      const r = mulberry(41);
+      for (const [x, y, rad, c, a] of [[W * 0.82, H * 0.14, 520, COL.accent, 0.2], [W * 0.1, H * 0.55, 600, '#FF5FA2', 0.16], [W * 0.7, H * 0.95, 640, '#FFC36B', 0.22]]) {
+        const b = g.createRadialGradient(x, y, 0, x, y, rad); b.addColorStop(0, rgba(c, a)); b.addColorStop(1, rgba(c, 0)); g.fillStyle = b; g.fillRect(0, 0, W, H);
+      }
+      for (let i = 0; i < 160; i++) { const y = Math.pow(r(), 1.8) * H * 0.7; g.fillStyle = `rgba(255,255,255,${0.15 + r() * 0.5})`; g.fillRect(r() * W, y, 1 + r() * 2, 1 + r() * 2); }
+    },
+    finish() { tileOver(NOISE_MONO, 0.03, 1); vignette('rgba(8,2,20,0.42)', 640, 1300); },
+  },
+  crt: {
+    sub: ['rgba(3,10,6,0.86)', null, 0],
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const gr = g.createRadialGradient(W / 2, H / 2, 100, W / 2, H / 2, 1200); gr.addColorStop(0, rgba(COL.accent, 0.1)); gr.addColorStop(1, rgba(COL.accent, 0));
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      g.fillStyle = rgba(COL.accent, 0.07);
+      for (let x = 0; x < W; x += 60) g.fillRect(x, 0, 1, H);
+      for (let y = 0; y < H; y += 60) g.fillRect(0, y, W, 1);
+    },
+    over() {      // scanlines, and one brighter band rolling slowly down the tube
+      if (!this.lines) { this.lines = new OffscreenCanvas(8, 512); const g = this.lines.getContext('2d'); g.fillStyle = 'rgba(0,0,0,0.3)'; for (let y = 0; y < 512; y += 4) g.fillRect(0, y, 8, 2); }
+      ctx.save(); for (let y = 0; y < H; y += 512) ctx.drawImage(this.lines, 0, y, W, 512);
+      const by = (G.t * 140) % (H + 400) - 200, gr = ctx.createLinearGradient(0, by - 120, 0, by + 120);
+      gr.addColorStop(0, rgba(COL.accent, 0)); gr.addColorStop(0.5, rgba(COL.accent, 0.07)); gr.addColorStop(1, rgba(COL.accent, 0));
+      ctx.fillStyle = gr; ctx.fillRect(0, by - 120, W, 240); ctx.restore();
+    },
+    finish() { tileOver(NOISE_MONO, 0.04, 1); vignette('rgba(0,0,0,0.72)', 560, 1200); },
+  },
 };
 const FX = LOOK_FX[LOOK_NAME] || LOOK_FX.night;
 let BACKDROP = null;
@@ -116,3 +194,70 @@ function background(t) {
 }
 // a soft shadow that separates type from a picture behind it: black on dark looks, the ground colour on light ones
 const shade = a => (COL.dark ? `rgba(0,0,0,${a})` : veil(Math.min(1, a * 1.5)));
+
+// ---------- art styles: how the scene's shapes are drawn ("art" in episode.json; ?art=<name> overrides it) ----------
+// A look decides the ground and the palette; an art style changes the drawing itself, by hooking the scene's fills and strokes
+// (fill / stroke) or by reworking the finished picture before the HUD and subtitles go on (post).
+const ART_NAME = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('art')) || (TL && TL.meta && TL.meta.art) || 'flat';
+const solid = c => typeof c === 'string' && (c[0] === '#' || parseFloat((c.match(/,\s*([\d.]+)\)$/) || [0, 1])[1]) >= 0.6);
+const unit = () => { const m = ctx.getTransform(); return Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1; };      // screen px per drawing unit
+const smooth = (x, seed) => { const i = Math.floor(x), f = x - i, k = f * f * (3 - 2 * f); return lerp(h1(i + seed * 57.3), h1(i + 1 + seed * 57.3), k) * 2 - 1; };
+const SCRATCH = new OffscreenCanvas(W, H), SG = SCRATCH.getContext('2d');
+const ART_STYLE = {
+  flat: {},
+  // hand-drawn: every line wavers a little, and the waver changes a few times a second, like frames drawn one by one
+  sketch: {
+    post() {
+      const boil = Math.floor(G.f / 5), amp = 3.2, per = 46, band = 6;
+      SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
+      for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 17, boil + 3)) * amp, y, W, band);
+      SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
+      for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 17, boil + 5)) * amp, band, H);
+    },
+  },
+  // comic: a dark outline around every solid shape
+  comic: {
+    fill(f, a) {
+      if (ctx.globalAlpha < 0.6 || !solid(ctx.fillStyle)) return f(...a);
+      ctx.save(); ctx.strokeStyle = COL.dark ? '#04050A' : COL.ink; ctx.lineWidth = 8 / unit(); ctx.lineJoin = 'round'; ctx.setLineDash([]); ctx.shadowColor = 'transparent';
+      a[0] instanceof Path2D ? ctx.stroke(a[0]) : ctx.stroke(); ctx.restore();
+      f(...a);
+    },
+  },
+  // cut paper: every solid shape is a piece of card lying on the ones below it
+  cutout: {
+    fill(f, a) {
+      if (ctx.globalAlpha < 0.6 || !solid(ctx.fillStyle)) return f(...a);
+      ctx.save(); ctx.shadowColor = COL.dark ? 'rgba(0,0,0,0.55)' : 'rgba(70,45,20,0.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetX = 3; ctx.shadowOffsetY = 8; f(...a); ctx.restore();
+    },
+  },
+  // line drawing: shapes are outlines in their own colour over a faint tint of it
+  line: {
+    fill(f, a) {
+      if (ctx.globalAlpha < 0.6 || !solid(ctx.fillStyle)) return f(...a);
+      const al = ctx.globalAlpha, c = ctx.fillStyle;
+      ctx.save(); ctx.globalAlpha = al * 0.16; f(...a); ctx.globalAlpha = al; ctx.strokeStyle = c; ctx.lineWidth = 3.5 / unit(); ctx.lineJoin = 'round'; ctx.setLineDash([]);
+      a[0] instanceof Path2D ? ctx.stroke(a[0]) : ctx.stroke(); ctx.restore();
+    },
+  },
+  // neon tube: every stroke glows in its own colour
+  neon: {
+    stroke(f, a) {
+      if (ctx.globalAlpha < 0.4 || !solid(ctx.strokeStyle)) return f(...a);
+      ctx.save(); ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 22; ctx.shadowOffsetX = 0; ctx.shadowOffsetY = 0; f(...a); f(...a); ctx.restore();
+    },
+  },
+  // pixel art: the picture is blocked up into big pixels, the type is then set sharp on top
+  pixel: {
+    pre() { G.later = []; },
+    post() {
+      const k = 6, sw = Math.ceil(W / k), sh = Math.ceil(H / k), list = G.later || []; G.later = null;
+      SG.imageSmoothingEnabled = true; SG.clearRect(0, 0, sw, sh); SG.drawImage(cv, 0, 0, sw, sh);
+      ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(SCRATCH, 0, 0, sw, sh, 0, 0, sw * k, sh * k); ctx.restore();
+      for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
+    },
+  },
+};
+const ART_FX = ART_STYLE[ART_NAME] || ART_STYLE.flat;
+// the hooks only bite while G.art is set: the scene itself, not the backdrop, HUD, subtitles or cover title
+for (const k of ['fill', 'stroke']) if (ART_FX[k]) { const f = ctx[k].bind(ctx); ctx[k] = (...a) => (G.art ? ART_FX[k](f, a) : f(...a)); }

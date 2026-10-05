@@ -70,6 +70,36 @@ const LOOKS = {
     },
     card: { rad: 14, lw: 4, heavy: true, border: 'ink', shadow: [9, 9, 0, '#16161A'] }, fonts: { serif: '"Noto Sans CJK SC"' },
   },
+  cream: {      // soft pastel ground, round white cards, no hard edges anywhere
+    dark: false, on: '#FFFFFF', veil: '255,246,238',
+    col: { bg: '#FFF4EA', ink: '#4A3A36', dim: '#9A857C', faint: '#DCCBC0', line: '#F0DFD3', panel: '#FFFFFF', mint: '#2FB894', hot: '#EC5A6A', sun: '#F0A21E', violet: '#8C6CF0', blue: '#4C8DF0' },
+    themes: th3('#2FB894', '#F0A21E', '#EC5A6A', '#4C8DF0', '#2FB894', '#F0764A', '#F0764A', '#F0A21E', '#EC5A84', '#EC5248', '#F0A21E', '#F0804A', '#8C6CF0', '#2FB894', '#EC5A6A', '#5DAE3A', '#F0A21E', '#F0764A', '#2AA7C4', '#8C6CF0', '#EC5A6A'),
+    card: { rad: 30, lw: 1.5, shadow: [0, 10, 30, 'rgba(190,130,100,0.22)'] },
+  },
+  kraft: {      // brown wrapping paper with white labels stuck on it
+    dark: false, on: '#FBF4E6', veil: '201,167,122',
+    col: { bg: '#C8A678', ink: '#2A1D11', dim: '#6A5237', faint: '#A68860', line: '#B39264', panel: '#F8F1E2', mint: '#0C6E58', hot: '#B5301E', sun: '#FFF3C4', violet: '#4C3AA8', blue: '#16498F' },
+    themes: th3('#0C6E58', '#8A3410', '#B5301E', '#16498F', '#8A3410', '#B5401E', '#A8401A', '#1F4E79', '#A81E3E', '#A8211A', '#1F4E79', '#B04A16', '#4C3AA8', '#8A3410', '#B5301E', '#2C6A16', '#8A3410', '#B0481E', '#0A657C', '#8A3410', '#B03434'),
+    card: { rad: 5, lw: 1.5, shadow: [4, 7, 12, 'rgba(50,30,8,0.32)'] },
+  },
+  ink: {        // rice paper, brush-black type, one seal-red or mineral colour: an ink painting's manner
+    dark: false, on: '#F5F1E6', veil: '242,238,227',
+    col: { bg: '#F1EDE1', ink: '#1B1B1B', dim: '#726D62', faint: '#BDB7A8', line: '#D6D0C0', panel: '#F7F4EA', mint: '#2E8B6E', hot: '#C3272B', sun: '#B8862B', violet: '#6B4E8A', blue: '#2B5F8A' },
+    themes: th3('#2E8B6E', '#C3272B', '#C3272B', '#2B5F8A', '#C3272B', '#C3272B', '#B8602B', '#C3272B', '#C3272B', '#C3272B', '#A0613A', '#B8602B', '#6B4E8A', '#C3272B', '#C3272B', '#4E7A3A', '#C3272B', '#C3272B', '#3C7F8F', '#C3272B', '#C3272B'),
+    card: { rad: 0, lw: 2, heavy: true, fill: false, border: 'ink' }, fonts: { sans: '"Noto Serif CJK SC"' },
+  },
+  dusk: {       // evening-sky gradient, frosted glass cards
+    dark: true, on: '#1D1238', veil: '24,14,48',
+    col: { bg: '#231546', ink: '#FFF6EE', dim: '#C3B2D6', faint: '#6E5A92', line: '#473569', panel: '#3A2A63', mint: '#7CF5D2', hot: '#FF7A6B', sun: '#FFD66B', violet: '#C4B0FF', blue: '#8CC4FF' },
+    themes: th3('#7CF5D2', '#FFD66B', '#FF7A6B', '#8CC4FF', '#7CF5D2', '#FF8E6B', '#FFB07A', '#FFD66B', '#FF7A9A', '#FF8478', '#FFD66B', '#FFA66B', '#D0BEFF', '#7CF5D2', '#FF7A6B', '#AEF08A', '#FFD66B', '#FF946B', '#9CEBFA', '#D8C8FF', '#FF8A8A'),
+    card: { rad: 28, lw: 1.5, alpha: 0.42, border: 'rgba(255,255,255,0.38)' },
+  },
+  crt: {        // an old terminal: phosphor type, scanlines, everything monospaced
+    dark: true, on: '#04100A', veil: '4,12,8',
+    col: { bg: '#05100A', ink: '#CFF7D6', dim: '#6C9C79', faint: '#2F5039', line: '#183322', panel: '#0A1B11', mint: '#4DFF9A', hot: '#FF6B5A', sun: '#FFC857', violet: '#C79BFF', blue: '#5CC8FF' },
+    themes: th3('#4DFF9A', '#FFC857', '#FF6B5A', '#5CC8FF', '#4DFF9A', '#FF7A5A', '#FFB347', '#FFE08A', '#FF6B8A', '#FF6B5A', '#FFC857', '#FF8A4A', '#C79BFF', '#4DFF9A', '#FF6B5A', '#9DFF5A', '#FFC857', '#FF7A4A', '#7DF9FF', '#C79BFF', '#FF6B6B'),
+    card: { rad: 0, lw: 2, heavy: true, border: 'dim' }, fonts: { sans: '"Noto Sans Mono CJK SC"', serif: '"Noto Sans Mono CJK SC"', disp: '"JetBrains Mono","Noto Sans Mono CJK SC"' },
+  },
 };
 // ?look=<name> on the film's URL overrides the episode's own (tools/render.mjs --look, for trying a look on an existing episode)
 const LOOK_NAME = (typeof location !== 'undefined' && new URLSearchParams(location.search).get('look')) || (TL && TL.meta && TL.meta.look) || 'night';
@@ -147,8 +177,9 @@ function txt(s, x, y, o = {}) {
   ctx.textAlign = o.align || 'left';
   ctx.textBaseline = o.base || 'alphabetic';
   if (o.ls != null) ctx.letterSpacing = o.ls + 'px';
-  ctx.fillText(s, x, y);
   const w = ctx.measureText(s).width;
+  // the pixel art style redraws type sharp after it has blocked up the picture
+  if (G.later && (o.fam || F.sans) !== F.emoji) G.later.push([s, x, y, o, ctx.getTransform(), ctx.globalAlpha]); else ctx.fillText(s, x, y);
   if (G.counting && ctx.globalAlpha > 0.2) G.chars += Array.from(String(s)).filter(ch => ch.trim()).length;
   ctx.restore();
   return w;
@@ -274,7 +305,7 @@ function reveal(r, p, draw, seed = 0) {
 // ---------- panels ----------
 // a card in the look's manner: o.bg, o.border, o.lw, o.rad override it; o.flat skips the look's shadow
 function card(r, o = {}) {
-  const K = LOOK.card, rad = o.rad ?? K.rad, plain_ = !o.border || o.border === COL.line, bc = plain_ ? (K.border ? COL[K.border] : COL.line) : o.border;
+  const K = LOOK.card, rad = o.rad ?? K.rad, plain_ = !o.border || o.border === COL.line, bc = plain_ ? (K.border ? COL[K.border] || K.border : COL.line) : o.border;
   const lw = K.heavy ? Math.max(o.lw || 0, K.lw) + (plain_ ? 0 : 1.5) : o.lw || K.lw;
   const [dx, dy, blur, sc] = (!o.flat && K.shadow) || [];
   if (sc && !blur) {      // a hard shadow: only the part that shows beside the card, so a faded card does not turn grey
@@ -283,7 +314,7 @@ function card(r, o = {}) {
   }
   if (K.fill !== false) {
     ctx.save(); if (sc && blur) { ctx.shadowColor = sc; ctx.shadowBlur = blur; ctx.shadowOffsetX = dx; ctx.shadowOffsetY = dy; }
-    fillR(r, o.bg || COL.panel, rad); ctx.restore();
+    fillR(r, o.bg || COL.panel, rad, K.alpha ?? 1); ctx.restore();
   }
   else if (o.bg && o.bg !== COL.panel) fillR(r, o.bg, rad, 0.35);
   ctx.save(); if (K.dash) { ctx.setLineDash(K.dash); ctx.lineCap = 'round'; }

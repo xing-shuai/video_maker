@@ -85,11 +85,15 @@ function renderAt(t) {
   if (tr && tr[0].xf) tr[0].xf(tr[1]);
   const fn = TEMPLATES[sc.type];
   G.chars = 0; G.counting = true;
+  if (ART_FX.pre) ART_FX.pre();
+  G.art = true;
   if (fn) fn(S); else G.errors['scene:' + sc.idx] = 'unknown scene type ' + sc.type;
+  G.art = false;
   G.counting = false;
   ctx.restore();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
   if (tr && tr[0].over) { ctx.save(); tr[0].over(tr[1]); ctx.restore(); }
+  if (ART_FX.post) ART_FX.post();
   if (FX.over) FX.over();
   hud(t, sc);
   subtitles(t);

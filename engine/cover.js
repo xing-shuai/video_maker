@@ -93,8 +93,9 @@ function drawCover() {
     const tt = clamp(hs.t0 + (c.at ?? (hs.t1 - hs.t0) * 0.6), hs.t0 + 0.05, hs.t1 - 0.3), z = c.zoom ?? P.zoom, S = sceneContext(hs, tt), depth = G.depth;
     S.cover = true; G.t = tt;
     ctx.save(); ctx.translate(W / 2 + (c.dx ?? P.dx), H / 2 + (c.dy ?? P.dy)); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    G.art = true;
     try { HERO[hs.props.name](S); } catch (e) { G.errors.cover = String(e && e.stack || e).slice(0, 400); while (G.depth > depth + 1) ctx.restore(); }
-    ctx.restore(); G.t = now;
+    G.art = false; ctx.restore(); G.t = now;
   } else motif({ t: 3, u: 3 }, 'particles');
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
   if (P.dim) { ctx.fillStyle = rgba(COL.bg, P.dim); ctx.fillRect(0, 0, W, H); }
