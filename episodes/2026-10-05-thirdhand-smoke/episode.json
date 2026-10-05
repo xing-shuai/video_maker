@@ -7,83 +7,386 @@
   "why": "用户指定。家里、电梯、车里、饭店都会遇到：烟散了味道还在，很多人不知道那层留下来的东西有名字，也不知道开窗清不掉它",
   "field": "材料",
   "principle": "烟草烟雾里的气体和微粒会吸附在墙面、织物和灰尘上（三手烟），之后几周到几个月里再释放回空气，并与亚硝酸反应生成新的致癌物；通风只能稀释飘着的二手烟，清不掉表面的残留",
-  "keywords": ["二手烟", "三手烟", "尼古丁残留", "亚硝胺", "通风"],
+  "keywords": [
+    "二手烟",
+    "三手烟",
+    "尼古丁残留",
+    "亚硝胺",
+    "通风"
+  ],
   "look": "blueprint",
   "art": "line",
   "theme": "ice",
   "mood": "curious",
-  "music": { "groove": "tresillo" },
+  "music": {
+    "groove": "tresillo"
+  },
   "voice": "teacher",
   "transition": "mix",
   "format": "portrait",
   "targetSeconds": 120,
-  "cover": { "title": "烟散了\n*它还没走*", "style": "band", "badge": "三手烟", "hero": "room", "at": 24, "pos": "top" },
+  "cover": {
+    "title": "烟散了\n*它还没走*",
+    "style": "band",
+    "badge": "三手烟",
+    "hero": "room",
+    "at": 24,
+    "pos": "top"
+  },
   "sources": [
-    { "title": "WHO · Tobacco fact sheet（2026-06-26 更新）", "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco" },
-    { "title": "CDC · About Secondhand Smoke", "url": "https://www.cdc.gov/tobacco/secondhand-smoke/index.html" },
-    { "title": "CDC · Ventilation Does Not Effectively Protect People Who Don't Smoke from Secondhand Smoke（引 2006 年美国卫生总监报告）", "url": "https://archive.cdc.gov/www_cdc_gov/tobacco/secondhand-smoke/protection/ventilation.htm" },
-    { "title": "Burton A. Does the Smoke Ever Really Clear? Thirdhand Smoke Exposure Raises New Concerns. Environ Health Perspect, 2011", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3040625/" },
-    { "title": "Lawrence Berkeley National Laboratory · 对 Sleiman et al., PNAS 2010 的说明（尼古丁与亚硝酸反应生成亚硝胺）", "url": "https://newscenter.lbl.gov/news-releases/2010/02/08/dangers-of-third-hand-smoke/" },
-    { "title": "Sheu R. et al. Human transport of thirdhand tobacco smoke: A prominent source of hazardous air pollutants into indoor nonsmoking environments. Science Advances, 2020", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056301" }
+    {
+      "title": "WHO · Tobacco fact sheet（2026-06-26 更新）",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/tobacco"
+    },
+    {
+      "title": "CDC · About Secondhand Smoke",
+      "url": "https://www.cdc.gov/tobacco/secondhand-smoke/index.html"
+    },
+    {
+      "title": "CDC · Ventilation Does Not Effectively Protect People Who Don't Smoke from Secondhand Smoke（引 2006 年美国卫生总监报告）",
+      "url": "https://archive.cdc.gov/www_cdc_gov/tobacco/secondhand-smoke/protection/ventilation.htm"
+    },
+    {
+      "title": "Burton A. Does the Smoke Ever Really Clear? Thirdhand Smoke Exposure Raises New Concerns. Environ Health Perspect, 2011",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3040625/"
+    },
+    {
+      "title": "Lawrence Berkeley National Laboratory · 对 Sleiman et al., PNAS 2010 的说明（尼古丁与亚硝酸反应生成亚硝胺）",
+      "url": "https://newscenter.lbl.gov/news-releases/2010/02/08/dangers-of-third-hand-smoke/"
+    },
+    {
+      "title": "Sheu R. et al. Human transport of thirdhand tobacco smoke: A prominent source of hazardous air pollutants into indoor nonsmoking environments. Science Advances, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7056301"
+    }
   ],
   "scenes": [
-    { "type": "title", "props": { "style": "cold", "hero": "room", "from": 9, "kicker": "每日一问", "title": "二手烟、三手烟*到底是什么*？" },
-      "cues": [ { "say": "烟早就散了，屋里那股味儿却还在。" }, { "say": "二手烟、三手烟，到底是什么？" } ] },
-    { "type": "hero", "props": { "name": "burn", "fallback": { "type": "statement", "props": { "text": "呼出的烟 + 烟头冒出的烟\n= *二手烟*", "note": "7000 多种化学物质，约 70 种能致癌" } } },
+    {
+      "type": "title",
+      "props": {
+        "style": "search",
+        "kicker": "每日一问",
+        "title": "二手烟、三手烟*到底是什么*？",
+        "sub": "一个飘着，一个留下"
+      },
       "cues": [
-        { "say": "一支烟点着，冒出来的烟有两股。" },
-        { "say": "一股是抽烟的人呼出来的，另一股直接从烟头上飘走。" },
-        { "say": "这两股混在一起，就是二手烟。" },
-        { "say": "里面有七千多种化学物质，大约七十种能致癌。", "sub": "里面有 7000 多种化学物质，约 70 种能致癌。" },
-        { "say": "世卫组织的说法是：二手烟没有安全剂量。" } ] },
-    { "type": "hero", "transition": "iris", "props": { "name": "room", "fallback": { "type": "statement", "props": { "text": "烟会穿过门缝\n开窗也*清不掉表面的残留*" } } },
+        {
+          "say": "烟早就散了，屋里那股味儿却还在。"
+        },
+        {
+          "say": "二手烟、三手烟，到底是什么？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "burn",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "呼出的烟 + 烟头冒出的烟\n= *二手烟*",
+            "note": "7000 多种化学物质，约 70 种能致癌"
+          }
+        }
+      },
       "cues": [
-        { "say": "烟不会老实待在吸烟的那个角落。" },
-        { "say": "它跟着空气走，穿过门缝，到了隔壁。" },
-        { "say": "那开窗、开风扇呢？空气里的烟确实淡了。" },
-        { "say": "可是有一部分，早就落在沙发、窗帘和地毯上。" },
-        { "say": "所以权威报告的结论是：分区、通风，都清不干净。" } ] },
-    { "type": "hero", "props": { "name": "cling", "fallback": { "type": "statement", "props": { "text": "留在表面上的残留\n就叫*三手烟*", "note": "能留几天、几周，甚至几个月" } } },
+        {
+          "say": "一支烟点着，冒出来的烟有两股。"
+        },
+        {
+          "say": "一股是抽烟的人呼出来的，另一股直接从烟头上飘走。"
+        },
+        {
+          "say": "这两股混在一起，就是二手烟。"
+        },
+        {
+          "say": "里面有七千多种化学物质，大约七十种能致癌。",
+          "sub": "里面有 7000 多种化学物质，约 70 种能致癌。"
+        },
+        {
+          "say": "世卫组织的说法是：二手烟没有安全剂量。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "room",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "烟会穿过门缝\n开窗也*清不掉表面的残留*"
+          }
+        }
+      },
       "cues": [
-        { "say": "这些留下来的东西，就叫三手烟。" },
-        { "say": "尼古丁粘在表面上，能留几天、几周，甚至几个月。" },
-        { "say": "它还会慢慢再飘回空气里。" },
-        { "say": "更麻烦的是，它会和空气里的亚硝酸反应，生成新的致癌物。" },
-        { "say": "实验里只过了三小时，这类致癌物就涨到了十倍。", "sub": "实验里只过了 3 小时，这类致癌物就涨到 10 倍。" },
-        { "say": "有的房子空了两个月、重新收拾过，还是测得出来。" } ] },
-    { "type": "hero", "props": { "name": "carry", "fallback": { "type": "statement", "props": { "text": "它还会*跟着人走*", "note": "衣服和身体把它带进禁烟的房间" } } },
+        {
+          "say": "烟不会老实待在吸烟的那个角落。"
+        },
+        {
+          "say": "它跟着空气走，穿过门缝，到了隔壁。"
+        },
+        {
+          "say": "那开窗、开风扇呢？空气里的烟确实淡了。"
+        },
+        {
+          "say": "可是有一部分，早就落在沙发、窗帘和地毯上。"
+        },
+        {
+          "say": "所以权威报告的结论是：分区、通风，都清不干净。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "cling",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "留在表面上的残留\n就叫*三手烟*",
+            "note": "能留几天、几周，甚至几个月"
+          }
+        }
+      },
       "cues": [
-        { "say": "它还会跟着人走。德国一家禁烟十五年的电影院，", "sub": "它还会跟着人走。德国一家禁烟 15 年的电影院，" },
-        { "say": "观众一进场，烟草成分的读数就往上跳。" },
-        { "say": "是衣服和身体带进来的，相当于一到十支烟的二手烟。", "sub": "是衣服和身体带进来的，相当于 1–10 支烟的二手烟。" },
-        { "say": "最吃亏的是满地爬的小宝宝，吃进去的灰尘是大人的两倍。" } ] },
-    { "type": "statement", "props": { "text": "烟看不见了\n*不等于没有了*", "motif": "rings" },
-      "cues": [ { "say": "烟看不见了，不等于没有了。" } ] },
-    { "type": "outro", "props": { "style": "qa", "answer": "二手烟是*飘着的烟*，三手烟是它*留下的东西*", "draw": "o_two", "sources": "WHO · CDC · EHP 2011 · PNAS 2010 · Science Advances 2020" },
-      "cues": [ { "say": "二手烟是飘着的烟，三手烟是它落下来留在屋里的东西。" }, { "say": "想两样都没有，只有一个办法：屋里不抽。" } ] }
+        {
+          "say": "这些留下来的东西，就叫三手烟。"
+        },
+        {
+          "say": "尼古丁粘在表面上，能留几天、几周，甚至几个月。"
+        },
+        {
+          "say": "它还会慢慢再飘回空气里。"
+        },
+        {
+          "say": "更麻烦的是，它会和空气里的亚硝酸反应，生成新的致癌物。"
+        },
+        {
+          "say": "实验里只过了三小时，这类致癌物就涨到了十倍。",
+          "sub": "实验里只过了 3 小时，这类致癌物就涨到 10 倍。"
+        },
+        {
+          "say": "有的房子空了两个月、重新收拾过，还是测得出来。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "carry",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "它还会*跟着人走*",
+            "note": "衣服和身体把它带进禁烟的房间"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "它还会跟着人走。德国一家禁烟十五年的电影院，",
+          "sub": "它还会跟着人走。德国一家禁烟 15 年的电影院，"
+        },
+        {
+          "say": "观众一进场，烟草成分的读数就往上跳。"
+        },
+        {
+          "say": "是衣服和身体带进来的，相当于一到十支烟的二手烟。",
+          "sub": "是衣服和身体带进来的，相当于 1–10 支烟的二手烟。"
+        },
+        {
+          "say": "最吃亏的是满地爬的小宝宝，吃进去的灰尘是大人的两倍。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "烟看不见了\n*不等于没有了*",
+        "motif": "rings"
+      },
+      "cues": [
+        {
+          "say": "烟看不见了，不等于没有了。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "recap",
+        "items": [
+          {
+            "draw": "o_air",
+            "label": "二手烟：飘着的烟"
+          },
+          {
+            "draw": "o_res",
+            "label": "三手烟：留下的残留"
+          },
+          {
+            "draw": "o_no",
+            "label": "屋里不抽，两样都没有"
+          }
+        ],
+        "sources": "WHO · CDC · EHP 2011 · PNAS 2010 · Science Advances 2020"
+      },
+      "cues": [
+        {
+          "say": "二手烟是飘着的烟，三手烟是它落下来留在屋里的东西。"
+        },
+        {
+          "say": "想两样都没有，只有一个办法：屋里不抽。"
+        }
+      ]
+    }
   ],
   "sfx": [
-    { "scene": 1, "cue": 0, "at": 0.25, "type": "click" },
-    { "scene": 1, "cue": 1, "at": 0.1, "type": "whoosh", "amp": 0.08 },
-    { "scene": 1, "cue": 2, "at": 0.5, "type": "bloom" },
-    { "scene": 1, "cue": 3, "at": 0.2, "type": "count", "n": 7, "dur": 1.2 },
-    { "scene": 1, "cue": 3, "at": 0.75, "type": "ding" },
-    { "scene": 1, "cue": 4, "at": 0.6, "type": "stamp" },
-    { "scene": 2, "cue": 0, "at": 0.3, "type": "wind", "dur": 2, "amp": 0.06 },
-    { "scene": 2, "cue": 1, "at": 0.5, "type": "whoosh", "amp": 0.08 },
-    { "scene": 2, "cue": 2, "at": 0.15, "type": "click" },
-    { "scene": 2, "cue": 2, "at": 0.5, "type": "sweep", "amp": 0.07 },
-    { "scene": 2, "cue": 3, "at": 0.45, "type": "sparkle", "dur": 1.2, "n": 8 },
-    { "scene": 2, "cue": 4, "at": 0.6, "type": "stamp" },
-    { "scene": 3, "cue": 0, "at": 0.5, "type": "bloom" },
-    { "scene": 3, "cue": 1, "at": 0.4, "type": "tick", "dur": 1.5, "every": 0.25 },
-    { "scene": 3, "cue": 2, "at": 0.3, "type": "rise", "dur": 1 },
-    { "scene": 3, "cue": 3, "at": 0.65, "type": "zap" },
-    { "scene": 3, "cue": 4, "at": 0.55, "type": "up" },
-    { "scene": 3, "cue": 5, "at": 0.75, "type": "brake" },
-    { "scene": 4, "cue": 0, "at": 0.65, "type": "shutter" },
-    { "scene": 4, "cue": 1, "at": 0.55, "type": "up" },
-    { "scene": 4, "cue": 2, "at": 0.6, "type": "ding" },
-    { "scene": 4, "cue": 3, "at": 0.55, "type": "drop" }
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.25,
+      "type": "click"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.1,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.5,
+      "type": "bloom"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.2,
+      "type": "count",
+      "n": 7,
+      "dur": 1.2
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.75,
+      "type": "ding"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.6,
+      "type": "stamp"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.3,
+      "type": "wind",
+      "dur": 2,
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.5,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.15,
+      "type": "click"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.5,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.45,
+      "type": "sparkle",
+      "dur": 1.2,
+      "n": 8
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.6,
+      "type": "stamp"
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.5,
+      "type": "bloom"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.4,
+      "type": "tick",
+      "dur": 1.5,
+      "every": 0.25
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.3,
+      "type": "rise",
+      "dur": 1
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.65,
+      "type": "zap"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.55,
+      "type": "up"
+    },
+    {
+      "scene": 3,
+      "cue": 5,
+      "at": 0.75,
+      "type": "brake"
+    },
+    {
+      "scene": 4,
+      "cue": 0,
+      "at": 0.65,
+      "type": "shutter"
+    },
+    {
+      "scene": 4,
+      "cue": 1,
+      "at": 0.55,
+      "type": "up"
+    },
+    {
+      "scene": 4,
+      "cue": 2,
+      "at": 0.6,
+      "type": "ding"
+    },
+    {
+      "scene": 4,
+      "cue": 3,
+      "at": 0.55,
+      "type": "drop"
+    }
   ]
 }
