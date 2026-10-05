@@ -334,7 +334,7 @@ const ART_STYLE = {
       ctx.restore();
     },
     // type that was meant to sit on a solid colour now sits on paper: set it in ink
-    post() { for (const it of G.later || []) if (it[3] && it[3].color === COL.on) it[3] = { ...it[3], color: COL.ink }; ART_STYLE.pen.post(); },
+    post() { for (const it of G.later || []) if (it[3] && (it[3].color === COL.on || it[3].color === COL.bg || it[3].color === COL.panel)) it[3] = { ...it[3], color: COL.ink }; ART_STYLE.pen.post(); },
   },
   // comic: a dark outline around every solid shape
   comic: {
