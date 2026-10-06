@@ -114,11 +114,11 @@ python3 -m venv .venv && .venv/bin/pip install edge-tts
 
 ```
 DASHSCOPE_API_KEY=阿里百炼的 API Key
-MINIMAX_API_KEY=MiniMax 的密钥（只有重建用旧音色的往期才需要）
+MINIMAX_API_KEY=MiniMax 的密钥
 ```
 
 音色池在 `engine/series.json` 的 `voices` 里，每个音色写明自己的引擎（`qwen` 或 `minimax`）、模型、音色 ID 和语速。
-现在轮换的七个都是阿里百炼 Qwen-Audio-TTS 的系统音色（北京地域；音色和模型一一对应，不能跨模型用）。
+池里一部分是阿里百炼 Qwen-Audio-TTS 的系统音色（北京地域；音色和模型一一对应，不能跨模型用），一部分是 MiniMax 的；缺哪家的密钥，那一家的音色就会退回 Edge。
 想用业务空间专属地址时再加一行 `DASHSCOPE_WORKSPACE=业务空间 ID`，不写就走通用地址。
 
 ### 4. 试跑

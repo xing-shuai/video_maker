@@ -87,65 +87,82 @@
         425
       ]
     },
+    "anzhi": {
+      "engine": "qwen",
+      "model": "qwen-audio-3.1-tts-flash",
+      "voice_id": "longanzhi_v3.1",
+      "speed": 1.2,
+      "note": "龙安智（男）：睿智、轻熟；原理、科技、历史、心理",
+      "chars": [
+        390,
+        460
+      ]
+    },
+    "anlang": {
+      "engine": "qwen",
+      "model": "qwen-audio-3.1-tts-flash",
+      "voice_id": "longanlang_v3.1",
+      "speed": 1.05,
+      "note": "龙安朗（男）：清爽、利落；热点、数学、工程、日常",
+      "chars": [
+        390,
+        460
+      ]
+    },
     "teacher": {
       "voice_id": "Chinese_patitent_teacher",
-      "note": "（停用，只为重建往期保留）耐心的老师：讲原理、数学、物理、技术",
+      "note": "耐心的老师：讲原理、数学、物理、技术",
       "chars": [
         310,
         370
       ],
       "engine": "minimax",
       "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
+      "speed": 1.0
     },
     "senior": {
       "voice_id": "Chinese (Mandarin)_Gentle_Senior",
-      "note": "（停用，只为重建往期保留）温柔学姐：自然、节气、传统、安静的题目",
+      "note": "温柔学姐：自然、节气、传统、安静的题目",
       "chars": [
         380,
         450
       ],
       "engine": "minimax",
       "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
+      "speed": 1.0
     },
     "bestie": {
       "voice_id": "Chinese (Mandarin)_Warm_Bestie",
-      "note": "（停用，只为重建往期保留）温暖闺蜜：生活、消费、身体、家里的小事",
+      "note": "温暖闺蜜：生活、消费、身体、家里的小事",
       "chars": [
         355,
         420
       ],
       "engine": "minimax",
       "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
+      "speed": 1.0
     },
     "hunyin": {
       "voice_id": "hunyin_6",
-      "note": "（停用，只为重建往期保留）hunyin_6：题材不限，按轮换使用",
+      "note": "hunyin_6：题材不限，按轮换使用",
       "chars": [
         380,
         455
       ],
       "engine": "minimax",
       "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
+      "speed": 1.0
     },
     "gentleman": {
       "voice_id": "Chinese (Mandarin)_Gentleman",
-      "note": "（停用，只为重建往期保留）绅士男声：沉稳，适合科技、历史、天文",
+      "note": "绅士男声：沉稳，适合科技、历史、天文",
       "chars": [
-        365,
-        435
+        390,
+        465
       ],
       "engine": "minimax",
       "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
+      "speed": 1.08
     }
   },
   "looks": {
