@@ -1,0 +1,126 @@
+{
+  "format": "portrait",
+  "date": "2026-10-07",
+  "title": "南极的冰里，为什么埋着一台望远镜？",
+  "publishTitle": "他把一立方千米的南极冰变成了望远镜｜2026诺贝尔物理学奖",
+  "tag": "2026 诺奖",
+  "cover": { "title": "南极冰下\n*五千只眼*", "style": "block", "badge": "2026诺奖", "hero": "cube", "at": 40 },
+  "origin": "热点",
+  "why": "用户指定：2026 年诺贝尔奖正在陆续揭晓，10 月 6 日公布的物理学奖授予 Francis Halzen（冰立方中微子天文台、发现来自天体的高能中微子）。用户要求每个已公布的奖项各出一期详细讲解，时长可以长一些，配真实素材。",
+  "field": "天文历法",
+  "principle": "中微子几乎不与物质作用、不被磁场偏转，所以能从宇宙深处直线到达地球；极偶尔撞上原子核时产生的带电粒子在透明的冰里发出蓝光，用埋在一立方千米南极冰中的五千多个光传感器记录这道光，就能反推它的方向和能量",
+  "keywords": ["诺贝尔奖", "中微子", "冰立方", "南极", "切伦科夫光", "宇宙射线"],
+  "look": "night",
+  "art": "neon",
+  "theme": "ice",
+  "mood": "mystery",
+  "music": { "groove": "halftime" },
+  "voice": "lufeng",
+  "transition": "mix",
+  "targetSeconds": 250,
+  "sources": [
+    { "title": "NobelPrize.org：2026 年诺贝尔物理学奖新闻稿（获奖理由；1988 年提出设想；冰立方 2011 年建成，一立方千米；1944 年生于比利时蒂嫩，威斯康星大学麦迪逊分校教授；奖金 1200 万瑞典克朗）", "url": "https://www.nobelprize.org/prizes/physics/2026/press-release/" },
+    { "title": "NobelPrize.org：科普背景《Ice at the South Pole reveals cosmic particle accelerators》（每秒 650 亿个太阳中微子穿过小指指甲；热水钻；1400 米以下冰极纯、闪光可传 300 米；AMANDA 1993–2000；86 根缆线、5160 个传感器、1450–2450 米；每天上亿个大气粒子、几百个大气中微子；2013 年首批证据；NGC 1068 方向 79 个中微子但证据不足以定论；银河系；IceCube-Gen2 八立方千米）", "url": "https://www.nobelprize.org/prizes/physics/2026/popular-information/" },
+    { "title": "CNN：Nobel Prize in physics awarded to Francis Halzen for his work detecting ‘ghostly’ cosmic particles（2026-10-06）", "url": "https://www.cnn.com/2026/10/06/science/nobel-prize-physics-francis-halzen-winner-intl" },
+    { "title": "Forbes：University Of Wisconsin Professor Wins The 2026 Nobel Prize In Physics（2026-10-06）", "url": "https://www.forbes.com/sites/michaeltnietzel/2026/10/06/university-of-wisconsin-professor-wins-the-2026-nobel-prize-in-physics/" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "hero": "cube", "from": 36, "kicker": "2026 诺贝尔物理学奖", "title": "南极冰下埋着一台*望远镜*" },
+      "cues": [
+        { "say": "南极点的冰层深处，埋着五千多只眼睛。" },
+        { "say": "它们盯的，是宇宙里最难抓的粒子：中微子。" },
+        { "say": "造出它的人，拿到了二零二六年的诺贝尔物理学奖。", "sub": "造出它的人，拿到了 2026 年的诺贝尔物理学奖" }
+      ] },
+    { "type": "hero", "transition": "iris", "props": { "name": "who", "fallback": { "type": "photo", "props": { "src": "icl", "layout": "framed", "heading": "冰立方实验室", "caption": "南极点，探测器在它脚下" } } },
+      "cues": [
+        { "say": "这一次得主只有一位：弗朗西斯·哈尔岑，独得一千二百万瑞典克朗。", "sub": "得主只有一位：弗朗西斯·哈尔岑，独得 1200 万瑞典克朗" },
+        { "say": "他一九四四年生于比利时，是美国威斯康星大学麦迪逊分校的教授。", "sub": "他 1944 年生于比利时，是威斯康星大学麦迪逊分校教授" },
+        { "say": "这是他主导建成的冰立方中微子天文台，地面上只看得见这间实验室。" },
+        { "say": "真正的探测器，在它脚下一千多米深的冰里。" }
+      ] },
+    { "type": "hero", "props": { "name": "ghost", "fallback": { "type": "compare", "props": { "heading": "两种*信使*", "left": { "label": "质子", "icon": "🌀", "title": "被磁场拐弯", "points": ["到地球时看不出来路"], "tone": "bad" }, "right": { "label": "中微子", "icon": "➡️", "title": "一路走直线", "points": ["顺着它能找到源头"], "tone": "good" } } } },
+      "cues": [
+        { "say": "中微子不带电，质量小到几乎为零，几乎不和任何东西打交道。" },
+        { "say": "每一秒，都有六百五十亿个来自太阳的中微子，穿过你小拇指的指甲盖。", "sub": "每一秒，有 650 亿个太阳中微子穿过你小拇指的指甲盖" },
+        { "say": "它们穿过你，再穿过整个地球，什么也没碰到。" },
+        { "say": "可正因为谁也不理，它才是最好的信使。" },
+        { "say": "宇宙里有天然的粒子加速器，能量最高可达人造加速器的一百万倍。", "sub": "宇宙里有天然的粒子加速器，能量最高是人造的 100 万倍" },
+        { "say": "那里飞出的质子带电，一路被磁场拐来拐去，到地球时早就看不出来路。" },
+        { "say": "同一处产生的中微子却走直线。顺着它往回看，就能找到源头。" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "flash", "fallback": { "type": "steps", "props": { "heading": "怎么*抓*", "steps": [ { "icon": "💥", "label": "撞上原子核", "desc": "极偶尔才发生一次" }, { "icon": "🔵", "label": "一道蓝光", "desc": "带电粒子在冰里发光" }, { "icon": "📡", "label": "传感器记录", "desc": "反推出来的方向" } ] } } },
+      "cues": [
+        { "say": "那怎么抓？极偶尔，会有一个中微子正好撞上一个原子核。" },
+        { "say": "撞出来的带电粒子，在透明的水或者冰里拖出一道淡淡的蓝光。" },
+        { "say": "用光传感器把这道光记下来，就能反推出中微子是从哪边来的。" },
+        { "say": "可高能的宇宙中微子太稀少，探测器必须大得惊人。" },
+        { "say": "一九八八年，哈尔岑和同行提出：别造水池了，直接用南极的冰。", "sub": "1988 年，哈尔岑和同行提出：别造水池了，直接用南极的冰" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "cube", "fallback": { "type": "stat", "props": { "heading": "冰立方", "value": 5160, "unit": "个", "caption": "光传感器，埋在南极冰下", "facts": [ { "k": "缆线", "v": "86 根" }, { "k": "深度", "v": "1450–2450 米" }, { "k": "体积", "v": "1 立方千米" } ] } } },
+      "cues": [
+        { "say": "南极的冰有几样好处：深处永远黑暗，没有生物来捣乱。" },
+        { "say": "放射性杂质很少，地质稳定，也没有地震。" },
+        { "say": "办法是用热水钻，在冰里化出两千多米深的洞。" },
+        { "say": "再把一长串光传感器，顺着灌满水的洞放下去。" },
+        { "say": "头几次并不顺：上层的冰里全是气泡，把光散得乱七八糟。" },
+        { "say": "好在一千四百米以下，冰纯净得出奇，一道闪光能传三百米。", "sub": "好在 1400 米以下，冰纯净得出奇，一道闪光能传 300 米" },
+        { "say": "先建成的是小一号的阿曼达。二零一一年，冰立方完工。", "sub": "先建成的是小一号的阿曼达。2011 年，冰立方完工" },
+        { "say": "八十六根缆线，五千一百六十个传感器。", "sub": "86 根缆线，5160 个传感器" },
+        { "say": "它们埋在一千四百五十到两千四百五十米深，占了整整一立方千米的冰。", "sub": "埋在 1450 到 2450 米深，占了整整一立方千米的冰" }
+      ] },
+    { "type": "hero", "transition": "wipe", "props": { "name": "sift", "fallback": { "type": "bullets", "props": { "heading": "大海*捞针*", "variant": "cards", "items": [ { "icon": "☔", "title": "大气粒子", "desc": "每天上亿个" }, { "icon": "🌍", "title": "大气中微子", "desc": "每天几百个" }, { "icon": "✨", "title": "深空中微子", "desc": "能量高得多，极少" } ] } } },
+      "cues": [
+        { "say": "难处在于筛选。宇宙射线撞进大气产生的粒子，每天有一亿多个闯进探测器。", "sub": "难在筛选。宇宙射线撞进大气产生的粒子，每天闯进来上亿个" },
+        { "say": "大气里产生的中微子，每天也有几百个，从地球另一头穿过来。" },
+        { "say": "真正来自深空的，能量高得多，却少之又少。" },
+        { "say": "二零一三年，团队拿出了第一批证据。", "sub": "2013 年，团队拿出了第一批证据" },
+        { "say": "又过了两年，数据攒够了：这些高能中微子确实来自太阳系之外的远方。" }
+      ] },
+    { "type": "hero", "transition": "curtain", "props": { "name": "sources", "fallback": { "type": "photo", "props": { "src": "m77", "layout": "framed", "heading": "NGC 1068", "caption": "最像样的一条线索" } } },
+      "cues": [
+        { "say": "它们到底从哪来？目前最像样的线索，指向这个活动星系，编号 N G C 一零六八。", "sub": "从哪来？目前最像样的线索，指向活动星系 NGC 1068" },
+        { "say": "冰立方记录的中微子里，有七十九个，像是从它那个方向来的。", "sub": "冰立方记录的中微子里，有 79 个像是从它那个方向来的" },
+        { "say": "不过诺奖的官方材料也写明：这些证据，还不足以下定论。" },
+        { "say": "另外，我们自己的银河系，也被看到在发出高能中微子。" },
+        { "say": "下一步的计划，是把探测器扩大到八立方千米。", "sub": "下一步的计划，是把探测器扩大到 8 立方千米" }
+      ] },
+    { "type": "statement", "props": { "text": "看宇宙，多了一种\n*不靠光*的办法", "note": "中微子天文学", "motif": "stars" },
+      "cues": [
+        { "say": "几百年来，人类看宇宙，靠的都是光。" },
+        { "say": "现在多了一位信使：它穿得过尘埃，也走得完最远的路。" }
+      ] },
+    { "type": "outro", "props": { "style": "list", "takeaways": ["中微子几乎不理任何东西，所以*走直线*", "一立方千米的冰，*5160* 个传感器", "2013 年起，确认它们来自*深空*"], "sources": "来源：NobelPrize.org 新闻稿与科普背景 · CNN · Forbes" },
+      "cues": [
+        { "say": "这届物理学奖，奖给了一个听起来近乎疯狂的主意。" },
+        { "say": "也奖给了把它变成现实的那几十年。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.3, "type": "chime" },
+    { "scene": 1, "cue": 2, "at": 0.1, "type": "shutter" },
+    { "scene": 1, "cue": 3, "at": 0.3, "type": "drop" },
+    { "scene": 2, "cue": 1, "at": 0.2, "type": "count", "n": 6, "dur": 0.9 },
+    { "scene": 2, "cue": 2, "at": 0.3, "type": "whoosh", "amp": 0.08 },
+    { "scene": 2, "cue": 4, "at": 0.3, "type": "bloom" },
+    { "scene": 2, "cue": 5, "at": 0.4, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 6, "at": 0.3, "type": "zap", "amp": 0.5 },
+    { "scene": 3, "cue": 0, "at": 0.75, "type": "thud" },
+    { "scene": 3, "cue": 1, "at": 0.5, "type": "rise", "dur": 1.0, "amp": 0.08 },
+    { "scene": 3, "cue": 2, "at": 0.2, "type": "sparkle", "dur": 1.0, "n": 7 },
+    { "scene": 3, "cue": 4, "at": 0.1, "type": "stamp" },
+    { "scene": 4, "cue": 2, "at": 0.3, "type": "pour", "dur": 1.6, "amp": 0.06 },
+    { "scene": 4, "cue": 3, "at": 0.4, "type": "tick", "dur": 1.2, "every": 0.15 },
+    { "scene": 4, "cue": 4, "at": 0.5, "type": "bubble", "n": 6 },
+    { "scene": 4, "cue": 5, "at": 0.3, "type": "ding" },
+    { "scene": 4, "cue": 6, "at": 0.65, "type": "bloom" },
+    { "scene": 4, "cue": 7, "at": 0.1, "type": "count", "n": 5, "dur": 1.6 },
+    { "scene": 4, "cue": 8, "at": 0.6, "type": "zap", "amp": 0.5 },
+    { "scene": 5, "cue": 0, "at": 0.5, "type": "wind", "dur": 2.0, "amp": 0.06 },
+    { "scene": 5, "cue": 2, "at": 0.3, "type": "sparkle", "dur": 0.8, "n": 6 },
+    { "scene": 5, "cue": 3, "at": 0.1, "type": "stamp" },
+    { "scene": 5, "cue": 4, "at": 0.4, "type": "success" },
+    { "scene": 6, "cue": 0, "at": 0.1, "type": "shutter" },
+    { "scene": 6, "cue": 1, "at": 0.35, "type": "ding" },
+    { "scene": 6, "cue": 4, "at": 0.5, "type": "up" }
+  ]
+}
