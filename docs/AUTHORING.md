@@ -170,8 +170,8 @@
 | `comic` | 漫画描边：每个实心形状外加一圈粗黑边 | pop、cream、paper、kraft、white、sky |
 | `cutout` | 剪纸叠层：每个实心形状带投影，像一层层纸叠着。和 `collage` 是一套 | cream、kraft、paper、pop、dusk、sky、white、collage |
 | `line` | 线稿：实心形状只画轮廓，里面是它自己颜色的淡底 | blueprint、chalk、paper、ink、crt、white、sky |
-| `pen` | 钢笔手绘：每个实心形状自动得到马克笔填色（和描边略微错位）和两遍钢笔描边，每条线描两遍，整幅画每秒重新落定几次，文字保持清晰（渲染慢约七成）。和 `notebook` 是一套 | notebook、paper、kraft、ink、cream、sky、white |
-| `doodle` | 简笔线条：每个实心形状只剩黑色轮廓，颜色变成里面的斜线，原本压在色块上的字改用黑色；线条会抖，文字保持清晰（渲染慢约七成）。和 `memo` 是一套 | memo、notebook、paper、white |
+| `pen` | 钢笔手绘：每个实心形状自动得到马克笔填色（和描边略微错位）和两遍钢笔描边，每条线描两遍，整幅画每秒重新落定几次，文字和照片 / 视频素材保持不动（渲染慢约七成）。和 `notebook` 是一套 | notebook、paper、kraft、ink、cream、sky、white |
+| `doodle` | 简笔线条：每个实心形状只剩黑色轮廓，颜色变成里面的斜线，原本压在色块上的字改用黑色；线条会抖，文字和照片 / 视频素材保持不动（渲染慢约七成）。和 `memo` 是一套 | memo、notebook、paper、white |
 | `neon` | 霓虹光管：每条线带自己颜色的辉光 | night、dusk、crt、blueprint、chalk |
 | `pixel` | 像素：画面变成大像素块，文字在上面保持清晰 | crt、night、dusk |
 
