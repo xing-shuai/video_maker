@@ -1,0 +1,400 @@
+{
+  "date": "2026-10-09",
+  "title": "比亚迪的闪充，凭什么这么快？",
+  "publishTitle": "一把加油枪约等于五千千瓦，闪充要追的是它",
+  "tag": "闪充拆解",
+  "origin": "热点",
+  "why": "用户指定。兆瓦级闪充是今年电车圈最热的技术之一，国庆自驾刚结束，服务区排队充电是很多人刚经历过的事；片子讲的是“大功率充电到底难在哪”，不是产品评测",
+  "field": "工程",
+  "principle": "充电功率 = 电压 × 电流；大电流让线和电池按电流的平方发热，所以把电压抬到 1000 伏并用液冷枪线；电池一侧降低内阻让锂离子嵌入得更快、避免析锂，电量越满能接受的电流越小；电网一侧用储能电池慢充快放，把接入功率放大",
+  "keywords": [
+    "闪充",
+    "兆瓦充电",
+    "高电压平台",
+    "液冷充电枪",
+    "析锂",
+    "储能"
+  ],
+  "look": "notebook",
+  "art": "pen",
+  "theme": "ocean",
+  "mood": "tech",
+  "music": {
+    "groove": "twostep"
+  },
+  "voice": "gentleman",
+  "transition": "mix",
+  "format": "portrait",
+  "targetSeconds": 120,
+  "cover": {
+    "title": "追上加油枪\n*要过三关*",
+    "style": "outline",
+    "badge": "闪充拆解",
+    "hero": "gun",
+    "at": 24,
+    "pos": "top",
+    "zoom": 1.0,
+    "dx": 0,
+    "dy": 40
+  },
+  "sources": [
+    {
+      "title": "Wikipedia: BYD Flash Charging（一代 1000 kW / 1000 V / 10C；二代单枪 1500 kW，10%–70% 5 分钟、10%–97% 9 分钟；桩带储能柜，液冷枪线）",
+      "url": "https://en.wikipedia.org/wiki/BYD_Flash_Charging"
+    },
+    {
+      "title": "界面新闻：比亚迪发布“闪充电池”（1000 V、1000 A、1 兆瓦、10C；5 分钟 400 公里；电池内阻降低 50%；全液冷）",
+      "url": "https://www.jiemian.com/article/12484508.html"
+    },
+    {
+      "title": "CarNewsChina: BYD unveils Blade Battery 2.0（10–70% 5 分钟，10–97% 9 分钟；单枪 1500 kW，1000 V）",
+      "url": "https://carnewschina.com/2026/03/05/byd-unveils-blade-battery-2-0-10-70-in-5-mins-10-97-in-9-mins-and-20000-flash-charging-stations-in-2026/"
+    },
+    {
+      "title": "IT之家：比亚迪闪充桩，单枪 1500 kW，每个桩配一套“超级快放”的储能系统（电能的蓄水池、功率的放大器）",
+      "url": "https://www.ithome.com/0/926/298.htm"
+    },
+    {
+      "title": "EE World: Why cables and connectors are engineering challenges in megawatt EV charging（发热按 I²R：电流翻倍，发热四倍；液冷线缆）",
+      "url": "https://www.eeworldonline.com/why-cables-and-connectors-are-engineering-challenges-in-megawatt-ev-charging/"
+    },
+    {
+      "title": "University of Michigan: Operando Analysis of Li Plating on Graphite Anodes During Fast Charging（快充时石墨负极表面析出金属锂）",
+      "url": "https://deepblue.lib.umich.edu/handle/2027.42/174321"
+    },
+    {
+      "title": "Environment and Climate Change Canada: Gasoline dispensing flow rate regulations（加油枪流量上限 38 升/分）",
+      "url": "https://www.canada.ca/en/environment-climate-change/services/managing-pollution/energy-production/fuel-regulations/gasoline-dispensing-flow-rate.html"
+    },
+    {
+      "title": "fueleconomy.gov: Where the Energy Goes — Gasoline Vehicles（燃油的能量只有约 12%–30% 用来推动车辆）",
+      "url": "https://www.fueleconomy.gov/feg/atv.shtml"
+    },
+    {
+      "title": "ABB：EVinn 7 kW 交流充电桩（家用桩的常见规格）",
+      "url": "https://new.abb.com/ev-charging/zh/products/car-charging/ac-wallbox/evinn"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "hero": "tank",
+        "from": 14.6,
+        "kicker": "每日一问",
+        "title": "闪充凭什么*这么快*？"
+      },
+      "cues": [
+        {
+          "say": "油车加油五分钟。电车想追上，难在哪？"
+        },
+        {
+          "say": "比亚迪的闪充说，五分钟能充四百公里。它得连闯三关。",
+          "sub": "比亚迪的闪充说，5 分钟能充 400 公里。它得连闯三关。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "gun",
+        "fallback": {
+          "type": "stat",
+          "props": {
+            "heading": "一把加油枪",
+            "value": 5000,
+            "unit": "千瓦",
+            "caption": "按 38 升/分、两三成变成动力粗算",
+            "bars": [
+              {
+                "label": "家用桩",
+                "value": 7,
+                "display": "7"
+              },
+              {
+                "label": "闪充一代",
+                "value": 1000,
+                "display": "1000"
+              },
+              {
+                "label": "闪充二代",
+                "value": 1500,
+                "display": "1500",
+                "hl": true
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "先看对手。加油枪一分钟能打三十多升油。"
+        },
+        {
+          "say": "折成功率，大约两万千瓦。",
+          "sub": "折成功率，大约 2 万千瓦。"
+        },
+        {
+          "say": "就算只有两三成变成动力，也有五千上下。",
+          "sub": "就算只有两三成变成动力，也有 5000 上下。"
+        },
+        {
+          "say": "家里的充电桩呢？七千瓦，差了几百倍。",
+          "sub": "家里的充电桩呢？7 千瓦，差了几百倍。"
+        },
+        {
+          "say": "闪充拉到了一千千瓦，今年的第二代是一千五。",
+          "sub": "闪充拉到了 1000 千瓦，今年的第二代是 1500。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "wire",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "电流翻倍\n发热变*四倍*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "第一关是那根线。功率等于电压乘电流。"
+        },
+        {
+          "say": "电流越大线越烫：电流翻倍，发热变四倍。"
+        },
+        {
+          "say": "所以先把电压抬到一千伏，电流只要四百伏时的四成。",
+          "sub": "所以先把电压抬到 1000 伏，电流只要 400 伏时的四成。"
+        },
+        {
+          "say": "可还是有一千安。枪线里通着冷却液，边送电边散热。",
+          "sub": "可还是有 1000 安。枪线里通着冷却液，边送电边散热。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "cell",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "充得太猛\n锂离子*挤在门口*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "第二关在电池里。充电，就是锂离子钻进负极石墨的夹层。"
+        },
+        {
+          "say": "充得太猛，离子挤在门口，会结成金属锂，伤电池。"
+        },
+        {
+          "say": "官方的办法是把内阻降一半：离子进得快，发热也少。"
+        },
+        {
+          "say": "可座位越坐越满，后来的还是得慢下来。"
+        },
+        {
+          "say": "官方数字：一成到七成，五分钟；到九成七，再加四分钟。",
+          "sub": "官方数字：10% 到 70%，5 分钟；到 97%，再加 4 分钟。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "tank",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "储能电池\n*慢慢攒，一口气放*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "第三关最容易被忽略：电从哪来？"
+        },
+        {
+          "say": "一千千瓦，相当于五百多只电水壶一起烧，很多电网接口给不了。",
+          "sub": "1000 千瓦，相当于 500 多只电水壶一起烧，很多电网接口给不了。"
+        },
+        {
+          "say": "所以闪充桩自己背着一块大电池，平时慢慢攒。"
+        },
+        {
+          "say": "车一来，一口气放出去。和马桶水箱一个道理：细水管进，大口子出。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "快的不是一把枪\n是*整条路*都加宽了",
+        "motif": "lines"
+      },
+      "cues": [
+        {
+          "say": "闪充快，靠的不是一把枪，是从电网到电芯，整条路都加宽了。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "qa",
+        "answer": "*高电压*少发热，*低内阻*进得快，*储能*垫着电网",
+        "draw": "o_plug",
+        "sources": "Wikipedia: BYD Flash Charging · 界面新闻 · EE World · fueleconomy.gov"
+      },
+      "cues": [
+        {
+          "say": "不过这些是官方公布的峰值，车和桩得配套才行。"
+        },
+        {
+          "say": "下次充电留意一下：后半程是不是慢了。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.45,
+      "type": "pour",
+      "dur": 1.6,
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.6,
+      "type": "up"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.55,
+      "type": "drop"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.45,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.25,
+      "type": "zap"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.8,
+      "type": "rise",
+      "dur": 0.8
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.5,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.7,
+      "type": "count",
+      "n": 4,
+      "dur": 0.8
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.25,
+      "type": "up"
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.4,
+      "type": "bubble",
+      "n": 5
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.5,
+      "type": "blip"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.35,
+      "type": "brake"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.7,
+      "type": "fail"
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.15,
+      "type": "whoosh"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.3,
+      "type": "ding"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.75,
+      "type": "tick",
+      "dur": 0.8
+    },
+    {
+      "scene": 4,
+      "cue": 1,
+      "at": 0.3,
+      "type": "sparkle",
+      "dur": 1.2,
+      "n": 10
+    },
+    {
+      "scene": 4,
+      "cue": 2,
+      "at": 0.3,
+      "type": "thud"
+    },
+    {
+      "scene": 4,
+      "cue": 3,
+      "at": 0.12,
+      "type": "swell",
+      "dur": 0.9
+    },
+    {
+      "scene": 4,
+      "cue": 3,
+      "at": 0.22,
+      "type": "zap"
+    }
+  ]
+}
