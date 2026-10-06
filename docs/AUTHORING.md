@@ -39,7 +39,7 @@
   "theme": "sunset",       // 强调色的色系：mint | ocean | sunset | festive | violet | forest | ice（每种风格有自己的一套配色），或 {"name":"mint","accent":"#..","accent2":"#.."}
   "mood": "curious",       // 配乐的情绪：curious | bright | calm | warm | playful | tech | wonder | mystery | lofi，见“配乐”
   "music": { "groove": "bossa" },   // 配乐的律动（鼓型和节奏感觉），每期写明、每期换；还可以指定乐器、速度等，见“配乐”
-  "voice": "senior",       // 旁白音色：engine/series.json 里 voices 的键（teacher | senior | bestie | gentleman | hunyin），见“音色”
+  "voice": "senior",       // 旁白音色：engine/series.json 里 voices 的键（anran | lufeng | shurou | ruorou | lingxin | fengyue | wan），见“音色”
   "transition": "mix",     // 转场：mix（每个切换都不同）或某一种，见“转场”；单个场景可以用自己的 "transition" 覆盖
   "format": "portrait",    // 必写：画幅。"portrait" 竖屏 1080×1920（默认，用户没说就是它）| "landscape" 横屏 1920×1080（用户要求横屏时）。见“画幅”一节
   "cover": { "title": "不插电\n凭什么*烫半天*？", "style": "block", "hero": "flask", "at": 25.6 },   // 封面：成片的第 0 帧，见“封面”一节
@@ -236,9 +236,13 @@
 ### 音色
 
 `engine/series.json` 的 `voices` 是音色池，`episode.json` 里写 `"voice": "<键>"`。**每期换一个，不要和上一期相同**
-（`node tools/topics.mjs` 会列出往期用的音色和每个音色的说明），有说明的按题目气质来选：讲原理选 `teacher`，自然 / 节气选 `senior`，
-生活消费选 `bestie`，科技 / 历史 / 天文选 `gentleman`；`hunyin` 题材不限，轮到就用。五个音色都要轮到，不要总挑同两三个。
-（`narrator` 这个音色用户听过后不要了，已从音色池里去掉，不要再用。）
+（`node tools/topics.mjs` 会列出往期用的音色和每个音色的说明），按题目气质来选：讲原理 / 科技 / 工程 / 历史选 `anran`，
+科技 / 数学 / 物理 / 热点选 `lufeng`（池里唯一的男声），自然 / 人体 / 心理选 `shurou`，天文 / 节气 / 传统选 `ruorou`，
+生活 / 消费 / 身体选 `lingxin`，日常 / 厨房选 `fengyue`；`wan` 题材不限，轮到就用。七个音色都要轮到，不要总挑同两三个。
+这七个是用户 2026-10-06 在阿里百炼的 Qwen-Audio-TTS 里挑的（用户觉得原来的 MiniMax 音色语速慢、不够自然）；每个音色在
+`series.json` 里自带引擎、模型和语速（`speed`，已按“比原来快一成多”调过，不要在一期里另改）。
+标了 `"rotate": false` 的是停用的旧音色（`teacher`、`senior`、`bestie`、`hunyin`、`gentleman`），只为重建往期保留，新的一期不要用；
+`narrator` 用户听过后不要了，早已去掉。
 不同音色语速不同，**旁白字数按该音色的建议范围写**（`topics.mjs` 会列出），`tts.py` 会打印成片预计时长，落在 80–100 秒才算合适。
 
 **动画插槽 `draw`**：下面这些位置可以填一个 `VIS` 里的名字（在 hero.js 里注册的小动画，见后文），用动画代替图标或文字：

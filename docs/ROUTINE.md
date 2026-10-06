@@ -13,7 +13,7 @@
 0. 先存一个档：`tools/snapshot.sh "before run $(date +%F)"`（把上次运行之后手动改过的东西提交到本地 git，方便回退；没有改动时它什么都不做）。
 1. 用 `date +%F` 取今天日期（下文记作 `DATE`）。
 2. 同一天可以有多期（比如用户手动再跑一次）：每次运行都做一期**新题目**，目录用不同的 slug，绝不重做当天或往期已有的题目。
-3. 确认 `.env` 存在（里面是配音用的 `MINIMAX_API_KEY`）。**不要打印、读取或修改它的内容。** 没有 key 时 `tools/tts.py` 会自动退回 Edge 配音，照常做完，并在汇报里说明。
+3. 确认 `.env` 存在（里面是配音用的 `DASHSCOPE_API_KEY`，以及旧音色用的 `MINIMAX_API_KEY`）。**不要打印、读取或修改它的内容。** 没有 key 时 `tools/tts.py` 会自动退回 Edge 配音，照常做完，并在汇报里说明。
 4. 运行 `node tools/topics.mjs` 列出所有往期（题目、领域、核心原理、关键词、用过的配色、模板、音色、转场、是否用了 3D 和素材）
    、最近几期的选题类型、未来 10 天的节日节点、领域名和可选音色，再读 `engine/calendar.json`（全部节点与选题种子、日常题目清单）。
 
@@ -129,7 +129,7 @@ node tools/assets.mjs add episodes/<id> <键名> <commons:ID | nasa:ID>
   选法和每种的样子见 `docs/AUTHORING.md` 的“风格和画风”，`node tools/topics.mjs` 会列出候选。先定这两样再写主场景——主场景的用色和画法要跟着它们走。
 - **`publishTitle`（发布标题）现在就定下来**：成片的文件名用它，写法见第 7 步的“标题”。
 - **`cover`（封面）**：封面标题和取景，写法见第 7 步的“封面标题”和 `docs/AUTHORING.md` 的“封面”一节。主场景写完、`--check` 看过画面后再定 `at` 和取景。
-- 全片旁白 12–16 句（cue），成片落在 80–100 秒。字数按所选音色的建议范围写（`teacher` 310–370 字，其他音色见 `node tools/topics.mjs`）。
+- 全片旁白 12–16 句（cue），成片落在 80–100 秒。字数按所选音色的建议范围写（`anran` 395–465 字，其他音色见 `node tools/topics.mjs`）。
 - **画面优先**（详见 `docs/AUTHORING.md` 开头）：主场景合计 ≥ 40%，可视化场景合计 ≥ 60%，纯文字场景 ≤ 15%；能画的不写。
 - 骨架：`title`（钩子，配 `draw` 背景动画）→ `hero`（核心原理，30–45 秒）→ 第二个 `hero` 或一个可视化模板
   （`chart` / `dots` / `flow` / `photo`，或每项都配了 `draw` 小动画的 `bullets` / `compare`）→ `statement`（一句落点）→ `outro`。

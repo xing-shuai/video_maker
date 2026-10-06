@@ -80,5 +80,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   console.log('画风（art）是什么样，适合配哪些风格:');
   for (const [k, v] of Object.entries(series.arts || {})) console.log(`    ${k.padEnd(10)} ${v.note}${v.looks ? '   配: ' + v.looks.join(' / ') : ''}`);
   console.log('\n可选音色（episode.json 的 "voice"，和上一期不同）:');
-  for (const [k, v] of Object.entries(series.voices || {})) console.log(`    ${k.padEnd(11)} ${v.note}${v.rotate === false ? '' : `   旁白 ${v.chars[0]}–${v.chars[1]} 字`}`);
+  for (const [k, v] of Object.entries(series.voices || {})) if (v.rotate !== false) console.log(`    ${k.padEnd(11)} ${v.note}   旁白 ${v.chars[0]}–${v.chars[1]} 字`);
 }
