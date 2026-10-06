@@ -498,6 +498,7 @@ VIS 出错或没注册时，模板会退回显示图标或文字，并在 `--che
 | `inat`（iNaturalist） | 指名道姓的动植物，用英文名或拉丁学名搜 | 照片 | CC0 / CC BY |
 
 不写 `--source` 时会同时问前四个并轮流取结果；`inat` 只在写了 `--source inat` 时才用。NC、ND、SA、带商标或肖像限制的一律被过滤掉。
+唯一的例外：用户看过并明确同意某一张 CC BY-SA（相同方式共享）的照片后，可以用 `add <ep> <键名> commons:<ID> --share-alike` 取这一张；没有用户的同意不要加这个参数，并在 `publish.md` 的素材来源里写明它是 BY-SA。
 Pexels 需要 `.env` 里有 `PEXELS_API_KEY`，没有时会提示“pexels skipped”并照常返回其他来源的结果。
 
 ```bash

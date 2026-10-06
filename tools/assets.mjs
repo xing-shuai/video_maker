@@ -11,6 +11,8 @@
 //   openverse  Openverse, limited to Flickr and museum collections: everyday and historical photos
 //   inat       iNaturalist: photos of a named plant or animal (use its English or Latin name); only with --source inat
 //
+// `add <ep> <key> <id> --share-alike` also accepts a CC BY-SA file from Commons: only when the user has said yes to
+// the share-alike condition for that file.
 // What passes the licence filter: public domain, CC0, CC BY (no NC / ND / SA, no trademark or personality
 // restrictions), and the Pexels licence (free to use, attribution optional — the film credits it anyway).
 // `add` stores the file under <ep>/assets/ and its author, licence and source page in <ep>/assets/assets.json;
@@ -59,6 +61,8 @@ function commonsLicense(m) {
   if (v('Restrictions')) return { ok: false, why: 'restricted: ' + v('Restrictions') };
   if (/^(pd|cc0|cc-zero)/.test(code) || /public domain|^cc0/i.test(name)) return { ok: true, license: /cc0/i.test(code + name) ? 'CC0' : '公有领域', url: v('LicenseUrl') };
   if (/^cc-by-\d/.test(code) && !/-(sa|nc|nd)/.test(code)) return { ok: true, license: name || code.toUpperCase(), url: v('LicenseUrl') };
+  // CC BY-SA only when the user has accepted the share-alike condition for this one file: `add ... --share-alike`
+  if (flags['share-alike'] && /^cc-by-sa-\d/.test(code) && !/-(nc|nd)/.test(code)) return { ok: true, license: name || code.toUpperCase(), url: v('LicenseUrl') };
   return { ok: false, why: 'licence not allowed: ' + (name || code || 'unknown') };
 }
 
