@@ -14,7 +14,7 @@
 
   // 一只辣椒：尖在 (6, 62)，蒂在上
   const chili = (x, y, s, rot, c) => at(x, y, s, rot, () => {
-    fillPath(c || COL.hot, () => { ctx.moveTo(-22, -38); ctx.bezierCurveTo(-36, 0, -18, 44, 6, 62); ctx.bezierCurveTo(16, 40, 28, 0, 22, -38); });
+    fillPath(c || '#F0413A', () => { ctx.moveTo(-22, -38); ctx.bezierCurveTo(-36, 0, -18, 44, 6, 62); ctx.bezierCurveTo(16, 40, 28, 0, 22, -38); });
     fillPath(COL.mint, () => { ctx.roundRect(-26, -48, 52, 16, 8); });
     fillPath(COL.mint, () => { ctx.roundRect(-6, -70, 12, 26, 6); });
   });
@@ -77,14 +77,16 @@
         chili(cx, cy, 1.15, lerp(0.9, 0, fly) + (o2 > 0.2 && o2 < 1 ? Math.sin(S.t * 30) * 0.05 : 0));
         if (!cv) fade(fly * (1 - k4), () => chip('辣椒素', cx + 150, cy - 30, COL.hot, 1, 36));
       }
-      // 温度计
+      // 温度计（封面上不画）
+      if (!cv) {
       const tx = 150, ty = 320, th = 420, lvl = clamp((T - 30) / 16);
-      fillPath(rgba(COL.ink, 0.22), () => { ctx.roundRect(tx - 24, ty, 48, th, 24); });
-      fillPath(heatUp > 0.5 ? COL.hot : COL.mint, () => { ctx.roundRect(tx - 12, ty + th - 14 - (th - 40) * lvl, 24, (th - 40) * lvl + 14, 12); });
-      circ(tx, ty + th + 26, 44, heatUp > 0.5 ? COL.hot : COL.mint);
-      const pulse = k3 * (1 - k4) * (0.5 + 0.5 * Math.sin(S.t * 6));
-      if (pulse > 0.02) { pen(rgba(COL.mint, 0.9), 6); ctx.beginPath(); ctx.arc(tx + 6, ty + th + 150, 96 + pulse * 10, 0, 7); ctx.stroke(); }
-      big(Math.round(T) + '℃', tx + 6, ty + th + 176, heatUp > 0.5 ? COL.hot : COL.ink, 1, 70);
+        fillPath(rgba(COL.ink, 0.22), () => { ctx.roundRect(tx - 24, ty, 48, th, 24); });
+        fillPath(heatUp > 0.5 ? COL.hot : COL.mint, () => { ctx.roundRect(tx - 12, ty + th - 14 - (th - 40) * lvl, 24, (th - 40) * lvl + 14, 12); });
+        circ(tx, ty + th + 26, 44, heatUp > 0.5 ? COL.hot : COL.mint);
+        const pulse = k3 * (1 - k4) * (0.5 + 0.5 * Math.sin(S.t * 6));
+        if (pulse > 0.02) { pen(rgba(COL.mint, 0.9), 6); ctx.beginPath(); ctx.arc(tx + 6, ty + th + 150, 96 + pulse * 10, 0, 7); ctx.stroke(); }
+        big(Math.round(T) + '℃', tx + 6, ty + th + 176, heatUp > 0.5 ? COL.hot : COL.ink, 1, 70);
+      }
       // 神经：从开关通到大脑（脸）
       const FX = 600, FY = 1090, FR = 165;
       path([[GX, GY + 70], [GX, GY + 230], [FX + 30, FY - FR + 6]], rgba(COL.ink, 0.5), 8);
@@ -96,7 +98,7 @@
       if (alarm > 0.5) at(FX + 250, FY - 150, 1 + 0.08 * Math.sin(S.t * 12), 0.12, () => pill('烫！', 0, 0, { size: 64, weight: 900, bg: COL.hot, color: COL.on, align: 'center', h: 110, padX: 34 }));
       if (!cv) {
         fade(k3 * (1 - k4), () => chip('嘴里没变热', 250, 1010, COL.mint, 1, 36));
-        fade(k4, () => chip('出汗 · 脸红 · 流泪', FX - 60, 870, COL.blue, 1, 36));
+        fade(k4, () => chip('出汗 · 脸红 · 流泪', 270, 1010, COL.blue, 1, 36));
       }
     });
   };
@@ -129,6 +131,7 @@
       [[-1, 0.3], [1, 0.45], [-1, 0.7], [1, 0.85]].forEach(([sd, f]) => { const yy = lerp(GR, top, f); fillPath(COL.mint, () => { ctx.ellipse(PX + sd * 62, yy - 12, 60, 22, sd * -0.5, 0, 7); }); });
       [[-96, 0.52, 0.3], [84, 0.62, -0.25], [-30, 0.98, 0.1]].forEach(([dx, f, r], i) => chili(PX + dx, lerp(GR, top, f) + 70 + Math.sin(t * 2 + i) * 3, 1.05 * k0, r));
     });
+    fade(E.out(S.F(0, 0.45, 0.5)) * (1 - k1), () => chip('它在挑：谁来吃？', 740, 520, COL.hot, 1, 40));
     // 老鼠：过来咬一口，被辣跑
     const bite = S.F(1, 0.5, 0.25), run = E.in(S.F(1, 0.62, 1.1)), inn = E.out(S.B(1, 0.9));
     if (S.t >= S.beat(1) && run < 1) {
@@ -206,6 +209,6 @@
     const u2 = (t * 0.16 + 0.2) % 1, sw = S.t >= S.beat(2) ? 0.78 + 0.2 * Math.sin(u2 * Math.PI * 6) : 0.9 + 0.06 * Math.sin(t * 9);
     dial(300, 1150, 150, k1 * sw, COL.hot, '身体的警报', k1);
     dial(780, 1150, 150, 0.02, COL.mint, '真正的伤害', E.out(S.F(1, 0.6, 0.6)));
-    fade(E.out(S.F(1, 0.75, 0.5)), () => big('0', 780, 1080, COL.mint, 1, 110));
+    fade(E.out(S.F(1, 0.75, 0.5)), () => big('0', 780, 965, COL.mint, 1, 100));
   };
 })();

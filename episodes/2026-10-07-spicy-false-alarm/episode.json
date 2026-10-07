@@ -4,7 +4,7 @@
   "title": "吃辣明明是疼，为什么还上瘾？",
   "publishTitle": "辣椒长出辣，本来是为了赶你走，鸟却一点也尝不出来",
   "tag": "无辣不欢",
-  "cover": { "title": "你吃的辣\n是*假火警*", "style": "outline", "badge": "鸟不怕辣", "hero": "alarm", "at": 16 },
+  "cover": { "title": "你吃的辣\n是*假火警*", "style": "block", "badge": "鸟不怕辣", "hero": "alarm", "at": 18.5, "dx": -60, "dy": 455 },
   "origin": "日常",
   "why": "用户指定（今天加更一期，要求新颖抓人）。吃辣是几乎人人都有的体验，天凉了火锅、麻辣烫又成了日常；角度不停在“辣是痛觉”，而是往前追一步：辣椒造出辣是为了挑谁来吃它，人是反着来的那个。",
   "field": "人体",
@@ -12,10 +12,10 @@
   "keywords": ["吃辣", "辣椒素", "TRPV1", "痛觉", "良性自虐", "鸟不怕辣"],
   "look": "dusk",
   "art": "flat",
-  "theme": "sunset",
+  "theme": "festive",
   "mood": "playful",
   "music": { "groove": "swing" },
-  "voice": "fengyue",
+  "voice": "wan",
   "transition": "mix",
   "sources": [
     { "title": "Caterina et al. (1997), The capsaicin receptor: a heat-activated ion channel in the pain pathway, Nature 389:816–824（辣椒素受体 TRPV1 同时被约 43℃ 以上的高温激活）", "url": "https://www.nature.com/articles/39807" },
@@ -26,7 +26,7 @@
     { "title": "Penn State：The effect of dairy proteins on the oral burn of capsaicin（牛奶里的酪蛋白等蛋白质能降低辣椒素的灼烧感；片尾问题的答案）", "url": "https://pure.psu.edu/en/publications/the-effect-of-dairy-proteins-on-the-oral-burn-of-capsaicin/" }
   ],
   "scenes": [
-    { "type": "title", "props": { "style": "cold", "hero": "alarm", "from": 11, "kicker": "每日一问", "title": "吃辣明明是疼\n为什么还*上瘾*？" },
+    { "type": "title", "props": { "style": "cold", "hero": "alarm", "from": 9.8, "kicker": "每日一问", "title": "吃辣明明是疼\n为什么还*上瘾*？" },
       "cues": [
         { "say": "辣根本不是味道，是疼：你的舌头以为自己被烫了。" },
         { "say": "更怪的是，辣椒长出辣，本来就是为了赶你走。" }
@@ -54,9 +54,9 @@
       ] },
     { "type": "statement", "props": { "text": "你爱的不是辣味\n是一场*虚惊*", "motif": "particles" },
       "cues": [ { "say": "所以你爱的不是辣味，是一场虚惊。" } ] },
-    { "type": "outro", "props": { "style": "quiz", "takeaway": "辣 = 一场*假火警*", "question": "辣到受不了，喝哪个最管用？", "options": ["冰水", "牛奶", "啤酒"], "sources": "来源：Nature 1997 / 2001 · Cell 2002 · Rozin" },
+    { "type": "outro", "props": { "style": "qa", "answer": "辣是疼，你爱的是*安全的虚惊*", "cta": "辣到受不了，你喝冰水还是牛奶？", "sources": "来源：Nature 1997 / 2001 · Cell 2002 · Rozin" },
       "cues": [
-        { "say": "那辣到受不了的时候，冰水、牛奶、啤酒，喝哪个最管用？评论区选一个。", "sub": "辣到受不了，冰水、牛奶、啤酒，喝哪个最管用？" }
+        { "say": "那辣到受不了的时候，你喝冰水还是牛奶？评论区说说。", "sub": "辣到受不了的时候，你喝冰水还是牛奶？评论区说说" }
       ] }
   ],
   "sfx": [
