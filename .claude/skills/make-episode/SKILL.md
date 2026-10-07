@@ -29,6 +29,13 @@ argument-hint: "[题目，可省略；可以带“横屏”，不带就是竖屏
 把 `docs/ROUTINE.md` 和 `docs/AUTHORING.md` 完整读一遍，然后严格按 `docs/ROUTINE.md` 的第 0–7 步执行。
 范例：`demo/flask/`（竖屏，带封面）、`demo/ghost-jam/`（横屏 2D）、`demo/showcase/`（横屏，3D 和公开授权素材）。
 
+这几处是 2026 年 10 月按平台数据和用户反馈改过的，容易按旧习惯做错，读文档时留意（规则本身只写在文档里）：
+
+- `docs/ROUTINE.md` 第 2.5 步：片子里点名讲到的具体东西要配实拍照片。
+- `docs/ROUTINE.md` 第 3 步的“前两秒”一条：冷开场、第一句给出半个结论、章节序号、片尾引导。
+- `docs/AUTHORING.md` 的“风格和画风 · 怎么选”：风格每期自己挑，不和最近两期相同。
+- `docs/ROUTINE.md` 第 5 步：预检时单独看前两秒的三张图。
+
 ## 交付
 
 - 成片 `episodes/<id>/out/<发布标题>.mp4`（第 0 帧是封面），同目录的 `封面.png` 和 `publish.md`（发布标题、封面标题、一份文案、标签、来源、发布提醒）。
