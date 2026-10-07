@@ -1,6 +1,6 @@
 'use strict';
 // 打哈欠为什么会传染：chain（一屋子人，一个传一片）/ urge（管动作的区域跟着兴奋，越憋越想）/ bond（谁最容易传给你）
-// 风格 memo + 画风 doodle：白板上的简笔画。实心色块会变成“黑色轮廓 + 彩色斜线”，区别靠形状（张没张嘴）和旁边的短句。
+// 风格 chalk + 画风 sketch：黑板上的粉笔画。脸自己描一圈边；打过哈欠的脸涂黄，五官改用底色。
 (() => {
   const pen = (c, lw = 5, dash) => { ctx.strokeStyle = c; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); };
   const fillPath = (c, fn) => { ctx.fillStyle = c; ctx.beginPath(); fn(); ctx.closePath(); ctx.fill(); };
@@ -13,15 +13,17 @@
   const face = (x, y, r, yw, caught, o = {}) => {
     if (o.kind === 'dog') { fillPath(COL.ink, () => { ctx.ellipse(x - r * 0.95, y - r * 0.2, r * 0.3, r * 0.62, 0.35, 0, 7); }); fillPath(COL.ink, () => { ctx.ellipse(x + r * 0.95, y - r * 0.2, r * 0.3, r * 0.62, -0.35, 0, 7); }); }
     fillPath(caught ? COL.sun : COL.panel, () => { ctx.arc(x, y, r, 0, 7); });
+    pen(COL.ink, Math.max(4, r * 0.06)); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.stroke();
+    const FC = caught ? COL.bg : COL.ink;
     if (o.kind === 'kid') path([[x - r * 0.1, y - r * 0.98], [x, y - r * 1.35], [x + r * 0.22, y - r * 1.12]], COL.ink, Math.max(4, r * 0.07));
     const ey = y - r * 0.2, ex = r * 0.36, lw = Math.max(4, r * 0.075);
-    if (yw > 0.3 || o.shut) { pen(COL.ink, lw); [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(x + s * ex, ey + r * 0.06, r * 0.13, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }); }
-    else { fillPath(COL.ink, () => { ctx.arc(x - ex, ey, r * 0.075, 0, 7); }); fillPath(COL.ink, () => { ctx.arc(x + ex, ey, r * 0.075, 0, 7); }); }
-    if (o.kind === 'dog') fillPath(COL.ink, () => { ctx.ellipse(x, y + r * 0.08, r * 0.13, r * 0.09, 0, 0, 7); });
+    if (yw > 0.3 || o.shut) { pen(FC, lw); [-1, 1].forEach(s => { ctx.beginPath(); ctx.arc(x + s * ex, ey + r * 0.06, r * 0.13, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); }); }
+    else { fillPath(FC, () => { ctx.arc(x - ex, ey, r * 0.075, 0, 7); }); fillPath(FC, () => { ctx.arc(x + ex, ey, r * 0.075, 0, 7); }); }
+    if (o.kind === 'dog') fillPath(FC, () => { ctx.ellipse(x, y + r * 0.08, r * 0.13, r * 0.09, 0, 0, 7); });
     const my = y + r * (o.kind === 'dog' ? 0.5 : 0.42);
-    if (yw > 0.08) fillPath(COL.ink, () => { ctx.ellipse(x, my, r * (0.16 + 0.1 * yw), r * 0.36 * yw + 3, 0, 0, 7); });
-    else if (o.press) path([[x - r * 0.3, my], [x - r * 0.1, my - r * 0.06], [x + r * 0.1, my + r * 0.06], [x + r * 0.3, my]], COL.ink, lw);
-    else path([[x - r * 0.2, my], [x + r * 0.2, my]], COL.ink, lw);
+    if (yw > 0.08) fillPath(FC, () => { ctx.ellipse(x, my, r * (0.16 + 0.1 * yw), r * 0.36 * yw + 3, 0, 0, 7); });
+    else if (o.press) path([[x - r * 0.3, my], [x - r * 0.1, my - r * 0.06], [x + r * 0.1, my + r * 0.06], [x + r * 0.3, my]], FC, lw);
+    else path([[x - r * 0.2, my], [x + r * 0.2, my]], FC, lw);
   };
 
   // ======================================================================================= chain：一传一大片
