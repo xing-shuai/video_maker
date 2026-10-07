@@ -23,14 +23,15 @@
   HERO.who = S => {
     const k0 = E.out(S.B(0, 0.6)), k1 = E.out(S.B(1, 0.5)), k2 = E.out(S.B(2, 0.5)), k3 = E.out(S.B(3, 0.5)), k4 = E.io(S.B(4, 0.6));
     const A = { x: 70, y: 290, w: 940, h: 310 }, B = { x: 70, y: 630, w: 940, h: 310 };
-    const one = (r, a, name, latin, k, l1, l2) => fade(a, () => {
+    const one = (r, a, name, key, k, l1, l2) => fade(a, () => {
       card(r, { rad: 20 });
-      bust(r.x + 150, r.y + 170, 1.15);
+      img(key, { x: r.x + 36, y: r.y + 24, w: 216, h: 262 }, { fit: 'cover', rad: 12, focus: [0.5, 0.25] });
       note(name, r.x + 300, r.y + 104, COL.ink, 1, 62, 'left');
       note(l1, r.x + 302, r.y + 186, COL.accent, k, 40, 'left'); note(l2, r.x + 302, r.y + 250, COL.accent, k, 40, 'left');
     });
-    one(A, k0, '亨利·卡根', 'Henri B. Kagan', k1, '1930 · 法国 · 95 岁', '巴黎南大学');
-    one(B, E.out(S.B(0, 0.6, 0.25)), '硤合宪三', 'Kenso Soai', k2, '1950 · 日本广岛', '东京理科大学');
+    one(A, k0, '亨利·卡根', 'hk', k1, '1930 · 法国 · 95 岁', '巴黎南大学');
+    fade(k0, () => credit('hk', 1000, 962, { size: 15 }));
+    one(B, E.out(S.B(0, 0.6, 0.25)), '硤合宪三', 'ks', k2, '1950 · 日本广岛', '东京理科大学');
     fade(k0 * (1 - k1), () => chip('平分 1200 万瑞典克朗', 540, 1240, COL.sun, 1, 40));
     fade(k0 * (1 - k3), () => {      // 一枚奖章，掰成两半
       const g = 46 * k1;
@@ -57,11 +58,11 @@
     if (S.cover) {      // 只给横版封面用：两个镜像分子、一双手、两位得主的名字和那组数字
       st.o.L.position.set(-2.3, 0, 0); st.o.R.position.set(2.3, 0, 0); st.o.L.rotation.y = 0.7; st.o.R.rotation.y = -0.7;
       st.o.plane.visible = true; st.o.plane.scale.set(1, 1, 1);
-      G3.orbit(st, 14, 14, 10.2); G3.draw(st, { x: 0, y: 330, w: W, h: 560 });
+      G3.orbit(st, 14, 14, 10.8); G3.draw(st, { x: 0, y: 340, w: W, h: 540 });
       pill('卡根 × 硤合宪三', 540, 300, { size: 50, weight: 900, bg: COL.ink, color: COL.on, align: 'center', h: 96, padX: 36 });
-      chip('左手', 250, 900, LC(), 1, 44); chip('右手', 830, 900, RC(), 1, 44);
-      hand(250, 1060, 190, false); hand(830, 1060, 190, true);
-      big('0.00005%', 540, 1020, RC(), 1, 64); arr(540, 1050, 540, 1110, COL.ink, 8); big('99.5%', 540, 1215, LC(), 1, 120);
+      img('hk', { x: 150, y: 890, w: 250, h: 320 }, { fit: 'cover', rad: 16, focus: [0.5, 0.25] }); img('ks', { x: 700, y: 890, w: 250, h: 320 }, { fit: 'cover', rad: 16, focus: [0.5, 0.25] });
+      credit('hk', 950, 1240, { size: 15 });
+      big('0.00005%', 550, 975, RC(), 1, 46); arr(550, 1000, 550, 1060, COL.ink, 8); big('99.5%', 550, 1160, LC(), 1, 82);
       return;
     }
     const k0 = E.out(S.B(0, 0.6)), k1 = E.io(S.B(1, 0.8)), k2 = E.io(S.B(2, 1.2)), k3 = E.out(S.B(3, 0.5)), k3p = E.out(S.F(3, 0.55, 0.5)), k4 = E.out(S.B(4, 0.5)), k4b = E.out(S.F(4, 0.55, 0.5));

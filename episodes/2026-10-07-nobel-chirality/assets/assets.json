@@ -40,5 +40,33 @@
   "file": "quartz.jpg",
   "w": 1920,
   "h": 1920
+ },
+ "hk": {
+  "title": "Henri B. Kagan（诺奖官网公布用的手绘肖像）",
+  "author": "Niklas Elmehed",
+  "license": "© Nobel Prize Outreach（有版权，经用户确认使用）",
+  "licenseUrl": "https://www.nobelprize.org/prizes/chemistry/2026/summary/",
+  "source": "nobelprize.org",
+  "page": "https://www.nobelprize.org/prizes/chemistry/2026/summary/",
+  "id": "manual:nobelprize-1-2_3-6ac5fc622a9b2-scaled.jpg",
+  "credit": "插画：Niklas Elmehed © Nobel Prize Outreach",
+  "kind": "image",
+  "file": "hk.jpg",
+  "w": 1707,
+  "h": 2560
+ },
+ "ks": {
+  "title": "Kenso Soai（诺奖官网公布用的手绘肖像）",
+  "author": "Niklas Elmehed",
+  "license": "© Nobel Prize Outreach（有版权，经用户确认使用）",
+  "licenseUrl": "https://www.nobelprize.org/prizes/chemistry/2026/summary/",
+  "source": "nobelprize.org",
+  "page": "https://www.nobelprize.org/prizes/chemistry/2026/summary/",
+  "id": "manual:nobelprize-2-2_3-6ac5fc699d670-scaled.jpg",
+  "credit": "插画：Niklas Elmehed © Nobel Prize Outreach",
+  "kind": "image",
+  "file": "ks.jpg",
+  "w": 1707,
+  "h": 2560
  }
 }

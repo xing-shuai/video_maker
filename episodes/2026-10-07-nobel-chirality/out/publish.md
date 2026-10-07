@@ -16,7 +16,7 @@
 02:33 一粒石英就够了
 03:03 小小的偏心，可以自己长大
 
-旁白为 AI 合成语音；画面为代码绘制的示意动画，照片为公开授权素材。
+旁白为 AI 合成语音；画面为代码绘制的示意动画，照片为公开授权素材；得主肖像插画：Niklas Elmehed © Nobel Prize Outreach。
 
 ## 标签
 
@@ -40,11 +40,12 @@
 
 - 留兰香（Mentha spicata）实拍：Anders Hastings · CC BY 4.0 · iNaturalist https://www.inaturalist.org/observations/135625251
 - 葛缕子（Carum carvi）植物图谱：Franz Eugen Köhler · 公有领域 · Wikimedia Commons https://commons.wikimedia.org/wiki/File:Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg
+- 两位得主的手绘肖像：Niklas Elmehed © Nobel Prize Outreach，取自诺奖官网（有版权，不是公开授权素材；用户确认使用） https://www.nobelprize.org/prizes/chemistry/2026/summary/
 - 石英晶体（电镜照片）：Boris Lobastov · CC BY 4.0 · Wikimedia Commons https://commons.wikimedia.org/wiki/File:Small_quartz_crystal.jpg
 
 ## 发布提醒
 
 - 时效性强：化学奖 10 月 7 日揭晓，最好当天或次日发。
-- 两位得主没有找到授权干净的照片，片中用的是剪影。
+- 两位得主的肖像是诺奖官网公布用的手绘插画，有版权；片中、片尾和这份文案里都标了出处。不想用时，同目录有 `备用·剪影版（无得主肖像）.mp4`，内容完全相同，只是肖像换成剪影；注意现在的横版封面上也有这两张肖像。
 - 片中几处是示意：卡根那条曲线的形状、“7 个左手 3 个右手”的催化剂、点阵里的比例；真实数字只有 1986、1995、0.00005%、99.5%、三轮。
 - “生命当年是不是这么来的，还没有定论”这句请保留，评论区有人问起时也照这个说。
