@@ -54,6 +54,16 @@
     return { L, R, plane };
   }, { fov: 30 });
   HERO.mirror = S => {
+    if (S.cover) {      // 只给横版封面用：两个镜像分子、一双手、两位得主的名字和那组数字
+      st.o.L.position.set(-2.3, 0, 0); st.o.R.position.set(2.3, 0, 0); st.o.L.rotation.y = 0.7; st.o.R.rotation.y = -0.7;
+      st.o.plane.visible = true; st.o.plane.scale.set(1, 1, 1);
+      G3.orbit(st, 14, 14, 10.2); G3.draw(st, { x: 0, y: 330, w: W, h: 560 });
+      pill('卡根 × 硤合宪三', 540, 300, { size: 50, weight: 900, bg: COL.ink, color: COL.on, align: 'center', h: 96, padX: 36 });
+      chip('左手', 250, 900, LC(), 1, 44); chip('右手', 830, 900, RC(), 1, 44);
+      hand(250, 1060, 190, false); hand(830, 1060, 190, true);
+      big('0.00005%', 540, 1020, RC(), 1, 64); arr(540, 1050, 540, 1110, COL.ink, 8); big('99.5%', 540, 1215, LC(), 1, 120);
+      return;
+    }
     const k0 = E.out(S.B(0, 0.6)), k1 = E.io(S.B(1, 0.8)), k2 = E.io(S.B(2, 1.2)), k3 = E.out(S.B(3, 0.5)), k3p = E.out(S.F(3, 0.55, 0.5)), k4 = E.out(S.B(4, 0.5)), k4b = E.out(S.F(4, 0.55, 0.5));
     const a = (S.t - S.t0) * 0.7, back = k3;      // 第 3 句起两个分子回到镜子两边
     const cmp = k2 * (1 - back);
