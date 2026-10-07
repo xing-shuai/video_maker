@@ -1,0 +1,44 @@
+{
+ "mint": {
+  "title": "spearmint · Mentha spicata",
+  "author": "Anders Hastings",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "page": "https://www.inaturalist.org/observations/135625251",
+  "id": "inat:135625251",
+  "credit": "Anders Hastings · CC BY 4.0 · iNaturalist",
+  "kind": "image",
+  "file": "mint.jpg",
+  "w": 2048,
+  "h": 1536
+ },
+ "caraway": {
+  "title": "Carum carvi - Köhler–s Medizinal-Pflanzen-172.jpg",
+  "author": "Franz Eugen Köhler",
+  "license": "公有领域",
+  "licenseUrl": "",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg",
+  "id": "commons:255512",
+  "credit": "Franz Eugen Köhler · 公有领域 · Wikimedia Commons",
+  "kind": "image",
+  "file": "caraway.jpg",
+  "w": 495,
+  "h": 590
+ },
+ "quartz": {
+  "title": "Small quartz crystal.jpg",
+  "author": "Boris Lobastov",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Small_quartz_crystal.jpg",
+  "id": "commons:73253392",
+  "credit": "Boris Lobastov · CC BY 4.0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "quartz.jpg",
+  "w": 1920,
+  "h": 1920
+ }
+}
