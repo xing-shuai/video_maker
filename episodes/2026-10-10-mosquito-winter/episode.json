@@ -1,0 +1,77 @@
+{
+  "format": "portrait",
+  "date": "2026-10-10",
+  "title": "天冷了，蚊子都去哪了？",
+  "publishTitle": "蚊子没被冻死：有的躲在你家地下室，有的只留下一粒卵",
+  "tag": "降温了",
+  "cover": { "title": "天一冷\n*蚊子去哪了*", "style": "band", "badge": "没死光", "hero": "hide", "at": 20, "zoom": 1.25 },
+  "origin": "日常",
+  "why": "日常 + 应时：国庆假期后全国大部降温、多地最低气温创下半年新低，蚊子明显变少；10 月 7 日抖音热榜第 13 位是“网传防蚊偏方靠谱吗”，说明大家还在被秋蚊子咬。用户指定做“天冷蚊子去哪了”。",
+  "field": "生物",
+  "principle": "蚊子是变温动物，气温低于约 10℃ 就停止活动和繁殖；它们靠滞育过冬，方式因种类而异：库蚊由交配过的雌性成蚊在日照变短的信号下停止吸血、取食糖分积累脂肪，躲进地下室等避风处；白纹伊蚊成虫熬不过寒冬，入秋后产下耐冷耐干的滞育卵，来年春天遇水孵化",
+  "keywords": ["蚊子", "越冬", "滞育", "库蚊", "白纹伊蚊", "积水"],
+  "look": "cream",
+  "art": "cutout",
+  "theme": "forest",
+  "mood": "curious",
+  "music": { "groove": "reggae" },
+  "voice": "shurou",
+  "transition": "mix",
+  "sources": [
+    { "title": "Field et al. (2022), Semi-field and surveillance data define the natural diapause timeline for Culex pipiens across the United States, Communications Biology（库蚊雌性成蚊滞育：不吸血、卵巢停止发育、积累脂肪，躲进洞穴、涵洞、地下雨水管；由光周期和温度触发）", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9701209/" },
+    { "title": "PLoS Neglected Tropical Diseases (2024): Temperature and photoperiod differentially impact maternal phenotypes in diapause egg-laying Aedes albopictus（成虫熬不过寒冬；雌蚊感知季节变化产下滞育卵，来年春天孵化）", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11556710/" },
+    { "title": "澎湃号：为啥最近气温降了，蚊子还更“猖狂”了？（变温动物，25–30℃ 最活跃，10℃ 以下停止繁殖；伊蚊以卵越冬，库蚊、按蚊以成虫越冬）", "url": "https://m.thepaper.cn/baijiahao_24423411" },
+    { "title": "Contra Costa Mosquito & Vector Control District: Where do mosquitoes go in winter", "url": "https://www.contracostamosquito.gov/where-do-mosquitoes-go-in-winter" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "hero": "hide", "from": 14, "kicker": "每日一问", "title": "天冷了\n*蚊子去哪了*？" },
+      "cues": [
+        { "say": "天一冷蚊子就不见了，可它们并没有死光。" },
+        { "say": "有的躲进了地下室，有的把命交给了一粒卵。" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "cold", "chapter": "为什么不见了", "fallback": { "type": "stat", "props": { "heading": "蚊子怕冷", "value": 10, "unit": "℃", "caption": "低于它就飞不动、不繁殖", "note": "25–30℃ 最活跃" } } },
+      "cues": [
+        { "say": "蚊子是变温动物，自己不产热，外面多少度，它就多少度。" },
+        { "say": "二十五到三十度，是它最活跃的时候。", "sub": "25 到 30℃，是它最活跃的时候" },
+        { "say": "气温掉到十度以下，它就飞不动，也不再繁殖了。", "sub": "气温掉到 10℃ 以下，它就飞不动，也不再繁殖了" },
+        { "say": "可冬天有好几个月。怎么熬过去，不同的蚊子，办法不一样。" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "hide", "chapter": "两种过冬法", "fallback": { "type": "compare", "props": { "heading": "两种*过冬法*", "left": { "label": "库蚊", "icon": "🏠", "title": "雌蚊躲起来", "points": ["不吸血，攒脂肪", "地下室、管道井"], "tone": "neutral" }, "right": { "label": "花蚊子", "icon": "🥚", "title": "留下一批卵", "points": ["耐冷又耐干", "春天遇水孵化"], "tone": "neutral" } } } },
+      "cues": [
+        { "say": "夜里嗡嗡叫的库蚊，靠成年的雌蚊过冬。" },
+        { "say": "白天变短，就是给它的信号：这一批雌蚊不再吸血。" },
+        { "say": "它们改吃花蜜，把糖变成脂肪，存在肚子里。" },
+        { "say": "然后钻进地下室、管道井这些避风的角落，一动不动。" },
+        { "say": "雄蚊活不过秋天。来年开春，雌蚊再出来吸血、产卵。" },
+        { "say": "白天咬人的花蚊子走另一条路：在冬天冷的地方，成虫熬不过去。" },
+        { "say": "但入秋后，雌蚊会产下一批特殊的卵，粘在瓶瓶罐罐的内壁上。" },
+        { "say": "这种卵耐冷又耐干。等来年春天下雨，水一泡，就孵出来了。" }
+      ] },
+    { "type": "hero", "transition": "wipe", "props": { "name": "todo", "chapter": "现在能做什么", "fallback": { "type": "bullets", "props": { "heading": "现在能做的", "variant": "cards", "items": [ { "icon": "🪣", "title": "倒掉积水", "desc": "瓶罐、花盆托盘" }, { "icon": "🌡️", "title": "秋蚊还凶", "desc": "这个温度它正舒服" } ] } } },
+      "cues": [
+        { "say": "所以现在把阳台、院子里的瓶瓶罐罐倒空倒扣，清掉的就是明年的蚊子。" },
+        { "say": "秋蚊子为什么还这么凶？这个温度它正舒服，还在抓紧产最后几批卵。" }
+      ] },
+    { "type": "statement", "props": { "text": "蚊子没有消失\n只是换了个地方*等春天*", "motif": "bokeh" },
+      "cues": [ { "say": "所以蚊子没有消失，只是换了个地方等春天。" } ] },
+    { "type": "outro", "props": { "style": "qa", "answer": "雌蚊躲起来，或者*留下一批卵*", "cta": "冬天你在家里哪儿见过蚊子？", "sources": "来源：Communications Biology 2022 · PLoS NTD 2024 · 澎湃号" },
+      "cues": [
+        { "say": "冬天，你在家里哪儿见过蚊子？评论区说说。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "up" },
+    { "scene": 1, "cue": 2, "at": 0.3, "type": "drop" },
+    { "scene": 1, "cue": 3, "at": 0.5, "type": "wind", "dur": 1.6, "amp": 0.06 },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.5, "type": "bubble", "n": 4 },
+    { "scene": 2, "cue": 3, "at": 0.5, "type": "whoosh", "amp": 0.08 },
+    { "scene": 2, "cue": 4, "at": 0.2, "type": "fail" },
+    { "scene": 2, "cue": 5, "at": 0.8, "type": "thud" },
+    { "scene": 2, "cue": 6, "at": 0.5, "type": "count", "n": 6, "dur": 1.4 },
+    { "scene": 2, "cue": 7, "at": 0.55, "type": "pour", "dur": 1.4, "amp": 0.06 },
+    { "scene": 2, "cue": 7, "at": 0.9, "type": "sparkle", "dur": 0.6, "n": 5 },
+    { "scene": 3, "cue": 0, "at": 0.4, "type": "pour", "dur": 1.2, "amp": 0.06 },
+    { "scene": 3, "cue": 0, "at": 0.8, "type": "success" }
+  ]
+}

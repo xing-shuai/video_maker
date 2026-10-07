@@ -108,7 +108,7 @@ for (const [k, v] of Object.entries(episode.music || {})) if (MUSIC_OPTIONS[k] &
 {
   const used = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-2).map(e => e.mood || 'curious');
   if (used.includes(episode.mood || 'curious')) warns.push(`mood "${episode.mood || 'curious'}" was used in one of the last two episodes (${used.join(', ')}): pick another of ${Object.keys(MOODS).join(', ')}`);
-  // the default look and art style are the first of the field's list — notebook + pen for nearly every field (engine/series.json "styleByField"; the engine's own lists are LOOKS in core.js and ART_STYLE in looks.js)
+  // the default look and art style are the first of the field's list (engine/series.json "styleByField"; the engine's own lists are LOOKS in core.js and ART_STYLE in looks.js)
   {
     const SER = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/series.json'), 'utf8')), LK = SER.looks || {}, AR = SER.arts || {};
     const by = (SER.styleByField || {})[episode.field], look = episode.look, art = episode.art, before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();

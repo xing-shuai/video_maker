@@ -73,7 +73,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   console.log('律动是什么感觉:');
   for (const [k, v] of Object.entries(GROOVES)) console.log(`    ${k.padEnd(10)} ${v.note}`);
   const last = eps[eps.length - 1] || {};
-  console.log(`\n风格和画风（episode.json 的 "look" 和 "art"）：默认是每个领域的第一个——手绘笔记 notebook + 钢笔手绘 pen，连着用是正常的；“一个习惯 / 一个误区 / 该怎么做”这类题目在有 memo 的领域里用手写白板 memo + doodle，主角是实物的题目在有 collage 的领域里可以用拼贴剪纸 collage + cutout，题目在米色纸上讲不清时才取再后面的（上一期是 ${last.look || 'night'} / ${last.art || 'flat'}）:`);
+  console.log(`\n风格和画风（episode.json 的 "look" 和 "art"）：默认是每个领域的第一个（手绘笔记 notebook + pen 用户已说不再用，不要选）；“一个习惯 / 一个误区 / 该怎么做”这类题目在有 memo 的领域里用手写白板 memo + doodle，主角是实物的题目在有 collage 的领域里可以用拼贴剪纸 collage + cutout，第一个不合题目时取后面的（上一期是 ${last.look || 'night'} / ${last.art || 'flat'}）:`);
   for (const [f, v] of Object.entries(series.styleByField || {})) console.log(`    ${f.padEnd(5, '　')} look: ${v.look.join(' / ').padEnd(28)} art: ${v.art.join(' / ')}`);
   console.log('风格（look）是什么样:');
   for (const [k, v] of Object.entries(series.looks || {})) console.log(`    ${k.padEnd(10)} ${v}`);

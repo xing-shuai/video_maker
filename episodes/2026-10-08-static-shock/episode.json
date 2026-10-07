@@ -1,0 +1,78 @@
+{
+  "format": "portrait",
+  "date": "2026-10-08",
+  "title": "一到秋天，为什么老被电？",
+  "publishTitle": "摸门把手那一下，你身上有上万伏",
+  "tag": "天干了",
+  "cover": { "title": "摸一下门把手\n*上万伏*", "style": "outline", "badge": "只疼不伤", "hero": "spark", "at": 20 },
+  "origin": "日常",
+  "why": "日常 + 应时：国庆假期后两天全国大部放晴、明显降温，新浪天气热点“晴朗干燥、早晚温差大、记得添衣”，寒露（10 月 8 日）前后正是换上毛衣、开始被门把手电到的时候。用户确认做这一题。",
+  "field": "物理",
+  "principle": "两种材料接触摩擦时电子从一方转移到另一方，电荷留在人身上；空气潮湿时物体表面的水膜让电荷不断漏走，秋冬空气干燥漏不掉，电压可累积到上万伏，手靠近金属时击穿空气放电；电压高但电量极小、放电不到一微秒，所以只疼不伤",
+  "keywords": ["静电", "摩擦起电", "湿度", "火花放电", "门把手", "毛衣"],
+  "look": "blueprint",
+  "art": "line",
+  "theme": "sunset",
+  "mood": "playful",
+  "music": { "groove": "tresillo" },
+  "voice": "lingxin",
+  "transition": "mix",
+  "sources": [
+    { "title": "Wikipedia: Static electricity（接触时电子转移；在地板上走约 6 米，湿度 15% 时约 12 千伏、80% 时约 1.5 千伏；低于约 3000 伏人通常感觉不到；人体可等效为 100 皮法电容，放电不到一微秒，能量为毫焦量级）", "url": "https://en.wikipedia.org/wiki/Static_electricity" },
+    { "title": "ScienceAlert: Here's why we get those annoying static electricity shocks", "url": "https://www.sciencealert.com/here-s-why-we-get-those-annoying-static-electricity-shocks" },
+    { "title": "Northeastern University College of Engineering: Tips for avoiding static electricity shocks during winter（加湿、天然纤维、先用钥匙等金属物接触）", "url": "https://coe.northeastern.edu/news/winter-air-is-electric-but-there-are-solutions-to-those-annoying-static-shocks" },
+    { "title": "新浪天气：国庆返程遇秋高气爽，早晚温差大（2026-10-06，晴朗干燥）", "url": "https://sina.cn/weibo/detail/5351061107771195.html" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "hero": "spark", "from": 16.2, "kicker": "每日一问", "title": "一到秋天\n为什么老*被电*？" },
+      "cues": [
+        { "say": "摸门把手被电的那一下，你身上可能带着上万伏的电。" },
+        { "say": "一到秋天就这样，不是你倒霉，是空气变干了。" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "rub", "chapter": "电从哪来", "fallback": { "type": "steps", "props": { "heading": "电*从哪来*", "steps": [ { "icon": "🧶", "label": "一蹭", "desc": "电子从一边跑到另一边" }, { "icon": "💧", "label": "潮湿时", "desc": "顺着表面的水膜漏走" }, { "icon": "🍂", "label": "干燥时", "desc": "漏不掉，越攒越多" } ] } } },
+      "cues": [
+        { "say": "两样东西一接触，电子就会从一边跑到另一边。" },
+        { "say": "毛衣蹭着里面的衣服，鞋底蹭着地面，蹭一下，搬走一批。" },
+        { "say": "一边电子多了，一边少了，电就这样攒在你身上。" },
+        { "say": "夏天也在蹭。可空气潮湿，物体表面盖着一层看不见的水膜。" },
+        { "say": "电一边攒，一边顺着水膜漏走，攒不起来。" },
+        { "say": "到了秋冬空气变干，这条退路没了，电只进不出。" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "spark", "chapter": "那一下怎么来的", "fallback": { "type": "stat", "props": { "heading": "干燥时走几步", "value": 12000, "unit": "伏", "caption": "潮湿时只有约 1500 伏", "note": "约 3000 伏以上才有感觉" } } },
+      "cues": [
+        { "say": "有人测过：在地板上走几步，空气潮湿时，身上大约一千五百伏。", "sub": "有人测过：地板上走几步，空气潮湿时，身上约 1500 伏" },
+        { "say": "空气干燥时，同样几步，能到一万两千伏。", "sub": "空气干燥时，同样几步，能到 12000 伏" },
+        { "say": "低于三千伏左右，人通常没感觉。超过了，就差一个出口。", "sub": "低于 3000 伏左右，人通常没感觉。超过了，就差一个出口" },
+        { "say": "手指离金属还差一点点，电就击穿空气跳了过去。" },
+        { "say": "这就是你看到的火花，听到的那一声啪。" },
+        { "say": "电压吓人，电量却极小，不到百万分之一秒就放完，所以只疼不伤。" }
+      ] },
+    { "type": "hero", "transition": "wipe", "props": { "name": "fix", "chapter": "怎么少挨电", "fallback": { "type": "bullets", "props": { "heading": "少挨电", "variant": "cards", "items": [ { "icon": "🔑", "title": "先用钥匙碰", "desc": "火花从钥匙尖上跳" }, { "icon": "💧", "title": "加湿、护手霜", "desc": "给电一条漏走的路" }, { "icon": "👕", "title": "贴身穿棉", "desc": "比化纤少攒电" } ] } } },
+      "cues": [
+        { "say": "想少挨电：先用钥匙去碰门把手，火花从钥匙尖上跳，手不疼。" },
+        { "say": "屋里开加湿器，手上抹护手霜，给电留一条漏走的路。" },
+        { "say": "贴身穿棉的，比穿化纤少攒电。" }
+      ] },
+    { "type": "statement", "props": { "text": "静电四季都有\n秋冬只是*漏不掉*", "motif": "particles" },
+      "cues": [ { "say": "静电一年四季都在产生，秋冬只是漏不掉了。" } ] },
+    { "type": "outro", "props": { "style": "qa", "answer": "空气一干，身上的电*只进不出*", "cta": "你被电得最狠的一次是摸了什么？", "sources": "来源：Wikipedia · ScienceAlert · Northeastern University" },
+      "cues": [
+        { "say": "所以电你的不是门把手，是干燥的空气。" },
+        { "say": "你被电得最狠的一次，是摸了什么？评论区说说。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.5, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.2, "type": "tick", "dur": 2.4, "every": 0.6, "amp": 0.06 },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "up" },
+    { "scene": 1, "cue": 4, "at": 0.3, "type": "pour", "dur": 1.6, "amp": 0.05 },
+    { "scene": 1, "cue": 5, "at": 0.55, "type": "rise", "dur": 1.2, "amp": 0.08 },
+    { "scene": 2, "cue": 1, "at": 0.6, "type": "count", "n": 6, "dur": 1.0 },
+    { "scene": 2, "cue": 2, "at": 0.15, "type": "ding" },
+    { "scene": 2, "cue": 3, "at": 0.62, "type": "zap" },
+    { "scene": 2, "cue": 4, "at": 0.7, "type": "click" },
+    { "scene": 3, "cue": 0, "at": 0.55, "type": "zap", "amp": 0.4 },
+    { "scene": 3, "cue": 1, "at": 0.2, "type": "bubble", "n": 5 },
+    { "scene": 3, "cue": 2, "at": 0.3, "type": "success" }
+  ]
+}
