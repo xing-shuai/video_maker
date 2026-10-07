@@ -147,15 +147,25 @@ if (episode.voice && !(series.voices || {})[episode.voice]) warns.push(`episode.
 const last = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();
 if (last && episode.voice && last.voice === episode.voice) warns.push(`same voice as the previous episode (${last.id}): rotate to another one`);
 const styleOf = (e, type) => ((e.scenes || []).find(x => x.type === type) || {}).props?.style || (type === 'title' ? 'center' : 'list');
-for (const type of ['title', 'outro']) if (last && (episode.scenes || []).some(x => x.type === type) && styleOf(episode, type) === styleOf(last, type)) warns.push(`same ${type} style "${styleOf(episode, type)}" as the previous episode (${last.id}): pick another`);
+// openings: the default is the cold open (the hero scene already moving); the slower title cards need a reason
+{
+  const ts = (episode.scenes || []).find(x => x.type === 'title'), heroes = (episode.scenes || []).filter(x => x.type === 'hero');
+  if (ts && heroes.length && (ts.props || {}).style !== 'cold') warns.push(`title style "${(ts.props || {}).style || 'center'}": open on the hero scene in motion instead (style "cold") unless the user asked for a title card`);
+  if (heroes.length >= 2 && heroes.some(h => !(h.props || {}).chapter)) warns.push('give every hero scene a "chapter" (≤ 8 characters): the film shows it as a numbered marker so viewers feel the progress');
+  const out = (episode.scenes || []).find(x => x.type === 'outro');
+  if (out && (out.props || {}).style !== 'quiz' && !(out.props || {}).cta) warns.push('the outro has no "cta": end on one specific line that asks for a share or a comment (or use the quiz ending)');
+  if (out && (out.props || {}).cta && Array.from(String(out.props.cta)).length > 22) warns.push('outro cta is longer than 22 characters');
+}
+for (const type of ['outro']) if (last && (episode.scenes || []).some(x => x.type === type) && styleOf(episode, type) === styleOf(last, type)) warns.push(`same ${type} style "${styleOf(episode, type)}" as the previous episode (${last.id}): pick another`);
 if (last && (episode.transition || 'wipe') === (last.transition || 'wipe') && episode.transition !== 'mix') warns.push(`same transition as the previous episode (${last.id}): pick another, or use "mix"`);
 if ((episode.scenes || []).some(s => s.type === 'hero') && !hasHero) errors.push('a hero scene is used but hero.js does not exist');
 if (errors.length) { console.error('EPISODE ERRORS:\n  ' + errors.join('\n  ')); process.exit(1); }
 
 // ---- timeline
-// a film with a cover holds on it first (series.json coverHold, seconds); the narration starts as the cover lifts, not underneath it
-const coverHold = cover && cover.title ? series.coverHold ?? 0.8 : 0;
-const LEAD = Math.max(0.7, coverHold ? coverHold + 0.3 : 0), TAIL = 1.6, PRE = 0.45;
+// a film with a cover shows it as frame 0 and lifts it almost at once (series.json coverHold, seconds). The narration does not wait
+// for it: it starts voiceLead seconds in, under the cover — viewers decide in the first two seconds, so nothing may idle there.
+const coverHold = cover && cover.title ? series.coverHold ?? 0.3 : 0;
+const LEAD = coverHold ? series.voiceLead ?? 0.2 : 0.7, TAIL = 1.6, PRE = 0.45;
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],

@@ -75,16 +75,19 @@
 | `steps` | 3–5 步的流程 | `heading`、`steps: [{icon, label(≤8字), desc(≤22字)}]` |
 | `stat` | 一个大数字 | `heading`、`value`（数字）、`decimals`、`prefix`、`unit`、`caption`、`note`、`valueAt`（第几句出现）；右侧二选一：`bars: [{label, value, display, hl}]` 或 `facts: [{k, v}]`，`sideAt` |
 | `statement` | 一句落点 | `text`（可用 `\n` 分行，`*强调*`）、`note`、`motif` |
-| `hero` | 本期主场景，可以有 2 个 | `name`（`HERO` 里的键）、`fallback: {type, props}`（必填，出错时顶上）、`useFallback` |
+| `hero` | 本期主场景，可以有 2 个 | `name`（`HERO` 里的键）、`fallback: {type, props}`（必填，出错时顶上）、`useFallback`、`chapter`（≤ 8 字的小标题：进入这个场景时画面顶部弹出“2 / 4 小标题”的序号条，停约两秒；有两个以上主场景时每个都要写，别的场景类型也可以写） |
 | `chart` | 趋势 / 对比的数据图 | `heading`、`kind`: `"line"`｜`"bars"`、`labels: [横轴标签]`、`data: [数字]` 或 `series: [{name, data, color}]`（≤3 条）、`unit`、`yMin`、`yMax`、`notes: [{i: 数据序号, text(≤12字), at}]`（逐句出现的标注） |
 | `dots` | 比例 / 概率（“每 100 个里有几个”） | `heading`、`total`（≤300）、`unit`（如“每个点 = 1 个人”）、`groups: [{count, label(≤16字), color: accent｜accent2｜hot｜dim, at}]` |
 | `flow` | 几个部件之间什么在流动 | `heading`、`nodes: [{id, icon, label(≤8字), x, y}]`（x、y 是 0–1000 的舞台坐标）、`links: [{from, to, label(≤8字), at, color, bend}]`（逐句点亮，点亮后有小球沿线流动） |
 | `photo` | 真实照片 / 视频素材（见“素材”） | 单张：`src`（素材键）、`layout`: `"full"`（铺满）｜`"framed"`（带框）、`heading`、`caption`（≤ 18 字）、`notes: [{x, y, text(≤10字), at}]`（钉在照片上的标注，x、y 是照片上的 0–1000 坐标）、`zoom: [起, 止]`、`focus: [fx, fy]`、`focusTo`；多张对比：`items: [{src, caption(≤10字), at}]`（2–3 张，逐句点亮）、`heading` |
-| `outro` | 结尾 | `style`（见“结尾样式”）、`takeaways: [≤3 句]`、`sources`（一行参考文献）、`heading`（默认“一句话带走”） |
+| `outro` | 结尾 | `style`（见“结尾样式”）、`takeaways: [≤3 句]`、`sources`（一行参考文献）、`heading`（默认“一句话带走”）、`cta`（≤ 22 字的一句引导，见“结尾样式”） |
 
 `motif`（背景动效）：`particles` | `rings` | `wave` | `grid` | `stars`（星空）| `bokeh`（柔光斑）| `lines`（速度线）。
 
 ### 开头样式（`title.style`）
+
+**默认用 `cold`（冷开场）**：一开场就是主场景在动，标题随后压上来。平台数据（2026-10 的两期：2 秒跳出率过半，平均只看了 10 秒）说明静止的标题卡、
+逐字打出来的搜索框留不住人，所以 `center` / `search` / `kinetic` / `split` 只在用户点名要标题卡、或这一期没有主场景时才用（用了 `timeline.mjs` 会给 WARNING）。
 
 | style | 样子 | 适合 |
 |---|---|---|
@@ -112,11 +115,15 @@
 | `qa` | 片名的问题 + 一句话答案 | `answer`（≤ 30 字，`*强调*`）、`draw`（淡背景） |
 
 所有结尾都以同一张片尾卡收束（栏目名、片名、AI 声明、`sources`、素材署名），不用自己画。
+
+**每期结尾都要有一句具体的引导**（两期的平台数据里互动全是 0）：`quiz` 结尾本身就是让人去评论区回答；其他三种样式写 `"cta": "…"`（≤ 22 字），
+它会作为一条醒目的色带出现在片尾卡上方，最后一句旁白把同一句话说出来。引导要具体、和内容有关——“转给家里那个爱熬夜补觉的人”“你的保温杯用了几年？评论区说说”——
+不要写“点赞关注”“一定要看完”这类套话，也不要吓唬人。没有 `cta` 也不是 `quiz` 时 `timeline.mjs` 会给 WARNING。
 `quiz` 的问题必须有明确答案、你自己查证过，并把答案写进 `publish.md`（方便用户在评论区回复）。
 
 ### 封面（`cover`）
 
-成片的**第 0 帧就是封面**：短视频平台默认拿第一帧当封面图。它停留 0.8 秒（`engine/series.json` 的 `coverHold`，旁白等它掀开才开始），然后向上掀开露出正片；`build.sh` 还会把它另存成
+成片的**第 0 帧就是封面**：短视频平台默认拿第一帧当封面图。它只停 0.3 秒（`engine/series.json` 的 `coverHold`）就向上掀开露出正片，**旁白不等它**——开场 0.2 秒（`voiceLead`）就开始说，观众在前两秒决定划不划走，这两秒里不能没声音、没动静；`build.sh` 还会把它另存成
 `out/封面.png`，给需要单独上传封面的平台用。每期都要有（没有时 `timeline.mjs` 会提示）。
 
 ```jsonc

@@ -25,8 +25,15 @@ function endCardP(S, y = 1076) {
   const p = S.props, M = TL.meta, a = E.out(S.p(S.t1 - Math.min(3.2, S.dur * 0.45), 0.8)), used = Object.values(TL.assets || {});
   ctx.save(); ctx.globalAlpha *= a;
   line(PX, y, PR, y, COL.line, 2);
-  const w = txt(M.series || '', PX, y + 76, { size: 56, fam: F.serif, weight: 900, color: COL.accent });
-  txt(M.title || '', PX + w + 26, y + 72, { size: fitSize(M.title || '', PW - w - 26, 30, { weight: 500 }), weight: 500, color: COL.dim });
+  let dy = 0;
+  if (p.cta) {                                         // the call to action takes the series line's place
+    pill(plain(p.cta), W / 2, y + 62, { size: fitSize(plain(p.cta), PW - 120, 44, { weight: 900 }), weight: 900, bg: COL.accent, color: COL.on, align: 'center', h: 92, padX: 40 });
+    dy = 14;
+  } else {
+    const w = txt(M.series || '', PX, y + 76, { size: 56, fam: F.serif, weight: 900, color: COL.accent });
+    txt(M.title || '', PX + w + 26, y + 72, { size: fitSize(M.title || '', PW - w - 26, 30, { weight: 500 }), weight: 500, color: COL.dim });
+  }
+  y += dy;
   const was = G.counting; G.counting = false;          // credits are obligations, not copy: they do not count as on-screen text
   txt(used.length ? '旁白为 AI 合成语音 · 画面为代码绘制的示意动画与公开授权素材' : '旁白为 AI 合成语音 · 画面为代码绘制的示意动画', PX, y + 126, { size: 24, color: COL.dim });
   if (p.sources) txt(p.sources, PX, y + 162, { size: fitSize(p.sources, PW, 22, {}), color: COL.faint });

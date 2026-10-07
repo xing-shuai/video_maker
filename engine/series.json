@@ -2,7 +2,8 @@
   "series": "每日一问",
   "targetSeconds": 90,
   "format": "portrait",
-  "coverHold": 0.8,
+  "coverHold": 0.3,
+  "voiceLead": 0.2,
   "voice": {
     "engine": "qwen",
     "model": "qwen-audio-3.1-tts-flash",

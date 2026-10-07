@@ -71,6 +71,24 @@ function subtitles(t) {
   }
 }
 
+// A scene with props.chapter opens with a numbered marker ("2 / 4  标题") that holds for two seconds: progress the viewer can feel.
+const CHAPTERS = TL.scenes.filter(s => s.props && s.props.chapter);
+function chapterMark(S, sc) {
+  const n = CHAPTERS.indexOf(sc); if (n < 0 || G.t < sc.t0) return;
+  const a = E.out5(prog(S.u, 0.25, 0.6)) * (1 - E.in(prog(S.u, 2.3, 2.7))); if (a <= 0.01) return;
+  const size = PORTRAIT ? 34 : 36, label = String(sc.props.chapter), num = `${n + 1} / ${CHAPTERS.length}`;
+  const wl = tw(label, { size, weight: 900 }), wn = tw(num, { size: size * 0.9, weight: 900, fam: F.disp }), h = size * 2.1, w = wn + wl + size * 2.6;
+  const x = W / 2 - w / 2, y = (PORTRAIT ? 168 : 22) - (1 - a) * 30;   // in the HUD row, between the series name and the tag: never on the scene's own content
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.shadowColor = shade(0.35); ctx.shadowBlur = 22; ctx.shadowOffsetY = 6;
+  fillR({ x, y, w, h }, COL.accent, h / 2);
+  ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  fillR({ x: x + 8, y: y + 8, w: wn + size * 1.1, h: h - 16 }, COL.on, (h - 16) / 2);
+  txt(num, x + 8 + (wn + size * 1.1) / 2, y + h / 2 + 2, { size: size * 0.9, weight: 900, fam: F.disp, color: COL.accent, align: 'center', base: 'middle' });
+  txt(label, x + wn + size * 1.6, y + h / 2 + 2, { size, weight: 900, color: COL.on, base: 'middle' });
+  ctx.restore();
+}
+
 function renderAt(t) {
   t = clamp(t, 0, TL.total - 1e-4);
   G.t = t; G.f = Math.round(t * FPS);
@@ -92,6 +110,7 @@ function renderAt(t) {
   if (fn) fn(S); else G.errors['scene:' + sc.idx] = 'unknown scene type ' + sc.type;
   G.art = false;
   G.counting = false;
+  chapterMark(S, sc);
   ctx.restore();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
   if (tr && tr[0].over) { ctx.save(); tr[0].over(tr[1]); ctx.restore(); }

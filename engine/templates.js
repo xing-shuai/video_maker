@@ -291,6 +291,7 @@ function endCard(S, y = 728) {
   if (PORTRAIT) return endCardP(S);
   const p = S.props, M = TL.meta, a = E.out(S.p(S.t1 - Math.min(3.2, S.dur * 0.45), 0.8)), used = Object.values(TL.assets || {});
   ctx.save(); ctx.globalAlpha *= a;
+  if (p.cta) { pill(plain(p.cta), W / 2, y - 62, { size: 40, weight: 900, bg: COL.accent, color: COL.on, align: 'center', h: 84, padX: 40, alpha: a }); }
   line(110, y, 1810, y, COL.line, 2);
   txt(M.series || '', 110, y + 84, { size: 60, fam: F.serif, weight: 900, color: COL.accent });
   txt(M.title || '', 110, y + 140, { size: 30, weight: 500, color: COL.dim });
