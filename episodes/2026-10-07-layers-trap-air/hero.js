@@ -22,8 +22,8 @@
   // 风：从右往左掠过的几道线
   const gusts = (t, xa, xb, a, bendAt) => fade(a, () => { for (let i = 0; i < 7; i++) { const u = (t * 0.9 + h1(i * 3.3)) % 1, y = Y0 + 40 + i * 72, x = lerp(xb, xa, u), l = 130; const aa = Math.sin(u * Math.PI); if (bendAt && x < bendAt + 40) continue; path([[x + l, y + Math.sin(u * 9 + i) * 8], [x + l / 2, y - 8], [x, y + Math.sin(u * 9 + i + 1) * 8]], rgba(COL.blue, 0.9 * aa), 9); } });
   // 往外跑的热：右边的一排箭头，跑得越多越长
-  const heat = (t, x, loss, a = 1) => fade(a, () => { for (let i = 0; i < 5; i++) { const y = Y0 + 62 + i * 102, ph = ((t * 0.9 + i * 0.23) % 1) * 26, L = 26 + 120 * loss; arrow(x + 14 + ph, y, x + 14 + ph + L, y, COL.hot, 12, 0.35 + 0.65 * loss, 26); } });
-  const hbar = (x, y, w, h, v, label) => { note(label, x - 24, y + h / 2 + 14, COL.ink, 1, 40, 'right'); fillPath(COL.panel, () => { ctx.roundRect(x, y, w, h, 14); }); fillPath(COL.hot, () => { ctx.roundRect(x, y, Math.max(20, w * clamp(v)), h, 14); }); };
+  const heat = (t, x, loss, a = 1) => fade(a, () => { for (let i = 0; i < 5; i++) { const y = Y0 + 58 + i * 96, ph = ((t * 0.9 + i * 0.23) % 1) * 26, L = 26 + 120 * loss; arrow(x + 14 + ph, y, x + 14 + ph + L, y, COL.hot, 12, 0.35 + 0.65 * loss, 26); } });
+  const hbar = (x, y, w, h, v, label) => { if (label) note(label, x - 24, y + h / 2 + 14, COL.ink, 1, 40, 'right'); fillPath(COL.panel, () => { ctx.roundRect(x, y, w, h, 14); }); fillPath(COL.hot, () => { ctx.roundRect(x, y, Math.max(20, w * clamp(v)), h, 14); }); };
 
   // 剖面。o: trap 空气被卡住 0..1, wind 0..1, wet 0..1, squeeze 0..1, loss 0..1, bare 不画标签
   function section(t, o) {
@@ -42,11 +42,11 @@
       fade(lerp(edge, 1, kk) * 0.95, () => circ(x, y, lerp(15, 22, m), m > 0.5 ? COL.blue : mix(COL.blue, COL.hot, clamp(warm))));
     });
     ctx.restore();
-    gusts(t, XS, X1 + 100, w);
+    ctx.save(); ctx.beginPath(); ctx.rect(XS - 20, Y0, X1 - XS + 20, Y1 - Y0); ctx.clip(); gusts(t, XS, X1 + 100, w); ctx.restore();
     fillPath(SKIN, () => { ctx.roundRect(X0, Y0 - 12, XS - X0, Y1 - Y0 + 24, 26); });                             // 皮肤
     if (q > 0.02) fillPath(COL.ink, () => { ctx.roundRect(xe + 4, Y0 + 40, 54, Y1 - Y0 - 80, 20); });             // 勒着的带子
     heat(t, xe + (q > 0.02 ? 70 : 10), loss, o.heatA ?? 1);
-    if (!o.bare) { note('皮肤', (X0 + XS) / 2, Y1 - 24, COL.ink, 1, 40); note('冷', X1 - 50, Y0 + 62, COL.blue, 1, 50); }
+    if (!o.bare) { note('皮肤', (X0 + XS) / 2, Y1 - 24, COL.ink, 1, 40); note('冷', X1 - 56, Y1 - 20, COL.blue, 1, 46); }
   }
 
   // ======================================================================================= trap：暖从哪来
@@ -113,11 +113,11 @@
         P.forEach((p, i) => { if (i % 2) return; const x = M0 + 24 + (p.x - XS) / (XE - XS) * (M1 - M0 - 48) + Math.sin(t * 2.3 + p.ph * 9) * 4, y = p.y + Math.cos(t * 1.9 + p.ph * 7) * 4; fade(0.95, () => circ(x, y, 15, mix(COL.blue, COL.hot, 1 - (p.x - XS) / (XE - XS) * 0.8))); });
       });
       // 外层：挡风
-      gusts(t, H1 + 10, X1 + 100, a3, a3 > 0.3 ? H1 : 0);
+      ctx.save(); ctx.beginPath(); ctx.rect(XS - 20, Y0, X1 - XS + 20, HH); ctx.clip(); gusts(t, H1 + 10, X1 + 100, a3, a3 > 0.3 ? H1 : 0); ctx.restore();
       fade(a3, () => { fillPath(COL.accent, () => { ctx.rect(H0 + (1 - a3) * 60, Y0 - 8, H1 - H0, HH + 16); }); });
       fillPath(SKIN, () => { ctx.roundRect(X0, Y0 - 12, XS - X0, HH + 24, 26); });
       note('皮肤', (X0 + XS) / 2, Y1 - 24, COL.ink, 1, 40);
-      fade(1 - a3, () => note('冷', X1 - 50, Y0 + 62, COL.blue, 1, 50));
+      fade(1 - a3, () => note('冷', X1 - 56, Y1 - 20, COL.blue, 1, 46));
     });
     fade(a1, () => chip('排汗', 292, 890, COL.mint)); fade(a2, () => chip('困空气', 517, 890, COL.sun)); fade(a3 * (1 - a4), () => chip('挡风', 780, 890, COL.accent));
     fade(a4, () => chip('层间：又是空气', 800, 890, COL.hot, 1, 34));
