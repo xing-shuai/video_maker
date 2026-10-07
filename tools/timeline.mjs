@@ -119,7 +119,6 @@ for (const [k, v] of Object.entries(episode.music || {})) if (MUSIC_OPTIONS[k] &
     if (look === 'memo' && !['ttf', 'otf', 'woff2'].some(x => fs.existsSync(path.join(ROOT, 'engine/fonts/hand.' + x)))) warns.push('look "memo" needs the handwriting font engine/fonts/hand.ttf, which is not on this machine (it is not in git): without it the film comes out in a plain sans — pick another look');
     if (look && art && LK[look] && AR[art]) {
       if (AR[art].looks && !AR[art].looks.includes(look)) warns.push(`art style "${art}" does not suit look "${look}" (it is made for ${AR[art].looks.join(', ')}): change one of them`);
-      if (look === 'notebook') warns.push('look "notebook" is retired (the user asked not to use it any more): pick another');
       // the user's rule: the agent picks the look freely, but consecutive films must not look the same
       const recent = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-2).map(e => e.look).filter(Boolean);
       if (recent.includes(look)) warns.push(`look "${look}" was used in one of the last two episodes (${recent.join(', ')}): the user wants the style to change from film to film — pick another`);

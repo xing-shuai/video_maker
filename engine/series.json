@@ -278,83 +278,99 @@
     "数码": {
       "look": [
         "blueprint",
-        "crt"
+        "crt",
+        "notebook"
       ],
       "art": [
         "line",
-        "pixel"
+        "pixel",
+        "pen"
       ]
     },
     "网络通信": {
       "look": [
         "night",
-        "blueprint"
+        "blueprint",
+        "notebook"
       ],
       "art": [
         "neon",
-        "line"
+        "line",
+        "pen"
       ]
     },
     "数学": {
       "look": [
         "chalk",
-        "paper"
+        "paper",
+        "notebook"
       ],
       "art": [
         "sketch",
-        "flat"
+        "flat",
+        "pen"
       ]
     },
     "物理": {
       "look": [
         "chalk",
-        "blueprint"
+        "blueprint",
+        "notebook"
       ],
       "art": [
         "sketch",
-        "line"
+        "line",
+        "pen"
       ]
     },
     "天文历法": {
       "look": [
         "night",
-        "dusk"
+        "dusk",
+        "notebook"
       ],
       "art": [
         "neon",
-        "flat"
+        "flat",
+        "pen"
       ]
     },
     "自然": {
       "look": [
         "ink",
-        "paper"
+        "paper",
+        "notebook"
       ],
       "art": [
         "sketch",
-        "flat"
+        "flat",
+        "pen"
       ]
     },
     "生物": {
       "look": [
         "paper",
-        "cream"
+        "cream",
+        "notebook"
       ],
       "art": [
         "sketch",
-        "cutout"
+        "cutout",
+        "pen"
       ]
     },
     "人体": {
       "look": [
         "memo",
         "cream",
-        "paper"
+        "paper",
+        "notebook"
       ],
       "art": [
         "doodle",
         "cutout",
-        "flat"
+        "flat",
+        "pen"
       ]
     },
     "厨房": {
@@ -362,32 +378,38 @@
         "memo",
         "collage",
         "kraft",
-        "cream"
+        "cream",
+        "notebook"
       ],
       "art": [
         "doodle",
         "cutout",
-        "sketch"
+        "sketch",
+        "pen"
       ]
     },
     "交通": {
       "look": [
         "blueprint",
-        "pop"
+        "pop",
+        "notebook"
       ],
       "art": [
         "line",
-        "comic"
+        "comic",
+        "pen"
       ]
     },
     "工程": {
       "look": [
         "blueprint",
-        "kraft"
+        "kraft",
+        "notebook"
       ],
       "art": [
         "line",
-        "cutout"
+        "cutout",
+        "pen"
       ]
     },
     "消费": {
@@ -395,44 +417,52 @@
         "memo",
         "collage",
         "pop",
-        "cream"
+        "cream",
+        "notebook"
       ],
       "art": [
         "doodle",
         "comic",
-        "cutout"
+        "cutout",
+        "pen"
       ]
     },
     "心理": {
       "look": [
         "memo",
         "dusk",
-        "cream"
+        "cream",
+        "notebook"
       ],
       "art": [
         "doodle",
         "flat",
-        "cutout"
+        "cutout",
+        "pen"
       ]
     },
     "声音": {
       "look": [
         "dusk",
-        "night"
+        "night",
+        "notebook"
       ],
       "art": [
         "neon",
-        "flat"
+        "flat",
+        "pen"
       ]
     },
     "材料": {
       "look": [
         "kraft",
-        "blueprint"
+        "blueprint",
+        "notebook"
       ],
       "art": [
         "cutout",
-        "line"
+        "line",
+        "pen"
       ]
     }
   },

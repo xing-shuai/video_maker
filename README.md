@@ -24,21 +24,21 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
 
 | 领域 | 风格候选 | 画风候选 |
 |---|---|---|
-| 数码 | 蓝图 `blueprint` → 复古终端 `crt` | 线稿 `line` → 像素 `pixel` |
-| 网络通信 | 深色霓虹 `night` → 蓝图 `blueprint` | 霓虹光管 `neon` → 线稿 `line` |
-| 数学 | 黑板 `chalk` → 纸面 `paper` | 手绘 `sketch` → 平涂 `flat` |
-| 物理 | 黑板 `chalk` → 蓝图 `blueprint` | 手绘 `sketch` → 线稿 `line` |
-| 天文历法 | 深色霓虹 `night` → 晚霞 `dusk` | 霓虹光管 `neon` → 平涂 `flat` |
-| 自然 | 水墨 `ink` → 纸面 `paper` | 手绘 `sketch` → 平涂 `flat` |
-| 生物 | 纸面 `paper` → 奶油 `cream` | 手绘 `sketch` → 剪纸叠层 `cutout` |
-| 人体 | 手写白板 `memo` → 奶油 `cream` → 纸面 `paper` | 简笔线条 `doodle` → 剪纸叠层 `cutout` → 平涂 `flat` |
-| 厨房 | 手写白板 `memo` → 拼贴剪纸 `collage` → 牛皮纸 `kraft` → 奶油 `cream` | 简笔线条 `doodle` → 剪纸叠层 `cutout` → 手绘 `sketch` |
-| 交通 | 蓝图 `blueprint` → 撞色贴纸 `pop` | 线稿 `line` → 漫画描边 `comic` |
-| 工程 | 蓝图 `blueprint` → 牛皮纸 `kraft` | 线稿 `line` → 剪纸叠层 `cutout` |
-| 消费 | 手写白板 `memo` → 拼贴剪纸 `collage` → 撞色贴纸 `pop` → 奶油 `cream` | 简笔线条 `doodle` → 漫画描边 `comic` → 剪纸叠层 `cutout` |
-| 心理 | 手写白板 `memo` → 晚霞 `dusk` → 奶油 `cream` | 简笔线条 `doodle` → 平涂 `flat` → 剪纸叠层 `cutout` |
-| 声音 | 晚霞 `dusk` → 深色霓虹 `night` | 霓虹光管 `neon` → 平涂 `flat` |
-| 材料 | 牛皮纸 `kraft` → 蓝图 `blueprint` | 剪纸叠层 `cutout` → 线稿 `line` |
+| 数码 | 蓝图 `blueprint` → 复古终端 `crt` → 手绘笔记 `notebook` | 线稿 `line` → 像素 `pixel` → 钢笔手绘 `pen` |
+| 网络通信 | 深色霓虹 `night` → 蓝图 `blueprint` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 线稿 `line` → 钢笔手绘 `pen` |
+| 数学 | 黑板 `chalk` → 纸面 `paper` → 手绘笔记 `notebook` | 手绘 `sketch` → 平涂 `flat` → 钢笔手绘 `pen` |
+| 物理 | 黑板 `chalk` → 蓝图 `blueprint` → 手绘笔记 `notebook` | 手绘 `sketch` → 线稿 `line` → 钢笔手绘 `pen` |
+| 天文历法 | 深色霓虹 `night` → 晚霞 `dusk` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 平涂 `flat` → 钢笔手绘 `pen` |
+| 自然 | 水墨 `ink` → 纸面 `paper` → 手绘笔记 `notebook` | 手绘 `sketch` → 平涂 `flat` → 钢笔手绘 `pen` |
+| 生物 | 纸面 `paper` → 奶油 `cream` → 手绘笔记 `notebook` | 手绘 `sketch` → 剪纸叠层 `cutout` → 钢笔手绘 `pen` |
+| 人体 | 手写白板 `memo` → 奶油 `cream` → 纸面 `paper` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 剪纸叠层 `cutout` → 平涂 `flat` → 钢笔手绘 `pen` |
+| 厨房 | 手写白板 `memo` → 拼贴剪纸 `collage` → 牛皮纸 `kraft` → 奶油 `cream` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 剪纸叠层 `cutout` → 手绘 `sketch` → 钢笔手绘 `pen` |
+| 交通 | 蓝图 `blueprint` → 撞色贴纸 `pop` → 手绘笔记 `notebook` | 线稿 `line` → 漫画描边 `comic` → 钢笔手绘 `pen` |
+| 工程 | 蓝图 `blueprint` → 牛皮纸 `kraft` → 手绘笔记 `notebook` | 线稿 `line` → 剪纸叠层 `cutout` → 钢笔手绘 `pen` |
+| 消费 | 手写白板 `memo` → 拼贴剪纸 `collage` → 撞色贴纸 `pop` → 奶油 `cream` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 漫画描边 `comic` → 剪纸叠层 `cutout` → 钢笔手绘 `pen` |
+| 心理 | 手写白板 `memo` → 晚霞 `dusk` → 奶油 `cream` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 平涂 `flat` → 剪纸叠层 `cutout` → 钢笔手绘 `pen` |
+| 声音 | 晚霞 `dusk` → 深色霓虹 `night` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 平涂 `flat` → 钢笔手绘 `pen` |
+| 材料 | 牛皮纸 `kraft` → 蓝图 `blueprint` → 手绘笔记 `notebook` | 剪纸叠层 `cutout` → 线稿 `line` → 钢笔手绘 `pen` |
 
 怎么读这张表：
 
