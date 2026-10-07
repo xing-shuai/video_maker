@@ -127,10 +127,11 @@ function drawCover() {
 // A portrait film also gets a landscape cover (1920×1080) for platforms that show a wide thumbnail: the title on the left,
 // the hero picture's safe area on the right at full size. Not part of the film — tools/render.mjs --cover saves it as
 // out/封面-横版.png. episode.json may reframe it with "cover": { ..., "wide": { "at", "zoom", "dx", "dy", "badgeAt" } }.
-window.coverWide = async () => {
+// tools/render.mjs --cover --ratio 4:3 also saves a 1920×1440 one (out/封面-横版-4比3.png).
+window.coverWide = async (WH = 1080) => {      // WH 1080 = 16:9; 1440 = 4:3 (a taller slice of the same picture)
   if (!COVER || !PORTRAIT) return '';
   await MEDIA.ready;
-  const c = { ...COVER, badgeAt: null, zoom: 1, dx: 0, dy: 0, ...(COVER.wide || {}) }, WW = 1920, WH = 1080, was = G.counting;
+  const c = { ...COVER, badgeAt: null, zoom: 1, dx: 0, dy: 0, ...(COVER.wide || {}) }, WW = 1920, sy = SAFE.y - (WH - 1080) / 2, was = G.counting;
   G.counting = false;
   const snap = () => { const o = new OffscreenCanvas(W, H); o.getContext('2d').drawImage(cv, 0, 0); return o; };
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; background(0);
@@ -139,15 +140,15 @@ window.coverWide = async () => {
   const pic = snap(), px = WW - W;
   cv.width = WW; cv.height = WH;
   // left panel: the look's own background, mirrored about the picture's left edge so the two halves join without a seam
-  ctx.save(); ctx.translate(px, 0); ctx.scale(-1, 1); ctx.drawImage(bg, 0, SAFE.y, px, WH, 0, 0, px, WH); ctx.restore();
+  ctx.save(); ctx.translate(px, 0); ctx.scale(-1, 1); ctx.drawImage(bg, 0, sy, px, WH, 0, 0, px, WH); ctx.restore();
   // the picture fades in from its left edge, so its own background meets the left panel's without a seam
-  const m = new OffscreenCanvas(W, WH), mg = m.getContext('2d'); mg.drawImage(pic, 0, SAFE.y, W, WH, 0, 0, W, WH);
+  const m = new OffscreenCanvas(W, WH), mg = m.getContext('2d'); mg.drawImage(pic, 0, sy, W, WH, 0, 0, W, WH);
   const fg = mg.createLinearGradient(0, 0, 240, 0); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(0,0,0,1)');
   mg.globalCompositeOperation = 'destination-in'; mg.fillStyle = fg; mg.fillRect(0, 0, W, WH);
-  ctx.drawImage(bg, 0, SAFE.y, W, WH, px, 0, W, WH);
+  ctx.drawImage(bg, 0, sy, W, WH, px, 0, W, WH);
   ctx.drawImage(m, px, 0);
   const g = ctx.createLinearGradient(0, 0, px + 260, 0); g.addColorStop(0, rgba(COL.bg, 0.9)); g.addColorStop(0.7, rgba(COL.bg, 0.75)); g.addColorStop(1, rgba(COL.bg, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, px + 260, WH);
-  coverTitle(c, { x: 84, y: 540, w: 840, h: 600, align: 'left', cx: 480, band: [-640, 500] }, WW, WH);
+  coverTitle(c, { x: 84, y: WH / 2, w: 840, h: 600, align: 'left', cx: 480, band: [-640, 500] }, WW, WH);
   const url = cv.toDataURL('image/png');
   cv.width = W; cv.height = H; G.counting = was;
   return url;

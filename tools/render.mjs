@@ -62,8 +62,8 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
     if (/stills|seg0/.test(tag)) console.log('WebGL: ' + gl);
   }
   // the landscape cover of a portrait film (engine/cover.js coverWide): a PNG buffer, or null when the film has none
-  const wideCover = async () => {
-    const r = await send('Runtime.evaluate', { awaitPromise: true, expression: `window.coverWide ? window.coverWide().catch(e => 'ERR ' + (e.stack || e)) : ''` });
+  const wideCover = async (wh = 1080) => {
+    const r = await send('Runtime.evaluate', { awaitPromise: true, expression: `window.coverWide ? window.coverWide(${wh}).catch(e => 'ERR ' + (e.stack || e)) : ''` });
     const v = r.result.value || '';
     if (v.startsWith('ERR')) throw new Error('coverWide: ' + v);
     return v ? Buffer.from(v.split(',')[1], 'base64') : null;
@@ -91,6 +91,7 @@ if (args.cover) {
   fs.writeFileSync(out, await b.frame(0, 'png'));
   const wide = await b.wideCover(), outW = path.join(ep, 'out', '封面-横版.png');
   if (wide) { fs.writeFileSync(outW, wide); console.log('COVER ' + outW); } else fs.rmSync(outW, { force: true });
+  if (wide && args.ratio === '4:3') { const o43 = path.join(ep, 'out', '封面-横版-4比3.png'); fs.writeFileSync(o43, await b.wideCover(1440)); console.log('COVER ' + o43); }      // --cover --ratio 4:3: a 1920×1440 one as well
   const bad = report(await b.errors());
   b.close();
   console.log('COVER ' + out);
