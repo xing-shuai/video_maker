@@ -68,13 +68,14 @@ const COVER_STYLE = {
   // band: the lines run on full-width slanted bands, like tape across the picture
   band(c, P, lines) {
     const lh = l => l.size * 1.3, total = lines.reduce((a, l) => a + lh(l), 0);
-    ctx.save(); ctx.translate(W / 2, P.y); ctx.rotate(-0.08);
+    const cx = P.cx ?? W / 2, bx0 = P.band ? P.band[0] : -W, bw = P.band ? P.band[1] - P.band[0] : W * 2;
+    ctx.save(); ctx.translate(cx, P.y); ctx.rotate(-0.08);
     let y = -total / 2;
     lines.forEach((l, i) => {
       const col = l.hi || (lines.every(z => !z.hi) && i === 0) ? COL.accent2 : COL.ink;
-      ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(-W, y + 14, W * 2, lh(l) - 8);
-      ctx.fillStyle = col; ctx.fillRect(-W, y + 4, W * 2, lh(l) - 8);
-      txt(l.text, P.align === 'center' ? -l.w / 2 : P.x - W / 2, y + lh(l) / 2 + l.size * 0.36, { size: l.size, weight: 900, color: col === COL.ink ? COL.bg : COL.on });
+      ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(bx0, y + 14, bw, lh(l) - 8);
+      ctx.fillStyle = col; ctx.fillRect(bx0, y + 4, bw, lh(l) - 8);
+      txt(l.text, P.align === 'center' ? -l.w / 2 : P.x - cx, y + lh(l) / 2 + l.size * 0.36, { size: l.size, weight: 900, color: col === COL.ink ? COL.bg : COL.on });
       y += lh(l);
     });
     ctx.restore();
@@ -82,30 +83,28 @@ const COVER_STYLE = {
   },
 };
 
-function drawCover() {
-  const c = COVER, P = { ...(COVER_POS[c.pos] || Object.values(COVER_POS)[0]) }, was = G.counting, now = G.t;
-  G.counting = false;
-  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+// the picture: a hero scene at its best moment, reframed (zoom about the centre, then shifted)
+function coverPicture(c, z, dx, dy) {
+  const now = G.t;
   background(0);
-  // the picture: a hero scene at its best moment, reframed
   const hs = TL.scenes.find(s => s.type === 'hero' && !s.props.useFallback && HERO[s.props.name] && (!c.hero || s.props.name === c.hero));
   if (hs) {
-    const tt = clamp(hs.t0 + (c.at ?? (hs.t1 - hs.t0) * 0.6), hs.t0 + 0.05, hs.t1 - 0.3), z = c.zoom ?? P.zoom, S = sceneContext(hs, tt), depth = G.depth;
+    const tt = clamp(hs.t0 + (c.at ?? (hs.t1 - hs.t0) * 0.6), hs.t0 + 0.05, hs.t1 - 0.3), S = sceneContext(hs, tt), depth = G.depth;
     S.cover = true; G.t = tt;
-    ctx.save(); ctx.translate(W / 2 + (c.dx ?? P.dx), H / 2 + (c.dy ?? P.dy)); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
+    ctx.save(); ctx.translate(W / 2 + dx, H / 2 + dy); ctx.scale(z, z); ctx.translate(-W / 2, -H / 2);
     G.art = true;
     try { HERO[hs.props.name](S); } catch (e) { G.errors.cover = String(e && e.stack || e).slice(0, 400); while (G.depth > depth + 1) ctx.restore(); }
     G.art = false; ctx.restore(); G.t = now;
   } else motif({ t: 3, u: 3 }, 'particles');
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
-  if (P.dim) { ctx.fillStyle = rgba(COL.bg, P.dim); ctx.fillRect(0, 0, W, H); }
-  if (P.scrim) { const g = ctx.createLinearGradient(P.scrim[0], P.scrim[1], P.scrim[2], P.scrim[3]); g.addColorStop(0, rgba(COL.bg, 0.96)); g.addColorStop(0.45, rgba(COL.bg, 0.8)); g.addColorStop(1, rgba(COL.bg, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-  // the title
+}
+// the title block, the series tag above it and the round sticker. P: where it sits (one of COVER_POS, or the wide cover's own)
+function coverTitle(c, P, cw = W, ch = H) {
   const lines = coverLines(c, P), total = (COVER_STYLE[c.style] || COVER_STYLE.block)(c, P, lines), M = TL.meta, top = P.y - total / 2;
   pill(M.series || '', P.x, top - 64, { size: PORTRAIT ? 34 : 30, weight: 800, bg: COL.accent, color: COL.on, align: P.align === 'center' ? 'center' : 'left', h: PORTRAIT ? 64 : 56, rad: 10, padX: 24, ls: 2 });
   if (c.badge) {                                             // a round sticker with a short hook
     const R = PORTRAIT ? 104 : 96, wide = Math.max(...lines.map(l => l.w)) + 60;
-    const bx = c.badgeAt ? c.badgeAt[0] / 1000 * W : P.align === 'center' ? Math.min(W - R - 40, P.x + wide / 2 - 20) : Math.min(P.x + wide + 20, P.x + P.w), by = c.badgeAt ? c.badgeAt[1] / 1000 * H : P.y + total / 2 + R * 0.75;
+    const bx = c.badgeAt ? c.badgeAt[0] / 1000 * cw : P.align === 'center' ? Math.min(cw - R - 40, P.x + wide / 2 - 20) : Math.min(P.x + wide + 20, P.x + P.w), by = c.badgeAt ? c.badgeAt[1] / 1000 * ch : P.y + total / 2 + R * 0.75;
     const B = fitLines(c.badge, R * 1.5, [54, 48, 42, 36, 30], 2, { weight: 900, color: COL.on, hi: COL.on }), blh = B.size * 1.16;
     ctx.save(); ctx.translate(bx, by); ctx.rotate(0.2);
     ctx.fillStyle = 'rgba(0,0,0,0.5)'; ell(8, 10, R, R); ctx.fillStyle = COL.accent; ell(0, 0, R, R);
@@ -113,9 +112,46 @@ function drawCover() {
     B.lines.forEach((ln, i) => segsA(ln, 0, B.size * 0.36 - (B.lines.length - 1) * blh / 2 + i * blh, { size: B.size, weight: 900, align: 'center' }));
     ctx.restore();
   }
+}
+function drawCover() {
+  const c = COVER, P = { ...(COVER_POS[c.pos] || Object.values(COVER_POS)[0]) }, was = G.counting;
+  G.counting = false;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  coverPicture(c, c.zoom ?? P.zoom, c.dx ?? P.dx, c.dy ?? P.dy);
+  if (P.dim) { ctx.fillStyle = rgba(COL.bg, P.dim); ctx.fillRect(0, 0, W, H); }
+  if (P.scrim) { const g = ctx.createLinearGradient(P.scrim[0], P.scrim[1], P.scrim[2], P.scrim[3]); g.addColorStop(0, rgba(COL.bg, 0.96)); g.addColorStop(0.45, rgba(COL.bg, 0.8)); g.addColorStop(1, rgba(COL.bg, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  coverTitle(c, P);
   ctx.restore();
   G.counting = was;
 }
+// A portrait film also gets a landscape cover (1920×1080) for platforms that show a wide thumbnail: the title on the left,
+// the hero picture's safe area on the right at full size. Not part of the film — tools/render.mjs --cover saves it as
+// out/封面-横版.png. episode.json may reframe it with "cover": { ..., "wide": { "at", "zoom", "dx", "dy", "badgeAt" } }.
+window.coverWide = async () => {
+  if (!COVER || !PORTRAIT) return '';
+  await MEDIA.ready;
+  const c = { ...COVER, badgeAt: null, zoom: 1, dx: 0, dy: 0, ...(COVER.wide || {}) }, WW = 1920, WH = 1080, was = G.counting;
+  G.counting = false;
+  const snap = () => { const o = new OffscreenCanvas(W, H); o.getContext('2d').drawImage(cv, 0, 0); return o; };
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; background(0);
+  const bg = snap();
+  for (let pass = 0; pass < 4; pass++) { MEDIA.pending.length = 0; ctx.save(); coverPicture(c, c.zoom, c.dx, c.dy); ctx.restore(); if (!MEDIA.pending.length) break; await MEDIA.flush(); }
+  const pic = snap(), px = WW - W;
+  cv.width = WW; cv.height = WH;
+  // left panel: the look's own background, mirrored about the picture's left edge so the two halves join without a seam
+  ctx.save(); ctx.translate(px, 0); ctx.scale(-1, 1); ctx.drawImage(bg, 0, SAFE.y, px, WH, 0, 0, px, WH); ctx.restore();
+  // the picture fades in from its left edge, so its own background meets the left panel's without a seam
+  const m = new OffscreenCanvas(W, WH), mg = m.getContext('2d'); mg.drawImage(pic, 0, SAFE.y, W, WH, 0, 0, W, WH);
+  const fg = mg.createLinearGradient(0, 0, 240, 0); fg.addColorStop(0, 'rgba(0,0,0,0)'); fg.addColorStop(1, 'rgba(0,0,0,1)');
+  mg.globalCompositeOperation = 'destination-in'; mg.fillStyle = fg; mg.fillRect(0, 0, W, WH);
+  ctx.drawImage(bg, 0, SAFE.y, W, WH, px, 0, W, WH);
+  ctx.drawImage(m, px, 0);
+  const g = ctx.createLinearGradient(0, 0, px + 260, 0); g.addColorStop(0, rgba(COL.bg, 0.9)); g.addColorStop(0.7, rgba(COL.bg, 0.75)); g.addColorStop(1, rgba(COL.bg, 0)); ctx.fillStyle = g; ctx.fillRect(0, 0, px + 260, WH);
+  coverTitle(c, { x: 84, y: 540, w: 840, h: 600, align: 'left', cx: 480, band: [-640, 500] }, WW, WH);
+  const url = cv.toDataURL('image/png');
+  cv.width = W; cv.height = H; G.counting = was;
+  return url;
+};
 // called last in every frame: the cover covers the film's first moments, then lifts off upwards
 function coverFrame(t) {
   if (!COVER || t >= COVER_HOLD + COVER_OUT) return;

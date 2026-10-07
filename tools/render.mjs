@@ -61,6 +61,13 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
     if (gl.startsWith('ERROR') && gpu) { ws.close(); chrome.kill('SIGKILL'); console.log('GPU WebGL unavailable, retrying with the software rasteriser'); return launch(tag, false); }
     if (/stills|seg0/.test(tag)) console.log('WebGL: ' + gl);
   }
+  // the landscape cover of a portrait film (engine/cover.js coverWide): a PNG buffer, or null when the film has none
+  const wideCover = async () => {
+    const r = await send('Runtime.evaluate', { awaitPromise: true, expression: `window.coverWide ? window.coverWide().catch(e => 'ERR ' + (e.stack || e)) : ''` });
+    const v = r.result.value || '';
+    if (v.startsWith('ERR')) throw new Error('coverWide: ' + v);
+    return v ? Buffer.from(v.split(',')[1], 'base64') : null;
+  };
   const frame = async (t, fmt = 'jpeg') => {
     const r = await send('Runtime.evaluate', { awaitPromise: true, expression: `renderFrame(${t}).then(() => 'ok', e => String(e.stack || e))` });
     if (r.result.value !== 'ok') throw new Error(`renderAt(${t}): ${r.result.value}`);
@@ -73,7 +80,7 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
     const r = await send('Runtime.evaluate', { expression: 'JSON.stringify(window.filmErrors())' });
     return { ...JSON.parse(r.result.value || '{}'), ...Object.fromEntries(pageErrors().map((e, i) => ['page:' + i, e])) };
   };
-  return { frame, errors, stats, close: () => { try { ws.close(); } catch {} chrome.kill('SIGKILL'); rmrf(profile); } };
+  return { frame, wideCover, errors, stats, close: () => { try { ws.close(); } catch {} chrome.kill('SIGKILL'); rmrf(profile); } };
 }
 const report = errs => { const k = Object.keys(errs); if (k.length) console.log('FILM ERRORS:\n' + k.map(x => `  ${x}: ${errs[x]}`).join('\n')); return k.length; };
 
@@ -82,6 +89,8 @@ if (args.cover) {
   const b = await launch('cover'), out = path.join(ep, 'out', '封面.png');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, await b.frame(0, 'png'));
+  const wide = await b.wideCover(), outW = path.join(ep, 'out', '封面-横版.png');
+  if (wide) { fs.writeFileSync(outW, wide); console.log('COVER ' + outW); } else fs.rmSync(outW, { force: true });
   const bad = report(await b.errors());
   b.close();
   console.log('COVER ' + out);
