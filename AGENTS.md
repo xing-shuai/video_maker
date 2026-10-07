@@ -22,7 +22,8 @@
   动了模板或排版时，横屏和竖屏都要看：`demo/gallery` 和 `demo/gallery-portrait` 各有一份每种模板的检查片（`build/cues.timed.json` 不入库，
   按 `demo/gallery-portrait/README.md` 里的一行命令生成）。
 - 提交用 `tools/snapshot.sh "<说明>"`，它提交后会自己把 `main` 推到 GitHub（`origin`）。不要另外运行 `git push`，不要推别的分支。
-- `episodes/` 下只有每期的 `episode.json` 入库（往期记录）；不要改动往期。
+- `episodes/` 下每期入库的是文字部分：`episode.json`（往期记录）、`hero.js`（动画脚本）、`out/publish.md`（发布文案）、`assets/assets.json`（素材出处和授权），以及 `episodes/index.md`；
+  成片、封面、音频、照片本身不入库。不要改动往期，除非用户点名要改。
 
 ## 任何情况下都不做
 

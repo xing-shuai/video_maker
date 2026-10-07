@@ -3,12 +3,22 @@
 .venv/
 node_modules/
 
-# each day's episode is output, not part of the project (demo/ holds the reference episodes) — except its
-# episode.json: that is the record of which topics, voices and styles have been used, which later episodes are checked against
+# each day's episode: its text is kept (so a film can be rebuilt or reworked on another machine), its media is not.
+# Tracked: episode.json (the record later episodes are checked against), hero.js (the animation), out/publish.md
+# (title, copy, sources), assets/assets.json (where each photo came from and its licence), and episodes/index.md.
+# Not tracked: films, covers, audio, the photos themselves, build output.
 episodes/*
+!episodes/index.md
 !episodes/*/
 episodes/*/*
 !episodes/*/episode.json
+!episodes/*/hero.js
+!episodes/*/out/
+episodes/*/out/*
+!episodes/*/out/publish.md
+!episodes/*/assets/
+episodes/*/assets/*
+!episodes/*/assets/assets.json
 
 # everything a build can regenerate
 build/

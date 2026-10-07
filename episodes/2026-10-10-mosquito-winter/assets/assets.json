@@ -1,0 +1,30 @@
+{
+ "culex": {
+  "title": "House Mosquito Complex · Culex pipiens",
+  "author": "Donald Davesne",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "page": "https://www.inaturalist.org/observations/99544161",
+  "id": "inat:99544161",
+  "credit": "Donald Davesne · CC BY 4.0 · iNaturalist",
+  "kind": "image",
+  "file": "culex.jpg",
+  "w": 1362,
+  "h": 2048
+ },
+ "aedes": {
+  "title": "Asian Tiger Mosquito · Aedes albopictus",
+  "author": "Rafael Carbonell Font",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "source": "iNaturalist",
+  "page": "https://www.inaturalist.org/observations/175272691",
+  "id": "inat:175272691",
+  "credit": "Rafael Carbonell Font · CC BY 4.0 · iNaturalist",
+  "kind": "image",
+  "file": "aedes.jpg",
+  "w": 2048,
+  "h": 1536
+ }
+}

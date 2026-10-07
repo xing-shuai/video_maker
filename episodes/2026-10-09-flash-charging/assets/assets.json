@@ -1,0 +1,44 @@
+{
+ "hanl": {
+  "title": "BYD Han L EV 007.jpg",
+  "author": "JustAnotherCarDesigner",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:BYD_Han_L_EV_007.jpg",
+  "id": "commons:195601583",
+  "credit": "JustAnotherCarDesigner · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "hanl.jpg",
+  "w": 1920,
+  "h": 1440
+ },
+ "tangl": {
+  "title": "BYD Tang L 002a.jpg",
+  "author": "JustAnotherCarDesigner",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:BYD_Tang_L_002a.jpg",
+  "id": "commons:194714074",
+  "credit": "JustAnotherCarDesigner · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "tangl.jpg",
+  "w": 1920,
+  "h": 1204
+ },
+ "z9gt": {
+  "title": "Denza Z9 GT 005.jpg",
+  "author": "JustAnotherCarDesigner",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Denza_Z9_GT_005.jpg",
+  "id": "commons:153418586",
+  "credit": "JustAnotherCarDesigner · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "z9gt.jpg",
+  "w": 1920,
+  "h": 1440
+ }
+}

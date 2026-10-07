@@ -2,8 +2,9 @@
 # Commit the current state of the project to the local repository, then push main to origin:
 #   tools/snapshot.sh "<message>"
 # Run it before a daily run starts (picks up anything changed by hand) and again when it ends.
-# Tracked: the project itself (engine, tools, docs, demo) and each episode's episode.json — the record of past topics.
-# Not tracked: the rest of episodes/ (hero scenes, publish notes, films), flux3/, secrets, build output (see .gitignore).
+# Tracked: the project itself (engine, tools, docs, demo) and each episode's text — episode.json, hero.js, out/publish.md,
+# assets/assets.json — plus episodes/index.md.
+# Not tracked: films, covers, audio and photos under episodes/, flux3/, secrets, build output (see .gitignore).
 # Prints which engine/ tools/ docs/ files changed, because a daily run is not supposed to touch them.
 # Then pushes main to origin (plain push: never forced, never another branch or remote). A push that fails — no network, remote ahead —
 # is only reported: the commits stay on this machine and go up with the next snapshot. SNAPSHOT_NO_PUSH=1 skips the push.
