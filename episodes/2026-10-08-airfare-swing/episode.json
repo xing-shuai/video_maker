@@ -1,0 +1,75 @@
+{
+  "format": "portrait",
+  "date": "2026-10-08",
+  "title": "机票为什么一天一个价？",
+  "publishTitle": "飞机一起飞，空着的座位就一分钱都不值了",
+  "tag": "节后机票",
+  "cover": { "title": "只隔两天\n*便宜一半多*", "style": "block", "badge": "同一条航线", "hero": "buckets", "at": 18 },
+  "origin": "日常",
+  "why": "日常 + 应时：买机票是人人会遇到的花钱的事；今天（10 月 8 日）收假，微博热搜有“机票大跳水比高铁还便宜”，去哪儿的数据是 10 月 7 日票价最高、8–9 日回落。定时任务的模拟运行，自动选题（原定的“露水”和 10 月 5 日那期撞题，按规则换成这个）。",
+  "field": "消费",
+  "principle": "航班座位数固定、起飞后空座作废，且不同乘客愿付的价格不同，所以航空公司做收益管理：把同一个舱分成多个价格档，按订票快慢随时调整每档放出的座位数，需求高时关掉低价档，需求低时放出低价档",
+  "keywords": ["机票", "收益管理", "舱位", "动态定价", "空座", "票价浮动"],
+  "look": "collage",
+  "art": "cutout",
+  "theme": "sunset",
+  "mood": "bright",
+  "music": { "groove": "straight" },
+  "voice": "lufeng",
+  "transition": "mix",
+  "sources": [
+    { "title": "澎湃新闻（2026-10-02）：节中机票价格“跳水”：部分航线下探至五折，明后两天“低谷”，7 号最高（去哪儿数据：北京—乌鲁木齐回程 10 月 7 日最低 2360 元，10 月 9 日最低 964 元，“便宜了一半多”；7 日是价格最高点，8、9 日回落）", "url": "https://m.thepaper.cn/detail/34190745" },
+    { "title": "Wikipedia: Yield management（适用条件：数量固定、过时作废、不同顾客愿付不同价格；起飞后未售出的座位不产生收入；预计有空座的航班打折，需求高时提价；越晚订票通常票价越高；1985 年美国航空推出）", "url": "https://en.wikipedia.org/wiki/Yield_management" },
+    { "title": "Wikipedia: Fare basis code（同一个舱可以设任意多个订座舱位，各有价格和条件；航空公司控制每个舱位放出的座位数，例 Y7 K5 M4 T6 E3）", "url": "https://en.wikipedia.org/wiki/Fare_basis_code" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "hero": "buckets", "from": 20.2, "kicker": "每日一问", "title": "机票为什么*一天一个价*？" },
+      "cues": [
+        { "say": "机票一天一个价，不是乱标：飞机一起飞，空座就一分钱也收不回。" },
+        { "say": "同一条航线，只隔两天，凭什么能差出一倍多？" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "swing", "chapter": "差了多少", "fallback": { "type": "chart", "props": { "heading": "北京—乌鲁木齐 *回程最低价*", "kind": "bars", "labels": ["10 月 7 日", "10 月 9 日"], "data": [2360, 964], "unit": "元" } } },
+      "cues": [
+        { "say": "今年国庆，北京往返乌鲁木齐，七号回程的票，最低两千三百六十元。", "sub": "今年国庆，北京往返乌鲁木齐，7 号回程最低 2360 元" },
+        { "say": "到了九号，九百六十四元。只隔两天，便宜了一半多。", "sub": "到了 9 号，964 元。只隔两天，便宜了一半多" },
+        { "say": "飞机还是那种飞机，座位还是那些座位。" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "buckets", "chapter": "座位是分档卖的", "fallback": { "type": "steps", "props": { "heading": "座位是*分档*卖的", "steps": [ { "icon": "💺", "label": "座位固定", "desc": "起飞后空座作废" }, { "icon": "🏷️", "label": "分成好多档", "desc": "每一档一个价格" }, { "icon": "🎚️", "label": "随时调整", "desc": "订得快就关掉便宜档" } ] } } },
+      "cues": [
+        { "say": "一架飞机的座位数是固定的。起飞之后，空着的座位就作废了。" },
+        { "say": "所以航空公司要在起飞前，把座位尽量卖出去，还要尽量卖上价。" },
+        { "say": "办法是把同一个经济舱，分成好多档，每一档一个价格。" },
+        { "say": "每一档放出多少张，由系统盯着订票的快慢，随时调整。" },
+        { "say": "订的人多，便宜的那几档就关掉，只剩贵的。" },
+        { "say": "订的人少，便宜的档又放出来：卖便宜点，总比空着飞强。" }
+      ] },
+    { "type": "hero", "transition": "wipe", "props": { "name": "late", "chapter": "越晚越便宜吗", "fallback": { "type": "compare", "props": { "heading": "越晚越*便宜*吗", "left": { "label": "早订", "icon": "📅", "title": "通常便宜些", "points": ["低价档还开着"], "tone": "good" }, "right": { "label": "临起飞才订", "icon": "⏰", "title": "通常更贵", "points": ["低价档多半关了"], "tone": "bad" } } } },
+      "cues": [
+        { "say": "那等到最后一刻再买，会不会更便宜？通常不会。" },
+        { "say": "航空公司会按提前多少天买，把乘客分开：越晚订的，票价通常越高。" }
+      ] },
+    { "type": "statement", "props": { "text": "票价盯的不是座位\n是*还有多少人想坐*", "motif": "bokeh" },
+      "cues": [ { "say": "所以票价盯的不是这个座位，而是这趟航班，还有多少人想坐。" } ] },
+    { "type": "outro", "props": { "style": "recap", "items": [ { "icon": "💺", "label": "座位数固定" }, { "icon": "⏱️", "label": "起飞就作废" }, { "icon": "🏷️", "label": "分档随时调" } ], "cta": "你买过最便宜的机票多少钱？", "sources": "来源：澎湃新闻 · 去哪儿数据 · Wikipedia" },
+      "cues": [
+        { "say": "座位固定，过时作废，分档来卖。机票会变脸，就是这三件事。" },
+        { "say": "你买过最便宜的一张机票，多少钱？评论区说说。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.6, "type": "count", "n": 6, "dur": 1.2 },
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "drop" },
+    { "scene": 1, "cue": 1, "at": 0.7, "type": "stamp" },
+    { "scene": 2, "cue": 0, "at": 0.45, "type": "pop" },
+    { "scene": 2, "cue": 0, "at": 0.75, "type": "fail" },
+    { "scene": 2, "cue": 2, "at": 0.35, "type": "tick", "dur": 1.4, "every": 0.14 },
+    { "scene": 2, "cue": 3, "at": 0.3, "type": "whoosh", "amp": 0.07 },
+    { "scene": 2, "cue": 4, "at": 0.3, "type": "up" },
+    { "scene": 2, "cue": 4, "at": 0.75, "type": "click" },
+    { "scene": 2, "cue": 5, "at": 0.25, "type": "drop" },
+    { "scene": 2, "cue": 5, "at": 0.8, "type": "success" },
+    { "scene": 3, "cue": 0, "at": 0.3, "type": "count", "n": 8, "dur": 1.6 },
+    { "scene": 3, "cue": 0, "at": 0.85, "type": "thud" },
+    { "scene": 3, "cue": 1, "at": 0.5, "type": "rise", "dur": 1.0, "amp": 0.07 }
+  ]
+}
