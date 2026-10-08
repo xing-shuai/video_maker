@@ -1,0 +1,79 @@
+{
+  "format": "portrait",
+  "date": "2026-10-08",
+  "title": "暖宝宝撕开，为什么能热大半天？",
+  "publishTitle": "你贴在腰上的那片暖宝宝，其实是一包正在生锈的铁",
+  "tag": "降温了",
+  "cover": { "title": "撕开就热\n*是铁在生锈*", "style": "outline", "badge": "没电没火", "hero": "pouch", "at": 30 },
+  "origin": "日常",
+  "why": "日常 + 应时：暖宝宝是天一冷人人会用的东西；今天寒露，10 月 2 日至 8 日冷空气接连影响我国，多地气温创下半年新低（新华网、光明网 10 月 2–3 日报道），正是翻出暖宝宝的时候。今天百度热搜前 30 里可做的日常题不多（次抛衣、头孢喝酒、高速免费结束等要么没有可画的原理、要么命中过滤、要么往期做过）。",
+  "field": "材料",
+  "principle": "暖宝宝的热来自铁粉的氧化（生锈）放热：铁磨成粉后接触面大大增加，加上盐水加速，原本很慢的生锈在几小时内完成；活性炭吸水并匀热，蛭石存水并隔开铁粉；透气袋上的小孔限制氧气进入的速度，从而控制发热的快慢和温度，铁粉耗尽后变凉",
+  "keywords": ["暖宝宝", "铁粉", "生锈放热", "氧化", "透气孔", "低温烫伤"],
+  "look": "white",
+  "art": "comic",
+  "theme": "sunset",
+  "mood": "warm",
+  "music": { "groove": "shuffle" },
+  "voice": "fengyue",
+  "transition": "mix",
+  "sources": [
+    { "title": "Wikipedia: Hand warmer · Air-activated（铁粉暴露在空气中氧化放热；盐催化，蛭石存水，含活性炭；装在透气的布袋里、外面是密封塑料袋；约 20 分钟达到最高温，之后持续放热许多小时；可达 74℃）", "url": "https://en.wikipedia.org/wiki/Hand_warmer" },
+    { "title": "澎湃号·政务（科普山东）：【百科】暖宝宝为什么会自动发热呢？（铁粉氧化放热可达 68℃ 左右；活性炭吸水并导热匀热；盐水促进铁粉腐蚀；蛭石吸水、与活性炭一起分散铁粉避免发热过快；袋上的孔越多进入的空气越多）", "url": "https://www.thepaper.cn/newsDetail_forward_21795871" },
+    { "title": "The Weather Network: How hand warmers work（外袋有许多细小的孔，氧气渗入后启动反应；本质是生锈）", "url": "https://www.theweathernetwork.com/en/news/science/explainers/how-hand-warmers-work" },
+    { "title": "Wikipedia: Low-temperature burn（皮肤长时间接触 44℃ 左右的热源即可造成烫伤）", "url": "https://en.wikipedia.org/wiki/Low-temperature_burn" },
+    { "title": "澎湃号（上海市护理学会）：低温烫伤：悄然来袭的“温柔杀手”（41–60℃ 的热源持续接触一定时间可引发低温烫伤）", "url": "https://www.thepaper.cn/newsDetail_forward_29971767" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "hero": "pouch", "from": 24, "kicker": "每日一问", "title": "暖宝宝撕开\n为什么*能热大半天*？" },
+      "cues": [
+        { "say": "暖宝宝里没有电，也没有火，它是一包正在生锈的铁粉。" },
+        { "say": "生锈怎么会烫手？还一热就是大半天？" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "rust", "chapter": "生锈会放热", "fallback": { "type": "photo", "props": { "src": "ironpowder", "layout": "framed", "heading": "主角是*铁粉*", "caption": "铁粉 · 实拍" } } },
+      "cues": [
+        { "say": "撕开一片暖宝宝，里面是黑色的粉末，主要是铁粉。" },
+        { "say": "铁生锈，就是铁和氧气、水慢慢结合，这个过程本来就放热。" },
+        { "say": "只是一颗铁钉锈得太慢，那点热还没摸到，就散光了。" },
+        { "say": "把铁磨成粉就不一样了：同样多的铁，碰到空气的面积大了好多倍。" },
+        { "say": "原本要锈很久的铁，几个小时就锈完，热就攒起来了。" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "pouch", "chapter": "一包里的分工", "fallback": { "type": "bullets", "props": { "heading": "一包里的*分工*", "variant": "cards", "items": [ { "icon": "💧", "title": "盐水", "desc": "让铁锈得更快" }, { "icon": "⚫", "title": "活性炭", "desc": "吸水、匀热" }, { "icon": "🪨", "title": "蛭石", "desc": "存水、隔开铁粉" }, { "icon": "🕳️", "title": "透气小孔", "desc": "限制氧气进入" } ] } } },
+      "cues": [
+        { "say": "光有铁粉还不够。袋子里还拌了盐水，铁一沾盐水，锈得更快。" },
+        { "say": "黑色的活性炭吸着水，顺便把热匀开。" },
+        { "say": "蛭石是一种很轻的矿物，把水存住，也把铁粉隔开，免得热过头。" },
+        { "say": "那它为什么不会越来越烫？关键在这层袋子，上面全是小孔。" },
+        { "say": "氧气只能一点点渗进去，进多少，锈多少。孔越多，热得越快。" },
+        { "say": "所以外包装一撕，大约二十分钟热到最高，能到六十多度。", "sub": "所以外包装一撕，大约 20 分钟热到最高，能到 60 多℃" }
+      ] },
+    { "type": "hero", "transition": "wipe", "props": { "name": "end", "chapter": "凉了，和要当心的", "fallback": { "type": "bullets", "props": { "heading": "用的时候", "variant": "cards", "items": [ { "icon": "👕", "title": "隔着衣服贴", "desc": "别直接贴皮肤" }, { "icon": "🛏️", "title": "别贴着睡觉", "desc": "四十多度贴久了也会烫伤" } ] } } },
+      "cues": [
+        { "say": "等铁粉都变成了铁锈，它也就凉了。" },
+        { "say": "要当心的是：四十多度贴久了，皮肤也会慢慢烫伤，这叫低温烫伤。", "sub": "要当心：四十多度贴久了，皮肤也会慢慢烫伤，这叫低温烫伤" },
+        { "say": "所以要隔着衣服贴，也别贴着它睡觉。" }
+      ] },
+    { "type": "statement", "props": { "text": "暖宝宝是一场\n*按了快进*的生锈", "motif": "rings" },
+      "cues": [ { "say": "说到底，暖宝宝就是一场按了快进的生锈。" } ] },
+    { "type": "outro", "props": { "style": "quiz", "takeaway": "热来自*铁生锈*，小孔管着快慢", "question": "用到一半想留到明天，怎么办？", "options": ["放进冰箱", "装进密封袋，挤掉空气", "泡进水里"], "sources": "来源：Wikipedia · 科普山东（澎湃号）· The Weather Network" },
+      "cues": [
+        { "say": "考考你：用到一半的暖宝宝想留到明天，该怎么办？评论区见。" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.1, "type": "shutter" },
+    { "scene": 1, "cue": 1, "at": 0.6, "type": "bloom" },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "drop" },
+    { "scene": 1, "cue": 3, "at": 0.2, "type": "count", "n": 3, "dur": 2.4 },
+    { "scene": 1, "cue": 4, "at": 0.5, "type": "rise", "dur": 1.2, "amp": 0.07 },
+    { "scene": 2, "cue": 0, "at": 0.5, "type": "bubble", "n": 5 },
+    { "scene": 2, "cue": 1, "at": 0.2, "type": "pop" },
+    { "scene": 2, "cue": 2, "at": 0.1, "type": "tap" },
+    { "scene": 2, "cue": 3, "at": 0.6, "type": "ding" },
+    { "scene": 2, "cue": 4, "at": 0.1, "type": "wind", "dur": 1.8, "amp": 0.06 },
+    { "scene": 2, "cue": 5, "at": 0.45, "type": "up" },
+    { "scene": 3, "cue": 0, "at": 0.6, "type": "drop" },
+    { "scene": 3, "cue": 1, "at": 0.2, "type": "brake" },
+    { "scene": 3, "cue": 2, "at": 0.3, "type": "success" }
+  ]
+}
