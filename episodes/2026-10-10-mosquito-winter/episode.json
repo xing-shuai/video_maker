@@ -1,97 +1,433 @@
 {
-  "format": "portrait",
-  "date": "2026-10-10",
-  "title": "天冷了，蚊子都去哪了？",
-  "publishTitle": "准备过冬的蚊子一口血都不吸，它先把自己喝成了小胖子",
-  "tag": "降温了",
-  "cover": { "title": "电蚊拍收了\n*蚊子没走*", "style": "band", "badge": "猜猜在哪", "draw": "cover", "hi": "#FFE23D" },
-  "origin": "日常",
-  "why": "日常 + 应时：国庆假期后全国大部降温、多地最低气温创下半年新低，蚊子明显变少，家家都在收电蚊拍；10 月 7 日抖音热榜第 13 位是“网传防蚊偏方靠谱吗”，说明大家还在被秋蚊子咬。用户指定做“天冷蚊子去哪了”；2026-10-09 用户要求按新流程（封面海报、互动、场景感、趣味）把这一期整期重写。",
-  "field": "生物",
-  "principle": "蚊子是变温动物，气温低于约 10℃ 就停止活动和繁殖；它们靠滞育过冬，方式因种类而异：库蚊由交配过的雌性成蚊在日照变短的信号下停止吸血、取食糖分积累脂肪，躲进地下室等避风处；白纹伊蚊成虫熬不过寒冬，入秋后产下耐冷耐干的滞育卵，来年春天遇水孵化",
-  "keywords": ["蚊子", "越冬", "滞育", "库蚊", "白纹伊蚊", "积水"],
-  "look": "cream",
-  "art": "cutout",
-  "theme": "forest",
-  "mood": "playful",
-  "music": { "groove": "reggae" },
-  "voice": "shurou",
-  "transition": "mix",
-  "moment": "降温那天晚上，你把电蚊拍收进柜子，心想今年的蚊子总算没了",
-  "fun": {
-    "character": "一只要过冬的库蚊雌蚊（围着红围巾）：想活着熬到春天，可冬天没吃没喝还没暖气；先冻得发抖，再改喝花蜜把自己喝成小胖子，最后缩在地下室里开省电模式",
-    "analogy": "冬天对蚊子是一场断粮又没暖气的长假，两种熬法：库蚊学熊，吃胖了找个洞宅着；花蚊子学草，自己不过了，留下种子等雨",
-    "twist": "秋天蚊子咬得凶，不是在囤过冬的粮：要过冬的那批雌蚊基本不吸血，改喝花蜜攒脂肪；还追着你咬的，多半是忙着产卵的那些"
-  },
-  "guess": { "q": "夜里嗡嗡叫的蚊子，*冬天*在哪？", "options": ["全冻死了", "飞去南方了", "躲在地下室"], "answer": 2, "at": [0, 1], "reveal": [2, 4, 0.3] },
-  "nudges": [ { "at": [3, 4], "kind": "try", "text": "看看花盆托盘有没有水" } ],
-  "sources": [
-    { "title": "Robich & Denlinger (2005), Diapause in the mosquito Culex pipiens evokes a metabolic switch from blood feeding to sugar gluttony, PNAS（准备过冬的雌蚊不吸血、只取食糖分；一周内积累的脂肪约为不滞育雌蚊的两倍；在洞穴、涵洞、不供暖的地下室越冬）", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1276097" },
-    { "title": "Field et al. (2022), Semi-field and surveillance data define the natural diapause timeline for Culex pipiens across the United States, Communications Biology（库蚊雌性成蚊滞育：不吸血、卵巢停止发育、积累脂肪，躲进洞穴、涵洞、地下雨水管；由光周期和温度触发）", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9701209/" },
-    { "title": "PLoS Neglected Tropical Diseases (2024): Temperature and photoperiod differentially impact maternal phenotypes in diapause egg-laying Aedes albopictus（成虫熬不过寒冬；雌蚊感知季节变化产下滞育卵，来年春天孵化）", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11556710/" },
-    { "title": "澎湃号：为啥最近气温降了，蚊子还更“猖狂”了？（变温动物，25–30℃ 最活跃，10℃ 以下停止繁殖；伊蚊以卵越冬，库蚊、按蚊以成虫越冬）", "url": "https://m.thepaper.cn/baijiahao_24423411" },
-    { "title": "Contra Costa Mosquito & Vector Control District: Where do mosquitoes go in winter", "url": "https://www.contracostamosquito.gov/where-do-mosquitoes-go-in-winter" }
+ "format": "portrait",
+ "date": "2026-10-10",
+ "title": "入秋了，蚊子在忙什么？",
+ "publishTitle": "准备过冬的蚊子一口血都不吸，它先把自己喝成了小胖子",
+ "tag": "入秋了",
+ "cover": {
+  "title": "天都凉了\n*还在咬我*",
+  "style": "band",
+  "badge": "它在忙啥",
+  "draw": "cover",
+  "hi": "#FFE23D"
+ },
+ "origin": "日常",
+ "why": "日常 + 应时：国庆假期后全国大部降温、刚入秋转凉，蚊子却还在咬人（“秋蚊子”）；10 月 7 日抖音热榜第 13 位是“网传防蚊偏方靠谱吗”。用户指定做“天冷蚊子去哪了”；2026-10-09 用户要求按新流程（封面海报、互动、场景感、趣味）整期重写，并指出现在是刚入秋、不是冬天——所以全片站在“入秋的现在”讲：蚊子这会儿正在为过冬做哪两种准备。",
+ "field": "生物",
+ "principle": "蚊子是变温动物，气温低于约 10℃ 就停止活动和繁殖；它们靠滞育过冬，方式因种类而异：库蚊由交配过的雌性成蚊在日照变短的信号下停止吸血、取食糖分积累脂肪，躲进地下室等避风处；白纹伊蚊成虫熬不过寒冬，入秋后产下耐冷耐干的滞育卵，来年春天遇水孵化",
+ "keywords": [
+  "蚊子",
+  "越冬",
+  "滞育",
+  "库蚊",
+  "白纹伊蚊",
+  "积水"
+ ],
+ "look": "cream",
+ "art": "cutout",
+ "theme": "forest",
+ "mood": "playful",
+ "music": {
+  "groove": "reggae"
+ },
+ "voice": "shurou",
+ "transition": "mix",
+ "moment": "刚入秋转凉的晚上，你以为蚊子该没了，手背上又被叮了一个包",
+ "fun": {
+  "character": "一只要过冬的库蚊雌蚊（围着红围巾）：想活着熬到明年春天，可冬天没吃没喝还没暖气；入秋这会儿它改喝花蜜把自己喝成小胖子，等天真冷了就缩进地下室开省电模式",
+  "analogy": "冬天对蚊子是一场断粮又没暖气的长假，入秋就得开始准备，两种办法：库蚊学熊，吃胖了找个洞宅着；花蚊子学草，自己不过了，留下种子等雨",
+  "twist": "入秋蚊子还咬得凶，不是在囤过冬的粮：要过冬的那批雌蚊基本不吸血，改喝花蜜攒脂肪；还追着你咬的，多半是忙着产卵的那些"
+ },
+ "guess": {
+  "q": "夜里嗡嗡叫的蚊子，*冬天*会去哪？",
+  "options": [
+   "全冻死",
+   "飞去南方",
+   "躲进地下室"
   ],
-  "scenes": [
-    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "cold", "kicker": "每日一问", "title": "天冷了\n*蚊子去哪了*？" },
-      "cues": [
-        { "say": "天一冷，你把电蚊拍收进了柜子。可明年夏天，蚊子照样回来。" },
-        { "say": "先猜一个：嗡嗡叫的蚊子，冬天是冻死了、飞去南方，还是躲在地下室？" }
-      ] },
-    { "type": "hero", "transition": "zoom", "props": { "name": "cold", "chapter": "为什么不见了", "fallback": { "type": "stat", "props": { "heading": "蚊子怕冷", "value": 10, "unit": "℃", "caption": "低于它就飞不动、不繁殖", "note": "25–30℃ 最活跃" } } },
-      "cues": [
-        { "say": "蚊子自己不产热。外面几度，它就几度。" },
-        { "say": "二十五到三十度它最欢。掉到十度以下，就飞不动了，你耳边也清净了。", "sub": "25–30℃ 它最欢。掉到 10℃ 以下就飞不动，你耳边也清净了" },
-        { "say": "可冬天有好几个月，没吃没喝，还没暖气。它有两种熬法。" }
-      ] },
-    { "type": "hero", "transition": "push", "props": { "name": "hide", "chapter": "第一种：学熊", "fallback": { "type": "compare", "props": { "heading": "要过冬的库蚊", "left": { "label": "你以为", "icon": "🩸", "title": "吸血囤粮", "points": ["秋天咬得凶", "是在攒过冬的粮"], "tone": "bad" }, "right": { "label": "其实", "icon": "🌼", "title": "改喝花蜜", "points": ["基本不吸血", "脂肪攒到两倍"], "tone": "good" } } } },
-      "cues": [
-        { "say": "夜里嗡嗡叫的是库蚊。它学的是熊：先吃胖，再找个洞。" },
-        { "say": "你可能以为，秋天它咬你，就是在囤过冬的粮。", "gap": 0.8 },
-        { "say": "反了。要过冬的那批雌蚊，基本不吸血，改喝花蜜。" },
-        { "say": "糖变成脂肪存进肚子，一周就能攒到平时的两倍。" },
-        { "say": "然后钻进地下室、管道井，趴着不动，像手机开了省电模式。" }
-      ] },
-    { "type": "hero", "transition": "wipe", "props": { "name": "eggs", "chapter": "第二种：学草", "fallback": { "type": "bullets", "props": { "heading": "花蚊子：留下卵", "variant": "cards", "items": [ { "icon": "🥚", "title": "耐冷又耐干", "desc": "粘在瓶罐内壁上" }, { "icon": "🌧️", "title": "春天遇水孵化", "desc": "所以现在倒掉积水" } ] } } },
-      "cues": [
-        { "say": "白天咬你的花蚊子，学的是草：自己熬不过冷冬，就留下种子。" },
-        { "say": "入秋后，雌蚊把一批特别的卵，粘在瓶瓶罐罐的内壁上。" },
-        { "say": "这种卵耐冷又耐干，能等上一整个冬天。春天水一泡，就孵出来。" },
-        { "say": "所以秋天还追着你咬的，多半是忙着产卵的那些：血是给卵用的。" },
-        { "say": "你现在就可以去阳台看一眼：花盆托盘里有没有积水？倒掉它。" }
-      ] },
-    { "type": "statement", "props": { "text": "蚊子没走\n它在*等春天*", "moment": "moment" },
-      "cues": [ { "say": "所以下次你收起电蚊拍的时候，记住：蚊子没走，它只是在等春天。" } ] },
-    { "type": "outro", "props": { "style": "qa", "answer": "库蚊*吃胖了躲起来*，花蚊子*留下卵*", "cta": "冬天你在哪儿见过蚊子？", "sources": "来源：PNAS 2005 · Communications Biology 2022 · PLoS NTD 2024" },
-      "cues": [
-        { "say": "冬天你在哪儿见过蚊子？评论区说说。看懂了，打个加一。", "sub": "冬天你在哪儿见过蚊子？评论区说说。看懂了，打个 +1" }
-      ] }
+  "answer": 2,
+  "at": [
+   0,
+   1
   ],
-  "sfx": [
-    { "scene": 1, "cue": 0, "at": 0.5, "type": "pop" },
-    { "scene": 1, "cue": 1, "at": 0.05, "type": "up" },
-    { "scene": 1, "cue": 1, "at": 0.45, "type": "drop" },
-    { "scene": 1, "cue": 1, "at": 0.7, "type": "thud" },
-    { "scene": 1, "cue": 2, "at": 0.1, "type": "wind", "dur": 1.8, "amp": 0.06 },
-    { "scene": 1, "cue": 2, "at": 0.8, "type": "blip" },
-    { "scene": 2, "cue": 0, "at": 0.04, "type": "shutter" },
-    { "scene": 2, "cue": 0, "at": 0.66, "type": "pop" },
-    { "scene": 2, "cue": 1, "at": 0.4, "type": "whoosh", "amp": 0.08 },
-    { "scene": 2, "cue": 2, "at": 0.0, "type": "stamp" },
-    { "scene": 2, "cue": 2, "at": 0.62, "type": "bubble", "n": 4 },
-    { "scene": 2, "cue": 3, "at": 0.15, "type": "rise", "dur": 1.6, "amp": 0.07 },
-    { "scene": 2, "cue": 3, "at": 0.7, "type": "ding" },
-    { "scene": 2, "cue": 4, "at": 0.06, "type": "sweep", "amp": 0.07 },
-    { "scene": 2, "cue": 4, "at": 0.78, "type": "click" },
-    { "scene": 3, "cue": 0, "at": 0.04, "type": "shutter" },
-    { "scene": 3, "cue": 0, "at": 0.78, "type": "drop" },
-    { "scene": 3, "cue": 1, "at": 0.3, "type": "count", "n": 6, "dur": 1.4 },
-    { "scene": 3, "cue": 2, "at": 0.05, "type": "wind", "dur": 1.4, "amp": 0.06 },
-    { "scene": 3, "cue": 2, "at": 0.58, "type": "pour", "dur": 1.4, "amp": 0.06 },
-    { "scene": 3, "cue": 2, "at": 0.9, "type": "sparkle", "dur": 0.6, "n": 5 },
-    { "scene": 3, "cue": 3, "at": 0.3, "type": "tap" },
-    { "scene": 3, "cue": 3, "at": 0.72, "type": "pop" },
-    { "scene": 3, "cue": 4, "at": 0.7, "type": "pour", "dur": 1.0, "amp": 0.06 },
-    { "scene": 3, "cue": 4, "at": 0.95, "type": "success" }
+  "reveal": [
+   2,
+   4,
+   0.35
   ]
+ },
+ "nudges": [
+  {
+   "at": [
+    3,
+    4
+   ],
+   "kind": "try",
+   "text": "看看花盆托盘有没有水"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Robich & Denlinger (2005), Diapause in the mosquito Culex pipiens evokes a metabolic switch from blood feeding to sugar gluttony, PNAS（准备过冬的雌蚊不吸血、只取食糖分；一周内积累的脂肪约为不滞育雌蚊的两倍；在洞穴、涵洞、不供暖的地下室越冬）",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1276097"
+  },
+  {
+   "title": "Field et al. (2022), Semi-field and surveillance data define the natural diapause timeline for Culex pipiens across the United States, Communications Biology（库蚊雌性成蚊滞育：不吸血、卵巢停止发育、积累脂肪，躲进洞穴、涵洞、地下雨水管；由光周期和温度触发）",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9701209/"
+  },
+  {
+   "title": "PLoS Neglected Tropical Diseases (2024): Temperature and photoperiod differentially impact maternal phenotypes in diapause egg-laying Aedes albopictus（成虫熬不过寒冬；雌蚊感知季节变化产下滞育卵，来年春天孵化）",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11556710/"
+  },
+  {
+   "title": "澎湃号：为啥最近气温降了，蚊子还更“猖狂”了？（变温动物，25–30℃ 最活跃，10℃ 以下停止繁殖；伊蚊以卵越冬，库蚊、按蚊以成虫越冬）",
+   "url": "https://m.thepaper.cn/baijiahao_24423411"
+  },
+  {
+   "title": "Contra Costa Mosquito & Vector Control District: Where do mosquitoes go in winter",
+   "url": "https://www.contracostamosquito.gov/where-do-mosquitoes-go-in-winter"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "props": {
+    "style": "cold",
+    "moment": "moment",
+    "hero": "cold",
+    "kicker": "每日一问",
+    "title": "入秋了\n*蚊子在忙什么*？"
+   },
+   "cues": [
+    {
+     "say": "天都转凉了，你手背上又被叮了个包。这些蚊子，正忙着准备过冬。"
+    },
+    {
+     "say": "先猜一个：嗡嗡叫的蚊子，冬天会冻死、飞去南方，还是躲进地下室？"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "zoom",
+   "props": {
+    "name": "cold",
+    "chapter": "天再冷会怎样",
+    "fallback": {
+     "type": "stat",
+     "props": {
+      "heading": "蚊子怕冷",
+      "value": 10,
+      "unit": "℃",
+      "caption": "低于它就飞不动、不繁殖",
+      "note": "入秋这个温度它还飞得动"
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "蚊子自己不产热。外面几度，它就几度。"
+    },
+    {
+     "say": "入秋这个温度它还飞得动，所以还咬你。掉到十度以下，就飞不动了。",
+     "sub": "入秋这个温度它还飞得动，所以还咬你。掉到 10℃ 以下就飞不动了"
+    },
+    {
+     "say": "可冬天有好几个月，没吃没喝，还没暖气。趁现在，它有两种准备。"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "push",
+   "props": {
+    "name": "hide",
+    "chapter": "第一种：学熊",
+    "fallback": {
+     "type": "compare",
+     "props": {
+      "heading": "要过冬的库蚊",
+      "left": {
+       "label": "你以为",
+       "icon": "🩸",
+       "title": "吸血囤粮",
+       "points": [
+        "秋天咬得凶",
+        "是在攒过冬的粮"
+       ],
+       "tone": "bad"
+      },
+      "right": {
+       "label": "其实",
+       "icon": "🌼",
+       "title": "改喝花蜜",
+       "points": [
+        "基本不吸血",
+        "脂肪攒到两倍"
+       ],
+       "tone": "good"
+      }
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "夜里嗡嗡叫的是库蚊。它学的是熊：先吃胖，再找个洞。"
+    },
+    {
+     "say": "你可能以为，这会儿它咬你，就是在囤过冬的粮。",
+     "gap": 0.8
+    },
+    {
+     "say": "反了。要过冬的那批雌蚊，基本不吸血，改喝花蜜。"
+    },
+    {
+     "say": "糖变成脂肪存进肚子，一周就能攒到平时的两倍。"
+    },
+    {
+     "say": "等天真冷了，就钻进地下室、管道井，像手机开了省电模式。"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "wipe",
+   "props": {
+    "name": "eggs",
+    "chapter": "第二种：学草",
+    "fallback": {
+     "type": "bullets",
+     "props": {
+      "heading": "花蚊子：留下卵",
+      "variant": "cards",
+      "items": [
+       {
+        "icon": "🥚",
+        "title": "耐冷又耐干",
+        "desc": "粘在瓶罐内壁上"
+       },
+       {
+        "icon": "🌧️",
+        "title": "春天遇水孵化",
+        "desc": "所以现在倒掉积水"
+       }
+      ]
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "白天咬你的花蚊子，学的是草：自己熬不过冷冬，就留下种子。"
+    },
+    {
+     "say": "这会儿，雌蚊正把一批特别的卵，粘在瓶瓶罐罐的内壁上。"
+    },
+    {
+     "say": "这种卵耐冷又耐干。等来年春天水一泡，就孵出来。"
+    },
+    {
+     "say": "所以现在还追着你咬的，多半是忙着产卵的那些：血是给卵用的。"
+    },
+    {
+     "say": "你现在就可以去阳台看一眼：花盆托盘里有没有积水？倒掉它。"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "props": {
+    "text": "蚊子不是快没了\n它在*准备过冬*",
+    "moment": "moment"
+   },
+   "cues": [
+    {
+     "say": "下次入秋又被叮一口，你就知道：蚊子不是快没了，是在准备过冬。"
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "props": {
+    "style": "qa",
+    "answer": "库蚊*喝花蜜攒脂肪*，花蚊子*产下过冬的卵*",
+    "cta": "入秋后你被咬了几个包？",
+    "sources": "来源：PNAS 2005 · Communications Biology 2022 · PLoS NTD 2024"
+   },
+   "cues": [
+    {
+     "say": "入秋后你被咬了几个包？评论区报个数。看懂了，打个加一。",
+     "sub": "入秋后你被咬了几个包？评论区报个数。看懂了，打个 +1"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.5,
+   "type": "pop"
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.2,
+   "type": "pop"
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.45,
+   "type": "drop"
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.7,
+   "type": "thud"
+  },
+  {
+   "scene": 1,
+   "cue": 2,
+   "at": 0.1,
+   "type": "wind",
+   "dur": 1.8,
+   "amp": 0.06
+  },
+  {
+   "scene": 1,
+   "cue": 2,
+   "at": 0.8,
+   "type": "blip"
+  },
+  {
+   "scene": 2,
+   "cue": 0,
+   "at": 0.04,
+   "type": "shutter"
+  },
+  {
+   "scene": 2,
+   "cue": 0,
+   "at": 0.66,
+   "type": "pop"
+  },
+  {
+   "scene": 2,
+   "cue": 1,
+   "at": 0.4,
+   "type": "whoosh",
+   "amp": 0.08
+  },
+  {
+   "scene": 2,
+   "cue": 2,
+   "at": 0.0,
+   "type": "stamp"
+  },
+  {
+   "scene": 2,
+   "cue": 2,
+   "at": 0.62,
+   "type": "bubble",
+   "n": 4
+  },
+  {
+   "scene": 2,
+   "cue": 3,
+   "at": 0.15,
+   "type": "rise",
+   "dur": 1.6,
+   "amp": 0.07
+  },
+  {
+   "scene": 2,
+   "cue": 3,
+   "at": 0.7,
+   "type": "ding"
+  },
+  {
+   "scene": 2,
+   "cue": 4,
+   "at": 0.06,
+   "type": "sweep",
+   "amp": 0.07
+  },
+  {
+   "scene": 2,
+   "cue": 4,
+   "at": 0.78,
+   "type": "click"
+  },
+  {
+   "scene": 3,
+   "cue": 0,
+   "at": 0.04,
+   "type": "shutter"
+  },
+  {
+   "scene": 3,
+   "cue": 0,
+   "at": 0.78,
+   "type": "drop"
+  },
+  {
+   "scene": 3,
+   "cue": 1,
+   "at": 0.3,
+   "type": "count",
+   "n": 6,
+   "dur": 1.4
+  },
+  {
+   "scene": 3,
+   "cue": 2,
+   "at": 0.05,
+   "type": "wind",
+   "dur": 1.4,
+   "amp": 0.06
+  },
+  {
+   "scene": 3,
+   "cue": 2,
+   "at": 0.58,
+   "type": "pour",
+   "dur": 1.4,
+   "amp": 0.06
+  },
+  {
+   "scene": 3,
+   "cue": 2,
+   "at": 0.9,
+   "type": "sparkle",
+   "dur": 0.6,
+   "n": 5
+  },
+  {
+   "scene": 3,
+   "cue": 3,
+   "at": 0.3,
+   "type": "tap"
+  },
+  {
+   "scene": 3,
+   "cue": 3,
+   "at": 0.72,
+   "type": "pop"
+  },
+  {
+   "scene": 3,
+   "cue": 4,
+   "at": 0.7,
+   "type": "pour",
+   "dur": 1.0,
+   "amp": 0.06
+  },
+  {
+   "scene": 3,
+   "cue": 4,
+   "at": 0.95,
+   "type": "success"
+  }
+ ]
 }

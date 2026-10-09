@@ -1,10 +1,10 @@
 'use strict';
-// 天冷了蚊子去哪了 —— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 cream + 画风 cutout（每块实心色带软投影，不描边）。
+// 入秋了，蚊子在忙什么（站在“刚入秋”的现在讲它怎么准备过冬）—— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 cream + 画风 cutout（每块实心色带软投影，不描边）。
 // 角色：一只要过冬的库蚊雌蚊，围着红围巾（moz）。别的蚊子都没有脸（bug）。
-//   cold ：外面几度它就几度；十度以下飞不动；冬天有好几个月，两种熬法
+//   cold ：外面几度它就几度；入秋还飞得动，十度以下飞不动；冬天有好几个月，趁现在两种准备
 //   hide ：学熊——你以为它咬你是囤粮，其实改喝花蜜，喝成小胖子，钻进地下室开省电模式
 //   eggs ：学草——花蚊子自己熬不过去，留下耐冷耐干的卵；秋天咬你的是忙着产卵的；倒掉花盆托盘里的水
-// moment：降温那天晚上，你把电蚊拍收进柜子（开场）；结尾回到同一个画面，柜子边上趴着睡着的它。cover：封面海报。
+// moment：刚入秋的晚上，手背上又被叮了一个包（开场）；结尾回到同一个画面，窗台的花上是正在喝花蜜的它。cover：封面海报。
 (() => {
   const CX = W / 2, HEAD = '#E8C79E', BODY = '#B98A5C', DARK = '#6B4A33', DARK2 = '#3A302C', FAT = '#F5C24A', WATER = '#7DB7E8', SCARF = '#E5484D', SKIN = '#F2C29B', BLOOD = '#E5484D', POT = '#D9824F';
   const fillPath = (c, fn) => { ctx.fillStyle = c; ctx.beginPath(); fn(); ctx.closePath(); ctx.fill(); };
@@ -60,21 +60,22 @@
 
   // ======================================================================================= cold：外面几度，它就几度
   HERO.cold = S => {
-    const k0 = E.out(S.B(0, 0.6)), warm = E.io(S.B(1, 0.8)), cool = E.io(S.F(1, 0.42, 1.2)), k2 = E.io(S.B(2, 0.8));
-    const T = lerp(lerp(lerp(20, 28, warm), 8, cool), 2, k2), act = clamp((T - 10) / 16), gy = 838;
-    const tc = mix(WATER, COL.hot, clamp((T - 6) / 20));
+    const k0 = E.out(S.B(0, 0.6)), now = E.out(S.B(1, 0.5)), cool = E.io(S.F(1, 0.55, 1.2)), k2 = E.io(S.B(2, 0.8));
+    const T = lerp(lerp(20 + Math.sin(S.t * 0.9) * 1.2, 8, cool), 2, k2), act = clamp((T - 10) / 10), gy = 838;
+    const tc = mix(WATER, COL.hot, clamp((T - 6) / 16));
     fade(k0, () => {
       // 上半：它
       fillPath(COL.mint, () => { ctx.roundRect(70, gy, 940, 40, 20); });
       const mx = 590 + Math.sin(S.t * 2.1) * 130 * act, my = lerp(gy - 192, 560, act) + Math.sin(S.t * 3.6) * 50 * act;
-      const mood = k2 > 0.3 ? 'scared' : T > 24 ? 'joy' : T > 12 ? 'happy' : cool > 0.9 ? 'sad' : 'surprised';
+      const mood = k2 > 0.3 ? 'scared' : cool > 0.9 ? 'sad' : cool > 0.15 ? 'surprised' : now > 0.5 ? 'joy' : 'happy';
       moz(mx, my, 1.22, mood, { flap: act, look: k2 > 0.3 ? [0, -0.6] : null });
       if (!S.cover) {
-        emote('spark', mx + 130, my - 100, warm * (1 - cool), { size: 70 });
+        emote('spark', mx + 130, my - 100, now * (1 - cool), { size: 70 });
         emote('sweat', mx + 120, my - 80, clamp(cool * 2 - 1) * (1 - k2), { size: 66 });
         bubble('怎么*熬*？', mx + 20, my - 100, { k: E.out(S.F(2, 0.5, 0.35)), side: 1, size: 46 });
       }
-      chip('体温 = 气温', CX, 320, COL.sun, E.out(S.F(0, 0.5, 0.4)) * (1 - warm), 46);
+      chip('体温 = 气温', CX, 320, COL.sun, E.out(S.F(0, 0.5, 0.4)) * (1 - now), 46);
+      chip('入秋：还飞得动', CX, 320, COL.mint, now * (1 - cool), 46);
       // 冬天有好几个月：三张月历 + 雪
       fade(k2, () => snow(90, 990, 440, gy - 10, 9, S.t));
       ['12 月', '1 月', '2 月'].forEach((s, i) => popAt(270 + i * 270, 340, S.B(2, 0.4, 0.25 + i * 0.3), () => {
@@ -83,16 +84,14 @@
       }));
       // 下半：一根横着的温度计
       const tr = { x: 110, y: 1090, w: 860, h: 56 }, xT = v => tr.x + tr.w * (v + 5) / 40;
-      fade(0.5, () => fillR({ x: xT(25), y: tr.y - 16, w: xT(30) - xT(25), h: tr.h + 32 }, COL.hot, 14));
       fillR(tr, COL.panel, 28);
       ctx.save(); rr(tr, 28); ctx.clip(); ctx.fillStyle = tc; ctx.fillRect(tr.x, tr.y, xT(T) - tr.x, tr.h); ctx.restore();
       circ(xT(T), tr.y + tr.h / 2, 40, tc); circ(xT(T), tr.y + tr.h / 2, 16, COL.panel);
       pen(COL.ink, 6, [10, 12]); ctx.beginPath(); ctx.moveTo(xT(10), tr.y - 40); ctx.lineTo(xT(10), tr.y + tr.h + 40); ctx.stroke(); ctx.setLineDash([]);
       big(Math.round(T) + '℃', 110, 1030, tc, 1, 150, 'left');
       txt('10℃', xT(10) + 16, tr.y + tr.h + 92, { size: 44, weight: 900, color: COL.ink });
-      chip('25–30℃ 最欢', xT(27.5) - 30, tr.y + tr.h + 78, COL.hot, warm, 40, COL.on);
       chip('飞不动了', 232, tr.y + tr.h + 78, WATER, clamp(cool * 2 - 1), 40);
-      popAt(760, 1010, S.F(2, 0.72, 0.4), () => chip('两种熬法', 760, 1010, COL.sun, 1, 50));
+      popAt(760, 1010, S.F(2, 0.72, 0.4), () => chip('两种准备', 760, 1010, COL.sun, 1, 50));
     });
   };
 
@@ -217,59 +216,53 @@
     });
   };
 
-  // ======================================================================================= moment：降温那天晚上，把电蚊拍收进柜子
-  // 开场（S.moment === 'open'）：手把电蚊拍举进柜子，柜门关上，窗外的叶子落着落着变成了雪。结尾（'close'）：同一个画面，柜子边上趴着睡着的它。
+  // ======================================================================================= moment：刚入秋的晚上，手背上又被叮了一个包
+  // 开场（S.moment === 'open'）：一只花蚊子飞过来落在你手背上，鼓起一个包。结尾（'close'）：同一只手、同一个包，窗台那盆花上是正在喝花蜜的它。
   HERO.moment = S => {
-    const close = S.moment === 'close', u = S.u, lift = close ? 1 : E.io(clamp((u - 0.85) / 0.9)), away = close ? 1 : E.io(clamp((u - 1.8) / 0.5)), shut = close ? 1 : E.out(clamp((u - 2.15) / 0.4));
-    const cold = close ? 1 : E.io(clamp((u - 2.6) / 2.4));
+    const close = S.moment === 'close', u = S.u, fly = close ? 1 : E.io(clamp((u - 0.7) / 0.75)), bump = close ? 1 : E.out(clamp((u - 1.7) / 0.5)), suck = close ? 0 : clamp((u - 1.5) / 2);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1340); ctx.clip();
-    fillR({ x: 0, y: 0, w: W, h: 1340 }, '#F4E4CB'); fillR({ x: 0, y: 1210, w: W, h: 140 }, '#C99B6A');
-    // 窗：傍晚的天，枯枝，落叶变成雪
-    const win = { x: 70, y: 300, w: 330, h: 470 };
-    fillR(win, mix('#8FB4E3', '#27365F', cold), 20);
+    fillR({ x: 0, y: 0, w: W, h: 1340 }, '#F4E4CB');
+    // 窗：入秋的傍晚，枝上还有叶子，正一片片落
+    const win = { x: 70, y: 300, w: 400, h: 500 };
+    fillR(win, '#8FB4E3', 20);
     ctx.save(); rr(win, 20); ctx.clip();
-    pen(DARK2, 12); ctx.beginPath(); ctx.moveTo(win.x - 10, win.y + 150); ctx.quadraticCurveTo(win.x + 150, win.y + 120, win.x + 290, win.y + 40); ctx.moveTo(win.x + 150, win.y + 124); ctx.lineTo(win.x + 210, win.y + 200); ctx.stroke();
-    for (let i = 0; i < 7; i++) { const yy = win.y + ((S.t * (70 + h1(i) * 50) + h1(i * 3.3) * 470) % 470), xx = win.x + 30 + h1(i * 7.1) * 270 + Math.sin(S.t * 2 + i) * 20; fade(1 - cold, () => oval(xx, yy, 17, 10, i % 2 ? '#E8743B' : '#F5B041', S.t * 2 + i)); flake(xx, yy, 13, cold, '#FFFFFF'); }
+    ctx.fillStyle = '#F7C873'; ell(win.x + 310, win.y + 400, 70, 70);
+    pen(DARK2, 12); ctx.beginPath(); ctx.moveTo(win.x - 10, win.y + 150); ctx.quadraticCurveTo(win.x + 170, win.y + 120, win.x + 340, win.y + 40); ctx.moveTo(win.x + 170, win.y + 124); ctx.lineTo(win.x + 240, win.y + 200); ctx.stroke();
+    for (const [x, y, r] of [[60, 140, 0.4], [130, 118, -0.3], [215, 150, 0.9], [270, 78, 0.2], [320, 52, -0.5]]) oval(win.x + x, win.y + y, 22, 12, '#F5B041', r);
+    for (let i = 0; i < 6; i++) { const yy = win.y + ((S.t * (60 + h1(i) * 50) + h1(i * 3.3) * 500) % 500), xx = win.x + 30 + h1(i * 7.1) * 340 + Math.sin(S.t * 2 + i) * 22; oval(xx, yy, 18, 10, i % 2 ? '#E8743B' : '#F5B041', S.t * 2 + i); }
     ctx.restore();
     strokeR(win, '#FFFFFF', 14, 20); line(win.x + win.w / 2, win.y, win.x + win.w / 2, win.y + win.h, '#FFFFFF', 10);
-    // 柜子：两扇门，右边那扇一直关着，左边那扇开着等你放东西
-    const cab = { x: 470, y: 340, w: 560, h: 1100 }, inr = { x: 494, y: 372, w: 262, h: 1000 };
-    fillR(cab, '#B9783F', 14); fillR({ x: cab.x - 16, y: cab.y - 26, w: cab.w + 32, h: 40 }, '#9A5F2E', 12);
-    fillR(inr, '#4A2F1C', 8); fillR({ x: inr.x, y: 1010, w: inr.w, h: 20 }, '#B9783F');
-    fillR({ x: 530, y: 1085, w: 76, h: 120 }, '#5BB98C', 18); fillR({ x: 550, y: 1058, w: 36, h: 34 }, '#FFFFFF', 8); fillR({ x: 630, y: 1140, w: 104, h: 66 }, '#E5484D', 10);
-    fillR({ x: 768, y: 372, w: 240, h: 1000 }, '#D9A066', 8); circ(800, 880, 18, '#FFFFFF');
-    // 电蚊拍：从手里举进柜子
-    const sx = lerp(250, 628, lift), sy = lerp(1180, 720, lift), sr = lerp(-0.3, 0.06, lift);
-    ctx.save(); ctx.translate(sx, sy); ctx.rotate(sr); ctx.scale(0.8, 0.8);
-    fillR({ x: -26, y: 60, w: 52, h: 300 }, '#FFC531', 22);
-    fillPath('#FFC531', () => { ctx.ellipse(0, -110, 150, 190, 0, 0, 7); }); fillPath('#3A302C', () => { ctx.ellipse(0, -110, 122, 162, 0, 0, 7); });
-    ctx.save(); ctx.beginPath(); ctx.ellipse(0, -110, 122, 162, 0, 0, 7); ctx.clip(); pen('#C9CED6', 4); for (let i = -5; i <= 5; i++) { ctx.beginPath(); ctx.moveTo(i * 26, -290); ctx.lineTo(i * 26, 70); ctx.moveTo(-150, -110 + i * 34); ctx.lineTo(150, -110 + i * 34); ctx.stroke(); } ctx.restore();
-    ctx.restore();
-    // 左边的柜门：合上
-    const dw = lerp(26, inr.w + 6, shut);
-    fillR({ x: inr.x - 2, y: inr.y, w: dw, h: inr.h }, '#D9A066', 8); if (shut > 0.6) circ(inr.x + dw - 34, 880, 18, '#FFFFFF');
-    if (!close) emote('puff', inr.x + inr.w, 1120, clamp((u - 2.5) * 4) * (1 - clamp((u - 3.2) * 2)), { size: 110 });
-    // 你的手：握着拍柄，放好就收回去
-    if (away < 0.99) {
-      ctx.save(); ctx.translate(sx - Math.sin(sr) * 200, sy + 200 + away * 760); ctx.rotate(sr * 0.6);
-      fillR({ x: -64, y: 150, w: 128, h: 760 }, '#4DA3FF', 30);
-      fit({ x: -140, y: -150, w: 280, h: 420 }, ART.hand.w, ART.hand.h, () => ART.hand.draw({ sleeve: '#4DA3FF' }), 'bottom');
-      ctx.restore();
+    fillR({ x: 40, y: win.y + win.h + 4, w: W - 80, h: 30 }, '#FFFFFF', 10);      // 窗台
+    // 窗台上的一盆花，底下垫着托盘
+    const px = 800, py = win.y + win.h + 4;
+    flower(px - 40, py - 330, 0.9, py - 150); flower(px + 50, py - 270, 0.75, py - 150);
+    fillPath(POT, () => { ctx.moveTo(px - 110, py - 160); ctx.lineTo(px + 110, py - 160); ctx.lineTo(px + 80, py - 22); ctx.lineTo(px - 80, py - 22); });
+    fillR({ x: px - 124, y: py - 180, w: 248, h: 40 }, mix(POT, COL.ink, 0.15), 12); fillR({ x: px - 140, y: py - 26, w: 280, h: 30 }, mix(POT, COL.ink, 0.15), 12);
+    if (close) { moz(px - 150, py - 420, 0.95, 'joy', { fat: 1, flap: 1 }); emote('heart', px - 60, py - 520, 1, { size: 60 }); }
+    // 你的手：手背朝你，从下面伸进来
+    const hr = { x: 300, y: 850, w: 420, h: 640 }, bx = 520, by = 1215;
+    fillR({ x: hr.x + 110, y: 1330, w: 200, h: 80 }, '#4DA3FF');
+    fit(hr, ART.hand.w, ART.hand.h, () => ART.hand.draw({ sleeve: '#4DA3FF' }), 'bottom');
+    fade(bump, () => { circ(bx + 46, by + 30, 30 * bump, '#F08A7B'); circ(bx + 46, by + 30, 13 * bump, '#E5484D'); });
+    // 花蚊子：飞过来，落下，肚子慢慢变红
+    if (!close) {
+      const mx = lerp(960, bx, fly) + Math.sin(u * 9) * 46 * (1 - fly), my = lerp(380, by - 78, fly) + Math.cos(u * 7) * 36 * (1 - fly);
+      bug(mx, my, 1.25, { stripe: 1, flap: 1 - fly, blood: suck, rot: 0.25 * fly });
+      emote('bang', bx + 200, by - 170, clamp((u - 1.7) * 4) * (1 - clamp((u - 2.6) * 2)), { size: 120 });
+      emote('anger', bx + 210, by - 160, clamp((u - 2.7) * 3), { size: 96 });
     }
-    // 结尾：它就趴在窗台下面，睡着了
-    if (close) { moz(320, 1050, 1.05, 'sleepy', { fat: 1 }); emote('zzz', 430, 940, 1, { size: 96, color: DARK2 }); }
     ctx.restore();
   };
 
   // ======================================================================================= cover：封面海报
-  // 一样东西：一只戴毛线帽、围红围巾、喝胖了的蚊子，一脸得意地待在雪里。主体画在 S.box 里（竖版在标题下面，横版在右半边）。
+  // 一样东西：一只围红围巾、喝胖了的蚊子，一脸得意地站在落叶里。主体画在 S.box 里（竖版在标题下面，横版在右半边）。
   HERO.cover = S => {
     const b = S.box, cx = b.x + b.w / 2, cy = b.y + b.h / 2, k = Math.min(b.w / 960, b.h / 820);
     posterBg('#C9A8FF', '#3A1C8C', { x: cx, y: cy });
     ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k);
-    for (const [x, y, r] of [[-400, -300, 34], [-250, 330, 26], [330, 300, 38], [-440, 60, 22], [60, -360, 24], [420, 40, 26]]) flake(x, y, r, 0.95, '#FFFFFF');
-    oval(S.wide ? 60 : -40, S.wide ? 330 : 370, S.wide ? 360 : 420, 46, '#FFFFFF');
-    moz(S.wide ? 250 : 190, S.wide ? 10 : -10, S.wide ? 1.9 : 2.25, 'smug', { fat: 1, hat: 1, wing: 0.82, look: [0.5, -0.3] });
+    for (const [x, y, r, c] of [[-400, -300, 0.5, 0], [-250, 340, -0.4, 1], [360, 290, 0.9, 0], [-440, 40, 1.3, 1], [40, -350, -0.2, 0], [430, 20, 0.3, 1], [-120, -250, 1.0, 1]]) oval(x, y, 46, 25, c ? '#FF8A3D' : '#FFC531', r);
+    oval(S.wide ? 60 : -40, S.wide ? 330 : 370, S.wide ? 360 : 420, 46, '#FFE9B8');
+    moz(S.wide ? 250 : 190, S.wide ? 10 : -10, S.wide ? 1.9 : 2.25, 'smug', { fat: 1, wing: 0.82, look: [0.5, -0.3] });
     ctx.restore();
   };
 })();
