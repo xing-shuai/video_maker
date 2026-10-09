@@ -35,6 +35,11 @@ argument-hint: "[题目，可省略；可以带“横屏”，不带就是竖屏
 - `docs/ROUTINE.md` 第 3 步的“前两秒”一条：冷开场、第一句给出半个结论、章节序号、片尾引导。
 - `docs/AUTHORING.md` 的“风格和画风 · 怎么选”：风格每期自己挑，不和最近两期相同。
 - `docs/ROUTINE.md` 第 5 步：预检时单独看前两秒的三张图。
+- `docs/ROUTINE.md` 第 1 步的“观众点题”：`requests.md` 里有没做的问题时优先做它。
+- `docs/ROUTINE.md` 第 3 步的“场景感”一条：片子从观众自己的一个时刻开始（`episode.json` 的 `moment`、`hero.js` 的 `HERO.moment`），结尾回到它；第一句旁白用“你”把人放进去，落点说“下次你……”。
+- `docs/ROUTINE.md` 第 3 步的“趣味”一条：每期一个有脸的角色（`face` / `emote` / `bubble`）、一个贯穿全片的比方、一处反转，先写进 `episode.json` 的 `fun`；好笑不能讲错。
+- `docs/ROUTINE.md` 第 3 步的“互动”一条：开头让观众先猜（`guess`）、中段给一件事做（`nudges`）、最后一句以“打个加一”收尾；`publish.md` 多一节“置顶评论”。
+- `docs/ROUTINE.md` 第 7 步的“封面”：封面不再取主场景的一帧，默认专门画一张海报（或用实拍照片）；标题只给冲突、不给答案；定稿前看缩略图对比 `build/check/cover-wall.png`。
 
 ## 交付
 

@@ -4,7 +4,8 @@
 **只生成，不发布**，成片由人看过后手动上传。
 默认出竖屏 1080×1920（短视频平台）；对 agent 说“做一期横屏的”，或在 `episode.json` 里写 `"format": "landscape"`，就出 1920×1080 的横屏。
 每期按题目的领域选一种风格（15 种：手绘笔记、手写白板、拼贴剪纸、晴空、极简白、深色霓虹、纸面、黑板、蓝图、撞色贴纸、奶油、牛皮纸、水墨、晚霞、复古终端）和一种画风（9 种：平涂、钢笔手绘、简笔线条、手绘、漫画描边、剪纸叠层、线稿、霓虹光管、像素）。
-每期带一张封面：成片的第 0 帧就是封面图（大字封面标题 + 主场景的画面），同时另存为 `out/封面.png`；竖屏的片子再出一张横版的 `out/封面-横版.png`（1920×1080，给 B 站这类用横版封面的平台）。
+每期从观众自己生活里的一个瞬间开场（第一视角的生活画面，而不是原理图），讲完原理再回到那个瞬间。每期有一个有脸的主角（片子里那个看不见的东西，会慌、会得意、会说一两句话）、一个贯穿全片的比方和一处反转。片子里有几处直接和观众互动：开头弹一张“先猜一个”的选择卡、讲到答案时揭晓，中段有一条“试一下”的提示，最后一句固定是“看懂了，评论区打个 +1”（频道名“看完智商+1”写在 `engine/series.json` 的 `channel`）。评论区里观众想知道的问题贴进根目录的 `requests.md`，出片时优先从里面选题。
+每期带一张封面：成片的第 0 帧就是封面图（大字封面标题 + 专门为封面画的一张海报，或一张实拍照片），同时另存为 `out/封面.png`；竖屏的片子再出一张横版的 `out/封面-横版.png`（1920×1080，给 B 站这类用横版封面的平台）。
 
 整条流水线没有 npm 依赖，画面是浏览器里的 Canvas（可选 three.js 的 3D），逐帧截图后用 ffmpeg 合成：
 
@@ -63,6 +64,7 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 |---|---|
 | `engine/` | 画面引擎：模板、开头 / 结尾样式、转场、风格和画风（`core.js` 的 `LOOKS`、`looks.js`）、3D 工具层、素材绘制；`series.json` 是音色池和“领域 → 风格 / 画风”的对照表，`calendar.json` 是节日节点和日常题目清单 |
 | `tools/` | 配音、时间轴、配乐、渲染、素材检索、往期列表、存档脚本；`build.sh` 一条命令出片 |
+| `requests.md` | 观众点题：把评论区里的问题贴在这里，出片时优先选 |
 | `docs/ROUTINE.md` | 每日流程（选题优先级、查证、预检、交付、标题和文案的写法） |
 | `docs/AUTHORING.md` | `episode.json` 和主场景 `hero.js` 的写法、模板参数、绘图 API |
 | `docs/TASK_PROMPT.md` | 定时任务提示词的副本 |
@@ -149,7 +151,7 @@ tools/build.sh demo/showcase
 node tools/topics.mjs                              # 往期、未来 10 天的节点、可选音色
 .venv/bin/python tools/tts.py episodes/<id>         # 配音（只重新合成改过的句子）
 node tools/timeline.mjs episodes/<id>               # 校验 + 时间轴
-node tools/render.mjs episodes/<id> --check         # 每句旁白一格的预检图 -> build/check/sheet-*.png
+node tools/render.mjs episodes/<id> --check         # 每句旁白一格的预检图 -> build/check/sheet-*.png，外加封面的缩略图对比 cover-wall.png
 tools/build.sh episodes/<id>                        # 出片
 ```
 

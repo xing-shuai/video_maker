@@ -177,15 +177,18 @@ if (PORTRAIT) (() => {
 
   // cold: the film opens on the hero scene, already in motion; then the picture dims and the title lands on it
   TITLE.cold = S => {
-    const p = S.props, hs = TL.scenes.find(s => s.type === 'hero' && !s.props.useFallback && (!p.hero || s.props.name === p.hero));
-    if (!hs || !HERO[hs.props.name]) return TITLE.kinetic(S);
-    const hold = coldHold(p, S.dur), k = E.out5(prog(S.u, hold, hold + 0.6)), speed = p.speed || 1, hd = hs.t1 - hs.t0;
-    const tt = hs.t0 + clamp(p.from ?? hd * 0.55, 0, Math.max(0, hd - S.dur * speed - 0.4)) + S.u * speed, now = G.t;
-    G.counting = false; G.t = tt;
-    ctx.save(); ctx.translate(CX, H / 2); ctx.scale(1 + 0.06 * k, 1 + 0.06 * k); ctx.translate(-CX, -H / 2);
-    TEMPLATES.hero(sceneContext(hs, tt));
-    ctx.restore();
-    G.t = now; G.counting = true;
+    const p = S.props, mo = momentOf(p), hs = TL.scenes.find(s => s.type === 'hero' && !s.props.useFallback && (!p.hero || s.props.name === p.hero));
+    if (!mo && (!hs || !HERO[hs.props.name])) return TITLE.kinetic(S);
+    const hold = coldHold(p, S.dur), k = coldGate(S) - hold < 1.6 ? 0 : E.out5(prog(S.u, hold, hold + 0.6)), speed = p.speed || 1;
+    if (mo) playMoment(S, mo, 'open', 1 + 0.06 * k);
+    else {
+      const hd = hs.t1 - hs.t0, tt = hs.t0 + clamp(p.from ?? hd * 0.55, 0, Math.max(0, hd - S.dur * speed - 0.4)) + S.u * speed, now = G.t;
+      G.counting = false; G.t = tt;
+      ctx.save(); ctx.translate(CX, H / 2); ctx.scale(1 + 0.06 * k, 1 + 0.06 * k); ctx.translate(-CX, -H / 2);
+      TEMPLATES.hero(sceneContext(hs, tt));
+      ctx.restore();
+      G.t = now; G.counting = true;
+    }
     if (k <= 0) return;
     ctx.fillStyle = rgba(COL.bg, 0.82 * k); ctx.fillRect(0, 0, W, H);
     const L = fitLines(p.title || '', 900, [156, 138, 120, 104, 90], 3, { weight: 900 }), size = L.size, n = L.lines.length;
@@ -367,11 +370,13 @@ if (PORTRAIT) (() => {
     }
   };
 
-  // statement: one sentence that lands, in up to five short lines; with a `draw` the drawing takes the upper half
+  // statement: one sentence that lands, in up to five short lines; with a `draw` the drawing takes the upper half;
+  // with a `moment` the film's opening moment plays behind it again, dimmed
   TEMPLATES.statement = S => {
-    const p = S.props;
-    motif(S, p.motif || 'rings', 0.7);
-    const hasVis = p.draw && vis(p.draw, { x: PX, y: 250, w: PW, h: 540 }, S, E.out(prog(S.u, 0.1, 1.2)));
+    const p = S.props, mo = momentOf(p);
+    if (mo) { playMoment(S, mo, 'close'); ctx.fillStyle = rgba(COL.bg, 0.72 * E.out(prog(S.u, 0.5, 1.3))); ctx.fillRect(0, 0, W, H); }   // back where the film began
+    else motif(S, p.motif || 'rings', 0.7);
+    const hasVis = !mo && p.draw && vis(p.draw, { x: PX, y: 250, w: PW, h: 540 }, S, E.out(prog(S.u, 0.1, 1.2)));
     const L = fitLines(p.text || '', 920, hasVis ? [78, 70, 62, 54] : [108, 96, 84, 74, 64], hasVis ? 4 : 5, { weight: 900, fam: F.serif });
     const n = L.lines.length, lh = L.size * 1.42, y0 = (hasVis ? 1050 : 780) - (n - 1) * lh / 2 + L.size * 0.35;
     L.lines.forEach((ln, i) => {

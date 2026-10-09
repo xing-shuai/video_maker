@@ -49,6 +49,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     console.log(`${e.date}  ${e.title}${e.built ? '' : '  [未出片]'}`);
     if (e.publishTitle) console.log(`    发布标题: ${e.publishTitle}`);
     if (e.cover && e.cover.title) console.log(`    封面: ${String(e.cover.title).replace(/\n/g, ' / ').replace(/\*/g, '')}（${e.cover.style || 'block'}）`);
+    if (e.fun) console.log(`    趣味: 角色 ${e.fun.character || '?'}   比方 ${e.fun.analogy || '?'}`);
     console.log(`    类型: ${e.origin || '?'}   领域: ${e.field || '?'}   原理: ${e.principle || '?'}`);
     console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   风格/画风: ${e.look || 'night'}/${e.art || 'flat'}   theme/mood: ${e.theme}/${e.mood}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
     console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   配乐: ${e.mood || 'curious'}${e.music && e.music.groove ? ' / ' + e.music.groove : ''}   音色: ${e.voice || 'teacher'}   转场: ${e.transition || 'wipe'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? '用了' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
@@ -57,6 +58,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   if (fields.length) console.log(`\n最近 ${fields.length} 期的领域: ${fields.join(' → ')}（新一期换一个领域）`);
   const origins = eps.slice(-5).map(e => e.origin || '?');
   console.log(`最近 ${origins.length} 期的选题类型: ${origins.join(' → ')}（优先级：日常相关 > 热点和节日 > 自由发挥）`);
+  // requests.md: questions viewers asked in the comments, pasted in by the user; the open ones come first when picking a topic
+  const reqFile = path.join(ROOT, 'requests.md'), open = fs.existsSync(reqFile) ? fs.readFileSync(reqFile, 'utf8').split('\n').filter(l => /^\s*-\s*\[ \]/.test(l)).map(l => l.replace(/^\s*-\s*\[ \]\s*/, '')) : [];
+  console.log(`\n观众点题（requests.md 里还没做的，${open.length} 条；选题时排在最前面，见 docs/ROUTINE.md “观众点题”）:`);
+  console.log(open.length ? open.map(l => '    ' + l).join('\n') : '    没有。');
+  const gs = eps.slice(-3).filter(e => e.guess).map(e => `${e.guess.q.replace(/\*/g, '')}（答案 ${'ABC'[e.guess.answer]}）`);
+  if (gs.length) console.log(`\n最近几期开头让观众猜的: ${gs.join(' → ')}（正确答案换个位置，问法也别一样）`);
   const nodes = upcomingNodes();
   console.log('\n未来 10 天的节日 / 节气 / 节点（engine/calendar.json 的 nodes；ideas 只是举例，可以自己想新角度）:');
   if (!nodes.length) console.log('    没有。');

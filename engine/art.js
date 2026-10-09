@@ -8,6 +8,33 @@ const PAL = {
 };
 
 const ART = {
+  // ---- the viewer's presence: a hand coming up from the bottom of the picture (theirs), and the phone it holds ----
+  // skin and sleeve are fixed colours (p.skin / p.sleeve override them); draw the thing being held first, the hand on top
+  hand: { w: 100, h: 150, align: 'bottom', draw(p) {                  // an open hand, fingers together, seen from behind
+    const skin = p.skin || '#F2C29B', dk = p.skinDk || '#D99F74';
+    ctx.fillStyle = p.sleeve || '#3D6FB6'; rr({ x: 26, y: 112, w: 48, h: 40 }, 8); ctx.fill();
+    ctx.fillStyle = skin;
+    ctx.save(); ctx.translate(26, 92); ctx.rotate(-0.62); rr({ x: -9, y: -40, w: 18, h: 48 }, 9); ctx.fill(); ctx.restore();      // thumb
+    [[22, 42], [36, 50], [50, 48], [64, 38]].forEach(([x, h]) => { rr({ x, y: 62 - h, w: 13.5, h: h + 10 }, 6.5); ctx.fill(); });   // fingers
+    rr({ x: 21, y: 56, w: 57.5, h: 62 }, 14); ctx.fill();                                                                            // palm
+    ctx.strokeStyle = dk; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (const x of [35.5, 49.5, 63.5]) { ctx.beginPath(); ctx.moveTo(x, 30); ctx.lineTo(x, 60); ctx.stroke(); }
+  } },
+  point: { w: 100, h: 150, align: 'bottom', draw(p) {                 // a hand pointing up with its index finger (to tap, to touch)
+    const skin = p.skin || '#F2C29B', dk = p.skinDk || '#D99F74';
+    ctx.fillStyle = p.sleeve || '#3D6FB6'; rr({ x: 30, y: 112, w: 48, h: 40 }, 8); ctx.fill();
+    ctx.fillStyle = skin;
+    rr({ x: 30, y: 4, w: 15, h: 70 }, 7.5); ctx.fill();                                                                              // index finger
+    rr({ x: 26, y: 58, w: 56, h: 60 }, 14); ctx.fill();                                                                              // fist
+    ctx.save(); ctx.translate(30, 96); ctx.rotate(0.5); rr({ x: -4, y: -30, w: 17, h: 40 }, 8.5); ctx.fill(); ctx.restore();          // thumb across
+    ctx.strokeStyle = dk; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (const x of [46.5, 58, 69.5]) { ctx.beginPath(); ctx.moveTo(x, 62); ctx.lineTo(x, 82); ctx.stroke(); }
+  } },
+  phone: { w: 70, h: 140, align: 'center', draw(p) {                  // a phone, screen towards the viewer (draw on the screen: x 6..64, y 8..132)
+    ctx.fillStyle = p.phone || '#1D2230'; rr({ x: 0, y: 0, w: 70, h: 140 }, 11); ctx.fill();
+    ctx.fillStyle = p.screen || '#EEF2F8'; rr({ x: 5, y: 7, w: 60, h: 126 }, 7); ctx.fill();
+    ctx.fillStyle = p.phone || '#1D2230'; rr({ x: 27, y: 10, w: 16, h: 5 }, 2.5); ctx.fill();
+  } },
   cat: { w: 108, h: 120, align: 'bottom', draw(p) {
     ctx.lineCap = 'round';
     ctx.strokeStyle = p.catDk; ctx.lineWidth = 9;

@@ -1,5 +1,7 @@
 {
   "series": "每日一问",
+  "channel": "看完智商+1",
+  "signoff": { "label": "看懂了", "text": "评论区打个 +1" },
   "targetSeconds": 90,
   "format": "portrait",
   "coverHold": 0.3,

@@ -98,6 +98,12 @@ else {
   if (cover.pos && !COVER_POS[portrait ? 'portrait' : 'landscape'].includes(cover.pos)) errors.push(`unknown cover.pos "${cover.pos}" for a ${format} film; use one of ${COVER_POS[portrait ? 'portrait' : 'landscape'].join(', ')}`);
   if (cover.hero && !heroes.includes(cover.hero)) errors.push(`cover.hero "${cover.hero}" is not one of the hero scenes (${heroes.join(', ') || 'none'})`);
   if (cover.badge) long('cover badge', cover.badge, 6);
+  // the picture: a poster drawn for the cover (cover.draw: a HERO function in hero.js that is not a scene) and / or a photo (cover.image)
+  const heroFile = path.join(ep, 'hero.js'), heroJs = fs.existsSync(heroFile) ? fs.readFileSync(heroFile, 'utf8') : '';
+  if (cover.draw && !new RegExp(`HERO\\s*\\.\\s*${cover.draw}\\s*=|HERO\\[\\s*['"]${cover.draw}['"]\\s*\\]\\s*=`).test(heroJs)) errors.push(`cover.draw "${cover.draw}": hero.js does not define HERO.${cover.draw}`);
+  if (cover.draw && heroes.includes(cover.draw)) warns.push(`cover.draw "${cover.draw}" is also a hero scene: a poster is drawn for the cover alone (to use a frame of that scene, write cover.hero instead)`);
+  if (cover.image) { needAsset('cover.image', cover.image); if (assets[cover.image] && assets[cover.image].kind !== 'image') errors.push(`cover.image "${cover.image}" is a video clip: a cover needs a photo`); }
+  if (!cover.draw && !cover.image) warns.push('the cover is a frame of the film: a diagram rarely reads as a thumbnail. Draw a poster for it (cover.draw) or use a photo of the thing itself (cover.image) — docs/AUTHORING.md "封面"');
   const prev = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();
   if (prev && prev.cover && (prev.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the previous episode (${prev.id}): pick another`);
 }
@@ -161,6 +167,55 @@ const styleOf = (e, type) => ((e.scenes || []).find(x => x.type === type) || {})
 for (const type of ['outro']) if (last && (episode.scenes || []).some(x => x.type === type) && styleOf(episode, type) === styleOf(last, type)) warns.push(`same ${type} style "${styleOf(episode, type)}" as the previous episode (${last.id}): pick another`);
 if (last && (episode.transition || 'wipe') === (last.transition || 'wipe') && episode.transition !== 'mix') warns.push(`same transition as the previous episode (${last.id}): pick another, or use "mix"`);
 if ((episode.scenes || []).some(s => s.type === 'hero') && !hasHero) errors.push('a hero scene is used but hero.js does not exist');
+// ---- the viewer's own moment: where in their life the film starts and ends (docs/ROUTINE.md "场景感")
+{
+  const scs = episode.scenes || [], def = n => new RegExp(`HERO\\s*\\.\\s*${n}\\s*=|HERO\\[\\s*['"]${n}['"]\\s*\\]\\s*=`).test(heroSrc);
+  scs.forEach((x, i) => { const m = (x.props || {}).moment; if (m && !['title', 'statement'].includes(x.type)) warns.push(`scene ${i} (${x.type}): "moment" only works on the title (style cold) and the statement`); else if (m && !def(m)) errors.push(`scene ${i} (${x.type}): moment "${m}": hero.js does not define HERO.${m}`); });
+  if (scs.some(x => x.type === 'hero')) {
+    const ts = scs.find(x => x.type === 'title'), st = scs.find(x => x.type === 'statement'), all = scs.flatMap(x => x.cues || []).map(c => String(c.say || ''));
+    if (!episode.moment) warns.push('episode.moment is missing: one line saying when and where the viewer meets this in their own life (docs/ROUTINE.md "场景感")');
+    if (ts && !(ts.props || {}).moment) warns.push('the film does not open on the viewer\'s moment: draw it (HERO.moment) and play it in the cold open — title props "moment"');
+    if (st && !(st.props || {}).moment && ts && (ts.props || {}).moment) warns.push('the statement does not return to the opening moment: give it "moment" too, so the film ends where it began');
+    if (all.length && !all.slice(0, 2).some(x => x.includes('你'))) warns.push('neither of the first two lines says “你”: open inside a moment of the viewer\'s own life');
+    if (all.length > 4 && !all.slice(-4).some(x => /下次|下回|以后|再遇到|再看到|再碰到|这时候|现在你/.test(x))) warns.push('the last lines never send the viewer back to their own life (“下次你……”): close on what they will notice or do next time');
+  }
+}
+// ---- fun: a character with a face, one comparison carried through the film, one turn (docs/ROUTINE.md "趣味")
+if ((episode.scenes || []).some(x => x.type === 'hero')) {
+  const fun = episode.fun || {};
+  for (const [k, what] of [['character', 'who the film follows — the invisible thing given a face, and what it wants'], ['analogy', 'the one everyday comparison the film keeps coming back to'], ['twist', 'the moment the viewer\'s assumption is turned over']])
+    if (!fun[k]) warns.push(`episode.fun.${k} is missing: ${what} (docs/ROUTINE.md "趣味")`);
+  if (fun.character && !/\bface\s*\(/.test(heroSrc)) warns.push('episode.fun.character is set but hero.js never calls face(): give the character a face and let it react (docs/AUTHORING.md "角色")');
+  if (last && last.fun && fun.analogy && norm(last.fun.analogy || '') === norm(fun.analogy)) warns.push(`same analogy as the previous episode (${last.id}): find this topic its own comparison`);
+}
+// ---- talking to the viewer: a guess early on, a nudge in the middle, the channel's sign-off on the last line (docs/ROUTINE.md "互动")
+const guess = episode.guess, nudges = episode.nudges || [], NUDGES = ['try', 'ask'];
+{
+  const scs = episode.scenes || [], cueAt = (where, a) => {
+    if (!Array.isArray(a) || !scs[a[0]] || !(scs[a[0]].cues || [])[a[1] ?? 0]) { errors.push(`${where}: [scene, cue] ${JSON.stringify(a)} is not a cue of this film`); return false; }
+    return true;
+  };
+  if (guess) {
+    const opts = guess.options || [];
+    if (!guess.q) errors.push('guess.q is missing: the question the viewer is asked');
+    else long('guess.q', guess.q, 20);
+    if (opts.length < 2 || opts.length > 3) errors.push('guess.options: give 2 or 3 answers');
+    opts.forEach(o => long('guess option', o, 8));
+    if (!Number.isInteger(guess.answer) || !opts[guess.answer]) errors.push('guess.answer: the index (from 0) of the right option');
+    const at = guess.at || [0, 1], ok = cueAt('guess.at', at);
+    if (!guess.reveal) errors.push('guess.reveal is missing: [scene, cue] of the line where the film gives the answer');
+    else if (cueAt('guess.reveal', guess.reveal) && ok && (guess.reveal[0] < at[0] || (guess.reveal[0] === at[0] && (guess.reveal[1] ?? 0) <= (at[1] ?? 0)))) errors.push('guess.reveal must come after guess.at');
+    if (last && last.guess && last.guess.answer === guess.answer && (last.guess.options || []).length === opts.length) warns.push(`the right answer of the guess sits in the same place as in the previous episode (${'ABC'[guess.answer]}): move it`);
+  } else if (scs.some(x => x.type === 'hero')) warns.push('no "guess": ask the viewer to pick an answer in the first seconds and confirm it later (docs/ROUTINE.md "互动")');
+  nudges.forEach((n, i) => {
+    if (!NUDGES.includes(n.kind)) errors.push(`nudges[${i}].kind "${n.kind}": use one of ${NUDGES.join(', ')}`);
+    if (!n.text) errors.push(`nudges[${i}].text is missing`); else long(`nudges[${i}].text`, n.text, 14);
+    cueAt(`nudges[${i}].at`, n.at);
+  });
+  if (!nudges.length && scs.some(x => x.type === 'hero')) warns.push('no "nudges": give the viewer one thing to do or answer in the middle of the film (docs/ROUTINE.md "互动")');
+  const lastCue = (scs[scs.length - 1] || {}).cues || [], lc = lastCue[lastCue.length - 1];
+  if (series.signoff && lc && !/加一|\+\s*1/.test(String(lc.say) + (lc.sub || ''))) warns.push(`the last line does not say the sign-off: end it with “…打个加一” (say) / “…打个 +1” (sub) — the film shows "${series.signoff.label} · ${series.signoff.text}" on that line`);
+}
 if (errors.length) { console.error('EPISODE ERRORS:\n  ' + errors.join('\n  ')); process.exit(1); }
 
 // ---- timeline
@@ -171,7 +226,7 @@ const LEAD = coverHold ? series.voiceLead ?? 0.2 : 0.7, TAIL = 1.6, PRE = 0.45;
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],
-  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, coverHold, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', look: episode.look || 'night', art: episode.art || 'flat', mood: episode.mood || 'curious', music: episode.music || null, series: series.series,
+  meta: { id: path.basename(ep), format, cover: cover && cover.title ? cover : null, coverHold, date: episode.date, title: episode.title, tag: episode.tag, theme: episode.theme || 'mint', look: episode.look || 'night', art: episode.art || 'flat', mood: episode.mood || 'curious', music: episode.music || null, series: series.series, channel: series.channel || '',
     hero: hasHero, three: /\b(G3|THREE)\./.test(heroSrc), voice: episode.voice || '' },
   sfx: episode.sfx || [], assets,
 };
@@ -190,6 +245,37 @@ for (const c of timed) {
 }
 tl.total = Math.ceil((t + TAIL) * tl.fps) / tl.fps;
 tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1].t0 : tl.total; });
+
+// ---- talking to the viewer, resolved to times (engine/interact.js draws them)
+{
+  const cueOf = a => tl.cues[tl.scenes[a[0]].cues[a[1] ?? 0]];
+  // a strip shares the HUD row with the chapter marker: it waits until that has gone
+  const clear = (sc, t0) => (tl.scenes[sc].props.chapter && t0 < tl.scenes[sc].t0 + 2.9 ? +(tl.scenes[sc].t0 + 2.9).toFixed(3) : +t0.toFixed(3));
+  const strips = [], auto = [];
+  tl.interact = { nudges: strips };
+  if (guess) {
+    const at = guess.at || [0, 1], c = cueOf(at), t0 = c.t0 - 0.1, r = cueOf(guess.reveal), rt = clear(guess.reveal[0], r.t0 + r.dur * (guess.reveal[2] ?? 0.5));
+    tl.interact.guess = { q: guess.q, options: guess.options, answer: guess.answer, t0: +t0.toFixed(3), t1: +Math.min(Math.max(c.t1 + 0.2, t0 + 3), t0 + 5.5).toFixed(3), reveal: { t0: rt, t1: +(rt + 3.2).toFixed(3) } };
+    auto.push({ scene: at[0], cue: at[1] ?? 0, at: 0, type: 'pop' }, { scene: at[0], cue: at[1] ?? 0, at: 0, dt: 0.6, type: 'tick', dur: Math.max(1, tl.interact.guess.t1 - t0 - 0.9), amp: 0.05, every: 0.5 });
+    auto.push({ scene: guess.reveal[0], cue: guess.reveal[1] ?? 0, at: 0, dt: rt - r.t0, type: 'success' });
+  }
+  for (const n of nudges) {
+    const c = cueOf(n.at), t0 = clear(n.at[0], c.t0 + c.dur * (n.at[2] ?? 0.1));
+    strips.push({ kind: n.kind, text: n.text, t0, t1: +(t0 + (n.hold ?? 3.4)).toFixed(3) });
+    auto.push({ scene: n.at[0], cue: n.at[1] ?? 0, at: 0, dt: t0 - c.t0, type: 'pop' });
+  }
+  if (series.signoff) {                                        // the channel's sign-off rides on the film's last line
+    const ls = tl.scenes[tl.scenes.length - 1], c = tl.cues[ls.cues[ls.cues.length - 1]];
+    if (c) strips.push({ kind: 'plus', label: series.signoff.label, text: series.signoff.text, t0: +(c.t0 + 0.3).toFixed(3), t1: +(tl.total - 0.7).toFixed(3) });
+  }
+  const mid = strips.filter(n => n.kind !== 'plus' && n.t0 > tl.total * 0.2 && n.t0 < tl.total * 0.85);
+  if (nudges.length && !mid.length) warns.push('no nudge falls in the middle of the film (20%–85%): move one there');
+  if (tl.interact.guess && tl.interact.guess.t0 > 12) warns.push(`the guess appears at ${tl.interact.guess.t0.toFixed(1)}s: ask it within the first 10 seconds`);
+  if (tl.interact.guess && tl.interact.guess.reveal.t0 - tl.interact.guess.t1 < 8) warns.push('the guess is answered almost at once: let the viewer wait for it (reveal at least 8 seconds later)');
+  tl.sfx = [...tl.sfx, ...auto];
+  const g = tl.interact.guess;
+  console.log('interact: ' + [g && `guess ${g.t0.toFixed(1)}–${g.t1.toFixed(1)}s`, g && `reveal ${g.reveal.t0.toFixed(1)}s`, ...strips.map(n => `${n.kind === 'plus' ? '+1' : n.kind} ${n.t0.toFixed(1)}s`)].filter(Boolean).join('  '));
+}
 
 const target = episode.targetSeconds || series.targetSeconds || 90;   // an episode may set its own length (a 3-minute special)
 if (tl.total > target * 1.15) warns.push(`film is ${tl.total.toFixed(1)}s, over the ${target}s target: trim the script`);

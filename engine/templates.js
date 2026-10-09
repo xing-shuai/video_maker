@@ -266,13 +266,14 @@ TEMPLATES.stat = S => {
 };
 
 // ---------- statement: one sentence that lands ----------
-// props: text (*强调*), note, motif
+// props: text (*强调*), note, motif, draw, moment (a HERO function: the film's opening moment again, dimmed — see engine/styles.js)
 TEMPLATES.statement = S => {
-  const p = S.props;
-  motif(S, p.motif || 'rings', 0.7);
+  const p = S.props, mo = momentOf(p);
+  if (mo) { playMoment(S, mo, 'close'); ctx.fillStyle = rgba(COL.bg, 0.72 * E.out(prog(S.u, 0.5, 1.3))); ctx.fillRect(0, 0, W, H); }   // back where the film began
+  else motif(S, p.motif || 'rings', 0.7);
   let size = 112, lines;
   for (const s of [112, 98, 86, 74, 64]) { size = s; lines = wrapSegs(rich(p.text || ''), 1540, { size: s, weight: 900, fam: F.serif }); if (lines.length <= 3) break; }
-  const hasVis = p.draw && vis(p.draw, { x: 100, y: 120, w: 1720, h: 470 }, S, E.out(prog(S.u, 0.1, 1.2)));
+  const hasVis = !mo && p.draw && vis(p.draw, { x: 100, y: 120, w: 1720, h: 470 }, S, E.out(prog(S.u, 0.1, 1.2)));
   if (hasVis) { size = Math.min(size, 78); lines = wrapSegs(rich(p.text || ''), 1640, { size, weight: 900, fam: F.serif }); }
   const lh = size * 1.42, y0 = (hasVis ? 740 : 540) - (lines.length - 1) * lh / 2 + size * 0.3;
   lines.forEach((ln, i) => {

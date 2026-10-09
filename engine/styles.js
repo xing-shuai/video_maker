@@ -216,18 +216,36 @@ TITLE.split = S => {
 // cold: no title card first. The film opens on the hero scene's best moment, already in motion; a couple of seconds in the
 // picture dims and the title lands on top of it, while the preview keeps playing behind.
 // props: hero (name of a hero scene; default the first one), from (seconds into that scene; default 55% of the way in),
-//        speed (default 1), hold (seconds of pure preview before the title lands)
+//        speed (default 1), hold (seconds of pure preview before the title lands), moment (a HERO function to play instead:
+//        the moment in the viewer's life — see momentOf). The title stays away when the guess card is about to cover it.
+// A film may bring a "moment": HERO.<name>, a drawing of the instant in the viewer's own life that the film is about — not one
+// of its scenes, and no diagram. The cold open plays it instead of an excerpt of a hero scene (title props "moment"), and the
+// statement can close on it again (statement props "moment"). It is called with the context of the scene that shows it:
+// S.u runs from 0, S.moment is 'open' or 'close' (so the second time it can show what the viewer now understands).
+const momentOf = p => (p.moment && typeof HERO[p.moment] === 'function' ? HERO[p.moment] : null);
+function playMoment(S, fn, phase, zoom = 1) {
+  const was = G.counting, depth = G.depth; G.counting = false;         // a moment's labels are not the scene's text
+  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(zoom, zoom); ctx.translate(-W / 2, -H / 2);
+  try { fn(Object.assign({}, S, { moment: phase })); } catch (e) { G.errors.moment = String(e && e.stack || e).slice(0, 400); while (G.depth > depth + 1) ctx.restore(); }
+  ctx.restore(); G.counting = was;
+}
+// when the guess card (engine/interact.js) opens inside the title scene, the title would only flash before the card covers it:
+// seconds from the scene's start to the card, or Infinity
+const coldGate = S => { const g = (TL.interact || {}).guess; return g && g.t0 >= S.t0 && g.t0 < S.t1 ? g.t0 - S.t0 : Infinity; };
 const coldHold = (p, dur) => clamp(p.hold ?? Math.min(dur * 0.42, 3.2), 1.4, Math.max(1.4, dur - 2.6));
 TITLE.cold = S => {
-  const p = S.props, hs = TL.scenes.find(s => s.type === 'hero' && !s.props.useFallback && (!p.hero || s.props.name === p.hero));
-  if (!hs || !HERO[hs.props.name]) return TITLE.kinetic(S);          // nothing to preview (the hero scene fell back): a plain opening
-  const hold = coldHold(p, S.dur), k = E.out5(prog(S.u, hold, hold + 0.6)), speed = p.speed || 1, hd = hs.t1 - hs.t0;
-  const tt = hs.t0 + clamp(p.from ?? hd * 0.55, 0, Math.max(0, hd - S.dur * speed - 0.4)) + S.u * speed, now = G.t;
-  G.counting = false; G.t = tt;                                       // the preview's labels are not this scene's text
-  ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + 0.06 * k, 1 + 0.06 * k); ctx.translate(-W / 2, -H / 2);
-  TEMPLATES.hero(sceneContext(hs, tt));
-  ctx.restore();
-  G.t = now; G.counting = true;
+  const p = S.props, mo = momentOf(p), hs = TL.scenes.find(s => s.type === 'hero' && !s.props.useFallback && (!p.hero || s.props.name === p.hero));
+  if (!mo && (!hs || !HERO[hs.props.name])) return TITLE.kinetic(S);  // nothing to preview (the hero scene fell back): a plain opening
+  const hold = coldHold(p, S.dur), k = coldGate(S) - hold < 1.6 ? 0 : E.out5(prog(S.u, hold, hold + 0.6)), speed = p.speed || 1;
+  if (mo) playMoment(S, mo, 'open', 1 + 0.06 * k);
+  else {
+    const hd = hs.t1 - hs.t0, tt = hs.t0 + clamp(p.from ?? hd * 0.55, 0, Math.max(0, hd - S.dur * speed - 0.4)) + S.u * speed, now = G.t;
+    G.counting = false; G.t = tt;                                     // the preview's labels are not this scene's text
+    ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(1 + 0.06 * k, 1 + 0.06 * k); ctx.translate(-W / 2, -H / 2);
+    TEMPLATES.hero(sceneContext(hs, tt));
+    ctx.restore();
+    G.t = now; G.counting = true;
+  }
   if (k <= 0) return;
   ctx.fillStyle = rgba(COL.bg, 0.82 * k); ctx.fillRect(0, 0, W, H);
   const lines = String(p.title || '').split('\n');

@@ -3,6 +3,7 @@
 //   node tools/render.mjs episodes/<id> --check                 stills of every cue -> <ep>/build/check/sheet-*.png
 //   node tools/render.mjs episodes/<id> --stills 3.5,12,40      -> <ep>/build/stills/t0003.50.png ...
 //   node tools/render.mjs episodes/<id> --cover                 the cover (the film's first frame) -> <ep>/out/封面.png
+//                                                               (--check and --cover also write build/check/cover-wall.png: the cover at thumbnail size)
 //   node tools/render.mjs episodes/<id> --from 0 --to 30 --out build/seg0.mp4   (video only, used by build.sh)
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -82,6 +83,13 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
   };
   return { frame, wideCover, errors, stats, close: () => { try { ws.close(); } catch {} chrome.kill('SIGKILL'); rmrf(profile); } };
 }
+// the cover shrunk to thumbnail size beside the last few covers made on this machine -> <ep>/build/check/cover-wall.png
+function coverWall(file) {
+  const home = path.dirname(ep), me = path.basename(ep);
+  const past = fs.readdirSync(home).filter(d => d !== me && fs.existsSync(path.join(home, d, 'out', '封面.png'))).sort().filter(d => d < me || !/^\d{4}-/.test(me)).slice(-5).reverse();
+  const r = spawnSync('python3', [path.join(ROOT, 'tools/coverwall.py'), path.join(ep, 'build', 'check', 'cover-wall.png'), file, '本期', ...past.flatMap(d => [path.join(home, d, 'out', '封面.png'), d.replace(/^\d{4}-/, '')])], { encoding: 'utf8' });
+  process.stdout.write(r.stdout + r.stderr);
+}
 const report = errs => { const k = Object.keys(errs); if (k.length) console.log('FILM ERRORS:\n' + k.map(x => `  ${x}: ${errs[x]}`).join('\n')); return k.length; };
 
 if (args.cover) {
@@ -95,6 +103,7 @@ if (args.cover) {
   const bad = report(await b.errors());
   b.close();
   console.log('COVER ' + out);
+  coverWall(out);
   process.exit(bad ? 2 : 0);
 } else if (args.stills || args.check) {
   const dir = path.join(ep, 'build', args.check ? 'check' : 'stills');
@@ -121,6 +130,7 @@ if (args.cover) {
   if (args.check) {
     const r = spawnSync('python3', [path.join(ROOT, 'tools/sheet.py'), dir, ...files], { encoding: 'utf8' });
     process.stdout.write(r.stdout + r.stderr);
+    if (TL.meta.cover) coverWall(files[0]);
     // on-screen text per shot (subtitles and HUD excluded): a film that reads like slides fails the check
     // hero scenes should be nearly wordless; the end card carries the credits so it gets more room
     const limit = s => (s.type === 'hero' ? 50 : s.type === 'outro' ? 130 : 60), heavy = shots.filter(s => s.chars > limit(s));

@@ -117,6 +117,7 @@ function renderAt(t) {
   if (ART_FX.post) ART_FX.post();
   if (FX.over) FX.over();
   hud(t, sc);
+  interactFrame(t);
   subtitles(t);
   FX.finish();
   // the film fades in from black, unless it opens on its cover (which lifts off instead)

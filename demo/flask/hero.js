@@ -149,6 +149,13 @@
         ctx.restore();
       });
       cup(G, { heat: T, level: 0.86, outerHot: k1 * (0.25 + 0.75 * T) }, S);
+      // 角色：这杯热水。想一直烫着，可三条路一开，它越来越慌（表情跟着水温走）
+      if (!S.cover) {
+        const fx = q.x0 + G.w / 2, fy = q.y0 + G.h * 0.56;
+        face(fx, fy, 96, T > 0.8 ? 'happy' : T > 0.55 ? 'surprised' : T > 0.3 ? 'sad' : 'scared', { look: k3 > 0 && T > 0.3 ? [-0.7, -0.2] : [0, 0] });
+        emote('sweat', fx + 120, fy - 70, clamp((0.55 - T) * 6));
+        bubble('我的热！*别走*', fx + 30, fy - 120, { k: E.out(k4) * (1 - S.B(4, 0.4, 2.2)), side: 1 });
+      }
       // ① 传导：热穿过杯壁
       if (k1 > 0) {
         for (let i = 0; i < 4; i++) for (const side of [-1, 1]) {
@@ -234,6 +241,8 @@
       }
       ctx.save(); ctx.globalAlpha *= k0;
       cup(GF, { heat: 0.97, level: 0.9, lid: S.B(0, 0.9, 0.2), mirror, rim: E.out(k1) * (0.6 + 0.4 * Math.sin(S.t * 5)) * (1 - E.sm(S.B(2, 0.6))) + E.out(k7), gapAir: air, lidHot: E.out(k7) * (0.6 + 0.4 * Math.sin(S.t * 3)) }, S);
+      // 同一个角色：路一条条堵上，它从紧张变得得意
+      if (!S.cover) face(q.x0 + GF.w / 2, q.y0 + GF.h * 0.56, 84, k6 > 0.5 ? 'smug' : k4 > 0.5 ? 'happy' : 'neutral', { look: lensA > 0.3 ? [0.8, -0.2] : null });
       gapAir(GF, S, 1, E.sm(k2));
       ctx.restore();
       // 镜面装上之后：红外线在内胆里折回去
@@ -352,6 +361,58 @@
       }
     };
   }
+
+  // =====================================================================================
+  // moment：生活里的那一刻——早上灌的开水，到下午拧开还冒热气。不是片中的场景：开场放一次（S.moment === 'open'），
+  // 结尾那句落点再放一次（'close'，直接是最后的样子）。画的是东西在生活里的样子（一只不透明的杯子），不是剖面图。
+  // =====================================================================================
+  HERO.moment = S => {
+    const close = S.moment === 'close', u = S.u;
+    const day = close ? 1 : E.io(clamp(u / 2.4)), open = close ? 1 : E.out(clamp((u - 2.0) / 0.7)), reach = close ? 1 : E.out(clamp((u - 1.5) / 0.8));
+    const desk = 1150, bx = 400, by = 640, bw = 290, bh = desk - by;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1340); ctx.clip();          // 画面到字幕上沿为止：手臂从这条边伸进来，不压到字幕
+    // 窗外：从清晨到下午，太阳走了大半圈
+    const win = { x: 600, y: 300, w: 390, h: 430 };
+    fillR(win, mix('#1F2B47', '#6FA8E8', 0.25 + 0.75 * Math.sin(clamp(day * 0.8 + 0.1) * Math.PI)), 18);
+    ctx.save(); rr(win, 18); ctx.clip(); ctx.fillStyle = WARM; ell(win.x + 50 + day * 290, win.y + 330 - Math.sin(day * Math.PI) * 250, 46, 46); ctx.restore();
+    strokeR(win, '#56607A', 10, 18); line(win.x + win.w / 2, win.y, win.x + win.w / 2, win.y + win.h, '#56607A', 6); line(win.x, win.y + win.h / 2, win.x + win.w, win.y + win.h / 2, '#56607A', 6);
+    // 墙上的钟：8 点 → 下午 3 点
+    const cx = 250, cy = 420, R = 118, hr = 8 + day * 7, hand = (a, len, lw, c) => line(cx, cy, cx + Math.sin(a) * len, cy - Math.cos(a) * len, c, lw);
+    ctx.fillStyle = '#F4F1E8'; ell(cx, cy, R, R); ctx.strokeStyle = '#56607A'; ctx.lineWidth = 10; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.stroke();
+    for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; line(cx + Math.sin(a) * (R - 26), cy - Math.cos(a) * (R - 26), cx + Math.sin(a) * (R - 12), cy - Math.cos(a) * (R - 12), '#56607A', i % 3 ? 4 : 8); }
+    hand(hr / 12 * Math.PI * 2, R * 0.5, 12, '#1B2233'); hand((hr % 1) * Math.PI * 2, R * 0.74, 7, '#1B2233'); ctx.fillStyle = HOT; ell(cx, cy, 10, 10);
+    // 桌面
+    fillR({ x: 0, y: desk, w: W, h: 200 }, '#2B3348'); fillR({ x: 0, y: desk, w: W, h: 12 }, '#56607A');
+    // 杯子：不透明的钢杯
+    const gr = ctx.createLinearGradient(bx - bw / 2, 0, bx + bw / 2, 0); gr.addColorStop(0, '#7C879C'); gr.addColorStop(0.3, '#D5DCE8'); gr.addColorStop(0.62, '#A9B2C3'); gr.addColorStop(1, '#6B7589');
+    ctx.fillStyle = gr; rr({ x: bx - bw / 2, y: by, w: bw, h: bh }, [26, 26, 40, 40]); ctx.fill();
+    fillR({ x: bx - bw / 2, y: by + 70, w: bw, h: 14 }, 'rgba(20,26,40,0.35)');
+    // 拧开：杯盖抬起来，热气冒出来
+    const lift = open * 190;
+    if (open > 0.02) {
+      fillR({ x: bx - bw / 2 + 14, y: by - 6, w: bw - 28, h: 22 }, mix('#39425A', HOT, open * 0.8), 8);
+      ctx.save(); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      for (let i = 0; i < 3; i++) {
+        const p0 = (S.t * 0.45 + i / 3) % 1, x = bx - 80 + i * 80;
+        ctx.globalAlpha = open * 0.75 * Math.sin(Math.PI * p0); ctx.beginPath();
+        for (let j = 0; j <= 14; j++) { const y = by - 30 - p0 * 150 - j * 10, xx = x + Math.sin(j * 0.6 + S.t * 2 + i) * 16; j ? ctx.lineTo(xx, y) : ctx.moveTo(xx, y); }
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    // 你的手：从画面下方伸进来扶住杯身（第一视角，压在杯子和桌面前面）
+    if (reach > 0.01) {
+      ctx.save(); ctx.translate(bx + 150, 1340 + (1 - reach) * 520); ctx.rotate(-0.16);
+      fillR({ x: -78, y: -40, w: 156, h: 420 }, '#4DA3FF', 26);
+      fit({ x: -160, y: -470, w: 320, h: 480 }, ART.hand.w, ART.hand.h, () => ART.hand.draw({ sleeve: '#4DA3FF' }), 'bottom');
+      ctx.restore();
+    }
+    ctx.save(); ctx.translate(bx + open * 150, by - lift); ctx.rotate(open * 0.35);
+    fillR({ x: -bw / 2 - 12, y: -104, w: bw + 24, h: 110 }, '#2B3348', 22); strokeR({ x: -bw / 2 - 12, y: -104, w: bw + 24, h: 110 }, '#56607A', 5, 22);
+    for (let i = 1; i < 4; i++) line(-bw / 2 + 6, -104 + i * 27, bw / 2 - 6, -104 + i * 27, 'rgba(255,255,255,0.08)', 3);
+    ctx.restore();
+    ctx.restore();
+  };
 
   // ---------- 小动画：热量在杯子里出不去 ----------
   VIS.sealed = (r, S, k) => {

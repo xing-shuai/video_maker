@@ -6,10 +6,15 @@ from PIL import Image, ImageDraw, ImageFont
 
 out = pathlib.Path(sys.argv[1])
 pairs = list(zip(sys.argv[2::2], sys.argv[3::2]))
-try:
-    font = ImageFont.truetype("/usr/share/fonts/google-noto-sans-cjk-vf-fonts/NotoSansCJK-VF.ttc", 22)
-except OSError:
-    font = ImageFont.load_default()
+FONTS = ["/usr/share/fonts/google-noto-sans-cjk-vf-fonts/NotoSansCJK-VF.ttc", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc",
+         "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", "/usr/share/fonts/truetype/droid/DroidSansFallbackFull.ttf"]
+font = ImageFont.load_default()
+for f in FONTS:
+    try:
+        font = ImageFont.truetype(f, 22)
+        break
+    except OSError:
+        pass
 portrait = False
 if pairs:
     with Image.open(pairs[0][0]) as first:
