@@ -1,0 +1,299 @@
+{
+ "format": "portrait",
+ "date": "2026-10-09",
+ "title": "水煮蛋大头那个坑，是哪来的？",
+ "publishTitle": "水煮蛋大头那个坑，是鸡蛋自带的计时器",
+ "tag": "厨房里",
+ "cover": {
+  "title": "水煮蛋的大头\n*谁咬了一口*",
+  "style": "outline",
+  "badge": "不是没煮好",
+  "draw": "cover",
+  "hi": "#FFE23D"
+ },
+ "origin": "日常",
+ "why": "日常 + 应时：剥水煮蛋是人人早上都做过的事，大头那个坑人人见过却说不出是什么；这几天鸡蛋正在热搜上——10 月 9 日百度热搜第 10 位“这种‘长斑’的鸡蛋 千万别再吃了”，10 月 5–7 日人民日报、光明网等转发“鸡蛋买回来别水洗”的专家提醒。片子不讲那些事件，只讲背后的同一个原理：蛋壳是透气的。",
+ "field": "厨房",
+ "principle": "蛋壳上有 7000–17000 个气孔，是半透性的；鸡蛋产下后由约 40℃ 冷却，内容物收缩而壳不缩，空气经气孔进入，在大头的两层壳膜之间形成气室；之后水分持续经气孔散失，气室随存放时间变大，所以放久的蛋在水里翘起、上浮（浮起只说明存放久，不等于变质）；壳外有一层可溶于水的胶状膜封住气孔，水洗会把它破坏",
+ "keywords": [
+  "鸡蛋",
+  "气室",
+  "蛋壳气孔",
+  "水煮蛋",
+  "浮水测试",
+  "壳外膜"
+ ],
+ "look": "kraft",
+ "art": "comic",
+ "theme": "ice",
+ "mood": "curious",
+ "music": {
+  "groove": "bossa"
+ },
+ "voice": "bestie",
+ "transition": "mix",
+ "moment": "早上在厨房台面前剥一个水煮蛋，剥到大的那头，发现蛋白瘪下去一块",
+ "fun": {
+  "character": "一颗鸡蛋：想把里面的新鲜一直守住，可壳上开着上万扇关不上的小窗，水汽天天往外溜；它越放越轻，最后浮了起来，还被人叫成坏蛋",
+  "analogy": "蛋壳不是一堵墙，是一面开着上万扇小窗的墙：空气从窗进来，水汽从窗出去，大头那个气泡记着窗开了多久；壳外那层膜是糊在窗上的纸，一洗就没",
+  "twist": "浮起来的蛋不等于坏蛋：浮只说明它放得久、气泡大了；坏没坏要打进碗里看和闻"
+ },
+ "guess": {
+  "q": "水煮蛋大头那个*坑*，原来装的是？",
+  "options": [
+   "一包空气",
+   "煮缩的蛋清",
+   "渗进去的水"
+  ],
+  "answer": 0,
+  "at": [
+   0,
+   1
+  ],
+  "reveal": [
+   1,
+   3,
+   0.1
+  ]
+ },
+ "nudges": [
+  {
+   "at": [
+    3,
+    3
+   ],
+   "kind": "try",
+   "text": "看看冰箱里蛋哪头朝上"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Exploratorium · Science of Cooking: Anatomy of an Egg（蛋壳上最多约 17000 个小孔，是半透性的；气室在大头的两层壳膜之间，产下后内容物冷却收缩形成，随存放变大；壳外有一层 bloom / cuticle 挡住细菌和灰尘）",
+   "url": "https://annex.exploratorium.edu/cooking/eggs/eggcomposition.html"
+  },
+  {
+   "title": "University of Georgia · Use nature's design for perfect Easter eggs（每个蛋壳有 7000–17000 个气孔，大头最多；母鸡体温 103–104°F，蛋冷却收缩时空气经气孔进入形成气室；存放后二氧化碳散失，壳膜变松，更好剥）",
+   "url": "https://news.uga.edu/?p=3890"
+  },
+  {
+   "title": "University of Nebraska–Lincoln Extension（引 USDA/FSIS）· Is an egg that floats still fresh?（气室大到足以让蛋浮起，说明蛋放得久，但可能仍可安全食用；打进碗里看外观、闻气味再决定）",
+   "url": "https://extension.unl.edu/statewide/lincolnmcpherson/egg-floats-still-fresh/"
+  },
+  {
+   "title": "人民日报（综合央视网、新华日报等，采访湖北省农业科学院研究员孙静）· 2026-10-05（蛋壳表面有肉眼看不见的气孔；壳外有一层可溶于水的胶状保护膜，水洗或浸泡会破坏它；脏了用干布或干纸巾擦；大头朝上放，气室在上，蛋黄不易贴壳）",
+   "url": "https://www.peopleapp.com/column/30053286805-500007727958"
+  },
+  {
+   "title": "光明网（来源：福州日报）· 2026-10-07（同上：壳外膜、不水洗、大头朝上）",
+   "url": "https://m.gmw.cn/2026-10/07/content_1304572740.htm"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "props": {
+    "style": "cold",
+    "moment": "moment",
+    "hero": "shell",
+    "kicker": "每日一问",
+    "title": "水煮蛋大头\n*那个坑*哪来的？"
+   },
+   "cues": [
+    {
+     "say": "早上你剥开一个水煮蛋，大的那头总是瘪下去一块。那可不是没煮好。"
+    },
+    {
+     "say": "先猜一个：坑里原来装的是空气、煮缩的蛋清，还是渗进去的水？"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "zoom",
+   "props": {
+    "name": "shell",
+    "chapter": "蛋壳会透气",
+    "fallback": {
+     "type": "stat",
+     "props": {
+      "heading": "一个蛋壳上的小孔",
+      "value": 17000,
+      "prefix": "最多 ",
+      "unit": "个",
+      "caption": "空气进得来，水汽出得去",
+      "note": "大头那个坑，原来是一包空气"
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "把蛋壳放大看，它不是一堵墙：上面最多有一万七千个小孔。",
+     "sub": "把蛋壳放大看，它不是一堵墙：上面最多有 17000 个小孔"
+    },
+    {
+     "say": "刚生下的蛋是热的，四十度上下，比你体温还高。",
+     "sub": "刚生下的蛋是热的，40℃ 上下，比你体温还高"
+    },
+    {
+     "say": "一凉，里面就缩。壳缩不了，空气从小孔被吸进来，在大头鼓出一个气泡。"
+    },
+    {
+     "say": "这就是那个坑。拿灯一照就看得见。"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "push",
+   "props": {
+    "name": "timer",
+    "chapter": "气泡是计时器",
+    "fallback": {
+     "type": "compare",
+     "props": {
+      "heading": "蛋浮起来了",
+      "left": {
+       "label": "你以为",
+       "icon": "🤢",
+       "title": "坏蛋",
+       "points": [
+        "浮起来就得扔"
+       ],
+       "tone": "bad"
+      },
+      "right": {
+       "label": "其实",
+       "icon": "⏳",
+       "title": "放久了",
+       "points": [
+        "气泡变大了",
+        "打进碗里看和闻"
+       ],
+       "tone": "good"
+      }
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "这些小窗关不上。水汽天天往外溜，空气就补进来。"
+    },
+    {
+     "say": "蛋放得越久，气泡越大。它是鸡蛋自带的计时器，还不用电池。"
+    },
+    {
+     "say": "放进水里看：新鲜的躺着沉底，放久的翘起来，再久的浮上来。"
+    },
+    {
+     "say": "你大概听过：浮起来的，就是坏蛋。",
+     "gap": 0.8
+    },
+    {
+     "say": "不一定。浮起来只说明它老了。坏没坏，打进碗里看一眼、闻一下。"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "wipe",
+   "props": {
+    "name": "coat",
+    "chapter": "先别急着洗",
+    "fallback": {
+     "type": "bullets",
+     "props": {
+      "heading": "壳外有一层膜",
+      "variant": "cards",
+      "items": [
+       {
+        "icon": "🚿",
+        "title": "它溶于水",
+        "desc": "一冲，小孔就敞开了"
+       },
+       {
+        "icon": "🧻",
+        "title": "脏了干擦",
+        "desc": "下锅前再冲"
+       },
+       {
+        "icon": "🥚",
+        "title": "大头朝上放",
+        "desc": "气泡在上，蛋黄不贴壳"
+       }
+      ]
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "那细菌不也能进来？蛋壳外原本有层膜，把窗糊上了。"
+    },
+    {
+     "say": "可这层膜溶于水。买回来一冲，窗就敞开了。"
+    },
+    {
+     "say": "所以蛋别急着洗。脏了干擦，下锅前再冲。"
+    },
+    {
+     "say": "你现在就去冰箱看一眼：鸡蛋是大头朝上吗？这样蛋黄不贴壳。"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "props": {
+    "text": "坑越大\n*放得越久*",
+    "moment": "moment"
+   },
+   "cues": [
+    {
+     "say": "下次你剥水煮蛋，先看那个坑：坑越大，蛋放得越久。"
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "props": {
+    "style": "list",
+    "takeaways": [
+     "蛋壳上有*上万个小孔*",
+     "大头的气泡*越放越大*",
+     "浮起来是老了，*不一定坏了*"
+    ],
+    "draw": "eggtray",
+    "cta": "你家鸡蛋是洗了才放冰箱的吗？",
+    "sources": "来源：Exploratorium · UGA · USDA/FSIS · 人民日报"
+   },
+   "cues": [
+    {
+     "say": "你家鸡蛋是洗了才放冰箱的吗？评论区说说。看懂了，打个加一。",
+     "sub": "你家鸡蛋是洗了才放冰箱的吗？评论区说说。看懂了，打个 +1"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  { "scene": 1, "cue": 0, "at": 0.3, "type": "whoosh", "amp": 0.08 },
+  { "scene": 1, "cue": 0, "at": 0.7, "type": "count", "n": 6, "dur": 1.2 },
+  { "scene": 1, "cue": 1, "at": 0.35, "type": "pop" },
+  { "scene": 1, "cue": 2, "at": 0.05, "type": "drop" },
+  { "scene": 1, "cue": 2, "at": 0.5, "type": "wind", "dur": 1.4, "amp": 0.06 },
+  { "scene": 1, "cue": 2, "at": 0.85, "type": "bubble", "n": 3 },
+  { "scene": 1, "cue": 3, "at": 0.4, "type": "shutter" },
+  { "scene": 2, "cue": 0, "at": 0.35, "type": "sweep", "amp": 0.06 },
+  { "scene": 2, "cue": 1, "at": 0.2, "type": "tick", "dur": 1.6, "every": 0.2 },
+  { "scene": 2, "cue": 1, "at": 0.6, "type": "ding" },
+  { "scene": 2, "cue": 2, "at": 0.3, "type": "thud" },
+  { "scene": 2, "cue": 2, "at": 0.58, "type": "tap" },
+  { "scene": 2, "cue": 2, "at": 0.85, "type": "bubble", "n": 4 },
+  { "scene": 2, "cue": 3, "at": 0.5, "type": "brake" },
+  { "scene": 2, "cue": 4, "at": 0.0, "type": "stamp" },
+  { "scene": 2, "cue": 4, "at": 0.62, "type": "click" },
+  { "scene": 3, "cue": 0, "at": 0.3, "type": "blip" },
+  { "scene": 3, "cue": 0, "at": 0.75, "type": "sparkle", "dur": 0.6, "n": 5 },
+  { "scene": 3, "cue": 1, "at": 0.45, "type": "pour", "dur": 1.5, "amp": 0.07 },
+  { "scene": 3, "cue": 1, "at": 0.85, "type": "fail" },
+  { "scene": 3, "cue": 2, "at": 0.45, "type": "sweep", "amp": 0.06 },
+  { "scene": 3, "cue": 3, "at": 0.55, "type": "success" }
+ ]
+}
