@@ -1,0 +1,94 @@
+{
+  "format": "portrait",
+  "allowRepeat": true,
+  "date": "2026-10-09",
+  "title": "宝宝吐奶，哪个月最厉害？",
+  "publishTitle": "宝宝两个月最闹、四个月最吐，其实是两件事撞在了一起",
+  "tag": "吐奶 · 续集",
+  "cover": { "title": "越长大\n*越能吐*？", "style": "block", "badge": "到几个月", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定（题目：宝宝胃食管反流为什么两个月出现、多久消失、消失的迹象，并要求重点讲两个月为什么更闹、更严重）。新手父母几乎人人遇到：喂完奶宝宝又吐又哭，最想知道的就是“什么时候是个头”。和 2026-10-05「宝宝为什么总吐奶？」同一个机制，用户确认做成续集（allowRepeat）：那期讲为什么会吐，这期只讲时间线——哪个月开始、哪个月最厉害、为什么两个月最闹、什么时候消失、好转看什么。",
+  "field": "人体",
+  "principle": "婴儿胃食管反流的时间线：多在出生后 8 周内开始，随每顿奶量增大而加重（胃被撑满会触发食管下括约肌一过性松弛），4 个月时最常见（约三分之二的婴儿每天反流），之后随括约肌成熟、能坐、吃固体食物迅速减少，7 个月约 14%，10–14 个月不到 5%；婴儿哭闹另有自己的发育曲线，6–8 周到顶、约 12 周回落，所以两个月时“最闹”与“越来越吐”重叠，哭闹不一定是反流引起的",
+  "keywords": ["胃食管反流", "吐奶", "婴儿", "时间线", "哭闹高峰", "括约肌"],
+  "moment": "半夜刚喂完奶，把两个月大的宝宝竖着抱起来，一口奶吐在你肩膀上，他还在哭",
+  "fun": {
+    "character": "胃口那道门——一个刚上岗的小门卫：想把奶拦在胃里，可奶量涨得比它长得快；前四个月手忙脚乱，后来越长越结实",
+    "analogy": "门卫和奶量在赛跑：前四个月奶量跑在前头，四个月以后门卫追上来",
+    "twist": "两个月闹得最凶，不一定是反流弄疼的：哭闹的高峰（六到八周）和吐奶的高峰（四个月）是两条线，只是在两个月撞上了"
+  },
+  "look": "dusk",
+  "art": "cutout",
+  "theme": "sunset",
+  "mood": "warm",
+  "music": { "groove": "sixeight" },
+  "voice": "lingxin",
+  "transition": "mix",
+  "guess": { "q": "宝宝吐奶，*哪个月*最厉害？", "options": ["两个月", "四个月", "六个月"], "answer": 1, "at": [0, 1], "reveal": [1, 4] },
+  "nudges": [ { "at": [2, 3], "kind": "ask", "text": "他不吐的时候也哭吗？" } ],
+  "sources": [
+    { "title": "Baird DC, Harker DJ, Karmes AS. Diagnosis and Treatment of Gastroesophageal Reflux in Infants and Children. American Family Physician 2015;92(8):705-714（3 个月内约一半婴儿每天反流；4 个月到顶，约三分之二；7 个月降到 14%；10–14 个月不到 5%；多数反流由餐后胃扩张触发的食管下括约肌一过性松弛引起；奶量大、食管短、平躺是诱因）", "url": "https://www.aafp.org/pubs/afp/issues/2015/1015/p705.html" },
+    { "title": "英国国民保健署 NHS：Reflux in babies（通常在 8 周前开始，1 岁前好转；需要就医的情况：体重不增、喷射状呕吐、呕吐物呈黄绿色或带血、拒奶，6 个月后才第一次出现、1 岁后仍有）", "url": "https://www.nhs.uk/conditions/reflux-in-babies/" },
+    { "title": "美国国立糖尿病、消化和肾病研究所 NIDDK：婴儿胃食管反流（约 70%–85% 的婴儿到 2 个月时每天反流；多数 12–14 个月时不再有症状；成因：多躺着、括约肌未发育完全、吃的是液体且相对体重量大；随着更多时间直立、吃更多固体食物，反流减少）", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-infants/definition-facts" },
+    { "title": "多伦多病童医院 AboutKidsHealth：Crying in newborns（哭闹从 2–3 周开始增多，6–8 周左右到顶，到约 12 周逐渐回落，是正常的发育规律）", "url": "https://www.aboutkidshealth.ca/crying-in-newborns" },
+    { "title": "美国儿科学会 HealthyChildren.org：Amount and Schedule of Baby Formula Feedings（第一周每顿约 30–60 毫升，满月时每顿约 90–120 毫升）", "url": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Amount-and-Schedule-of-Formula-Feedings.aspx" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "gate", "kicker": "每日一问", "title": "宝宝吐奶\n*哪个月*最厉害？" },
+      "cues": [
+        { "say": "半夜刚喂完，两个月的宝宝又吐你一肩膀。可最能吐的时候，还没到。" },
+        { "say": "先猜一个：吐奶最厉害，是两个月、四个月，还是六个月？", "sub": "先猜一个：吐奶最厉害，是 2 个月、4 个月，还是 6 个月？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "gate", "chapter": "为什么越来越吐", "fallback": { "type": "stat", "props": { "heading": "吐奶最多的月份", "value": 4, "unit": "个月", "caption": "三个宝宝里两个天天吐", "note": "之后迅速减少" } } },
+      "cues": [
+        { "say": "还是上一期那道门：胃口的一圈肌肉，像个刚上岗的小门卫。" },
+        { "say": "吐奶大多在头两个月里就开始。头一周，一顿奶才三十到六十毫升，它拦得住。", "sub": "吐奶大多在头两个月里就开始。头一周一顿才 30–60 毫升" },
+        { "say": "到满月，一顿涨到一百毫升上下，小半杯水。胃一撑满，门卫就会松一下。", "sub": "到满月，一顿涨到 100 毫升上下。胃一撑满，门卫就会松一下" },
+        { "say": "奶是液体，宝宝又整天躺着，门一松，就倒回来了。" },
+        { "say": "所以吐奶是一路往上走的，四个月到顶：三个宝宝里，两个天天吐。", "sub": "所以吐奶一路往上走，4 个月到顶：三个宝宝里两个天天吐" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "clash", "chapter": "两个月为什么闹", "fallback": { "type": "compare", "props": { "heading": "两个高峰，*不是一回事*", "left": { "label": "哭闹", "icon": "😭", "title": "6–8 周到顶", "points": ["发育的规律", "约 12 周回落"], "tone": "neutral" }, "right": { "label": "吐奶", "icon": "🍼", "title": "4 个月到顶", "points": ["奶量涨得快", "门还没长好"], "tone": "neutral" } } } },
+      "cues": [
+        { "say": "那两个月为什么闹得最凶？你可能以为，是反流把他弄疼了。", "gap": 0.8 },
+        { "say": "不一定。宝宝的哭闹，本来就在六到八周到顶，这是发育的规律。", "sub": "不一定。宝宝的哭闹本来就在 6–8 周到顶，这是发育的规律" },
+        { "say": "两条线正好在两个月撞上：哭闹在山顶，吐奶还在往上爬。", "sub": "两条线正好在 2 个月撞上：哭闹在山顶，吐奶还在往上爬" },
+        { "say": "你回想一下：他不吐的时候，是不是也在哭？" }
+      ] },
+    { "type": "hero", "transition": "wipe", "props": { "name": "fade", "chapter": "多久能好", "fallback": { "type": "chart", "props": { "heading": "天天吐奶的宝宝", "kind": "line", "labels": ["3 月内", "4 月", "7 月", "1 岁"], "data": [50, 67, 14, 5], "unit": "%" } } },
+      "cues": [
+        { "say": "过了四个月，门卫追上来了。到七个月，天天吐的只剩一成多。", "sub": "过了 4 个月，门卫追上来了。到 7 个月，天天吐的只剩一成多" },
+        { "say": "一岁前后，二十个宝宝里，不到一个还在吐。" },
+        { "say": "好转是看得见的：吐得越来越少，他会坐了，也吃上辅食了。" },
+        { "say": "但不长体重、喷着吐、吐出黄绿色或带血、不肯吃奶，就别等了，去看医生。", "sub": "但不长体重、喷着吐、吐出黄绿色或带血、不肯吃奶，要看医生" }
+      ] },
+    { "type": "statement", "props": { "text": "那道门还在长\n*给它一点时间*", "moment": "moment" },
+      "cues": [ { "say": "所以下次他半夜又吐你一肩膀，记住：那道门还在长，给它一点时间。" } ] },
+    { "type": "outro", "props": { "style": "recap", "items": [ { "icon": "😭", "label": "两个月 · 最闹" }, { "icon": "🍼", "label": "四个月 · 最能吐" }, { "icon": "🎂", "label": "一岁 · 基本不吐" } ], "cta": "你家宝宝是几个月不吐的？", "sources": "来源：American Family Physician 2015 · NHS · NIDDK · SickKids" },
+      "cues": [
+        { "say": "你家宝宝是几个月不吐的？评论区说说。看懂了，打个加一。", "sub": "你家宝宝是几个月不吐的？评论区说说。看懂了，打个 +1" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.5, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.06, "type": "shutter" },
+    { "scene": 1, "cue": 1, "at": 0.58, "type": "pour", "dur": 1.2, "amp": 0.06 },
+    { "scene": 1, "cue": 2, "at": 0.08, "type": "up" },
+    { "scene": 1, "cue": 2, "at": 0.62, "type": "fail" },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 3, "at": 0.6, "type": "bubble", "n": 4 },
+    { "scene": 1, "cue": 4, "at": 0.1, "type": "rise", "dur": 1.5, "amp": 0.07 },
+    { "scene": 2, "cue": 0, "at": 0.55, "type": "brake" },
+    { "scene": 2, "cue": 1, "at": 0.0, "type": "thud" },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.08, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.3, "type": "stamp" },
+    { "scene": 3, "cue": 0, "at": 0.1, "type": "sparkle", "dur": 0.6, "n": 5 },
+    { "scene": 3, "cue": 0, "at": 0.6, "type": "ding" },
+    { "scene": 3, "cue": 1, "at": 0.5, "type": "ding" },
+    { "scene": 3, "cue": 2, "at": 0.25, "type": "count", "n": 3, "dur": 2.0 },
+    { "scene": 3, "cue": 3, "at": 0.04, "type": "tap" },
+    { "scene": 3, "cue": 3, "at": 0.2, "type": "tap" },
+    { "scene": 3, "cue": 3, "at": 0.36, "type": "tap" },
+    { "scene": 3, "cue": 3, "at": 0.72, "type": "stamp" }
+  ]
+}
