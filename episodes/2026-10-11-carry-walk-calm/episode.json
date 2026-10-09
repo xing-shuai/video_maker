@@ -1,0 +1,429 @@
+{
+  "format": "portrait",
+  "date": "2026-10-11",
+  "title": "抱着走就不哭，一坐下就哭？",
+  "publishTitle": "宝宝自带搬运模式：抱着走就静音，你一坐下它就响",
+  "tag": "半夜哄娃",
+  "cover": {
+    "title": "抱着走不哭\n*一坐下就哭*",
+    "style": "outline",
+    "badge": "半夜两点",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "用户指定（从我列的宝宝选题里点的第 1 个）。日常：带过小宝宝的人都在半夜抱着它转过圈——走着不哭，一坐下就哭，一放下就醒。往期四期宝宝题讲的是吐奶（两期）、二手烟、手凉，这一期讲哄睡时的“搬运反应”。",
+  "field": "心理",
+  "principle": "搬运反应（transport response）：6 个月以内的婴儿被抱着走动时，会在几十秒内减少哭闹和自主动作、心率下降，坐着抱则没有这个效果；小鼠、猫等哺乳动物幼崽被母亲叼起时同样安静蜷缩，研究者认为这减轻了母亲搬运幼崽的负担；2022 年的研究据此给出做法：抱着走约 5 分钟（在哭的婴儿都停止哭泣、近一半入睡），入睡后立刻放下有超过三分之一在 20 秒内醒来（离开大人身体时心率有反应），坐着再抱 5–8 分钟后放下更不容易醒",
+  "keywords": [
+    "哄睡",
+    "搬运反应",
+    "抱着走",
+    "婴儿哭闹",
+    "心率",
+    "放下就醒"
+  ],
+  "look": "night",
+  "art": "flat",
+  "theme": "violet",
+  "mood": "lofi",
+  "music": {
+    "groove": "boombap"
+  },
+  "voice": "ruorou",
+  "transition": "mix",
+  "moment": "半夜两点，你抱着哭闹的宝宝在屋里转圈，好不容易安静了，刚一坐下，它又哭了",
+  "fun": {
+    "character": "宝宝身上的“小警报”（一只长着脸的黄色小闹铃）：它的活儿是一有不对劲就响；被抱着走的时候它以为“大人在带我转移”，自动静音打盹；大人一停、身体一离开，它又响",
+    "analogy": "宝宝自带一个“搬运模式”，像手机的飞行模式：抱着走就打开，自动静音、少动、心跳放慢；坐下或放下就关掉。当然没有谁去按这个开关，是身体感觉到被抱着移动时的自动反应",
+    "twist": "你以为抱睡着了就该赶紧放下；先别：刚睡着就放，超过三分之一的宝宝 20 秒内又醒，要坐着再抱五到八分钟"
+  },
+  "guess": {
+    "q": "抱着走多久，哭闹的宝宝*都不哭了*？",
+    "options": [
+      "5 分钟",
+      "15 分钟",
+      "半小时"
+    ],
+    "answer": 0,
+    "at": [
+      0,
+      1
+    ],
+    "reveal": [
+      3,
+      1,
+      0.3
+    ]
+  },
+  "nudges": [
+    {
+      "at": [
+        2,
+        2,
+        0.55
+      ],
+      "kind": "ask",
+      "text": "你家半夜谁负责走圈？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ohmura et al. (2022), A method to soothe and promote sleep in crying infants utilizing the transport response, Current Biology（doi:10.1016/j.cub.2022.08.041）",
+      "url": "https://www.riken.jp/en/news_pubs/research_news/pr/2022/20220914_1/index.html"
+    },
+    {
+      "title": "ScienceDaily / Cell Press：How to soothe a crying baby（21 个婴儿；走 5 分钟全部停止哭泣、近一半入睡；放下后超过三分之一在 20 秒内醒来；坐着再抱 5–8 分钟）",
+      "url": "https://www.sciencedaily.com/releases/2022/09/220913110154.htm"
+    },
+    {
+      "title": "Esposito et al. (2013), Infant calming responses during maternal carrying in humans and mice, Current Biology（doi:10.1016/j.cub.2013.03.041）",
+      "url": "https://iris.unitn.it/handle/11572/33934"
+    },
+    {
+      "title": "RIKEN 新闻稿（2013）：被抱着走时婴儿和小鼠幼崽都安静下来、心率下降，减轻母亲搬运的负担",
+      "url": "https://www.riken.jp/en/news_pubs/research_news/pr/2013/20130419_2/"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "hero": "mode",
+        "kicker": "每日一问",
+        "title": "抱着走就不哭\n*一坐下就哭*？",
+        "hold": 4.6
+      },
+      "cues": [
+        {
+          "say": "半夜，你抱着它走，它不哭；你一坐下，哇。它身上有个开关，只认走。"
+        },
+        {
+          "say": "先猜一个：抱着走多久，宝宝才不哭？五分钟、十五分钟，还是半小时？",
+          "sub": "先猜一个：抱着走多久，宝宝才不哭？5 分钟、15 分钟、半小时？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "mode",
+        "chapter": "搬运模式",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "同样是抱着",
+            "left": {
+              "label": "抱着走",
+              "icon": "🚶",
+              "title": "30 秒内安静",
+              "points": [
+                "哭得少了",
+                "不乱蹬了",
+                "心跳变慢"
+              ],
+              "tone": "good"
+            },
+            "right": {
+              "label": "坐着抱",
+              "icon": "🪑",
+              "title": "没有这个效果",
+              "points": [
+                "照样哭",
+                "心跳不降"
+              ],
+              "tone": "bad"
+            }
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "这个开关，我叫它搬运模式，像手机的飞行模式：一打开，自动静音。"
+        },
+        {
+          "say": "研究者给宝宝贴上心电。妈妈一迈步，三十秒内，少哭，少动，心跳变慢。",
+          "sub": "给宝宝贴上心电。妈妈一迈步，30 秒内，少哭，少动，心跳变慢。"
+        },
+        {
+          "say": "可坐着抱，抱得再紧，这个模式也不开。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "carry",
+        "chapter": "老祖宗的规矩",
+        "fallback": {
+          "type": "photo",
+          "props": {
+            "src": "cat",
+            "layout": "framed",
+            "heading": "被叼起来就安静",
+            "caption": "猫妈妈叼小猫 · 实拍"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "不只是人。猫妈妈叼起小猫，小猫立刻蜷成一团，不叫也不动。"
+        },
+        {
+          "say": "小老鼠也一样。研究者的解释是：幼崽安静蜷着，妈妈才带得走。"
+        },
+        {
+          "say": "所以它一坐下就哭，不是跟你作对，是它的模式关了。你家半夜谁负责走圈？",
+          "sub": "它一坐下就哭，不是跟你作对，是它的模式关了。你家半夜谁负责走圈？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "wipe",
+      "props": {
+        "name": "recipe",
+        "chapter": "哄睡分两步",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "哄睡分两步",
+            "steps": [
+              {
+                "icon": "🚶",
+                "label": "抱着走 5 分钟",
+                "desc": "在哭的都不哭了，近一半睡着"
+              },
+              {
+                "icon": "🪑",
+                "label": "坐着再抱",
+                "desc": "五到八分钟，等它睡沉"
+              },
+              {
+                "icon": "🛏️",
+                "label": "再放下",
+                "desc": "刚睡着就放，容易醒"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "日本一项研究把它变成了两步。第一步：抱着哭闹的它，稳稳走五分钟。",
+          "sub": "日本一项研究把它变成两步。第一步：抱着它，稳稳走 5 分钟。"
+        },
+        {
+          "say": "走完，原本在哭的宝宝全都不哭了，将近一半直接睡着。"
+        },
+        {
+          "say": "这时候你肯定想：赶紧放下。",
+          "gap": 0.8
+        },
+        {
+          "say": "先别。刚睡着就放，三个里有一个多，二十秒内就醒了。",
+          "sub": "先别。刚睡着就放，三个里有一个多，20 秒内就醒了。"
+        },
+        {
+          "say": "身体一离开你，它的心跳立刻就变。"
+        },
+        {
+          "say": "所以第二步：坐下，再抱五到八分钟，睡沉了再放。",
+          "sub": "所以第二步：坐下，再抱 5 到 8 分钟，睡沉了再放。"
+        },
+        {
+          "say": "当然，这只是二十一个宝宝的小实验；它饿了、不舒服，走到天亮也没用。",
+          "sub": "这只是 21 个宝宝的小实验；它饿了、不舒服，走到天亮也没用。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "不是你没哄好\n是它的*搬运模式*关了",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次它一坐下就哭，你别怪自己：再走五分钟，坐下多抱一会儿。",
+          "sub": "下次它一坐下就哭，你别怪自己：再走 5 分钟，坐下多抱一会儿。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "list",
+        "takeaways": [
+          "抱着*走*才开，坐着抱不开",
+          "先走 *5 分钟*",
+          "睡着后再坐着抱 *5–8 分钟*"
+        ],
+        "cta": "转给你家半夜负责走圈的人",
+        "sources": "来源：Current Biology 2013 · Current Biology 2022（RIKEN 黑田公美团队）",
+        "draw": "walk"
+      },
+      "cues": [
+        {
+          "say": "转给你家半夜负责走圈的那个人。看懂了，打个加一。",
+          "sub": "转给你家半夜负责走圈的那个人。看懂了，打个 +1。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.35,
+      "type": "click"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.8,
+      "type": "drop"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.4,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.58,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.76,
+      "type": "blip"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.15,
+      "type": "thud"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.4,
+      "type": "fail"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.02,
+      "type": "shutter"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.6,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.05,
+      "type": "whoosh"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.75,
+      "type": "success"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.1,
+      "type": "tick",
+      "dur": 0.7,
+      "every": 0.09,
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.45,
+      "type": "click"
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.5,
+      "type": "count",
+      "n": 5,
+      "dur": 1.2
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.3,
+      "type": "sparkle",
+      "dur": 0.8,
+      "n": 6
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.4,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.02,
+      "type": "brake"
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.3,
+      "type": "tick",
+      "dur": 0.8,
+      "every": 0.08,
+      "amp": 0.09
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.3,
+      "type": "heartbeat"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.65,
+      "type": "heartbeat"
+    },
+    {
+      "scene": 3,
+      "cue": 5,
+      "at": 0.25,
+      "type": "tap"
+    },
+    {
+      "scene": 3,
+      "cue": 5,
+      "at": 0.85,
+      "type": "ding"
+    },
+    {
+      "scene": 3,
+      "cue": 6,
+      "at": 0.2,
+      "type": "pop"
+    }
+  ]
+}
