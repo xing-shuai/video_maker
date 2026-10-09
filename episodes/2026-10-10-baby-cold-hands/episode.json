@@ -1,0 +1,453 @@
+{
+  "format": "portrait",
+  "date": "2026-10-10",
+  "title": "宝宝小手冰凉，是冷了吗？",
+  "publishTitle": "入秋别急着加衣服：宝宝冷不冷，小手说了不算",
+  "tag": "换季穿衣",
+  "cover": {
+    "title": "小手冰凉\n*后背冒汗*",
+    "style": "block",
+    "badge": "该摸哪儿",
+    "draw": "cover",
+    "hi": "#FFFFFF"
+  },
+  "origin": "日常",
+  "why": "用户指定“再做一期关于宝宝的话题”，题目自己选的。日常 + 应时：国庆后各地降温、刚入秋转凉，带小宝宝的家庭这几天都在为“加不加衣服”犯难——一摸小手冰凉就想加一件，这是家里最常见的一次判断。往期三期宝宝题讲的是吐奶（两期）和二手烟，这一期讲体温：手凉是末梢血管收紧，不等于身体冷。",
+  "field": "人体",
+  "principle": "婴儿手脚发凉多数不是身体冷：天凉时手脚的小血管收缩，血液和热量优先留给躯干里的心、肺等要紧器官，加上婴儿的循环调节尚未成熟、手又常露在外面，所以手脚常比身体凉；婴儿个头小、体表面积相对大，散热接近成人的四倍，又不太会打寒战，主要靠肩背部的棕色脂肪产热，所以确实需要比大人多穿一层；判断冷热应摸后颈或胸口这些躯干部位：温热干爽合适，潮湿有汗是穿多了，后颈也凉才是真冷",
+  "keywords": [
+    "婴儿",
+    "手脚凉",
+    "末梢血管收缩",
+    "体温调节",
+    "棕色脂肪",
+    "后颈"
+  ],
+  "look": "paper",
+  "art": "sketch",
+  "theme": "festive",
+  "mood": "bright",
+  "music": {
+    "groove": "waltz"
+  },
+  "voice": "senior",
+  "transition": "mix",
+  "moment": "刚入秋转凉的早上，你伸手去摸宝宝的小手，冰凉，转身就想去拿厚衣服",
+  "fun": {
+    "character": "一滴暖血“小暖”：想把热一路送到宝宝的手指尖，可天一凉，通往手脚的路就被关小了，它只好留在胸口守着；大人再加一件厚衣服，它在里面热得直冒汗",
+    "analogy": "宝宝的身体是一套带暖气的小房子：心脏是锅炉，胸口肚子是客厅，小手小脚是最远的阳台；天一凉，先关小阳台的阀门，把热留给客厅——想知道屋里暖不暖，要摸客厅（后颈），不是摸阳台（小手）",
+    "twist": "你以为摸到手凉再加一件，宝宝就暖和了；反了：小手露在外面照样凉，里面的“客厅”却可能已经热出汗了"
+  },
+  "guess": {
+    "q": "想知道宝宝*冷不冷*，该摸哪？",
+    "options": [
+      "小手",
+      "后颈",
+      "脚心"
+    ],
+    "answer": 1,
+    "at": [
+      0,
+      1
+    ],
+    "reveal": [
+      3,
+      3,
+      0.4
+    ]
+  },
+  "nudges": [
+    {
+      "at": [
+        3,
+        5
+      ],
+      "kind": "try",
+      "text": "摸摸自己的手背和后颈"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wirral University Teaching Hospital NHS：Temperature（别被宝宝凉凉的手脚骗了，摸后颈或肚子；又热又出汗多半是裹多了）",
+      "url": "https://www.wuth.nhs.uk/maternity-services/going-home-advice/temperature"
+    },
+    {
+      "title": "Norfolk and Norwich University Hospitals NHS：Keeping your baby warm after birth（摸后颈或胸口，躯干微温，手脚可以凉一点）",
+      "url": "https://www.nnuh.nhs.uk/publication/download/keeping-your-baby-warm-after-birth-v1"
+    },
+    {
+      "title": "UMass Memorial Health：Skin Color Changes in the Newborn（血液和氧气先供给脑、肺、肾等要紧部位，而不是手脚）",
+      "url": "https://ummhealth.org/health-library/skin-color-changes-in-the-newborn"
+    },
+    {
+      "title": "Stanford Medicine Children's Health：Warmth and Temperature Regulation（婴儿散热接近成人的 4 倍）",
+      "url": "https://www.stanfordchildrens.org/en/topic/default?id=warmth-and-temperature-regulation-90-P02425"
+    },
+    {
+      "title": "Early detection of cold stress to prevent hypothermia: A narrative review（受凉时外周血管收缩，血液留给核心）",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10184202/"
+    },
+    {
+      "title": "The Role of Brown Adipose Tissue and Energy Metabolism in Mammalian Thermoregulation during the Perinatal Period（棕色脂肪的非寒战产热）",
+      "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10339909/"
+    },
+    {
+      "title": "American Academy of Pediatrics · HealthyChildren.org：Dressing Your Newborn（比你自己舒服时多穿一层）",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Dressing-Your-Newborn.aspx"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "hero": "house",
+        "kicker": "每日一问",
+        "title": "宝宝小手冰凉\n*是冷了吗*？"
+      },
+      "cues": [
+        {
+          "say": "入秋的早上，你摸到宝宝的小手，冰凉。可冷不冷，小手说了不算。"
+        },
+        {
+          "say": "先猜一个：宝宝冷不冷，该摸小手、后颈，还是脚心？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "house",
+        "chapter": "身体像套房",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "宝宝的身体像套房",
+            "left": {
+              "label": "客厅",
+              "icon": "❤️",
+              "title": "胸口和肚子",
+              "points": [
+                "住着心和肺",
+                "热先留给这里"
+              ],
+              "tone": "good"
+            },
+            "right": {
+              "label": "阳台",
+              "icon": "✋",
+              "title": "小手小脚",
+              "points": [
+                "天一凉先关小",
+                "所以常常是凉的"
+              ],
+              "tone": "neutral"
+            }
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "把宝宝想成一套带暖气的小房子：心脏是锅炉，血负责送热。"
+        },
+        {
+          "say": "胸口肚子是客厅，住着心和肺；小手小脚，是最远的阳台。"
+        },
+        {
+          "say": "天一凉，手脚的小血管就收紧，像关小阳台的阀门，热留给客厅。"
+        },
+        {
+          "say": "这套暖气还是新手，阀门关得勤。所以小手凉，很常见。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "leak",
+        "chapter": "它为啥这么省",
+        "fallback": {
+          "type": "stat",
+          "props": {
+            "heading": "宝宝散热有多快",
+            "value": 4,
+            "prefix": "≈",
+            "unit": "倍",
+            "caption": "接近大人的四倍",
+            "note": "个头小，皮肤面积相对大"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "它为什么这么省？个头小，散热却接近大人的四倍。",
+          "sub": "它为什么这么省？个头小，散热却接近大人的 4 倍。"
+        },
+        {
+          "say": "大人冷了打哆嗦，它还不太会，靠肩背上一块棕色脂肪。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "wipe",
+      "props": {
+        "name": "bundle",
+        "chapter": "再加一件？",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "摸后颈，分三种",
+            "variant": "cards",
+            "items": [
+              {
+                "icon": "✅",
+                "title": "温热干爽",
+                "desc": "刚好，不用动"
+              },
+              {
+                "icon": "💦",
+                "title": "潮潮的有汗",
+                "desc": "穿多了，减一件"
+              },
+              {
+                "icon": "🧊",
+                "title": "后颈也凉",
+                "desc": "真冷了，加一层"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "所以你一摸手凉，就给它加了一件。",
+          "gap": 0.8
+        },
+        {
+          "say": "反了。小手露在外面，照样凉；客厅里，可能已经热出汗了。"
+        },
+        {
+          "say": "它不会说热，只能闹给你看。"
+        },
+        {
+          "say": "想知道冷不冷，摸后颈：那里才是客厅的温度。"
+        },
+        {
+          "say": "温热干爽，刚好。有汗，穿多了。后颈也凉，才加一层。"
+        },
+        {
+          "say": "现在就试试：摸摸自己的手背，再摸后颈，哪个暖？"
+        },
+        {
+          "say": "它要是没精神、嘴唇发紫，直接看医生。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "小手凉 ≠ 真的冷\n先摸*后颈*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次摸到小手冰凉，你先别找衣服，探探它的后颈。"
+        }
+      ]
+    },
+    {
+      "type": "outro",
+      "props": {
+        "style": "quiz",
+        "takeaway": "小手是阳台，*后颈*才是客厅",
+        "question": "后颈潮潮的，是？",
+        "options": [
+          "穿多了",
+          "穿少了"
+        ],
+        "sources": "来源：NHS 多家医院的新生儿保暖须知 · Stanford Children's Health · AAP HealthyChildren"
+      },
+      "cues": [
+        {
+          "say": "考考你：后颈潮潮的，是穿多了还是穿少了？看懂了，打个加一。",
+          "sub": "考考你：后颈潮潮的，是穿多了还是穿少了？看懂了，打个 +1。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.02,
+      "type": "shutter"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.45,
+      "type": "whoosh"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.62,
+      "type": "heartbeat"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.08,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.6,
+      "type": "blip"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.05,
+      "type": "wind",
+      "dur": 1.6,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.32,
+      "type": "click"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.45,
+      "type": "drop"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.6,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.25,
+      "type": "click"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.7,
+      "type": "stamp"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.3,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.7,
+      "type": "up"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.05,
+      "type": "tick",
+      "dur": 0.9,
+      "every": 0.07,
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.42,
+      "type": "whoosh"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.6,
+      "type": "bloom"
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.4,
+      "type": "thud"
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.85,
+      "type": "ding"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.02,
+      "type": "fail"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.6,
+      "type": "bubble",
+      "n": 4
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.15,
+      "type": "pop"
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.35,
+      "type": "tap"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.02,
+      "type": "blip"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.36,
+      "type": "whoosh"
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.7,
+      "type": "click"
+    },
+    {
+      "scene": 3,
+      "cue": 5,
+      "at": 0.4,
+      "type": "tap"
+    },
+    {
+      "scene": 3,
+      "cue": 6,
+      "at": 0.55,
+      "type": "ding"
+    }
+  ]
+}
