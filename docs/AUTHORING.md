@@ -39,7 +39,7 @@
   "theme": "sunset",       // 强调色的色系：mint | ocean | sunset | festive | violet | forest | ice（每种风格有自己的一套配色），或 {"name":"mint","accent":"#..","accent2":"#.."}
   "mood": "curious",       // 配乐的情绪：curious | bright | calm | warm | playful | tech | wonder | mystery | lofi，见“配乐”
   "music": { "groove": "bossa" },   // 配乐的律动（鼓型和节奏感觉），每期写明、每期换；还可以指定乐器、速度等，见“配乐”
-  "voice": "senior",       // 旁白音色：engine/series.json 里 voices 的键（anran、lufeng、anzhi、teacher、gentleman 等十四个，`node tools/topics.mjs` 会列出），见“音色”
+  "voice": "senior",       // 旁白音色：engine/series.json 里 voices 的键（默认在 plus 模型的 lingxin、lufeng、anzhi 三个里轮换，`node tools/topics.mjs` 会列出），见“音色”
   "transition": "mix",     // 转场：mix（每个切换都不同）或某一种，见“转场”；单个场景可以用自己的 "transition" 覆盖
   "format": "portrait",    // 必写：画幅。"portrait" 竖屏 1080×1920（默认，用户没说就是它）| "landscape" 横屏 1920×1080（用户要求横屏时）。见“画幅”一节
   "cover": { "title": "不插电\n凭什么*烫半天*？", "style": "block", "hero": "flask", "at": 25.6 },   // 封面：成片的第 0 帧，见“封面”一节
@@ -357,13 +357,15 @@ HERO.cover = S => {
 
 ### 音色
 
-`engine/series.json` 的 `voices` 是音色池，`episode.json` 里写 `"voice": "<键>"`。**每期换一个，不要和上一期相同**
-（`node tools/topics.mjs` 会列出往期用的音色和每个音色的说明），按题目气质来选，说明就在 `topics.mjs` 列出的那一行里。
-池里有两组，一起轮换，都要轮到，不要总挑同两三个：
-- 阿里百炼 Qwen-Audio-TTS 的九个（用户 2026-10-06 挑的）：`anran`、`shurou`、`ruorou`、`lingxin`、`fengyue`、`wan`（女声），
-  `lufeng`、`anzhi`、`anlang`（男声）；
+`engine/series.json` 的 `voices` 是音色池，`episode.json` 里写 `"voice": "<键>"`。
+**默认只用 Qwen-Audio-TTS 的 plus 模型**（`qwen-audio-3.0-tts-plus`；用户 2026-10-10 定的：听下来比 flash 自然）。plus 上能用的音色有三个，
+`node tools/topics.mjs` 列出来的就是它们，每期在这三个里轮换，**不和上一期相同**，按题目气质选：
+- `lingxin`（龙安灵心，女，知心温暖；也是没写 `voice` 时的默认）、`lufeng`（龙安鲁风，男，明亮开朗）、`anzhi`（龙安智，男，睿智轻熟）。
+音色池里其余的音色都标了 `"rotate": false`，不参加轮换，只在用户点名时用：
+- Qwen 的 flash 模型六个：`anran`、`shurou`、`ruorou`、`fengyue`、`wan`（女声），`anlang`（男声）——它们的音色 ID 在 plus 模型上不存在（实测返回 InvalidParameter），不能直接换模型；
 - MiniMax 的五个（用户更早挑的，要求保留）：`teacher`、`senior`、`bestie`、`hunyin`、`gentleman`。
-每个音色在 `series.json` 里自带引擎、模型和语速（`speed`，是按用户“原来偏慢”的意见调过的，不要在一期里另改）。
+每个音色在 `series.json` 里自带引擎、模型和语速（`speed`，是按用户“原来偏慢”的意见调过的，不要在一期里另改；`anzhi` 换到 plus 后的语速是按试音时长估的，用户听过后可再调）。
+plus 模型是按量计费的：百炼控制台里“仅使用免费额度”开着、或账户欠费时，`tts.py` 会报 “Free quota exhausted”，把这一行原样汇报给用户，不要自己换回 flash 凑一期。
 `narrator` 用户听过后不要了，早已去掉，不要再用。
 不同音色语速不同，**旁白字数按该音色的建议范围写**（`topics.mjs` 会列出），`tts.py` 会打印成片预计时长，落在 80–100 秒才算合适。
 
