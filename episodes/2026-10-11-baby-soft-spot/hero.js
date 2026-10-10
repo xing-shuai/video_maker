@@ -21,51 +21,62 @@
 
   // ======================================================================================= skull：3D 的头骨
   // 头的中心在原点，Y 朝上，Z 朝前（脸）。骨板是椭球面上的几块：φ 绕左右轴转（0 = 头顶，正 = 往前），θ 从右耳（0）到左耳（π）。
-  const A = 1.0, B = 1.05, C = 1.25, PB = 0.5, PL = -1.0, N = 18, HP = Math.PI / 2;
+  const A = 1.0, B = 1.05, C = 1.25, PB = 0.5, PL = -1.0, N = 20, HP = Math.PI / 2, GAP = 0.075;
   const SPEC = [
-    { p: [PB, 1.72], t: [0.2, 0.5] }, { p: [PB, 1.72], t: [0.5, 0.8] },                 // 额骨 左右
-    { p: [PL, PB], t: [0.2, 0.5], par: 1 }, { p: [PL, PB], t: [0.5, 0.8], par: 1 },      // 顶骨 左右
-    { p: [-2.2, PL], t: [0.2, 0.8] },                                                   // 枕骨
-    { p: [-1.9, 1.5], t: [0.04, 0.2] }, { p: [-1.9, 1.5], t: [0.8, 0.96] },              // 两侧
+    { p: [PB, 1.62], t: [0.2, 0.5], side: 1 }, { p: [PB, 1.62], t: [0.5, 0.8], side: -1 },      // 额骨 右 / 左
+    { p: [PL, PB], t: [0.2, 0.5], side: 1 }, { p: [PL, PB], t: [0.5, 0.8], side: -1 },           // 顶骨 右 / 左
+    { p: [-2.2, PL], t: [0.2, 0.8], side: 0 },                                                  // 枕骨
+    { p: [-1.9, 1.3], t: [0.05, 0.2], side: 0 }, { p: [-1.9, 1.3], t: [0.8, 0.95], side: 0 },    // 两侧
   ];
+  // 骨板的形状只在加载时算一次（每帧只改整块的旋转和缩放）：椭球面上的一块，四边各让出半条骨缝，靠近前囟、后囟的顶点被推到菱形的边上
+  const push = (p, t, pc, wp, wt, side) => { let dp = (p - pc) / wp, dt = (t - HP) / wt; const n = Math.abs(dp) + Math.abs(dt); if (n >= 1) return [p, t]; if (n < 1e-4) { dp = side; dt = 0; } else { dp /= n; dt /= n; } return [pc + dp * wp, HP + dt * wt]; };
+  function plateGeo(sp) {
+    const geo = new THREE.BufferGeometry(), pos = [], nor = [], idx = [], p0 = sp.p[0] + GAP / 2, p1 = sp.p[1] - GAP / 2, t0 = sp.t[0] * Math.PI + GAP / 2, t1 = sp.t[1] * Math.PI - GAP / 2;
+    for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
+      let p = lerp(p0, p1, i / N), t = lerp(t0, t1, j / N);
+      [p, t] = push(p, t, PB, 0.44, 0.36, (p0 + p1) / 2 > PB ? 1 : -1);
+      [p, t] = push(p, t, PL, 0.16, 0.14, (p0 + p1) / 2 > PL ? 1 : -1);
+      const x = Math.cos(t), y = Math.sin(t) * Math.cos(p), z = Math.sin(t) * Math.sin(p), nx = x / A, ny = y / B, nz = z / C, nl = Math.hypot(nx, ny, nz) || 1;
+      pos.push(A * x, B * y, C * z); nor.push(nx / nl, ny / nl, nz / nl);
+    }
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = i * (N + 1) + j, b = a + 1, c = a + N + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); geo.setIndex(idx);
+    return geo;
+  }
   let st = null;
   try {
     st = G3.stage(({ scene }) => {
-      const head = new THREE.Group(), bone = G3.mat('#EBCF9C', { side: 'double', rough: 0.85 });
-      const plates = SPEC.map(() => {
-        const geo = new THREE.BufferGeometry(), idx = [];
-        geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array((N + 1) * (N + 1) * 3), 3));
-        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const a = i * (N + 1) + j, b = a + 1, c = a + N + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
-        geo.setIndex(idx);
-        const m = new THREE.Mesh(geo, bone); m.frustumCulled = false; head.add(m); return m;
-      });
-      const inner = G3.sphere(1, BRAIN, { rough: 0.9, shadow: false }); inner.scale.set(A * 0.955, B * 0.955, C * 0.955);
-      const chin = G3.sphere(0.74, SKIN, { rough: 0.9, shadow: false }); chin.position.set(0, -0.78, 0.6);
-      head.add(inner, chin); scene.add(head);
-      return { head, plates };
-    }, { fill: 1.2, key: 1.7, rim: 0.4 });
-  } catch (e) { st = null; }
-  // 每帧按参数重新摆骨板：gap 骨缝宽（负数 = 叠在一起）, k 前囟开多大 0..1, over 顶骨抬起来一点好叠到额骨上面
-  function setSkull(gap, k, over) {
-    const push = (p, t, pc, wp, wt, side) => { let dp = (p - pc) / wp, dt = (t - HP) / wt; const n = Math.abs(dp) + Math.abs(dt); if (n >= 1) return [p, t]; if (n < 1e-4) { dp = side; dt = 0; } else { dp /= n; dt /= n; } return [pc + dp * wp, HP + dt * wt]; };
-    SPEC.forEach((s, m) => {
-      const pos = st.o.plates[m].geometry.attributes.position, p0 = s.p[0] + gap / 2, p1 = s.p[1] - gap / 2, t0 = s.t[0] * Math.PI + gap / 2, t1 = s.t[1] * Math.PI - gap / 2, rr = 1 + (s.par ? 0.04 * over : 0), side = (p0 + p1) / 2 > PB ? 1 : -1;
-      for (let i = 0; i <= N; i++) for (let j = 0; j <= N; j++) {
-        let p = lerp(p0, p1, i / N), t = lerp(t0, t1, j / N);
-        if (k > 0.02) [p, t] = push(p, t, PB, 0.44 * k, 0.36 * k, side);
-        [p, t] = push(p, t, PL, 0.16, 0.14, (p0 + p1) / 2 > PL ? 1 : -1);
-        pos.setXYZ(i * (N + 1) + j, A * rr * Math.cos(t), B * rr * Math.sin(t) * Math.cos(p), C * rr * Math.sin(t) * Math.sin(p));
+      const head = new THREE.Group(), bone = G3.mat('#F2DDB0', { side: 'double', rough: 0.8 });
+      const plates = SPEC.map(sp => { const m = new THREE.Mesh(plateGeo(sp), bone); m.frustumCulled = false; head.add(m); return m; });
+      const inner = G3.sphere(1, '#F29CAC', { rough: 0.9, shadow: false }); inner.scale.set(A * 0.95, B * 0.95, C * 0.95);
+      const helmet = G3.sphere(1, '#F2DDB0', { rough: 0.8, shadow: false, opacity: 0.99 }); helmet.scale.set(A * 1.012, B * 1.012, C * 1.012);
+      // 宝宝的脸：下半个头、耳朵、闭着的眼睛、鼻子、腮红、肩膀——让人一眼认出这是一颗宝宝的头
+      const FC = new THREE.Vector3(0, -0.5, 0.3), FR = 0.98, on = (x, y, z, k = 1) => new THREE.Vector3(x, y, z).normalize().multiplyScalar(FR * k).add(FC);
+      const faceBall = G3.sphere(FR, SKIN, { rough: 0.9, shadow: false }); faceBall.position.copy(FC); faceBall.scale.set(1, 0.92, 1);
+      const feat = new THREE.Group();
+      for (const sx of [-1, 1]) {
+        const ear = G3.sphere(0.24, SKIN2, { rough: 0.9, shadow: false }); ear.scale.set(0.45, 1, 0.75); ear.position.set(sx * 0.99, -0.42, 0.05); feat.add(ear);
+        const eye = G3.torus(0.105, 0.022, '#5A3B26', { glow: true, arc: Math.PI, seg: 24 }); eye.position.copy(on(sx * 0.36, 0.05, 1, 1.0)); eye.position.y = FC.y + 0.05 * 0.92; eye.lookAt(eye.position.clone().multiplyScalar(2).sub(FC)); eye.rotateZ(Math.PI); feat.add(eye);
+        const blush = G3.sphere(0.17, '#F59A8E', { rough: 1, shadow: false }); blush.position.copy(on(sx * 0.62, -0.3, 0.8, 0.9)); blush.scale.set(1, 0.8, 0.5); feat.add(blush);
       }
-      pos.needsUpdate = true; st.o.plates[m].geometry.computeVertexNormals();
-    });
-  }
+      const nose = G3.sphere(0.1, SKIN2, { rough: 0.9, shadow: false }); nose.position.copy(on(0, -0.22, 1, 1.0)); nose.position.y = FC.y - 0.2;
+      const mouth = G3.torus(0.09, 0.02, '#C8553D', { glow: true, arc: Math.PI, seg: 20 }); mouth.position.copy(on(0, -0.52, 0.9, 0.94)); mouth.lookAt(mouth.position.clone().multiplyScalar(2).sub(FC)); mouth.rotateZ(Math.PI);
+      const body = G3.sphere(1, '#FFD666', { rough: 0.95, shadow: false }); body.scale.set(1.5, 0.8, 1.05); body.position.set(0, -2.15, 0.05);
+      const neck = G3.cyl(0.42, 0.5, 0.5, SKIN2, { shadow: false }); neck.position.set(0, -1.45, 0.1);
+      feat.add(nose, mouth);
+      head.add(inner, helmet, faceBall, feat); scene.add(head, body, neck);
+      return { head, plates, helmet };
+    }, { fill: 1.25, key: 1.7, rim: 0.4 });
+  } catch (e) { st = null; }
   HERO.skull = S => {
     if (!st) throw new Error('3D stage unavailable');
     const k0 = E.out(S.B(0, 0.6)), open = E.io(S.F(0, 0.5, 0.9)), top1 = E.io(S.B(1, 1.0)) * (1 - E.io(S.B(2, 0.8))), sq = E.io(S.F(2, 0.42, 0.9)) * (1 - E.io(S.B(3, 0.6)));
     const grow = E.io(S.F(3, 0.3, 2.2)), fin = E.io(S.B(4, 0.8)), top = Math.max(top1, fin), s = 1 + 0.16 * grow;
-    setSkull(lerp(0.015, 0.075, open) * (1 - sq) - 0.09 * sq, open * (1 - 0.55 * sq), sq);
-    st.o.head.scale.set(s * (1 - 0.1 * sq), s, s * (1 + 0.07 * sq));
-    G3.orbit(st, lerp(-22 + 24 * Math.sin(S.u * 0.22), 0, top), lerp(20, 56, top), lerp(6.5, 6.6, top), [0, -0.2, 0]);
+    // 出生时左右的骨板往中间叠；长大时整体变大、骨缝略微张开
+    st.o.helmet.visible = false;
+    SPEC.forEach((sp, i) => { const m = st.o.plates[i]; m.rotation.z = sp.side * (0.1 * sq - 0.02 * grow); const k = sp.side < 0 ? 1 + 0.04 * sq : 1; m.scale.set(k, k, k); });
+    st.o.head.scale.set(s * (1 - 0.06 * sq), s, s * (1 + 0.04 * sq));
+    G3.orbit(st, lerp(-22 + 24 * Math.sin(S.u * 0.22), 0, top), lerp(20, 56, top), lerp(7.3, 6.7, top), [0, -0.55, 0]);
     const r = { x: 0, y: 250, w: W, h: 880 };
     fade(k0, () => {
       fade(0.5, () => circ(CX, 650, 440, COL.mint));
