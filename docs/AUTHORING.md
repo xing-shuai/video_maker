@@ -112,6 +112,8 @@
 
 ### 结尾样式（`outro.style`）
 
+**60 秒的片子默认不接 `outro`**（`docs/ROUTINE.md` 第 3 步的“骨架”）：最后一个场景是 `statement`。下面这些只在用户点名要结尾卡时用。
+
 | style | 样子 | props |
 |---|---|---|
 | `list`（默认） | 1–3 条结论 + 右侧 `draw` | `takeaways`、`draw` |

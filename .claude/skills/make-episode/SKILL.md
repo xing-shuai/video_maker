@@ -29,17 +29,19 @@ argument-hint: "[题目，可省略；可以带“横屏”，不带就是竖屏
 把 `docs/ROUTINE.md` 和 `docs/AUTHORING.md` 完整读一遍，然后严格按 `docs/ROUTINE.md` 的第 0–7 步执行。
 范例：`demo/flask/`（竖屏：封面、开场的生活画面、有脸的角色、互动都有）、`demo/ghost-jam/`（横屏 2D）、`demo/showcase/`（横屏，3D 和公开授权素材）。
 按 2026-10-09 的全部新规则做出来的第一期是 `episodes/2026-10-09-reflux-timeline/`（往期，只读）：海报封面、`HERO.moment`、小门卫这个角色、选择卡和提示条，写主场景前可以读它的 `hero.js`。
+按 2026-10-10 的 60 秒规则做出来的第一期是 `episodes/2026-10-11-reflux-peak/`（往期，只读；上面那期的重做版）：骨架、句数、开场和结尾照它。
 
 这几处是 2026 年 10 月按平台数据和用户反馈改过的，容易按旧习惯做错，读文档时留意（规则本身只写在文档里）：
 
 - `docs/ROUTINE.md` 第 2.5 步：片子里点名讲到的具体东西要配实拍照片。
-- `docs/ROUTINE.md` 第 3 步的“前两秒”一条：冷开场、第一句给出半个结论、章节序号、片尾引导。
+- `docs/ROUTINE.md` 第 1 步的“一期只答一个问题”：片长 60 秒上下，讲不完的问题留给 `next`，细节放进 `publish.md`，就医提醒往前放。
+- `docs/ROUTINE.md` 第 3 步的“骨架”和“前两秒”：不接 `outro`；封面掀开后的第一个画面是特写且正在出事，第一句旁白先说反常的那一半。
 - `docs/AUTHORING.md` 的“风格和画风 · 怎么选”：风格每期自己挑，不和最近两期相同。
 - `docs/ROUTINE.md` 第 5 步：预检时单独看前两秒的三张图。
 - `docs/ROUTINE.md` 第 1 步的“观众点题”：`requests.md` 里有没做的问题时优先做它。
 - `docs/ROUTINE.md` 第 3 步的“场景感”一条：片子从观众自己的一个时刻开始（`episode.json` 的 `moment`、`hero.js` 的 `HERO.moment`），结尾回到它；第一句旁白用“你”把人放进去，落点说“下次你……”。
 - `docs/ROUTINE.md` 第 3 步的“趣味”一条：每期一个有脸的角色（`face` / `emote` / `bubble`）、一个贯穿全片的比方、一处反转，先写进 `episode.json` 的 `fun`；好笑不能讲错。
-- `docs/ROUTINE.md` 第 3 步的“互动”一条：开头让观众先猜（`guess`）、中段给一件事做（`nudges`）、最后一句以“打个加一”收尾；`publish.md` 多一节“置顶评论”。
+- `docs/ROUTINE.md` 第 3 步的“互动”一条：开头让观众先猜（`guess`，旁白只问不念选项，写 `common`）、中段只一条提示条（实用题优先 `share`）、最后一句以“打个加一”收尾；`publish.md` 多一节“置顶评论”。
 - `docs/ROUTINE.md` 第 7 步的“封面”：封面不再取主场景的一帧，默认专门画一张海报（或用实拍照片）；标题只给冲突、不给答案；定稿前看缩略图对比 `build/check/cover-wall.png`。
 
 ## 交付

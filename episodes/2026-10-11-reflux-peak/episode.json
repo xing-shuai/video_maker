@@ -1,0 +1,79 @@
+{
+  "format": "portrait",
+  "allowRepeat": true,
+  "date": "2026-10-11",
+  "title": "宝宝吐奶，为什么越大越凶？",
+  "publishTitle": "吐奶不是越小越凶：奶量跑得比胃口那道门快",
+  "tag": "吐奶",
+  "cover": { "title": "越喂越多\n*越吐越凶*", "style": "band", "badge": "到几个月", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定：把 2026-10-09-reflux-timeline 按 2026-10-10 的新规则重做（60 秒、一期只答一个问题、前两秒特写、第一句先说反常的那一半、不接结尾卡、中段改成“转给”），用来和原版的抖音数据对比（原版 1.2 万播放、2 秒跳出率 35.9%、完播率 2.91%）。原版一期讲了四件事（为什么越来越吐、两个月为什么最闹、多久能好、什么情况看医生），这一期只答一个：为什么吐奶越长大越凶、到四个月才到顶；“两个月为什么闹得最凶”留给下一期。和生活的关系：新手父母几乎人人遇到，喂完又吐，最想知道“怎么越大越吐、什么时候是个头”。",
+  "next": "两个月的宝宝为什么闹得最凶？",
+  "field": "人体",
+  "principle": "婴儿吐奶（胃食管反流）为什么越长大越多、到 4 个月才到顶：每顿奶量从第一周的 30–60 毫升涨到满月的 90–120 毫升，餐后胃被撑满会触发食管下括约肌一过性松弛，而括约肌还没长好、吃的是液体、又多躺着，所以吐奶一路增多，4 个月时约三分之二的婴儿每天吐；之后括约肌成熟，7 个月降到 14%，10–14 个月不到 5%",
+  "keywords": ["吐奶", "胃食管反流", "婴儿", "奶量", "括约肌", "四个月"],
+  "moment": "半夜刚喂完奶，把宝宝竖着抱起来，一口奶吐在你肩膀上，他还在哭",
+  "fun": {
+    "character": "胃口那道门——一个刚上岗的小门卫：想把奶拦在胃里，可奶量涨得比它长得快；前四个月手忙脚乱，后来越长越结实",
+    "analogy": "门卫和奶量在赛跑：前四个月奶量跑在前头，四个月以后门卫追上来",
+    "twist": "你以为宝宝越小越爱吐，其实是越长大吐得越凶，一直涨到四个月才到顶"
+  },
+  "look": "dusk",
+  "art": "cutout",
+  "theme": "ocean",
+  "mood": "bright",
+  "music": { "groove": "tresillo" },
+  "voice": "lingxin",
+  "transition": "mix",
+  "guess": { "q": "宝宝吐奶，*几个月*最凶？", "options": ["满月前后", "两个月", "四个月"], "answer": 2, "common": 1, "at": [0, 1], "reveal": [1, 3, 0.55] },
+  "nudges": [ { "at": [2, 2], "kind": "share", "text": "一起带娃的那个人" } ],
+  "sources": [
+    { "title": "Baird DC, Harker DJ, Karmes AS. Diagnosis and Treatment of Gastroesophageal Reflux in Infants and Children. American Family Physician 2015;92(8):705-714（3 个月内约一半婴儿每天反流；4 个月到顶，约三分之二；7 个月降到 14%；10–14 个月不到 5%；多数反流由餐后胃扩张触发的食管下括约肌一过性松弛引起；奶量大、食管短、平躺是诱因）", "url": "https://www.aafp.org/pubs/afp/issues/2015/1015/p705.html" },
+    { "title": "英国国民保健署 NHS：Reflux in babies（通常在 8 周前开始，1 岁前好转；需要就医的情况：体重不增或下降、喷射状呕吐、呕吐物呈黄绿色或带血、拒奶，6 个月后才第一次出现、1 岁后仍有）", "url": "https://www.nhs.uk/conditions/reflux-in-babies/" },
+    { "title": "美国国立糖尿病、消化和肾病研究所 NIDDK：婴儿胃食管反流（成因：多躺着、括约肌未发育完全、吃的是液体且相对体重量大；随着更多时间直立、吃更多固体食物，反流减少）", "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/acid-reflux-ger-gerd-infants/definition-facts" },
+    { "title": "美国儿科学会 HealthyChildren.org：Amount and Schedule of Baby Formula Feedings（第一周每顿约 30–60 毫升，满月时每顿约 90–120 毫升）", "url": "https://www.healthychildren.org/English/ages-stages/baby/formula-feeding/Pages/Amount-and-Schedule-of-Formula-Feedings.aspx" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "gate", "kicker": "每日一问", "title": "宝宝吐奶\n*几个月*最凶？" },
+      "cues": [
+        { "say": "最能吐的时候还没到，哪怕他今晚刚吐了你一肩膀。" },
+        { "say": "宝宝吐奶，几个月最凶？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "gate", "chapter": "为什么越来越吐", "fallback": { "type": "stat", "props": { "heading": "吐奶最多的月份", "value": 4, "unit": "个月", "caption": "三个宝宝里两个天天吐", "note": "之后迅速减少" } } },
+      "cues": [
+        { "say": "胃口那圈肌肉，像个刚上岗的小门卫：奶少的时候，它拦得住。" },
+        { "say": "可到满月，一顿奶涨到一百毫升上下。胃一撑满，门卫就松一下。", "sub": "可到满月，一顿涨到 100 毫升上下。胃一撑满，门卫就松一下" },
+        { "say": "奶是液体，宝宝又整天躺着，门一松，就倒回来了。", "gap": 0.7 },
+        { "say": "奶量涨得比门卫长得快，四个月到顶：三个宝宝里，两个天天吐。", "sub": "奶量涨得比门卫长得快，4 个月到顶：三个里两个天天吐" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "fade", "chapter": "什么时候到头", "fallback": { "type": "chart", "props": { "heading": "天天吐奶的宝宝", "kind": "line", "labels": ["3 月内", "4 月", "7 月", "1 岁"], "data": [50, 67, 14, 5], "unit": "%" } } },
+      "cues": [
+        { "say": "这么多宝宝都吐，那什么样的才不正常？" },
+        { "say": "不长体重、喷着吐、吐出黄绿色或带血、不肯吃奶，别等，去看医生。", "sub": "不长体重、喷着吐、吐出黄绿色或带血、不肯吃奶：去看医生" },
+        { "say": "这四条，可以转给一起带娃的人。" },
+        { "say": "其余的，过了四个月就反过来：门卫长结实了，追上了奶量。", "sub": "其余的，过了 4 个月就反过来：门卫长结实了，追上了奶量" },
+        { "say": "到七个月，天天吐的只剩一成多；一岁前后，二十个里不到一个。", "sub": "到 7 个月，天天吐的只剩一成多；一岁前后，二十个里不到一个" }
+      ] },
+    { "type": "statement", "props": { "text": "那道门还在长\n*给它一点时间*", "moment": "moment" },
+      "cues": [ { "say": "下次他半夜又吐你一肩膀，别慌：那道门还在长。看懂了，打个加一。", "sub": "下次他半夜又吐你一肩膀，别慌：那道门还在长。看懂了，打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.3, "type": "pop" },
+    { "scene": 1, "cue": 0, "at": 0.62, "type": "ding" },
+    { "scene": 1, "cue": 1, "at": 0.08, "type": "pour", "dur": 1.2, "amp": 0.06 },
+    { "scene": 1, "cue": 1, "at": 0.62, "type": "fail" },
+    { "scene": 1, "cue": 2, "at": 0.1, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 2, "at": 0.6, "type": "bubble", "n": 4 },
+    { "scene": 1, "cue": 3, "at": 0.08, "type": "rise", "dur": 1.5, "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.5, "type": "thud" },
+    { "scene": 2, "cue": 0, "at": 0.55, "type": "brake" },
+    { "scene": 2, "cue": 1, "at": 0.04, "type": "tap" },
+    { "scene": 2, "cue": 1, "at": 0.2, "type": "tap" },
+    { "scene": 2, "cue": 1, "at": 0.4, "type": "tap" },
+    { "scene": 2, "cue": 1, "at": 0.78, "type": "stamp" },
+    { "scene": 2, "cue": 3, "at": 0.3, "type": "sparkle", "dur": 0.6, "n": 5 },
+    { "scene": 2, "cue": 3, "at": 0.55, "type": "drop" },
+    { "scene": 2, "cue": 4, "at": 0.12, "type": "ding" },
+    { "scene": 2, "cue": 4, "at": 0.62, "type": "count", "n": 3, "dur": 1.2 }
+  ]
+}
