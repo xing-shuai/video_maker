@@ -1,13 +1,15 @@
 'use strict';
 // The moments a film talks to its viewer, drawn over whatever scene is playing. episode.json "guess" and "nudges";
 // tools/timeline.mjs checks them and resolves them to times (TIMELINE.interact):
-//   guess   { q, options, answer, t0, t1, reveal }   a card early in the film asks the viewer to pick an answer before the
-//           film gives it; at `reveal` a strip confirms the right one ("答案 · B 铁粉")
+//   guess   { q, options, answer, common, t0, t1, reveal }   a card early in the film asks the viewer to pick an answer
+//           before the film gives it; at `reveal` a strip gives the right one and, with `common`, the wrong one many people
+//           pick ("答案 · B 铁粉 · 不少人选 A") — it does not ask the viewer to score themselves
 //   nudges  [{ kind, text, t0, t1 }]   a strip in the HUD row: "试一下" (something to do right now), "评论区" (something to
-//           answer), and — added by timeline.mjs on the film's last line — the channel's sign-off (series.json "signoff")
+//           answer), "转给" (who to send this film to), and — added by timeline.mjs on the film's last line — the channel's
+//           sign-off (series.json "signoff")
 // None of it counts as on-screen text, and none of it is touched by the art style.
 const IA = TL.interact || {};
-const IA_LABEL = { try: '试一下', ask: '评论区', reveal: '答案' };
+const IA_LABEL = { try: '试一下', ask: '评论区', share: '转给', reveal: '答案' };
 
 // a strip in the HUD row (where the chapter marker goes): a capsule with the label, then one short line
 function nudgeStrip(kind, text, a, own) {
@@ -60,14 +62,28 @@ function guessCard(t) {
   ctx.restore();
 }
 
+// a film that ends without an outro has no end card: the notice that card carries (AI voice, drawn pictures, open-licence
+// material) rides on the last seconds of the last scene instead, as one small line above the subtitles
+function noticeLine(t) {
+  const ls = TL.scenes[TL.scenes.length - 1]; if (!ls || ls.type === 'outro') return;
+  const t0 = ls.t1 - Math.min(3.6, (ls.t1 - ls.t0) * 0.5), a = E.out(prog(t, t0, t0 + 0.8)); if (a <= 0.01) return;
+  const s = Object.keys(TL.assets || {}).length ? '旁白为 AI 合成语音 · 画面为代码绘制的示意动画与公开授权素材' : '旁白为 AI 合成语音 · 画面为代码绘制的示意动画';
+  const size = 22, w = tw(s, { size }) + 32, y = PORTRAIT ? 1314 : 936;
+  ctx.save(); ctx.globalAlpha = a * 0.9;
+  fillR({ x: W / 2 - w / 2, y: y - size - 7, w, h: size + 18 }, 'rgba(7,8,12,0.62)', 8);
+  txt(s, W / 2, y, { size, color: '#C9CDD6', align: 'center' });
+  ctx.restore();
+}
+
 // called once per frame, after the scene, its post-processing and the HUD (a strip covers the corner tags), before the subtitles
 function interactFrame(t) {
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.shadowColor = 'transparent'; ctx.setLineDash([]); noticeLine(t); ctx.restore();
   if (!IA.guess && !(IA.nudges || []).length) return;
   const was = G.counting, art = G.art; G.counting = false; G.art = false;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
   guessCard(t);
   const g = IA.guess;
-  if (g && g.reveal) nudgeStrip('reveal', `${'ABC'[g.answer]} ${g.options[g.answer]} · 猜对了吗`, stripAlpha(t, g.reveal.t0, g.reveal.t1));
+  if (g && g.reveal) nudgeStrip('reveal', `${'ABC'[g.answer]} ${g.options[g.answer]}${g.common != null ? ` · 不少人选 ${'ABC'[g.common]}` : ''}`, stripAlpha(t, g.reveal.t0, g.reveal.t1));
   for (const n of IA.nudges || []) nudgeStrip(n.kind, n.text, stripAlpha(t, n.t0, n.t1), n.label);
   ctx.restore();
   G.counting = was; G.art = art;

@@ -144,6 +144,10 @@ async def main():
             f.unlink()                                       # clips for lines that were rewritten
     speech = sum(c["dur"] for c in timed)
     total = 0.7 + sum(c["dur"] + c["gap"] for c in timed) + 1.6
+    guess = episode.get("guess")
+    if guess:                                                # the guess card outlasts a short line (tools/timeline.mjs GUESS_MIN)
+        at, hold = guess.get("at", [0, 1]), 3.05 + 0.4 * len(guess.get("options", []))
+        total += sum(max(0.0, hold - c["dur"] - c["gap"]) for c in timed if c["id"] == f"s{at[0]}c{at[1] if len(at) > 1 else 0}")
     chars = sum(len(c["say"]) for c in timed)
     print(f"engine={ENGINE}  voice={VOICE['voice_id'] if ENGINE != 'edge' else EDGE_VOICE}  {len(timed)} cues  {chars} chars  speech {speech:.1f}s  film ≈ {total:.1f}s "
           f"(target {episode.get('targetSeconds', SERIES['targetSeconds'])}s)")

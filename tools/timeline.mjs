@@ -189,7 +189,7 @@ if ((episode.scenes || []).some(x => x.type === 'hero')) {
   if (last && last.fun && fun.analogy && norm(last.fun.analogy || '') === norm(fun.analogy)) warns.push(`same analogy as the previous episode (${last.id}): find this topic its own comparison`);
 }
 // ---- talking to the viewer: a guess early on, a nudge in the middle, the channel's sign-off on the last line (docs/ROUTINE.md "互动")
-const guess = episode.guess, nudges = episode.nudges || [], NUDGES = ['try', 'ask'];
+const guess = episode.guess, nudges = episode.nudges || [], NUDGES = ['try', 'ask', 'share'];
 {
   const scs = episode.scenes || [], cueAt = (where, a) => {
     if (!Array.isArray(a) || !scs[a[0]] || !(scs[a[0]].cues || [])[a[1] ?? 0]) { errors.push(`${where}: [scene, cue] ${JSON.stringify(a)} is not a cue of this film`); return false; }
@@ -203,6 +203,9 @@ const guess = episode.guess, nudges = episode.nudges || [], NUDGES = ['try', 'as
     opts.forEach(o => long('guess option', o, 8));
     if (!Number.isInteger(guess.answer) || !opts[guess.answer]) errors.push('guess.answer: the index (from 0) of the right option');
     const at = guess.at || [0, 1], ok = cueAt('guess.at', at);
+    if (ok && len(scs[at[0]].cues[at[1] ?? 0].say) > 16) warns.push(`the line under the guess card is ${len(scs[at[0]].cues[at[1] ?? 0].say)} chars: only ask the question in one short line (≤ 16) — the options are on the card, do not read them out (docs/ROUTINE.md "互动")`);
+    if (guess.common == null) warns.push('guess.common is missing: the index (from 0) of the wrong option many people believe — the answer strip then says "不少人选 A" instead of leaving the viewer to score themselves');
+    else if (!Number.isInteger(guess.common) || !opts[guess.common] || guess.common === guess.answer) errors.push('guess.common: the index (from 0) of a wrong option');
     if (!guess.reveal) errors.push('guess.reveal is missing: [scene, cue] of the line where the film gives the answer');
     else if (cueAt('guess.reveal', guess.reveal) && ok && (guess.reveal[0] < at[0] || (guess.reveal[0] === at[0] && (guess.reveal[1] ?? 0) <= (at[1] ?? 0)))) errors.push('guess.reveal must come after guess.at');
     if (last && last.guess && last.guess.answer === guess.answer && (last.guess.options || []).length === opts.length) warns.push(`the right answer of the guess sits in the same place as in the previous episode (${'ABC'[guess.answer]}): move it`);
@@ -223,6 +226,9 @@ if (errors.length) { console.error('EPISODE ERRORS:\n  ' + errors.join('\n  '));
 // for it: it starts voiceLead seconds in, under the cover — viewers decide in the first two seconds, so nothing may idle there.
 const coverHold = cover && cover.title ? series.coverHold ?? 0.3 : 0;
 const LEAD = coverHold ? series.voiceLead ?? 0.2 : 0.7, TAIL = 1.6, PRE = 0.45;
+// the guess card's line only asks the question, so the card stays long enough to read the options and pick one (a beat after
+// the line ends) however short the line is: the next line waits for it
+const GUESS_MIN = 3 + 0.4 * (guess ? (guess.options || []).length : 0), guessAt = guess ? guess.at || [0, 1] : null, cardEnd = (t0, t1) => Math.min(Math.max(t1 + 0.2, t0 + GUESS_MIN), t0 + 5.5);
 let t = LEAD;
 const tl = {
   fps: 30, cues: {}, scenes: [],
@@ -241,7 +247,8 @@ for (const c of timed) {
   if (!sc.cues.length) sc.t0 = c.scene ? +(t - PRE).toFixed(3) : 0;
   sc.cues.push(c.id);
   tl.cues[c.id] = { t0: +t.toFixed(3), t1: +(t + c.dur).toFixed(3), dur: c.dur, scene: c.scene, sub: c.sub, file: c.file };
-  t += c.dur + c.gap;
+  const asks = guessAt && c.scene === guessAt[0] && sc.cues.length - 1 === (guessAt[1] ?? 0);
+  t = asks ? Math.max(t + c.dur + c.gap, cardEnd(t - 0.1, t + c.dur) + 0.15) : t + c.dur + c.gap;
 }
 tl.total = Math.ceil((t + TAIL) * tl.fps) / tl.fps;
 tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1].t0 : tl.total; });
@@ -255,7 +262,7 @@ tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1]
   tl.interact = { nudges: strips };
   if (guess) {
     const at = guess.at || [0, 1], c = cueOf(at), t0 = c.t0 - 0.1, r = cueOf(guess.reveal), rt = clear(guess.reveal[0], r.t0 + r.dur * (guess.reveal[2] ?? 0.5));
-    tl.interact.guess = { q: guess.q, options: guess.options, answer: guess.answer, t0: +t0.toFixed(3), t1: +Math.min(Math.max(c.t1 + 0.2, t0 + 3), t0 + 5.5).toFixed(3), reveal: { t0: rt, t1: +(rt + 3.2).toFixed(3) } };
+    tl.interact.guess = { q: guess.q, options: guess.options, answer: guess.answer, common: guess.common ?? null, t0: +t0.toFixed(3), t1: +cardEnd(t0, c.t1).toFixed(3), reveal: { t0: rt, t1: +(rt + 3.2).toFixed(3) } };
     auto.push({ scene: at[0], cue: at[1] ?? 0, at: 0, type: 'pop' }, { scene: at[0], cue: at[1] ?? 0, at: 0, dt: 0.6, type: 'tick', dur: Math.max(1, tl.interact.guess.t1 - t0 - 0.9), amp: 0.05, every: 0.5 });
     auto.push({ scene: guess.reveal[0], cue: guess.reveal[1] ?? 0, at: 0, dt: rt - r.t0, type: 'success' });
   }
@@ -271,13 +278,16 @@ tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1]
   const mid = strips.filter(n => n.kind !== 'plus' && n.t0 > tl.total * 0.2 && n.t0 < tl.total * 0.85);
   if (nudges.length && !mid.length) warns.push('no nudge falls in the middle of the film (20%–85%): move one there');
   if (tl.interact.guess && tl.interact.guess.t0 > 12) warns.push(`the guess appears at ${tl.interact.guess.t0.toFixed(1)}s: ask it within the first 10 seconds`);
+  if (tl.interact.guess && tl.interact.guess.reveal.t0 > tl.total * 0.6) warns.push(`the guess is answered at ${tl.interact.guess.reveal.t0.toFixed(1)}s (${(tl.interact.guess.reveal.t0 / tl.total * 100).toFixed(0)}% in): give the answer by 60% of the film, then open a second question for the rest (docs/ROUTINE.md "互动")`);
   if (tl.interact.guess && tl.interact.guess.reveal.t0 - tl.interact.guess.t1 < 8) warns.push('the guess is answered almost at once: let the viewer wait for it (reveal at least 8 seconds later)');
   tl.sfx = [...tl.sfx, ...auto];
   const g = tl.interact.guess;
   console.log('interact: ' + [g && `guess ${g.t0.toFixed(1)}–${g.t1.toFixed(1)}s`, g && `reveal ${g.reveal.t0.toFixed(1)}s`, ...strips.map(n => `${n.kind === 'plus' ? '+1' : n.kind} ${n.t0.toFixed(1)}s`)].filter(Boolean).join('  '));
 }
 
-const target = episode.targetSeconds || series.targetSeconds || 90;   // an episode may set its own length (a 3-minute special)
+const target = episode.targetSeconds || series.targetSeconds || 60;   // an episode may set its own length (a 3-minute special)
+if (target <= 75 && (episode.scenes || []).some(x => x.type === 'outro')) warns.push('the film ends on a closing card (outro): viewers leave as soon as they see an ending, and a short film has no room for one — end on the statement, its last line carries the sign-off (docs/ROUTINE.md "骨架")');
+if (target <= 75 && nudges.length > 1) warns.push(`${nudges.length} nudges: a short film asks the viewer for one thing in the middle, not more (docs/ROUTINE.md "互动")`);
 if (tl.total > target * 1.15) warns.push(`film is ${tl.total.toFixed(1)}s, over the ${target}s target: trim the script`);
 if (tl.total < target * 0.75) warns.push(`film is ${tl.total.toFixed(1)}s, well under the ${target}s target`);
 tl.scenes.forEach(s => { const d = s.t1 - s.t0; if (d < 4) warns.push(`scene ${s.idx} (${s.type}) lasts only ${d.toFixed(1)}s`); if (d > 30) warns.push(`scene ${s.idx} (${s.type}) lasts ${d.toFixed(1)}s: consider splitting it`); });

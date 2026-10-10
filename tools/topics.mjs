@@ -62,6 +62,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   const reqFile = path.join(ROOT, 'requests.md'), open = fs.existsSync(reqFile) ? fs.readFileSync(reqFile, 'utf8').split('\n').filter(l => /^\s*-\s*\[ \]/.test(l)).map(l => l.replace(/^\s*-\s*\[ \]\s*/, '')) : [];
   console.log(`\n观众点题（requests.md 里还没做的，${open.length} 条；选题时排在最前面，见 docs/ROUTINE.md “观众点题”）:`);
   console.log(open.length ? open.map(l => '    ' + l).join('\n') : '    没有。');
+  // "next": the question an episode had no room for (one film answers one question) — a ready topic for a later film
+  const nx = eps.slice(-8).filter(e => e.next).map(e => `    ${e.next}（${e.id} 留下的）`);
+  console.log(`\n往期没讲完、留给下一期的问题（episode.json 的 "next"；还没做过的可以直接当题目，见 docs/ROUTINE.md “一期只答一个问题”）:`);
+  console.log(nx.length ? nx.join('\n') : '    没有。');
   const gs = eps.slice(-3).filter(e => e.guess).map(e => `${e.guess.q.replace(/\*/g, '')}（答案 ${'ABC'[e.guess.answer]}）`);
   if (gs.length) console.log(`\n最近几期开头让观众猜的: ${gs.join(' → ')}（正确答案换个位置，问法也别一样）`);
   const nodes = upcomingNodes();

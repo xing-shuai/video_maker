@@ -6,7 +6,7 @@
   "publishTitle": "保温杯里没有任何加热的东西，靠的是一层“什么都没有”",
   "tag": "天凉了",
   "cover": { "title": "不插电\n凭什么*烫半天*？", "style": "block", "badge": "切开看", "hero": "flask", "at": 25.6, "zoom": 1.08, "dy": 500 },
-  "guess": { "q": "不插电，保温杯靠什么*保温*？", "options": ["一层厚棉", "一层真空", "一块加热片"], "answer": 1, "at": [0, 1], "reveal": [2, 2] },
+  "guess": { "q": "不插电，保温杯靠什么*保温*？", "options": ["一层厚棉", "一层真空", "一块加热片"], "answer": 1, "common": 0, "at": [0, 1], "reveal": [2, 2] },
   "nudges": [ { "at": [2, 1], "kind": "try", "text": "看看你杯子的杯口" } ],
   "moment": "早上出门前灌了一杯开水，下午在办公桌前拧开杯盖，还冒着热气",
   "fun": { "character": "杯子里那杯热水：想一直烫着，三条路一开就慌，路全堵上以后得意起来", "analogy": "热量要逃走有三条路，保温杯把它们一条一条堵上", "twist": "保温杯自己不产生一点热，它什么都没“做”，只是不让热走" },
@@ -30,7 +30,7 @@
     { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "flask", "from": 18.5, "kicker": "每日一问", "title": "保温杯是怎么*保温*的？" },
       "cues": [
         { "say": "早上你灌的开水，到下午拧开还烫嘴。" },
-        { "say": "保温杯又没插电。先猜一个：它靠的是厚棉、真空，还是加热片？" }
+        { "say": "保温杯又没插电，它靠什么保温？" }
       ] },
     { "type": "hero", "transition": "iris", "props": { "name": "escape", "fallback": { "type": "bullets", "props": { "heading": "热量的*三条路*", "items": [ { "icon": "🤚", "title": "传导", "desc": "杯壁把热交给空气" }, { "icon": "🌬️", "title": "对流", "desc": "热空气上升带走热" }, { "icon": "☀️", "title": "辐射", "desc": "红外线直接飞出去" } ] } } },
       "cues": [
