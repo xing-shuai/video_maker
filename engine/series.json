@@ -16,53 +16,6 @@
     "speed": 1.1
   },
   "voices": {
-    "anran": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.1-tts-flash",
-      "voice_id": "baianran_v3.1",
-      "speed": 1.15,
-      "note": "白安然（女）：低沉、浑厚，讲解感；原理、科技、工程、历史",
-      "chars": [
-        395,
-        465
-      ],
-      "rotate": false
-    },
-    "lufeng": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.0-tts-plus",
-      "voice_id": "longanlufeng",
-      "speed": 1.1,
-      "note": "龙安鲁风（男）：明亮开朗；科技、数学、物理、热点（plus）",
-      "chars": [
-        395,
-        465
-      ]
-    },
-    "shurou": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.1-tts-flash",
-      "voice_id": "xieshurou_v3.1",
-      "speed": 1.25,
-      "note": "谢舒柔（女）：柔和、自然、知性；自然、人体、心理",
-      "chars": [
-        365,
-        430
-      ],
-      "rotate": false
-    },
-    "ruorou": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.1-tts-flash",
-      "voice_id": "anruorou_v3.1",
-      "speed": 1.05,
-      "note": "安若柔（女）：带气声、知性；天文、节气、传统、安静的题目",
-      "chars": [
-        400,
-        475
-      ],
-      "rotate": false
-    },
     "lingxin": {
       "engine": "qwen",
       "model": "qwen-audio-3.0-tts-plus",
@@ -83,103 +36,40 @@
       "chars": [
         375,
         440
-      ],
-      "rotate": false
+      ]
     },
-    "wan": {
+    "xiaochen": {
       "engine": "qwen",
       "model": "qwen-audio-3.1-tts-flash",
-      "voice_id": "longwan_v3.1",
-      "speed": 1.25,
-      "note": "龙婉（女）：细腻、柔声；题材不限，按轮换使用",
-      "chars": [
-        360,
-        425
-      ],
-      "rotate": false
-    },
-    "anzhi": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.0-tts-plus",
-      "voice_id": "longanzhi",
+      "voice_id": "xiaxiaochen_v3.1",
       "speed": 1.0,
-      "note": "龙安智（男）：睿智、轻熟；原理、科技、历史、心理（plus）",
+      "note": "xiaxiaochen_v3.1（用户 2026-10-10 加的）：题材不限，按轮换使用",
       "chars": [
         385,
         455
       ]
     },
-    "anlang": {
+    "shurou": {
       "engine": "qwen",
       "model": "qwen-audio-3.1-tts-flash",
-      "voice_id": "longanlang_v3.1",
+      "voice_id": "xieshurou_v3.1",
+      "speed": 1.25,
+      "note": "谢舒柔（女）：柔和、自然、知性；自然、人体、心理",
+      "chars": [
+        365,
+        430
+      ]
+    },
+    "ruorou": {
+      "engine": "qwen",
+      "model": "qwen-audio-3.1-tts-flash",
+      "voice_id": "anruorou_v3.1",
       "speed": 1.05,
-      "note": "龙安朗（男）：清爽、利落；热点、数学、工程、日常",
+      "note": "安若柔（女）：带气声、知性；天文、节气、传统、安静的题目",
       "chars": [
-        390,
-        460
-      ],
-      "rotate": false
-    },
-    "teacher": {
-      "voice_id": "Chinese_patitent_teacher",
-      "note": "耐心的老师：讲原理、数学、物理、技术",
-      "chars": [
-        310,
-        370
-      ],
-      "engine": "minimax",
-      "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
-    },
-    "senior": {
-      "voice_id": "Chinese (Mandarin)_Gentle_Senior",
-      "note": "温柔学姐：自然、节气、传统、安静的题目",
-      "chars": [
-        380,
-        450
-      ],
-      "engine": "minimax",
-      "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
-    },
-    "bestie": {
-      "voice_id": "Chinese (Mandarin)_Warm_Bestie",
-      "note": "温暖闺蜜：生活、消费、身体、家里的小事",
-      "chars": [
-        355,
-        420
-      ],
-      "engine": "minimax",
-      "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
-    },
-    "hunyin": {
-      "voice_id": "hunyin_6",
-      "note": "hunyin_6：题材不限，按轮换使用",
-      "chars": [
-        380,
-        455
-      ],
-      "engine": "minimax",
-      "model": "speech-2.8-turbo",
-      "speed": 1.0,
-      "rotate": false
-    },
-    "gentleman": {
-      "voice_id": "Chinese (Mandarin)_Gentleman",
-      "note": "绅士男声：沉稳，适合科技、历史、天文",
-      "chars": [
-        390,
-        465
-      ],
-      "engine": "minimax",
-      "model": "speech-2.8-turbo",
-      "speed": 1.08,
-      "rotate": false
+        400,
+        475
+      ]
     }
   },
   "looks": {
