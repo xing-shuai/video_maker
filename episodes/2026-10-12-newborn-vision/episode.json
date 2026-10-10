@@ -1,0 +1,72 @@
+{
+  "format": "portrait",
+  "date": "2026-10-12",
+  "title": "宝宝眼里的你，长什么样？",
+  "publishTitle": "新生儿这台相机，只对得准一把尺子那么远",
+  "tag": "他看见啥",
+  "cover": { "title": "你冲他笑\n*他看不清*", "style": "outline", "badge": "只隔半米", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定（母婴方向连更，从候选里点的；计划 10 月 12 日发）。日常：刚出生的宝宝睁着眼却不怎么看站在床边逗他的人，新手爸妈常以为他不理人、或者担心眼睛有问题。背后有一个画得出的原因：新生儿只看得清二三十厘米，再远就是一团模糊。",
+  "field": "人体",
+  "principle": "新生儿的眼睛和视觉系统还没发育好：最清楚的距离只有约 20–30 厘米（大约是喂奶时父母的脸到他眼睛的距离），更远的东西是模糊的，头几周主要看见光、形状和脸；头两个月两眼协调不好，偶尔对眼通常正常（一只眼一直偏斜需要检查）；约 3 个月会用眼睛追随移动的物体，约 5 个月颜色视觉已经不错，两眼配合出现立体感",
+  "keywords": ["新生儿视力", "婴儿视觉", "看不清", "二三十厘米", "对眼", "追视"],
+  "moment": "你站在小床边低头冲他笑、朝他招手，刚出生没几天的他睁着眼，却不怎么看你",
+  "fun": {
+    "character": "刚出生几天的宝宝“小镜头”：想看清抱着他的那张脸，可他这台相机刚出厂，只对得准一把尺子那么远",
+    "analogy": "他的眼睛是一台刚出厂、还没调好的相机：只有一把尺子远的地方是清楚的，其余都是虚的；头几个月里，对焦、两眼配合和颜色一样样调好",
+    "twist": "他不怎么看站在床边的你，不是不理你，是真看不清；而喂奶时你的脸，正好落在他唯一清楚的那段距离上"
+  },
+  "look": "sky",
+  "art": "cutout",
+  "theme": "violet",
+  "mood": "curious",
+  "music": { "groove": "bossa" },
+  "voice": "fengyue",
+  "transition": "mix",
+  "guess": { "q": "刚出生的宝宝，能*看清多远*？", "options": ["整个房间", "一两米", "二三十厘米"], "answer": 2, "common": 0, "at": [0, 1], "reveal": [1, 2, 0.5] },
+  "nudges": [ { "at": [2, 2, 0.5], "kind": "share", "text": "刚当爸妈的朋友" } ],
+  "sources": [
+    { "title": "美国验光协会 AOA：Infant Vision: Birth to 24 Months of Age（出生时主要聚焦在离脸 8–10 英寸的东西上，也就是到父母的脸的距离；会盯着高对比度的目标看；头两个月两眼协调不好，可能游移或对眼，通常正常，但一只眼一直偏斜需要检查；约 3 个月开始用眼睛追随移动的物体；一般认为 5 个月时颜色视觉已经不错；约第 5 个月两眼才能配合形成立体感）", "url": "https://www.aoa.org/healthy-eyes/eye-health-for-life/infant-vision" },
+    { "title": "美国儿科学会 HealthyChildren.org：Baby's Vision Development: What to Expect（新生儿最能看清 8–12 英寸即 20–30 厘米远的东西，远处相当模糊；头几周能看见光、形状和脸；3 个月应能用眼睛追随移动的物体；4 个月分辨颜色更好）", "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-Vision-Development.aspx" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "range", "kicker": "每日一问", "title": "宝宝眼里的你\n*长什么样*？" },
+      "cues": [
+        { "say": "他眼里的你是一团影子，哪怕你就站在小床边。" },
+        { "say": "刚出生的宝宝，能看清多远？" }
+      ] },
+    { "type": "hero", "transition": "iris", "props": { "name": "range", "chapter": "只对得准一尺", "fallback": { "type": "stat", "props": { "heading": "新生儿看得最清楚的距离", "value": 30, "prefix": "20–", "unit": "厘米", "caption": "差不多一把直尺", "note": "正好是喂奶时你的脸到他眼睛的距离" } } },
+      "cues": [
+        { "say": "他的眼睛像一台刚出厂的相机，镜头和底片都还没调好。" },
+        { "say": "远处的东西，在他眼里只有光、轮廓，和脸的大概。", "gap": 0.7 },
+        { "say": "他看得清的，只有二三十厘米，差不多一把直尺。", "sub": "他看得清的，只有 20–30 厘米，差不多一把直尺" },
+        { "say": "这正好是喂奶时，你的脸到他眼睛的距离。" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "grow", "chapter": "哪天看清你", "fallback": { "type": "steps", "props": { "heading": "他的相机一样样调好", "steps": [ { "icon": "👀", "label": "头两个月", "desc": "两眼还配合不好，偶尔对眼" }, { "icon": "➡️", "label": "3 个月", "desc": "会追着动的东西看" }, { "icon": "🌈", "label": "5 个月", "desc": "颜色和远近也清楚了" } ] } } },
+      "cues": [
+        { "say": "那他哪天才看清站在床边的你？" },
+        { "say": "头两个月，两只眼还配合不好，偶尔对眼，通常是正常的。" },
+        { "say": "要是一只眼总是歪着，就带去给医生看看。这句转给刚当爸妈的朋友。", "sub": "要是一只眼总是歪着，就带去给医生看看。转给刚当爸妈的朋友" },
+        { "say": "三个月，他会追着你看；五个月前后，颜色和远近也清楚了。", "sub": "3 个月，他会追着你看；5 个月前后，颜色和远近也清楚了" }
+      ] },
+    { "type": "statement", "props": { "text": "想让他看见你\n*再凑近一点*", "moment": "moment" },
+      "cues": [ { "say": "下次逗他，别站在床边招手，凑到一把尺子那么近。看懂了，打个加一。", "sub": "下次逗他，别站在床边招手，凑到一把尺子那么近。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.2, "type": "shutter" },
+    { "scene": 1, "cue": 0, "at": 0.6, "type": "fail" },
+    { "scene": 1, "cue": 1, "at": 0.35, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.55, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.78, "type": "pop" },
+    { "scene": 1, "cue": 2, "at": 0.1, "type": "rise", "dur": 1.0, "amp": 0.07 },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "ding" },
+    { "scene": 1, "cue": 3, "at": 0.3, "type": "bloom" },
+    { "scene": 1, "cue": 3, "at": 0.7, "type": "sparkle", "dur": 0.6, "n": 5 },
+    { "scene": 2, "cue": 0, "at": 0.5, "type": "brake" },
+    { "scene": 2, "cue": 1, "at": 0.45, "type": "blip" },
+    { "scene": 2, "cue": 1, "at": 0.85, "type": "success" },
+    { "scene": 2, "cue": 2, "at": 0.12, "type": "stamp" },
+    { "scene": 2, "cue": 3, "at": 0.12, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 3, "at": 0.6, "type": "chime" }
+  ]
+}

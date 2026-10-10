@@ -11,11 +11,22 @@
   "voiceLead": 0.2,
   "voice": {
     "engine": "qwen",
-    "model": "qwen-audio-3.0-tts-plus",
-    "voice_id": "longanlingxin",
-    "speed": 1.1
+    "model": "qwen-audio-3.1-tts-flash",
+    "voice_id": "longwan_v3.1",
+    "speed": 1.25
   },
   "voices": {
+    "wan": {
+      "engine": "qwen",
+      "model": "qwen-audio-3.1-tts-flash",
+      "voice_id": "longwan_v3.1",
+      "speed": 1.25,
+      "note": "龙婉（女）：细腻、柔声；默认音色，题材不限",
+      "chars": [
+        235,
+        275
+      ]
+    },
     "lingxin": {
       "engine": "qwen",
       "model": "qwen-audio-3.0-tts-plus",

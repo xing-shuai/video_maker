@@ -1,0 +1,77 @@
+{
+  "format": "portrait",
+  "date": "2026-10-11",
+  "title": "宝宝为什么什么都往嘴里放？",
+  "publishTitle": "宝宝见什么啃什么，是嘴比他的手指好用",
+  "tag": "见啥啃啥",
+  "cover": { "title": "见什么\n*啃什么*", "style": "block", "badge": "不是馋", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定（母婴方向连更，从候选里点的；计划 10 月 11 日发）。日常：四五个月以后的宝宝抓到什么都往嘴里塞——遥控器、手机、钥匙、自己的脚，家长天天在抢，最常说的是“脏”“馋”。它背后有一个看不见、画得出的原因：嘴唇和舌头的触觉不输指尖，而宝宝的手指还不灵活。",
+  "field": "心理",
+  "principle": "婴儿把东西放进嘴里主要是在探索：嘴唇和舌头的触觉分辨力和指尖相当甚至更细（成年人分辨细纹的阈值：嘴唇约 0.51 毫米、舌头约 0.58 毫米、指尖约 0.94 毫米），大脑的体感皮层给手指、嘴唇和舌头分了最大的几块；发育早期婴儿用嘴做的探索动作比用手的更复杂，能靠嘴分辨软硬、质地和形状；6–12 个月随着手的探索增多，用嘴逐渐减少，多数孩子 15 个月到 2 岁不再什么都放进嘴里；能塞进卫生纸芯的小东西对 3 岁以下有呛噎风险",
+  "keywords": ["往嘴里放", "口欲期", "婴儿", "触觉", "嘴唇", "呛噎"],
+  "moment": "你刚把遥控器从他嘴里拿出来，一转头，他又抱着它啃上了",
+  "fun": {
+    "character": "一个半岁的宝宝“小探长”：见到什么都想弄清楚它是什么，可手指不听使唤，只好派嘴上场；大人以为他馋，他其实在认真办案",
+    "analogy": "嘴是他的放大镜：手只负责把东西抓过来，要看清它硬不硬、滑不滑、什么形状，得凑到嘴上“看”",
+    "twist": "你以为他乱啃是不懂事，其实嘴是他这时候最灵、最听使唤的工具，比他自己的手指还好用"
+  },
+  "look": "pop",
+  "art": "comic",
+  "theme": "sunset",
+  "mood": "playful",
+  "music": { "groove": "shuffle" },
+  "voice": "shurou",
+  "transition": "mix",
+  "guess": { "q": "*嘴唇*和*指尖*，谁的触觉更灵？", "options": ["嘴唇", "指尖", "一样灵"], "answer": 0, "common": 1, "at": [0, 1], "reveal": [1, 2, 0.7] },
+  "nudges": [ { "at": [2, 2], "kind": "share", "text": "帮忙带娃的长辈" } ],
+  "sources": [
+    { "title": "Urqueta Alfaro A, Walker L, Lee C, Lei D. Tactile perception by mouth: Perceiving properties of objects when vision is impaired. British Journal of Visual Impairment 2021;39(3):278-290（综述部分：用嘴探索是婴儿触觉探索的主要方式；发育早期婴儿用嘴的动作比用手的更复杂；靠嘴能分辨软硬、质地、形状；嘴唇和舌头的空间分辨力与指尖相当或更高——分辨光栅朝向的阈值：嘴唇 0.51 毫米、舌头 0.58 毫米、手指 0.94 毫米（Van Boven & Johnson 1994）；体感皮层对手指、嘴唇、舌头的代表区最大；正常发育的孩子 6–12 个月用嘴减少、用手探索增多）", "url": "https://journals.sagepub.com/doi/10.1177/0264619620935938" },
+    { "title": "美国疾控中心 CDC：Milestones by 6 Months（6 个月的里程碑：把东西放进嘴里去探索；伸手去抓想要的玩具）", "url": "https://www.cdc.gov/act-early/milestones/6-months.html" },
+    { "title": "Cleveland Clinic：Why Do Babies Put Everything in Their Mouth?（放进嘴里是为了获得更多感觉信息来学习，不主要是为了味道；也用来安抚自己、缓解出牙的不适；这个阶段通常在 15 个月到 2 岁之间结束；能塞进卫生纸芯的小东西有呛噎风险，纽扣电池、磁铁等至少 3 岁前要放到够不着的地方）", "url": "https://health.clevelandclinic.org/why-babies-put-everything-in-their-mouth" },
+    { "title": "美国儿科学会 HealthyChildren.org：Choking Prevention（容易呛噎的家用小物：硬币、弹珠、带小零件的玩具、笔帽、纽扣电池等）", "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx" },
+    { "title": "美国消费品安全委员会 CPSC：Small Parts for Toys and Children's Products（小零件测试筒近似于 3 岁以下儿童完全张开的咽喉大小；能完全放进去的就是“小零件”，3 岁以下的玩具里禁用）", "url": "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Small-Parts-for-Toys-and-Childrens-Products" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "feel", "kicker": "每日一问", "title": "为什么*什么都*往嘴里放？" },
+      "cues": [
+        { "say": "他啃你的遥控器，不是馋，是在用嘴“看”它。" },
+        { "say": "嘴唇和指尖，谁摸得更清楚？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "feel", "chapter": "嘴比手好用", "fallback": { "type": "compare", "props": { "heading": "分得清多细的纹路", "left": { "label": "嘴唇", "icon": "👄", "title": "约 0.5 毫米", "points": ["和舌头一样灵"], "tone": "good" }, "right": { "label": "指尖", "icon": "👆", "title": "约 0.9 毫米", "points": ["宝宝的手还不灵活"], "tone": "neutral" } } } },
+      "cues": [
+        { "say": "宝宝的手指还不听使唤，抓得住，摸不细。" },
+        { "say": "嘴却是出生就会用的。硬不硬、滑不滑、什么形状，都交给它。", "gap": 0.7 },
+        { "say": "而且嘴真的更灵。给成年人测过：嘴唇分得清半毫米的细纹，指尖要将近一毫米。", "sub": "嘴更灵。成年人实测：嘴唇分得清 0.5 毫米，指尖近 1 毫米" },
+        { "say": "大脑里管触觉的地盘，嘴唇和舌头占了好大一片。" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "size", "chapter": "哪些不能啃", "fallback": { "type": "bullets", "props": { "heading": "能塞进卫生纸芯的，都别让他碰", "variant": "list", "items": [ { "icon": "🔋", "title": "纽扣电池" }, { "icon": "🪙", "title": "硬币" }, { "icon": "🖊️", "title": "笔帽" } ] } } },
+      "cues": [
+        { "say": "那哪些东西，绝不能让他用嘴看？" },
+        { "say": "能塞进卫生纸芯的小东西都算：纽扣电池、硬币、弹珠、笔帽。" },
+        { "say": "这一条，转给家里帮忙带娃的长辈。" },
+        { "say": "等手练灵了，嘴就用得少了，多数孩子两岁前不再见什么啃什么。" }
+      ] },
+    { "type": "statement", "props": { "text": "他在用嘴\n*认识世界*", "moment": "moment" },
+      "cues": [ { "say": "下次他又啃你手机，别急着说脏，换个能啃的给他。看懂了，打个加一。", "sub": "下次他又啃你手机，别急着说脏，换个能啃的给他。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.45, "type": "drop" },
+    { "scene": 1, "cue": 0, "at": 0.8, "type": "fail" },
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 1, "at": 0.4, "type": "tap" },
+    { "scene": 1, "cue": 1, "at": 0.58, "type": "tap" },
+    { "scene": 1, "cue": 1, "at": 0.78, "type": "tap" },
+    { "scene": 1, "cue": 2, "at": 0.12, "type": "pop" },
+    { "scene": 1, "cue": 2, "at": 0.3, "type": "sweep", "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "rise", "dur": 1.0, "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.5, "type": "bloom" },
+    { "scene": 2, "cue": 0, "at": 0.5, "type": "brake" },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "drop" },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "click" },
+    { "scene": 2, "cue": 1, "at": 0.68, "type": "click" },
+    { "scene": 2, "cue": 1, "at": 0.86, "type": "stamp" },
+    { "scene": 2, "cue": 3, "at": 0.15, "type": "rise", "dur": 1.2, "amp": 0.07 },
+    { "scene": 2, "cue": 3, "at": 0.7, "type": "success" }
+  ]
+}
