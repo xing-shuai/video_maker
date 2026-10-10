@@ -1,0 +1,368 @@
+{
+ "format": "portrait",
+ "date": "2026-10-11",
+ "title": "宝宝头顶那块软的，是没长好吗？",
+ "publishTitle": "头顶软软的还会跳：宝宝的头骨是故意没拼完的",
+ "tag": "带娃日常",
+ "cover": {
+  "title": "头顶软软的\n*还会跳*",
+  "style": "block",
+  "badge": "能摸吗",
+  "draw": "cover",
+  "hi": "#FFE23D"
+ },
+ "origin": "日常",
+ "why": "用户指定（母婴方向连更，从列出的候选里点的这一题）；日常：给宝宝洗头、摸头时，人人都摸到过头顶那块软的、还会一跳一跳的地方，又不敢碰、说不清它是什么。",
+ "field": "人体",
+ "principle": "婴儿的颅骨不是一整块，而是几块骨板由骨缝连着，骨板交汇处留有未骨化的空隙即囟门（头顶前方的前囟最大，呈菱形，出生时通常 1–3 厘米）；它让骨板在分娩时可以相互重叠、头部得以通过产道，并给出生后迅速长大的大脑（第一年体积约翻一倍）留出空间；囟门上覆盖着坚韧的纤维膜，日常轻触是安全的，能看到随心跳的搏动属正常；后囟约 1–2 个月闭合，前囟通常在 7–19 个月之间闭合",
+ "keywords": [
+  "囟门",
+  "前囟",
+  "颅骨",
+  "骨缝",
+  "婴儿头顶",
+  "大脑发育"
+ ],
+ "look": "cream",
+ "art": "flat",
+ "theme": "mint",
+ "mood": "warm",
+ "music": {
+  "groove": "clave"
+ },
+ "voice": "fengyue",
+ "transition": "mix",
+ "moment": "晚上给宝宝洗头，手指抹过头顶，摸到一块软软的地方，还在一跳一跳",
+ "fun": {
+  "character": "头顶那扇“小天窗”（前囟，一块长着脸的菱形小窗）：它的活儿是一直开着，等大脑长够了再关；大人总以为它是没长好、一碰就坏，它其实结实得很，还有点得意",
+  "analogy": "宝宝的头骨不是一个焊死的头盔，是几块拼板拼起来的，头顶留着一扇天窗：出生时拼板能叠一叠好过门，之后给大脑让地方长，长够了天窗才关。当然没有谁在开窗关窗，是骨板的边缘自己慢慢长过去合上的",
+  "twist": "你以为那里没骨头、一碰就坏；其实上面绷着一层很韧的膜，平时轻轻摸没事——它不是没长好，是故意留的"
+ },
+ "guess": {
+  "q": "头顶那块软的，*多大*才长合？",
+  "options": [
+   "满月前后",
+   "一岁前后",
+   "上小学时"
+  ],
+  "answer": 1,
+  "at": [
+   0,
+   1
+  ],
+  "reveal": [
+   2,
+   5,
+   0.5
+  ]
+ },
+ "nudges": [
+  {
+   "at": [
+    2,
+    4
+   ],
+   "kind": "try",
+   "text": "摸摸自己的头顶"
+  }
+ ],
+ "sources": [
+  {
+   "title": "MedlinePlus（美国国家医学图书馆）· Fontanelles（囟门是颅骨之间的空隙；分娩时骨板可重叠；给大脑生长留空间；后囟 1–2 个月、前囟 7–19 个月闭合；正常时摸着平而有张力，鼓起或凹陷需就医）",
+   "url": "https://medlineplus.gov/ency/article/002320.htm"
+  },
+  {
+   "title": "Texas Children's Hospital · Fontanelle（囟门上是厚实坚韧的纤维组织，轻轻触摸是安全的；看到搏动是正常的）",
+   "url": "https://www.texaschildrens.org/baby-guide/fontanelle"
+  },
+  {
+   "title": "HealthLinkBC · Soft spots (fontanelles)（由坚韧的纤维构成，可以轻轻触摸）",
+   "url": "https://www.healthlinkbc.ca/healthwise/soft-spots-fontanelles"
+  },
+  {
+   "title": "Kiesler & Ricer / 综述 PMC4670973 等：前囟出生时大小不一，通常 1–3 厘米",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4670973"
+  },
+  {
+   "title": "Springer Nature Research Communities · Birth to Two: Charting the Early Years of Human Brain Development（出生后第一年大脑体积约翻一倍）",
+   "url": "https://communities.springernature.com/posts/birth-to-two-charting-the-early-years-of-human-brain-development"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "props": {
+    "style": "cold",
+    "moment": "moment",
+    "hero": "skull",
+    "kicker": "每日一问",
+    "title": "头顶那块*软的*，是没长好吗？"
+   },
+   "cues": [
+    {
+     "say": "你给宝宝洗头，摸到头顶有一块是软的，还一跳一跳。那可不是没长好。"
+    },
+    {
+     "say": "先猜一个：这块软的，要到多大才长合？满月、一岁前后，还是上小学？"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "zoom",
+   "props": {
+    "name": "skull",
+    "chapter": "头骨是拼的",
+    "fallback": {
+     "type": "bullets",
+     "props": {
+      "heading": "头骨为什么不拼死",
+      "variant": "cards",
+      "items": [
+       {
+        "icon": "🧩",
+        "title": "几块骨板拼成",
+        "desc": "头顶留着一个菱形的空"
+       },
+       {
+        "icon": "🚪",
+        "title": "出生时能叠一叠",
+        "desc": "头才挤得过去"
+       },
+       {
+        "icon": "🧠",
+        "title": "给大脑留地方",
+        "desc": "头一年约长大一倍"
+       }
+      ]
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "把宝宝的头骨拿出来看：它不是一个整头盔，是几块骨板拼起来的。"
+    },
+    {
+     "say": "头顶几块板碰头的地方空着一个菱形，通常一到三厘米，差不多一枚一元硬币。",
+     "sub": "头顶几块板碰头处空着一个菱形，通常 1–3 厘米，约一元硬币大"
+    },
+    {
+     "say": "为什么不拼死？第一，出生的时候，骨板能叠起来一点，头才挤得过去。"
+    },
+    {
+     "say": "第二，头一年，宝宝的大脑差不多长大一倍。头盔焊死了，就没地方长。"
+    },
+    {
+     "say": "所以这扇天窗，是故意留的。"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "push",
+   "props": {
+    "name": "window",
+    "chapter": "软，但不脆",
+    "fallback": {
+     "type": "compare",
+     "props": {
+      "heading": "头顶那块软的",
+      "left": {
+       "label": "你以为",
+       "icon": "😨",
+       "title": "一碰就坏",
+       "points": [
+        "没有骨头"
+       ],
+       "tone": "bad"
+      },
+      "right": {
+       "label": "其实",
+       "icon": "🪟",
+       "title": "一层很韧的膜",
+       "points": [
+        "轻轻摸没事",
+        "一岁前后长合"
+       ],
+       "tone": "good"
+      }
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "你大概觉得，这里没有骨头，一碰就坏。",
+     "gap": 0.8
+    },
+    {
+     "say": "其实它上面绷着一层很韧的膜。平时轻轻摸，没事。"
+    },
+    {
+     "say": "那一跳一跳的，是心跳顺着血管传上来了，正常的。"
+    },
+    {
+     "say": "平时它摸着是平的。要是明显鼓起来，或者凹下去，才要去问医生。"
+    },
+    {
+     "say": "你现在摸摸自己的头顶：硬的。你小时候那里也开着天窗，只是早就打烊了。",
+     "sub": "摸摸自己的头顶：硬的。你小时候那里也开着天窗，早就打烊了。"
+    },
+    {
+     "say": "宝宝这扇，一般在七到十九个月之间慢慢长合，也就是一岁前后。",
+     "sub": "宝宝这扇，一般在 7 到 19 个月之间慢慢长合，也就是一岁前后"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "props": {
+    "text": "给大脑留的\n*一扇天窗*",
+    "moment": "moment"
+   },
+   "cues": [
+    {
+     "say": "下次你给宝宝洗头，摸到那块软的，别慌。那是给大脑留的天窗，还没到关的时候。",
+     "sub": "下次你摸到那块软的，别慌。那是给大脑留的天窗，还没到关的时候。"
+    }
+   ]
+  },
+  {
+   "type": "outro",
+   "props": {
+    "style": "qa",
+    "answer": "不是没长好，是*故意留的*天窗",
+    "cta": "你家宝宝的天窗，几个月关上的？",
+    "sources": "来源：MedlinePlus · Texas Children's · HealthLinkBC"
+   },
+   "cues": [
+    {
+     "say": "你家宝宝的天窗，是几个月关上的？评论区说说。看懂了，打个加一。",
+     "sub": "你家宝宝的天窗，是几个月关上的？评论区说说。看懂了，打个 +1"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.5,
+   "type": "click"
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.05,
+   "type": "whoosh",
+   "amp": 0.08
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.45,
+   "type": "ding"
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.85,
+   "type": "tap"
+  },
+  {
+   "scene": 1,
+   "cue": 2,
+   "at": 0.5,
+   "type": "sweep",
+   "amp": 0.07
+  },
+  {
+   "scene": 1,
+   "cue": 2,
+   "at": 0.8,
+   "type": "pop"
+  },
+  {
+   "scene": 1,
+   "cue": 3,
+   "at": 0.35,
+   "type": "rise",
+   "dur": 1.6,
+   "amp": 0.07
+  },
+  {
+   "scene": 1,
+   "cue": 4,
+   "at": 0.3,
+   "type": "chime"
+  },
+  {
+   "scene": 2,
+   "cue": 0,
+   "at": 0.05,
+   "type": "shutter"
+  },
+  {
+   "scene": 2,
+   "cue": 0,
+   "at": 0.8,
+   "type": "brake"
+  },
+  {
+   "scene": 2,
+   "cue": 1,
+   "at": 0.0,
+   "type": "stamp"
+  },
+  {
+   "scene": 2,
+   "cue": 1,
+   "at": 0.3,
+   "type": "bubble",
+   "n": 2
+  },
+  {
+   "scene": 2,
+   "cue": 2,
+   "at": 0.2,
+   "type": "heartbeat"
+  },
+  {
+   "scene": 2,
+   "cue": 2,
+   "at": 0.6,
+   "type": "heartbeat"
+  },
+  {
+   "scene": 2,
+   "cue": 3,
+   "at": 0.45,
+   "type": "up"
+  },
+  {
+   "scene": 2,
+   "cue": 3,
+   "at": 0.68,
+   "type": "drop"
+  },
+  {
+   "scene": 2,
+   "cue": 4,
+   "at": 0.4,
+   "type": "tap"
+  },
+  {
+   "scene": 2,
+   "cue": 5,
+   "at": 0.25,
+   "type": "tick",
+   "dur": 2.0,
+   "every": 0.2
+  },
+  {
+   "scene": 2,
+   "cue": 5,
+   "at": 0.9,
+   "type": "success"
+  }
+ ]
+}
