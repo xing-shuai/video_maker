@@ -38,17 +38,6 @@
         440
       ]
     },
-    "xiaochen": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.1-tts-flash",
-      "voice_id": "xiaxiaochen_v3.1",
-      "speed": 1.0,
-      "note": "xiaxiaochen_v3.1（用户 2026-10-10 加的）：题材不限，按轮换使用",
-      "chars": [
-        385,
-        455
-      ]
-    },
     "shurou": {
       "engine": "qwen",
       "model": "qwen-audio-3.1-tts-flash",
