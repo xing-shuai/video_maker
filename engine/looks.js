@@ -168,6 +168,8 @@ const LOOK_FX = {
       const r = mulberry(8);
       for (let i = 0; i < 18000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '110,100,80' : '255,255,255'},${0.03 + r() * 0.04})`; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2); }
     },
+    // a marker running dry: specks of the board show through every line and letter
+    over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 5, 0.5)), 1, 0, true); },
     finish() {},
   },
   collage: {
@@ -196,6 +198,24 @@ const LOOK_FX = {
         g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = rgba(c, 0.3); g.beginPath(); g.roundRect(-9, -3, 18, 6, 3); g.fill(); g.restore();
       }
     },
+    finish() {},
+  },
+  storybook: {
+    sub: ['rgba(252,249,240,0.95)', '#3A2E52', 20],      // a patch of clean paper, the type in the crayon box's plum
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      let hsh = 0; for (const ch of String(TL.meta.date || '') + String(TL.meta.title || '')) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+      const r = mulberry(61 + hsh % 40), fx = x => (hsh & 1 ? W - x : x);      // each film's sheet is its own: the washes change sides and shape
+      // a wash of the theme's two colours, pooled a little darker towards its edge: watercolour laid down before the crayons
+      for (const [cx, cy, rx, ry, c] of [[fx(W * 0.84), H * 0.15, W * 0.55, H * 0.2, COL.accent], [fx(W * 0.12), H * 0.84, W * 0.6, H * 0.22, COL.accent2]])
+        for (let k = 0; k < 30; k++) { const x = cx + (r() - 0.5) * rx, y = cy + (r() - 0.5) * ry, rad = 110 + r() * 230, b = g.createRadialGradient(x, y, rad * 0.5, x, y, rad); b.addColorStop(0, rgba(c, 0.03)); b.addColorStop(0.88, rgba(c, 0.065)); b.addColorStop(1, rgba(c, 0)); g.fillStyle = b; g.fillRect(x - rad, y - rad, rad * 2, rad * 2); }
+      // the paper's tooth (specks of shadow and of light) and its fibres, which run across the sheet
+      for (let i = 0; i < 52000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? '120,96,60' : '255,255,255'},${0.03 + r() * 0.06})`; g.fillRect(r() * W, r() * H, 1 + r() * 2, 1 + r() * 2); }
+      for (let i = 0; i < 2400; i++) { const x = r() * W, y = r() * H, l = 10 + r() * 44; g.strokeStyle = r() < 0.5 ? 'rgba(120,96,56,0.05)' : 'rgba(255,255,255,0.22)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(x + l, y + (r() - 0.5) * 3); g.stroke(); }
+      const v = g.createRadialGradient(W / 2, H / 2, 520, W / 2, H / 2, 1300); v.addColorStop(0, 'rgba(150,100,40,0)'); v.addColorStop(1, 'rgba(150,100,40,0.13)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    },
+    // the tooth shows through whatever was drawn on the sheet, labels included
+    over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 3.4, 0.5)), 1, 0, true); },
     finish() {},
   },
   kraft: {
@@ -262,6 +282,7 @@ const LOOK_FX = {
   },
 };
 LOOK_FX.memo.hud = LOOK_FX.notebook.hud;
+LOOK_FX.storybook.hud = LOOK_FX.notebook.hud;
 const FX = LOOK_FX[LOOK_NAME] || LOOK_FX.night;
 let BACKDROP = null;
 function background(t) {
@@ -283,6 +304,32 @@ const HATCH = new Map();
 function hatch(c) {
   if (!HATCH.has(c)) { const t = new OffscreenCanvas(18, 18), g = t.getContext('2d'); g.strokeStyle = c; g.lineWidth = 4; g.lineCap = 'square'; g.beginPath(); g.moveTo(-4, 22); g.lineTo(22, -4); g.moveTo(-13, 13); g.lineTo(5, -5); g.moveTo(13, 31); g.lineTo(31, 13); g.stroke(); HATCH.set(c, ctx.createPattern(t, 'repeat')); }
   return HATCH.get(c);
+}
+// wax on paper, as a repeating tile in colour c: the wax takes where the paper's tooth stands proud and the crayon is pressed hard
+// enough, so the sheet shows through as specks, and the strokes of the colouring-in show as diagonal streaks (kind 0); a line drawn
+// with the crayon's point is denser (kind 1). The grain belongs to the sheet, not to the shape: the tile stays put on the screen.
+const WAX = new Map();
+function wax(c, kind) {
+  const key = c + '|' + kind; let pat = WAX.get(key);
+  if (!pat) {
+    const m = /^#([0-9a-f]{6})$/i.exec(c), q = m ? null : (String(c).match(/[\d.]+/g) || [128, 128, 128]), n = m ? parseInt(m[1], 16) : 0;
+    const R = m ? n >> 16 & 255 : +q[0], Gc = m ? n >> 8 & 255 : +q[1], B = m ? n & 255 : +q[2], A = m ? 1 : +(q[3] ?? 1);
+    const N = 256, tile = new OffscreenCanvas(N, N), g = tile.getContext('2d'), img = g.createImageData(N, N), d = img.data;
+    const lat = (i, j, cells, seed) => h1((((i % cells) + cells) % cells) * 12.9898 + (((j % cells) + cells) % cells) * 78.233 + seed * 37.719);
+    const vn = (x, y, cells, seed) => {       // value noise that wraps at the tile's edge
+      const fx = x / N * cells, fy = y / N * cells, ix = Math.floor(fx), iy = Math.floor(fy), ux = fx - ix, uy = fy - iy, sx = ux * ux * (3 - 2 * ux), sy = uy * uy * (3 - 2 * uy);
+      return lerp(lerp(lat(ix, iy, cells, seed), lat(ix + 1, iy, cells, seed), sx), lerp(lat(ix, iy + 1, cells, seed), lat(ix + 1, iy + 1, cells, seed), sx), sy);
+    };
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const tooth = 0.5 * vn(x, y, 64, 1) + 0.3 * vn(x, y, 128, 2) + 0.2 * vn(x, y, 32, 3);
+      const streak = 0.5 + 0.5 * Math.sin(((x + y) / N * 26 + vn(x, y, 8, 4) * 0.6) * 2 * Math.PI), pass = vn(x, y, 4, 5);
+      const press = kind ? 0.74 + 0.1 * pass : 0.52 + 0.22 * streak + 0.16 * pass, a = clamp((tooth - (1 - 1.18 * press)) / 0.14) * (kind ? 1 : 0.88 + 0.12 * streak);
+      const i = (y * N + x) * 4; d[i] = R; d[i + 1] = Gc; d[i + 2] = B; d[i + 3] = a * A * 255;
+    }
+    g.putImageData(img, 0, 0); pat = ctx.createPattern(tile, 'repeat'); WAX.set(key, pat);
+  }
+  pat.setTransform(ctx.getTransform().inverse());
+  return pat;
 }
 const ART_STYLE = {
   flat: {},
@@ -321,6 +368,35 @@ const ART_STYLE = {
       for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 19, boil + 3)) * amp, y, W, band);
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 19, boil + 5)) * amp, band, H);
+      ctx.restore();
+      for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
+    },
+  },
+  // crayon: a picture book coloured in with wax crayons — every solid shape is filled with wax that lets the paper through, and outlined
+  // with a darker crayon (the look's plum, never black); lines are crayon lines; the drawing boils like one redrawn ten times a second,
+  // while the type stays sharp
+  crayon: {
+    pre() { G.later = []; },
+    fill(f, a) {
+      if (ctx.globalAlpha < 0.6 || !solid(ctx.fillStyle)) return f(...a);
+      const c = ctx.fillStyle, p = a[0] instanceof Path2D ? [a[0]] : [];
+      ctx.save(); ctx.shadowColor = 'transparent';
+      ctx.fillStyle = COL.bg; f(...a);                                     // clean paper under the shape: it hides what lies behind, and it is what shows through the wax
+      ctx.fillStyle = wax(c, 0); f(...a);
+      ctx.strokeStyle = wax(LOOK.crayon || COL.ink, 1); ctx.lineWidth = 6.5 / unit(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.setLineDash([]); ctx.stroke(...p);
+      ctx.restore();
+    },
+    stroke(f, a) {
+      if (ctx.globalAlpha < 0.5 || !solid(ctx.strokeStyle)) return f(...a);
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = wax(ctx.strokeStyle, 1); f(...a); ctx.restore();
+    },
+    post() {
+      const boil = Math.floor(G.f / 3), amp = 2.4, per = 60, band = 6, list = G.later || []; G.later = null;
+      ctx.save(); exceptMedia();                                   // photographs stay still: the boil is for drawings
+      SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
+      for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 21, boil + 3)) * amp, y, W, band);
+      SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
+      for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 21, boil + 5)) * amp, band, H);
       ctx.restore();
       for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
     },

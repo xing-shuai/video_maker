@@ -106,6 +106,12 @@ const LOOKS = {
     themes: th3('#2FB894', '#F0A21E', '#EC5A6A', '#4C8DF0', '#2FB894', '#F0764A', '#F0764A', '#F0A21E', '#EC5A84', '#EC5248', '#F0A21E', '#F0804A', '#8C6CF0', '#2FB894', '#EC5A6A', '#5DAE3A', '#F0A21E', '#F0764A', '#2AA7C4', '#8C6CF0', '#EC5A6A'),
     card: { rad: 30, lw: 1.5, shadow: [0, 10, 30, 'rgba(190,130,100,0.22)'] },
   },
+  storybook: {  // a picture-book page: warm drawing paper with a tooth, a box of wax crayons, lines in plum instead of black (art "crayon")
+    dark: false, on: '#FFFDF6', veil: '244,239,227', marker: true, crayon: '#3D2F5E',
+    col: { bg: '#F4EFE3', ink: '#3A2E52', dim: '#7D7289', faint: '#C6BCAE', line: '#E3DAC9', panel: '#FCF9F0', mint: '#35A27A', hot: '#E2533A', sun: '#F0B02E', violet: '#8762C4', blue: '#3A8BCF' },
+    themes: th3('#35A27A', '#F0B02E', '#E2533A', '#3A8BCF', '#35A27A', '#E86A3A', '#E86A3A', '#F0B02E', '#DB4470', '#D9442F', '#F0B02E', '#E8763A', '#8762C4', '#35A27A', '#E2533A', '#5C9E34', '#F0B02E', '#E86A3A', '#2E9DB8', '#8762C4', '#E2533A'),
+    card: { rad: 26, lw: 4, heavy: true, border: 'ink' },
+  },
   kraft: {      // brown wrapping paper with white labels stuck on it
     dark: false, on: '#FBF4E6', veil: '201,167,122',
     col: { bg: '#C8A678', ink: '#2A1D11', dim: '#6A5237', faint: '#A68860', line: '#B39264', panel: '#F8F1E2', mint: '#0C6E58', hot: '#B5301E', sun: '#FFF3C4', violet: '#4C3AA8', blue: '#16498F' },
