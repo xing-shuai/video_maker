@@ -12,6 +12,8 @@ const ep = path.resolve(process.argv[2] || '');
 const episode = JSON.parse(fs.readFileSync(path.join(ep, 'episode.json'), 'utf8'));
 const series = JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/series.json'), 'utf8'));
 const timed = JSON.parse(fs.readFileSync(path.join(ep, 'build/cues.timed.json'), 'utf8'));
+// what tools/listen.py heard in each clip (absent when it has not run): { id: { file, level, heard, diffs, ct } }
+const listenFile = path.join(ep, 'build/listen.json'), listen = fs.existsSync(listenFile) ? JSON.parse(fs.readFileSync(listenFile, 'utf8')).cues || {} : null;
 
 // ---- validation: errors stop the build, warnings are printed for the author to judge
 const errors = [], warns = [];
@@ -246,11 +248,23 @@ for (const c of timed) {
   const sc = tl.scenes[c.scene];
   if (!sc.cues.length) sc.t0 = c.scene ? +(t - PRE).toFixed(3) : 0;
   sc.cues.push(c.id);
-  tl.cues[c.id] = { t0: +t.toFixed(3), t1: +(t + c.dur).toFixed(3), dur: c.dur, scene: c.scene, sub: c.sub, file: c.file };
+  const heard = listen && listen[c.id] && listen[c.id].file === c.file ? listen[c.id] : null;      // ct: when each character of say is spoken (S.W)
+  tl.cues[c.id] = { t0: +t.toFixed(3), t1: +(t + c.dur).toFixed(3), dur: c.dur, scene: c.scene, sub: c.sub, say: c.say, file: c.file, ...(heard && heard.ct ? { ct: heard.ct } : {}) };
   const asks = guessAt && c.scene === guessAt[0] && sc.cues.length - 1 === (guessAt[1] ?? 0);
   t = asks ? Math.max(t + c.dur + c.gap, cardEnd(t - 0.1, t + c.dur) + 0.15) : t + c.dur + c.gap;
 }
 tl.total = Math.ceil((t + TAIL) * tl.fps) / tl.fps;
+// the listen-back (docs/ROUTINE.md step 5): nobody hears the narration before the film is built, so say where it stands
+if (!listen) warns.push(`the narration has not been listened back: run  .venv/bin/python tools/listen.py ${path.relative(ROOT, ep)}  (S.W uses estimated word times until then)`);
+else {
+  const stale = timed.filter(c => !(listen[c.id] && listen[c.id].file === c.file)).map(c => c.id);
+  if (stale.length) warns.push(`${stale.length} line(s) were re-voiced since the last listen-back (${stale.join(', ')}): run tools/listen.py again`);
+  for (const lv of ['differs', 'maybe']) {
+    const ids = timed.filter(c => listen[c.id] && listen[c.id].file === c.file && listen[c.id].level === lv).map(c => c.id);
+    if (ids.length) warns.push(lv === 'differs' ? `listen-back: ${ids.join(', ')} did not sound like the text — rewrite or respell that line, or name it in the report (docs/ROUTINE.md step 5 "回听")`
+      : `listen-back: ${ids.join(', ')} may have been misheard — list them in the report under what the user should listen to`);
+  }
+}
 tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1].t0 : tl.total; });
 
 // ---- talking to the viewer, resolved to times (engine/interact.js draws them)

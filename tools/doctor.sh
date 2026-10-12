@@ -21,5 +21,9 @@ if command -v fc-list >/dev/null; then
   done
 else warn "fc-list not found: cannot check fonts"; fi
 [[ -f engine/fonts/hand.ttf || -f engine/fonts/hand.otf || -f engine/fonts/hand.woff2 ]] && ok "handwriting font (look memo)" || warn "no engine/fonts/hand.ttf (it is not in git): do not choose the look memo on this machine, use notebook + pen"
+if .venv/bin/python -c 'import faster_whisper, pypinyin' 2>/dev/null; then
+  .venv/bin/python -c 'from faster_whisper import WhisperModel as M; M("small", device="cpu", compute_type="int8", local_files_only=True)' 2>/dev/null \
+    && ok "listen-back (faster-whisper + its speech model)" || warn "listen-back: the speech model is not on this machine (the film still builds; a person can run  .venv/bin/python tools/listen.py --fetch  once)"
+else warn "listen-back: faster-whisper / pypinyin are not in .venv (the film still builds, the narration is just not checked; see README.md)"; fi
 git rev-parse --git-dir >/dev/null 2>&1 && ok "git repository (snapshots)" || warn "not a git repository: tools/snapshot.sh will skip"
 [[ $bad -eq 0 ]] && echo "READY" || { echo "NOT READY: fix the FAIL lines above (see README.md)"; exit 1; }

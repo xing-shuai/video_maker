@@ -22,6 +22,14 @@ function sceneContext(sc, t) {
     B: (i, dur = 0.5, delay = 0) => clamp((t - cues[clamp(i, 0, last)].t0 - delay) / dur),   // 0..1 progress since cue i started
     F: (i, f, dur = 0.5) => { const c = cues[clamp(i, 0, last)]; return clamp((t - c.t0 - c.dur * f) / dur); },   // ...since fraction f of cue i
     p: (time, dur = 0.5) => clamp((t - time) / dur),                               // 0..1 progress since an absolute time
+    // ...since `word` starts being spoken in cue i (nth: which occurrence of it). The time comes from tools/listen.py when it has
+    // heard this clip, else from where the word sits in the line. A word that is not in the line's `say` is reported by --check.
+    W: (i, word, dur = 0.5, nth = 0) => {
+      const c = cues[clamp(i, 0, last)], say = c.say || ''; let k = -1;
+      for (let n = 0; n <= nth; n++) { k = say.indexOf(word, k + 1); if (k < 0) break; }
+      if (k < 0) { G.errors[`S.W:scene ${sc.idx} cue ${i}`] = `"${word}" is not in that line's say ("${say}")`; return 0; }
+      return clamp((t - c.t0 - (c.ct && c.ct.length === say.length ? c.ct[k] : c.dur * k / Math.max(1, say.length))) / dur);
+    },
     // when item i of n should appear: its own `at` (cue index or [cue, fraction]), else one item per cue, else evenly spread
     at(i, n, item) {
       const a = item && item.at;

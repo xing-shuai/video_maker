@@ -40,7 +40,7 @@
   function diaperOpen(w, h) {
     ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2, -h * 0.26); ctx.quadraticCurveTo(w * 0.27, -h * 0.12, w * 0.29, 0); ctx.quadraticCurveTo(w * 0.27, h * 0.12, w / 2, h * 0.26);
     ctx.lineTo(w / 2, h / 2); ctx.lineTo(-w / 2, h / 2); ctx.lineTo(-w / 2, h * 0.26); ctx.quadraticCurveTo(-w * 0.27, h * 0.12, -w * 0.29, 0); ctx.quadraticCurveTo(-w * 0.27, -h * 0.12, -w / 2, -h * 0.26); ctx.closePath(); ctx.fill();
-    noArt(() => { fillR({ x: -w * 0.19, y: -h * 0.42, w: w * 0.38, h: h * 0.84 }, '#E4F3FF', w * 0.12); fillR({ x: -6, y: -h * 0.36, w: 12, h: h * 0.72 }, '#FFE58A', 6); });
+    noArt(() => fillR({ x: -w * 0.19, y: -h * 0.42, w: w * 0.38, h: h * 0.84 }, '#E4F3FF', w * 0.12));
     fillR({ x: -w / 2 - 14, y: -h / 2 + 18, w: 74, h: 40 }, BUS, 12); fillR({ x: w / 2 - 60, y: -h / 2 + 18, w: 74, h: 40 }, BUS, 12);
   }
   // 躺着的宝宝（从上往下看）：原点在肚脐，头朝上、腿朝你。o: mood / kick / arms（1 = 双手枕在脑后）
@@ -82,7 +82,7 @@
     const w = o.w || 112, gap = 12, x0 = CX - (7 * w + 6 * gap) / 2;
     for (let d = 0; d < 7; d++) {
       const x = x0 + d * (w + gap), has = days.includes(d + 1), kk = clamp(k * 7 - d);
-      fade(clamp(k * 7 - d + 0.6), () => { fillR({ x, y, w, h: w }, has ? '#FFF1C9' : COL.panel, 20); txt(String(d + 1), x + 14, y + 36, { size: 26, weight: 800, color: COL.dim }); });
+      fade(clamp(k * 7 - d + 0.6), () => { fillR({ x, y, w, h: w }, has ? '#FFF1C9' : COL.panel, 20); txt(`${d + 1} 天`, x + 12, y + 38, { size: 28, weight: 800, color: COL.dim }); });
       if (has) popAt(x + w / 2, y + w * 0.6, kk, () => poo(x + w / 2, y + w * 0.6, w * 0.3));
     }
   }
@@ -109,7 +109,8 @@
         const [x, y] = ptAt(s), f = s / LEN;
         noArt(() => { ctx.fillStyle = res ? mix('#FFFFFF', POO, clamp(f * 1.5)) : '#FFFFFF'; const r = res ? lerp(17, 12, f) : 17; ell(x, y, r, r); });
       }
-      at(128, 300, 0, 1, () => { fillR({ x: -34, y: -22, w: 68, h: 96 }, '#FFFFFF', 18); fillR({ x: -24, y: -42, w: 48, h: 24 }, BUS, 8); ctx.fillStyle = '#F2C29B'; ell(0, -58, 16, 20); });   // 奶瓶：奶从这儿进
+      at(128, 300, 0, 1, () => { fillR({ x: -34, y: -22, w: 68, h: 96 }, '#FFFFFF', 18); fillR({ x: -24, y: -42, w: 48, h: 24 }, BUS, 8); ctx.fillStyle = '#F2C29B'; ell(0, -58, 16, 20); txt('奶', 0, 44, { size: 36, weight: 900, color: BUS, align: 'center' }); });   // 奶瓶：奶从这儿进
+      chip('肠子', 800, 276, GUT, 1, 34, COL.ink);
       popAt(540, 455, S.B(0, 0.4, 0.5), () => chip('几乎全被收走', 540, 455, OKC, 1, 40, '#FFFFFF'));
       popAt(540, 645, S.F(0, 0.72, 0.4), () => chip('只剩一点渣', 540, 645, POO, 1, 40, COL.ink));
       bus(leave * 900, n, n >= SEATS ? 'joy' : n > 2 ? 'happy' : 'sleepy', [0.8, -0.3]);
@@ -128,16 +129,17 @@
     // ---- 3：憋得满脸通红——使劲了，可出口还没放松
     fade(strain, () => {
       const push = 0.5 + 0.5 * Math.sin(t * 7), out = E.io(S.F(3, 0.78, 0.5)), fl = 1 - 0.7 * out;
-      baby(CX, 500, 185, out > 0.6 ? 'happy' : 'angry', { flush: fl });
       if (!S.cover) { emote('sweat', CX + 200, 360, 1 - out, { size: 90 }); emote('puff', CX - 230, 420, (1 - out) * push, { size: 80 }); }
-      // 一截肠子：上面在往下推，下面的门还关着
+      // 他的身子，里面一截肠子：上面在往下推，下面的门还关着
+      ctx.fillStyle = mix(SKIN, RED, 0.2 * fl); ell(CX, 930, 262, 262);
       fillR({ x: CX - 96, y: 730, w: 192, h: 400 }, GUT, 40); noArt(() => fillR({ x: CX - 64, y: 730, w: 128, h: 400 }, GUT_IN, 0));
       const py = lerp(860 + push * 26 * (1 - out), 1230, out);
       poo(CX, py, 56, { mood: out > 0.5 ? 'joy' : 'scared' });
       noArt(() => arrow(CX, 760, CX, 800 + push * 22, OKC, 16, 1 - out, 30));
       [-1, 1].forEach(sg => at(CX + sg * 64, 1110, sg * out * 1.25, 1, () => fillR({ x: sg > 0 ? -64 : 0, y: -11, w: 64, h: 22 }, out > 0.5 ? OKC : RED, 8)));
-      popAt(250, 800, S.B(3, 0.4, 0.5), () => { chip('使劲', 280, 800, COL.panel, 1, 46, COL.ink); mark(true, 160, 800, 1.1); });
-      popAt(820, 1110, S.F(3, 0.3, 0.4), () => { chip('放松', 800, 1110, COL.panel, 1, 46, COL.ink); mark(out > 0.5, 920, 1110, 1.1); });
+      baby(CX, 500, 185, out > 0.6 ? 'happy' : 'angry', { flush: fl });
+      popAt(235, 800, S.B(3, 0.4, 0.5), () => chip('使劲 · 会了', 235, 800, OKC, 1, 40, '#FFFFFF'));
+      popAt(830, 1110, S.F(3, 0.3, 0.4), () => chip(out > 0.5 ? '放松 · 会了' : '放松 · 还不会', 830, 1110, out > 0.5 ? OKC : RED, 1, 40, '#FFFFFF'));
       popAt(CX + 240, 1250, out, () => chip('软的 · 不算便秘', CX + 230, 1250, OKC, 1, 42, '#FFFFFF'));
     });
   };
@@ -163,7 +165,7 @@
     fade(young * (1 - look), () => {
       // 一个裹着的新生儿
       ctx.fillStyle = COL.mint; ell(CX, 760, 190, 250); baby(CX, 470, 150, 'sleepy', { seed: 2 });
-      noArt(() => { ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(CX - 150, 660); ctx.lineTo(CX + 80, 900); ctx.moveTo(CX + 150, 660); ctx.lineTo(CX - 60, 880); ctx.stroke(); });
+      noArt(() => { ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(CX - 130, 640); ctx.lineTo(CX + 10, 790); ctx.lineTo(CX + 130, 640); ctx.moveTo(CX + 10, 790); ctx.quadraticCurveTo(CX + 60, 880, CX + 30, 990); ctx.stroke(); });
       popAt(CX - 250, 400, S.B(1, 0.4, 0.3), () => chip('还没满月', CX - 250, 400, COL.ink, 1, 46, COL.bg));
       popAt(CX, 1110, S.F(1, 0.3, 0.4), () => chip('一天没拉 · 就该问医生', CX, 1110, COL.hot, 1, 50));
       if (!S.cover) emote('zzz', CX + 190, 330, 1, { size: 80 });
@@ -188,11 +190,12 @@
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1340); ctx.clip();
     fillR({ x: 70, y: 250, w: 940, h: 1160 }, MAT, 80);
     noArt(() => { ctx.fillStyle = '#FFD9A0'; for (let i = 0; i < 40; i++) ell(130 + (i % 5) * 205 + (Math.floor(i / 5) % 2) * 100, 310 + Math.floor(i / 5) * 140, 12, 12); });
-    at(CX, 800, 0, 1, () => lying({ mood: close ? 'joy' : up > 0.7 ? 'smug' : 'happy', kick: Math.sin(S.t * 6), look: close ? null : [0, 0.9] }));
+    const sway = close || u < 0.62 ? 0 : Math.sin((u - 0.62) * 3.6) * Math.min(1, (u - 0.62) * 2), laugh = !close && u > 1.9;
+    at(CX, 800 + (laugh ? Math.abs(Math.sin(S.t * 9)) * -10 : 0), 0, 1, () => lying({ mood: close || laugh ? 'joy' : up > 0.7 ? 'smug' : 'happy', kick: Math.sin(S.t * 6) * (laugh ? 2.4 : 1), look: close ? null : [0, 0.9] }));
     if (!close) {
-      ctx.save(); ctx.translate(0, (1 - up) * 560);
-      at(CX, 1150, -0.04, 1, () => diaperOpen(660, 440));
-      [-1, 1].forEach(sg => { ctx.save(); ctx.translate(CX + sg * 285, 1335); ctx.rotate(sg * -0.18); fit({ x: -125, y: -260, w: 250, h: 375 }, ART.hand.w, ART.hand.h, () => ART.hand.draw({ sleeve: SLEEVE }), 'bottom'); ctx.restore(); });
+      ctx.save(); ctx.translate(sway * 70, (1 - up) * 560);
+      at(CX, 1150, -0.04 + sway * 0.13, 1, () => diaperOpen(660, 440));
+      [-1, 1].forEach(sg => { ctx.save(); ctx.translate(CX + sg * 285, 1335 - sg * sway * 46); ctx.rotate(sg * -0.18); fit({ x: -125, y: -260, w: 250, h: 375 }, ART.hand.w, ART.hand.h, () => ART.hand.draw({ sleeve: SLEEVE }), 'bottom'); ctx.restore(); });
       emote('spark', CX - 200, 1040, clamp((u - 0.7) * 4), { size: 110 }); emote('spark', CX + 215, 1180, clamp((u - 0.95) * 4), { size: 90 });
       ctx.restore();
       emote('what', CX + 330, 560, clamp((u - 1.2) * 4), { size: 130 });

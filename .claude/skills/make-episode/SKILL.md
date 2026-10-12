@@ -42,6 +42,7 @@ argument-hint: "[题目，可省略；可以带“横屏”，不带就是竖屏
 - `docs/ROUTINE.md` 第 3 步的“场景感”一条：片子从观众自己的一个时刻开始（`episode.json` 的 `moment`、`hero.js` 的 `HERO.moment`），结尾回到它；第一句旁白用“你”把人放进去，落点说“下次你……”。
 - `docs/ROUTINE.md` 第 3 步的“趣味”一条：每期一个有脸的角色（`face` / `emote` / `bubble`）、一个贯穿全片的比方、一处反转，先写进 `episode.json` 的 `fun`；好笑不能讲错。
 - `docs/ROUTINE.md` 第 3 步的“互动”一条：开头让观众先猜（`guess`，旁白只问不念选项，写 `common`）、中段只一条提示条（实用题优先 `share`）、最后一句以“打个加一”收尾；`publish.md` 多一节“置顶评论”。
+- `docs/ROUTINE.md` 第 5 步的“回听”和“盲评”（2026-10-12 加的）：配音合成后先跑 `tools/listen.py` 再排时间线；自己看完预检图以后，再开一个没看过稿子的子任务看封面和前两秒。
 - `docs/ROUTINE.md` 第 7 步的“封面”：封面不再取主场景的一帧，默认专门画一张海报（或用实拍照片）；标题只给冲突、不给答案；定稿前看缩略图对比 `build/check/cover-wall.png`。
 
 ## 交付

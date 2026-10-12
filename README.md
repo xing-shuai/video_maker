@@ -12,9 +12,11 @@
 ```
 episode.json + hero.js
    │  tools/tts.py        每句旁白一段配音（阿里百炼 Qwen-Audio-TTS，没有密钥时退回 Edge）
+   │  tools/listen.py     回听：本机语音识别把每句配音转写回来和稿子比，并记下每个字的时间（可选，没装就跳过）
    │  tools/timeline.mjs  校验、查重、画面预算，把旁白排成时间轴
    │  tools/audio.mjs     合成配乐（9 种情绪 × 20 种律动，每期换调、速度、乐器和旋律）和音效，和旁白混音
    │  tools/render.mjs    无头 Chrome 逐帧渲染 engine/film.html
+   │  tools/blind.py      盲评用的图包：封面、前两秒、每句一帧，交给一个没看过稿子的子任务看
    ▼
 episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.png（竖屏时）
 ```
@@ -110,6 +112,16 @@ python3 -m venv .venv && .venv/bin/pip install edge-tts
 
 `edge-tts` 只在没有配音密钥时作为备用。
 
+**回听（可选，建议装）**：出片前把每句配音转写回来和稿子比对，拦下读错的数字、漏掉的词（`docs/ROUTINE.md` 第 5 步）。它在本机用 CPU 跑，装一次：
+
+```bash
+.venv/bin/pip install faster-whisper pypinyin      # 约 200 MB
+.venv/bin/python tools/listen.py --fetch           # 下载识别模型 Systran/faster-whisper-small（约 0.5 GB，MIT），存在 ~/.cache/huggingface
+```
+
+从 huggingface.co 下载慢的话，可以先设 `HF_ENDPOINT` 指到你信得过的镜像再跑 `--fetch`。没装时 `tools/doctor.sh` 只给一条 WARN，片子照样能出，只是配音没人听过。
+每天的自动流程不会自己去装或下载它。想换更准的模型，设环境变量 `LISTEN_MODEL`（比如 `large-v3-turbo`，1.6 GB）后再 `--fetch` 一次。
+
 ### 3. 配音密钥
 
 在项目根目录建 `.env`（不入库）：
@@ -151,8 +163,10 @@ tools/build.sh demo/showcase
 ```bash
 node tools/topics.mjs                              # 往期、未来 10 天的节点、可选音色
 .venv/bin/python tools/tts.py episodes/<id>         # 配音（只重新合成改过的句子）
+.venv/bin/python tools/listen.py episodes/<id>      # 回听：配音和稿子对不对得上（没装识别模型时跳过）
 node tools/timeline.mjs episodes/<id>               # 校验 + 时间轴
 node tools/render.mjs episodes/<id> --check         # 每句旁白一格的预检图 -> build/check/sheet-*.png，外加封面的缩略图对比 cover-wall.png
+python3 tools/blind.py episodes/<id>                # 盲评用的图包（交给谁看、怎么看，见 docs/ROUTINE.md 第 5 步）
 tools/build.sh episodes/<id>                        # 出片
 ```
 

@@ -4,6 +4,8 @@
 
 Reads <ep>/episode.json (scenes[].cues[].say), writes <ep>/build/vo/*.mp3 and <ep>/build/cues.timed.json.
 Clips are cached by (engine, voice, speed, text): re-running only regenerates lines whose text changed.
+  .venv/bin/python tools/tts.py episodes/<id> --redo s1c2 [s2c0 ...]     voice these lines again although their text did not
+                                                                          change (a dropped or garbled word: tools/listen.py)
 Voice settings live in engine/series.json: "voice" is the default, "voices" the pool an episode can pick from with
 "voice": "<key>" in its episode.json. Each voice names its engine: "qwen" is Alibaba Bailian's Qwen-Audio-TTS
 (DASHSCOPE_API_KEY, and optionally DASHSCOPE_WORKSPACE for the workspace's own endpoint), "minimax" is MiniMax
@@ -97,6 +99,8 @@ async def synth(cue, vo, ep, sem):
            if ENGINE != "edge" else f"{EDGE_VOICE}|{EDGE_RATE}")
     key = hashlib.sha1(f"{tag}|{cue['say']}".encode()).hexdigest()[:10]
     mp3 = vo / f"{cue['id']}.{key}.mp3"
+    if cue["id"] in REDO:
+        mp3.unlink(missing_ok=True)
     if not mp3.exists():
         async with sem:
             for attempt in range(8):
@@ -115,6 +119,9 @@ async def synth(cue, vo, ep, sem):
                     print("retry", cue["id"], exc)
                     await asyncio.sleep(20.0 if "1002" in str(exc) else 2.0 * (attempt + 1))   # 1002 = per-minute rate limit
     return {**cue, "file": str(mp3.relative_to(ep)), "dur": round(duration(mp3), 3)}
+
+
+REDO = set(sys.argv[3:]) if len(sys.argv) > 3 and sys.argv[2] == "--redo" else set()
 
 
 async def main():

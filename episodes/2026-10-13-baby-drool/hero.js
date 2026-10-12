@@ -115,7 +115,7 @@
       fade((1 - you) * (in2 ? 1 : 0), () => {
         popAt(800, 1010, S.B(2, 0.4, 0.3) * (1 - S.F(2, 0.46, 0.25)), () => chip('练习中', 800, 1010, COL.sun, 1, 42, COL.ink));
         popAt(800, 1010, S.F(2, 0.5, 0.4), () => chip('还不会及时咽', 800, 1010, COL.hot, 1, 44));
-        fade(over, () => bib(905, 1090, 180, 170, 0.3 + 0.6 * E.out(S.F(2, 0.6, 1.2))));
+        fade(over, () => { const g = E.out(S.F(2, 0.6, 1.2)); noArt(() => { ctx.fillStyle = WATER; ell(900, 1150, 40 + 60 * g, 14 + 14 * g); }); });
       });
       txt('示意', 1000, 1300, { size: 28, color: COL.dim, align: 'right' });
     });
@@ -176,7 +176,7 @@
         fillR({ x: CX + 112, y: 500, w: 20, h: 250 * (1 - bar) + 40 }, WATER, 10);
         // 薄薄一层：沿着下巴抹开
         if (bar > 0.01) {
-          ctx.save(); ctx.globalAlpha *= 0.78; ctx.strokeStyle = '#FFF0A0'; ctx.lineWidth = 150; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(CX, 290, 396, 440, 0, Math.PI * (0.5 - 0.27 * bar), Math.PI * (0.5 + 0.27 * bar)); ctx.stroke();
+          ctx.save(); ctx.globalAlpha *= 0.62; ctx.strokeStyle = '#FFFEF6'; ctx.lineWidth = 132; ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(CX, 290, 396, 440, 0, Math.PI * (0.5 - 0.27 * bar), Math.PI * (0.5 + 0.27 * bar)); ctx.stroke();
           ctx.globalAlpha *= 0.8; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 12; ctx.beginPath(); ctx.ellipse(CX, 290, 430, 480, 0, Math.PI * (0.5 - 0.2 * bar), Math.PI * (0.5 + 0.05 * bar)); ctx.stroke(); ctx.restore();
         }
       });
