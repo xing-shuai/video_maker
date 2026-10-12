@@ -1,0 +1,86 @@
+{
+  "format": "portrait",
+  "date": "2026-10-12",
+  "title": "切开的苹果，为什么会变黄？",
+  "publishTitle": "切开的苹果转头就黄，是你那一刀拆了一堵墙",
+  "tag": "苹果变黄",
+  "cover": { "title": "刚切好\n*转头就黄*", "style": "band", "badge": "谁干的", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "日常 + 应季：十月新苹果大量上市，切一盘苹果、给孩子带切好的水果是这几天家家都在做的事，切面过一会儿就发黄，人人见过、很多人以为是“铁生锈”或者坏了。今天看了百度热搜前 30（多为时政、案件、体育赛事，过滤后可用的只有“加油新规”和“胡辣汤”两条，前者引出的静电已做过，后者和原理只有字面关系），节点里重阳节的可做条目属于心理领域、和最近两期撞领域，所以取日常题目清单里厨房领域的这一条。",
+  "next": "香蕉放进冰箱，皮为什么黑得更快？",
+  "field": "厨房",
+  "principle": "酶促褐变：苹果细胞里多酚类物质存在液泡中，多酚氧化酶在质体里，平时被膜隔开；切开或碰伤使细胞破裂，两者相遇，在氧气参与下酶把多酚氧化成醌，醌再聚合成褐色物质，所以切面变黄变褐，与铁无关；一般认为这是植物对病菌和害虫的一种防御；隔绝氧气（保鲜膜）或用酸（柠檬汁）抑制酶的活性可以延缓变色",
+  "keywords": ["苹果", "变黄", "酶促褐变", "多酚氧化酶", "多酚", "柠檬汁"],
+  "moment": "傍晚在厨房案板上切开一个苹果，接了个电话回来，切面已经发黄了",
+  "fun": {
+    "character": "苹果细胞里的一个酶“小酶”（橙色小圆球）：天天隔着墙眼馋隔壁的多酚，就是够不着；刀一切墙破了，它扑上去把多酚变成褐色；后来被保鲜膜断了氧气、被柠檬汁酸得干不动活",
+    "analogy": "果肉是一间间小房间，酶和多酚各关一间、中间隔着墙；刀一下去墙就破了。当然细胞里没有砖墙，是一层层膜把它们隔开的",
+    "twist": "你以为苹果变黄是开始变坏了，其实一般认为那是它在自保：褐色那层病菌不爱碰，刚变黄的照样能吃"
+  },
+  "look": "kraft",
+  "art": "comic",
+  "theme": "festive",
+  "mood": "warm",
+  "music": { "groove": "straight" },
+  "voice": "wan",
+  "transition": "mix",
+  "guess": { "q": "切开的苹果，为什么*变黄*？", "options": ["铁生锈了", "细胞被切破了", "细菌在搞鬼"], "answer": 1, "common": 0, "at": [0, 1], "reveal": [1, 2, 0.6] },
+  "nudges": [ { "at": [2, 3, 0.5], "kind": "share", "text": "天天切水果的人" } ],
+  "sources": [
+    { "title": "Taranto F, et al. Polyphenol Oxidases in Crops: Biochemical, Physiological and Genetic Aspects. Int J Mol Sci 2017 / PMC 综述（多酚氧化酶在质体、酚类在液泡，组织受损后相遇，在氧气参与下生成醌并聚合成褐色物质；褐变被认为是植物对病原和害虫的防御）", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3799748" },
+    { "title": "University of Wisconsin–Madison News：Curiosities: Why do apple slices turn brown?（切开使细胞破裂，酶与酚类、氧气反应生成褐色物质）", "url": "https://news.wisc.edu/curiosities-why-do-apple-slices-turn-brown" },
+    { "title": "BBC Science Focus：Why do apples bruise?（碰伤或切开使细胞隔室破裂，内容物混合、氧气进入）", "url": "https://www.sciencefocus.com/nature/why-do-apples-bruise" },
+    { "title": "澎湃新闻：苹果切开变色与铁无关，是多酚和多酚氧化酶；涂柠檬汁或用保鲜膜隔绝空气可以减缓变色，变色不等于变质", "url": "https://www.thepaper.cn/newsDetail_forward_10059658" },
+    { "title": "元气网（联合报）：苹果变黑跟铁质没有关系，主因是多酚与多酚氧化酶（长庚医院临床毒物科颜宗海）", "url": "https://health.udn.com/health/story/6037/3922938" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "cell", "kicker": "每日一问", "title": "切开的苹果为什么*变黄*？" },
+      "cues": [
+        { "say": "苹果是自己把自己弄黄的——你刚切好，接个电话回来，它就变了色。", "sub": "苹果是自己把自己弄黄的——刚切好，接个电话回来就变了色" },
+        { "say": "那它到底为什么会黄？" }
+      ] },
+    { "type": "hero", "transition": "zoom",
+      "props": { "name": "cell", "chapter": "一刀切破了墙",
+        "fallback": { "type": "flow", "props": { "heading": "切面为什么变黄", "nodes": [ { "id": "a", "icon": "🔪", "label": "细胞被切破", "x": 500, "y": 120 }, { "id": "b", "icon": "🧪", "label": "酶碰上多酚", "x": 500, "y": 500 }, { "id": "c", "icon": "🟤", "label": "变成褐色", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "墙破了", "at": 1 }, { "from": "b", "to": "c", "label": "加上氧气", "at": 2 } ] } } },
+      "cues": [
+        { "say": "把果肉放大，是一间间小房间。每间里关着两样东西，中间隔着墙。" },
+        { "say": "一样叫多酚，一样是酶。酶天天隔着墙眼馋，就是够不着。" },
+        { "say": "刀一切，墙破了。酶扑上去，再加上空气里的氧气，多酚就被变成了褐色。", "sub": "刀一切，墙破了。酶扑上去，加上空气里的氧气，多酚变成了褐色" },
+        { "say": "所以先黄的是切面。跟铁生锈，没有关系。", "gap": 0.8 }
+      ] },
+    { "type": "hero", "transition": "push",
+      "props": { "name": "stop", "chapter": "它没在变坏",
+        "fallback": { "type": "bullets", "props": { "heading": "想让它慢点黄", "variant": "list", "items": [ { "icon": "🛡️", "title": "褐色那层是自保" }, { "icon": "🧻", "title": "保鲜膜挡住氧气" }, { "icon": "🍋", "title": "柠檬汁让酶干不动" } ] } } },
+      "cues": [
+        { "say": "可它不是在变坏。一般认为，这是苹果在自保：褐色那层，病菌不爱碰。", "sub": "可它不是在变坏。一般认为这是苹果在自保：褐色那层病菌不爱碰" },
+        { "say": "刚变黄的，照样能吃。" },
+        { "say": "想让它慢点黄？包上保鲜膜，把氧气挡在外面。" },
+        { "say": "或者挤点柠檬汁，酸会让酶干不动活。这招转给天天切水果的人。" }
+      ] },
+    { "type": "statement", "props": { "text": "是墙破了\n*不是坏了*", "moment": "moment" },
+      "cues": [
+        { "say": "下次你切的苹果又黄了，别急着扔：是墙破了，不是它坏了。看懂了，打个加一。", "sub": "下次你切的苹果又黄了，别扔：是墙破了，不是坏了。看懂了打个 +1" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.1, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 0, "at": 0.55, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "blip" },
+    { "scene": 1, "cue": 1, "at": 0.35, "type": "blip" },
+    { "scene": 1, "cue": 1, "at": 0.7, "type": "tap" },
+    { "scene": 1, "cue": 2, "at": 0.04, "type": "thud" },
+    { "scene": 1, "cue": 2, "at": 0.28, "type": "rise", "dur": 0.6, "amp": 0.07 },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "bubble", "n": 4 },
+    { "scene": 1, "cue": 2, "at": 0.8, "type": "drop" },
+    { "scene": 1, "cue": 3, "at": 0.08, "type": "shutter" },
+    { "scene": 1, "cue": 3, "at": 0.6, "type": "fail" },
+    { "scene": 2, "cue": 0, "at": 0.05, "type": "brake" },
+    { "scene": 2, "cue": 0, "at": 0.62, "type": "tap" },
+    { "scene": 2, "cue": 0, "at": 0.8, "type": "tap" },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "success" },
+    { "scene": 2, "cue": 2, "at": 0.4, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.75, "type": "click" },
+    { "scene": 2, "cue": 3, "at": 0.12, "type": "pour", "dur": 0.9, "amp": 0.06 },
+    { "scene": 2, "cue": 3, "at": 0.35, "type": "drop" }
+  ]
+}
