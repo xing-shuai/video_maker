@@ -27,6 +27,7 @@ argument-hint: "[题目，可省略；可以带“横屏”，不带就是竖屏
 ## 做什么
 
 把 `docs/ROUTINE.md` 和 `docs/AUTHORING.md` 完整读一遍，然后严格按 `docs/ROUTINE.md` 的第 0–7 步执行。
+`docs/more/` 下的文件按需读：两份文档里写着“先读 `docs/more/…`”的地方，这一期用到了才读那一份（指定题目、回听没对上、选定的画风、3D、结尾卡……）。`docs/WHY.md` 是规则的来由，出片时不读。
 范例：`demo/flask/`（竖屏：封面、开场的生活画面、有脸的角色、互动都有）、`demo/ghost-jam/`（横屏 2D）、`demo/showcase/`（横屏，3D 和公开授权素材）。
 按 2026-10-09 的全部新规则做出来的第一期是 `episodes/2026-10-09-reflux-timeline/`（往期，只读）：海报封面、`HERO.moment`、小门卫这个角色、选择卡和提示条，写主场景前可以读它的 `hero.js`。
 按 2026-10-10 的 60 秒规则做出来的第一期是 `episodes/2026-10-11-reflux-peak/`（往期，只读；上面那期的重做版）：骨架、句数、开场和结尾照它。

@@ -70,6 +70,8 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 | `requests.md` | 观众点题：把评论区里的问题贴在这里，出片时优先选 |
 | `docs/ROUTINE.md` | 每日流程（选题优先级、查证、预检、交付、标题和文案的写法） |
 | `docs/AUTHORING.md` | `episode.json` 和主场景 `hero.js` 的写法、模板参数、绘图 API |
+| `docs/more/` | 按需读的部分：指定题目和观众点题、回听没对上怎么办、别的开头样式和结尾卡、风格和画风一览、各画风的画法、配乐一览、3D |
+| `docs/WHY.md` | 各条规则的来由（出片时不读） |
 | `docs/TASK_PROMPT.md` | 定时任务提示词的副本 |
 | `.claude/skills/make-episode/` | 给 agent 用的入口技能；`AGENTS.md` 是给不支持技能的 agent 看的同一份指引 |
 | `demo/` | 范例：`flask`（竖屏 + 封面）、`ghost-jam`（横屏 2D）、`showcase`（横屏 3D + 公开授权素材）、`gallery` / `gallery-portrait`（横屏 / 竖屏各种样式的静帧检查） |
@@ -87,7 +89,7 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 
 直接说“做一期视频”“做一期讲 X 的”也会触发。不支持 skill 的 agent 会读到 `AGENTS.md`，它指向同一个入口
 （`.claude/skills/make-episode/SKILL.md`）。agent 需要能执行命令、读写文件、看图片、联网搜索，一期大约跑半小时。
-规则只写在 `docs/ROUTINE.md` 和 `docs/AUTHORING.md` 里，想改出片的要求就改这两份文档。
+规则只写在 `docs/ROUTINE.md`、`docs/AUTHORING.md` 和它们指到的 `docs/more/` 里，想改出片的要求就改这两份文档。
 
 ## 在一台新机器上部署
 

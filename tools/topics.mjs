@@ -1,5 +1,6 @@
 // Every topic made so far, read straight from episodes/*/episode.json (the source of truth for avoiding repeats).
-//   node tools/topics.mjs
+//   node tools/topics.mjs            older episodes one line each, the last 5 in full
+//   node tools/topics.mjs --full     every episode in full
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,7 +46,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
 } else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const eps = pastEpisodes();
   console.log(`${eps.length} 期已做（选题不得与下面任何一期重复：题目、核心原理、关键词都要避开）\n`);
+  // older episodes get one line each (enough to avoid repeats); the last 5 are printed in full. --full prints every one in full
+  const full = process.argv.includes('--full'), recent = new Set(eps.slice(-5).map(e => e.id));
+  const cut = (t, n) => { t = String(t || '?'); return t.length > n ? t.slice(0, n) + '…' : t; };
+  if (!full && eps.length > 5) console.log('（更早的每期一行：日期、题目、领域、关键词、原理的开头；最近 5 期列全。要看全部细节加 --full）\n');
   for (const e of eps) {
+    if (!full && !recent.has(e.id)) { console.log(`${e.date}  ${e.title}${e.built ? '' : '  [未出片]'}  〔${e.field || '?'}〕${(e.keywords || []).join('、') || '?'}｜${cut(e.principle, 48)}`); continue; }
     console.log(`${e.date}  ${e.title}${e.built ? '' : '  [未出片]'}`);
     if (e.publishTitle) console.log(`    发布标题: ${e.publishTitle}`);
     if (e.cover && e.cover.title) console.log(`    封面: ${String(e.cover.title).replace(/\n/g, ' / ').replace(/\*/g, '')}（${e.cover.layout ? '版式 ' + e.cover.layout : '海报 ' + (e.cover.style || 'block')}）`);
