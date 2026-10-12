@@ -212,6 +212,10 @@
     const b = S.box, cx = b.x + b.w / 2, cy = b.y + b.h * 0.5, k = Math.min(b.w / 960, b.h / 820);
     posterBg('#FF9B7A', '#D8382A', { x: cx, y: cy });
     ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k);
+    if (S.layout) {      // 版式封面（这期用的是聊天记录）只要他那张不着急的脸；下面的海报画法留给横版封面
+      ctx.fillStyle = COL.mint; ell(0, 520, 430, 300); baby(0, 0, 380, 'smug', { look: [0.6, -0.3] });
+      ctx.restore(); return;
+    }
     at(-70, 190, 0, 1.04, () => lying({ mood: 'smug', arms: 1, look: [0.5, 0.2] }));
     emote('spark', -230, 330, 1, { size: 110, color: '#FFE23D' }); emote('spark', 90, 300, 1, { size: 90, color: '#FFE23D' });
     at(340, 150, 0.1, 1, () => { fillR({ x: -110, y: -130, w: 220, h: 262 }, '#FFFFFF', 24); fillR({ x: -110, y: -130, w: 220, h: 62 }, '#2B2F3A', 24); txt('2', -34, 92, { size: 170, weight: 900, fam: F.disp, color: '#2B2F3A', align: 'center' }); txt('天', 58, 84, { size: 62, weight: 900, color: '#2B2F3A', align: 'center' }); });
