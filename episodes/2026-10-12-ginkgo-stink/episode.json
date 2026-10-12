@@ -1,0 +1,79 @@
+{
+  "format": "portrait",
+  "date": "2026-10-12",
+  "title": "银杏果为什么这么臭？",
+  "publishTitle": "银杏树下那股味儿，和馊黄油是同一种分子",
+  "tag": "银杏黄了",
+  "cover": { "layout": "comic", "say": "别踩我", "punct": "?!", "title": "银杏金黄\n*一踩就臭*", "style": "band", "badge": "别用手捡", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "自动选题 · 日常 + 应季 + 热点：十月中旬银杏开始变黄、黄果子落了一地，走在人行道上一脚踩破就是一股臭味，人人遇到过；今天“医生提醒：不要捡街头的银杏果吃”同时在头条热榜（第 10）和百度民生榜（第 14）上。它背后有一个看不见、画得出的原因：臭味只来自种子最外面那层软皮里的丁酸。",
+  "field": "自然",
+  "principle": "银杏的“果”其实是一颗种子（银杏是裸子植物，不结果实），分三层：肉质的外种皮、白色硬壳、种仁；臭味来自外种皮里的丁酸和己酸，丁酸也是馊黄油和呕吐物气味的主要成分，皮破了、烂了就散出来；为什么这么臭没有定论，一种说法是气味吸引动物吃掉外皮、把带硬壳的种子带到远处；银杏雌雄异株，只有雌树结种子；外种皮含银杏酸，沾到皮肤可能过敏，种仁生吃或多吃可能中毒",
+  "keywords": ["银杏果", "白果", "臭味", "丁酸", "外种皮", "雌树雄树"],
+  "next": "银杏为什么被叫作“活化石”？",
+  "moment": "十月傍晚下班路上，你走过一排刚泛黄的银杏，脚下“噗”一声踩破一颗小黄果，一股臭味冲上来",
+  "fun": {
+    "character": "一颗银杏种子“小白果”：裹着一件臭烘烘的黄外套，一心想被谁带到远处去发芽；它对自己的味道很得意，可在城里等来的只有鞋底",
+    "analogy": "那层臭皮像一份外卖：味道是招牌，谁被招来吃掉外皮，里面带硬壳的种子就跟着去了远处。当然这只是一种说法，它为什么这么臭还没有定论",
+    "twist": "你以为是果子烂了才臭——它根本不是果子，是一颗裹着软皮的种子，臭味是那层皮里自带的"
+  },
+  "look": "storybook",
+  "art": "crayon",
+  "theme": "forest",
+  "mood": "mystery",
+  "music": { "groove": "tresillo" },
+  "voice": "shurou",
+  "transition": "mix",
+  "guess": { "q": "银杏果的*臭味*，哪来的？", "options": ["果子烂掉了", "沾了脏东西", "皮里自带的酸"], "answer": 2, "common": 0, "at": [0, 1], "reveal": [1, 1, 0.45] },
+  "nudges": [ { "at": [1, 4], "kind": "share", "text": "爱捡白果的长辈" } ],
+  "sources": [
+    { "title": "哈佛大学阿诺德树木园 Arnold Arboretum：Stop and Smell the Ginkgo Seeds（臭味来自黄色肉质种皮里大量的丁酸，它也是呕吐物和馊黄油气味的主要成分；银杏雌雄异株，苗圃出售的多是雄株；肉质种皮被动物吃掉、硬壳保护胚穿过消化道而传播）", "url": "https://arboretum.harvard.edu/stories/stop-and-smell-the-ginkgo-seeds" },
+    { "title": "Yale Environment 360：Peter Crane 访谈 Ginkgo: The Life Story of The Oldest Tree on Earth（发出气味的是种子的外层；气味很可能和它的传播方式有关，但原本的传播者是否还在并不清楚；城市和苗圃多选雄株）", "url": "https://e360.yale.edu/features/peter_crane_history_of_ginkgo_earths_oldest_tree" },
+    { "title": "《食品科学》2012 年 33 卷 14 期：银杏外种皮挥发性成分分析（外种皮挥发物以丁酸、己酸为主，对气味贡献最大）", "url": "https://www.spkx.net.cn/CN/Y2012/V33/I14/146" },
+    { "title": "新华网 · 科普中国：银杏果的气味与雌雄异株（外种皮含丁酸、己酸等有机酸；雄株不结种子）", "url": "https://www.news.cn/science/20241104/c9dafa7da95e48b19eb51ba290df97b5/c.html" },
+    { "title": "光明网 2026-10-09：医生提醒不要捡街头的银杏果（外种皮含银杏酸，接触可致皮炎；白果不能生吃，过量可中毒）", "url": "https://m.gmw.cn/2026-10/09/content_1304573672.htm" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "peel", "kicker": "每日一问", "title": "银杏果为什么*这么臭*？" },
+      "cues": [
+        { "say": "呕吐物的味儿，就藏在金黄的银杏树下——你一脚踩破小黄果，就闻到了。", "sub": "呕吐物的味儿，就藏在金黄的银杏树下：你一脚踩破小黄果就闻到了" },
+        { "say": "这股臭味，到底哪来的？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "peel", "chapter": "臭在哪一层", "fallback": { "type": "bullets", "props": { "heading": "一颗银杏“果”有三层", "variant": "list", "items": [ { "icon": "🟡", "title": "软黄皮：臭味在这儿" }, { "icon": "⚪", "title": "白硬壳" }, { "icon": "🌰", "title": "白果仁：别生吃" } ] } } },
+      "cues": [
+        { "say": "切开看，它有三层：软黄皮，白硬壳，最里面才是白果仁。" },
+        { "say": "臭的只有那层黄皮：里面有丁酸——馊黄油、呕吐物，主要就是这个味儿。", "sub": "臭的只有那层黄皮：里面有丁酸。馊黄油、呕吐物主要就是这个味儿" },
+        { "say": "皮一踩破，丁酸就钻进你的鼻子。" },
+        { "say": "所以别用手捡：这层皮沾手可能过敏。" },
+        { "say": "白果生吃、多吃还可能中毒——转给爱捡白果的长辈。", "sub": "白果生吃、多吃还可能中毒。转给爱捡白果的长辈", "gap": 0.6 },
+        { "say": "而且，它根本不是果子。" },
+        { "say": "银杏不结果子，这是裹着软皮的种子。" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "why", "chapter": "臭给谁闻", "fallback": { "type": "flow", "props": { "heading": "一种说法：臭味是招牌", "nodes": [ { "id": "a", "icon": "🟡", "label": "臭皮", "x": 500, "y": 150 }, { "id": "b", "icon": "🦡", "label": "动物来吃", "x": 500, "y": 500 }, { "id": "c", "icon": "🌱", "label": "种子到远处", "x": 500, "y": 850 } ], "links": [ { "from": "a", "to": "b", "label": "气味", "at": 0 }, { "from": "b", "to": "c", "label": "带走", "at": 1 } ] } } },
+      "cues": [
+        { "say": "干嘛裹层臭皮？还没定论。一种说法：这味儿像外卖的香味，招动物来吃。", "sub": "干嘛裹层臭皮？还没定论。一种说法：这味儿像外卖的香味，招动物来吃" },
+        { "say": "皮被吃掉，种子就去了远处。可在城里，它只招来你的鞋底。" }
+      ] },
+    { "type": "statement", "props": { "text": "有黄果的\n是*雌树*", "moment": "moment" },
+      "cues": [ { "say": "下次你走过银杏，树下有黄果的是雌树，不臭的是雄树。看懂了，打个加一。", "sub": "下次走过银杏：树下有黄果的是雌树，不臭的是雄树。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.04, "type": "shutter" },
+    { "scene": 1, "cue": 0, "at": 0.3, "type": "pop" },
+    { "scene": 1, "cue": 0, "at": 0.55, "type": "tap" },
+    { "scene": 1, "cue": 0, "at": 0.8, "type": "blip" },
+    { "scene": 1, "cue": 1, "at": 0.12, "type": "bubble", "n": 6 },
+    { "scene": 1, "cue": 2, "at": 0.15, "type": "thud" },
+    { "scene": 1, "cue": 2, "at": 0.4, "type": "wind", "dur": 1.2, "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.3, "type": "fail" },
+    { "scene": 1, "cue": 4, "at": 0.15, "type": "brake" },
+    { "scene": 1, "cue": 5, "at": 0.35, "type": "stamp" },
+    { "scene": 1, "cue": 6, "at": 0.55, "type": "chime" },
+    { "scene": 2, "cue": 0, "at": 0.12, "type": "rise", "dur": 1.0, "amp": 0.07 },
+    { "scene": 2, "cue": 0, "at": 0.62, "type": "sparkle", "dur": 0.8, "n": 6, "amp": 0.08 },
+    { "scene": 2, "cue": 1, "at": 0.06, "type": "tick", "dur": 0.8, "every": 0.2 },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "whoosh", "amp": 0.08 },
+    { "scene": 2, "cue": 1, "at": 0.46, "type": "ding" },
+    { "scene": 2, "cue": 1, "at": 0.8, "type": "thud" }
+  ]
+}
