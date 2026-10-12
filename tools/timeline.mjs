@@ -21,6 +21,7 @@ const len = s => Array.from(String(s || '').replace(/\*/g, '')).length;
 const TYPES = ['title', 'bullets', 'compare', 'steps', 'stat', 'statement', 'outro', 'hero', 'chart', 'dots', 'flow', 'photo'];
 const TRANSITIONS = ['wipe', 'curtain', 'iris', 'blinds', 'dots', 'shutter', 'flash', 'zoom', 'push', 'none'];
 const TITLE_STYLES = ['center', 'search', 'kinetic', 'split', 'cold'], OUTRO_STYLES = ['list', 'recap', 'quiz', 'qa'];
+const COVER_LAYOUTS = ['bigtype', 'chat', 'lens', 'card', 'comic', 'minimal', 'number', 'magazine'];      // engine/cover.js COVER_LAYOUT; no layout = the poster with a title block
 const COVER_STYLES = ['block', 'outline', 'band'], COVER_POS = { portrait: ['top', 'bottom', 'center'], landscape: ['left', 'bottom', 'center'] };
 const assetsFile = path.join(ep, 'assets/assets.json'), assets = fs.existsSync(assetsFile) ? JSON.parse(fs.readFileSync(assetsFile, 'utf8')) : {};
 const needAsset = (where, key) => { if (key && !assets[key]) errors.push(`${where}: asset "${key}" is not in assets/assets.json (fetch it with: node tools/assets.mjs add <ep> ${key} <id>)`); };
@@ -106,8 +107,25 @@ else {
   if (cover.draw && heroes.includes(cover.draw)) warns.push(`cover.draw "${cover.draw}" is also a hero scene: a poster is drawn for the cover alone (to use a frame of that scene, write cover.hero instead)`);
   if (cover.image) { needAsset('cover.image', cover.image); if (assets[cover.image] && assets[cover.image].kind !== 'image') errors.push(`cover.image "${cover.image}" is a video clip: a cover needs a photo`); }
   if (!cover.draw && !cover.image) warns.push('the cover is a frame of the film: a diagram rarely reads as a thumbnail. Draw a poster for it (cover.draw) or use a photo of the thing itself (cover.image) — docs/AUTHORING.md "封面"');
-  const prev = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();
-  if (prev && prev.cover && (prev.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the previous episode (${prev.id}): pick another`);
+  // the layout: how the whole cover is set (docs/AUTHORING.md "封面的版式"); every film takes a different one from the two before it
+  const lay = cover.layout, cl2 = cl.map(l => l.replace(/\*/g, ''));
+  if (lay && !COVER_LAYOUTS.includes(lay)) errors.push(`unknown cover.layout "${lay}"; use one of ${COVER_LAYOUTS.join(', ')} (or leave it out for the poster with a title block)`);
+  else if (lay) {
+    if (!portrait) warns.push(`cover.layout "${lay}" is for portrait films: a landscape film gets the poster with a title block`);
+    if (!cover.draw) errors.push(`cover.layout "${lay}" needs cover.draw: the layout places the episode's own cover drawing (HERO.<name> in hero.js)`);
+    if (lay === 'number' && !cover.number) errors.push('cover.layout "number" needs cover.number (the huge number, e.g. "48") and cover.unit (the strip under it)');
+    if (lay === 'number' && len(cover.number) > 6) warns.push(`cover.number "${cover.number}" is ${len(cover.number)} characters: it shrinks to fit, keep it within 6`);
+    if (lay === 'card' && !(cover.card && cover.card.big)) errors.push('cover.layout "card" needs cover.card: { big: "50", unit: "元", note: "满 300 可用", head: "优 惠 券" }');
+    if (lay === 'chat' && !(Array.isArray(cover.chat) && cover.chat.length >= 2)) errors.push('cover.layout "chat" needs cover.chat: [the headline message, a second one, the reply]');
+    if (lay === 'chat' && Array.isArray(cover.chat) && len(cover.chat[0]) > 7) warns.push(`cover.chat[0] "${cover.chat[0]}" is ${len(cover.chat[0])} characters: the first message is the headline, keep it within 7`);
+    if (['bigtype', 'lens', 'comic', 'minimal', 'magazine'].includes(lay) && cl.length < 2) warns.push(`cover.layout "${lay}" sets the title's two lines apart: write cover.title as two lines`);
+    if (lay === 'bigtype' && cl2.some(l => len(l) > 4)) warns.push('cover.layout "bigtype": the lines are set huge, 2–4 characters each reads best');
+  }
+  const before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')), prev = before[before.length - 1], layOf = c => (c && c.layout) || 'poster';
+  const same = before.slice(-2).filter(e => e.cover && layOf(e.cover) === layOf(cover)).map(e => e.id);
+  if (same.length) warns.push(`same cover layout "${layOf(cover)}" as ${same.join(', ')}: covers in a row should not look alike, pick another of ${['poster', ...COVER_LAYOUTS].join(', ')} (docs/ROUTINE.md "封面")`);
+  const poster = before.filter(e => e.cover && !e.cover.layout).pop();      // among posters, the title's style still alternates
+  if (!lay && poster && (poster.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the last poster cover (${poster.id}): pick another`);
 }
 // the score and the sound effects
 if (episode.mood && !MOODS[episode.mood]) errors.push(`unknown mood "${episode.mood}"; use one of ${Object.keys(MOODS).join(', ')}`);
