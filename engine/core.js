@@ -112,13 +112,6 @@ const LOOKS = {
     themes: th3('#35A27A', '#F0B02E', '#E2533A', '#3A8BCF', '#35A27A', '#E86A3A', '#E86A3A', '#F0B02E', '#DB4470', '#D9442F', '#F0B02E', '#E8763A', '#8762C4', '#35A27A', '#E2533A', '#5C9E34', '#F0B02E', '#E86A3A', '#2E9DB8', '#8762C4', '#E2533A'),
     card: { rad: 26, lw: 4, heavy: true, border: 'ink' },
   },
-  riso: {       // a risograph print: three spot inks (blue, fluorescent pink, yellow) on warm paper; every other colour is two of them
-                // overprinted or a halftone of one, and nothing has an outline (art "riso" does the printing)
-    dark: false, on: '#FFF9EC', veil: '244,238,226', inks: ['#1F6FD6', '#FF4FA3', '#FFD92E'],
-    col: { bg: '#F4EEE2', ink: '#262B78', dim: '#6E6F9A', faint: '#C2BFCB', line: '#DDD8D2', panel: '#E3E8F4', mint: '#2FA36B', hot: '#F0503C', sun: '#FFC928', violet: '#8A55C8', blue: '#2F6FD0' },
-    themes: th3('#2FA36B', '#FFC928', '#F0503C', '#2F6FD0', '#FF4FA3', '#F0503C', '#F0503C', '#FFC928', '#FF4FA3', '#E8402F', '#FFC928', '#FF4FA3', '#8A55C8', '#FFC928', '#F0503C', '#4C9A3A', '#FFC928', '#F0503C', '#1F8FD6', '#8A55C8', '#F0503C'),
-    card: { rad: 10, lw: 1, border: 'panel' },
-  },
   kraft: {      // brown wrapping paper with white labels stuck on it
     dark: false, on: '#FBF4E6', veil: '201,167,122',
     col: { bg: '#C8A678', ink: '#2A1D11', dim: '#6A5237', faint: '#A68860', line: '#B39264', panel: '#F8F1E2', mint: '#0C6E58', hot: '#B5301E', sun: '#FFF3C4', violet: '#4C3AA8', blue: '#16498F' },

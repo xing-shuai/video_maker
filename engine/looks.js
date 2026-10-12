@@ -218,17 +218,6 @@ const LOOK_FX = {
     over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 3.4, 0.5)), 1, 0, true); },
     finish() {},
   },
-  riso: {
-    sub: ['rgba(38,43,120,0.94)', '#FFF9EC', 8],
-    back(g) {
-      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
-      let hsh = 0; for (const ch of String(TL.meta.date || '') + String(TL.meta.title || '')) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
-      const fx = x => (hsh & 1 ? W - x : x);
-      // a quarter-disc of each of the theme's colours in two opposite corners, pale enough to print as a tint of dots; the middle stays clean paper
-      for (const [x, y, rad, c, a] of [[fx(W), 0, W * 0.4, COL.accent, 0.22], [fx(0), H, W * 0.52, COL.accent2, 0.2]]) { g.fillStyle = rgba(c, a); g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); }
-    },
-    finish() {},
-  },
   kraft: {
     sub: ['rgba(42,29,17,0.9)', '#FBF4E6', 6],
     back(g) {
@@ -315,57 +304,6 @@ const HATCH = new Map();
 function hatch(c) {
   if (!HATCH.has(c)) { const t = new OffscreenCanvas(18, 18), g = t.getContext('2d'); g.strokeStyle = c; g.lineWidth = 4; g.lineCap = 'square'; g.beginPath(); g.moveTo(-4, 22); g.lineTo(22, -4); g.moveTo(-13, 13); g.lineTo(5, -5); g.moveTo(13, 31); g.lineTo(31, 13); g.stroke(); HATCH.set(c, ctx.createPattern(t, 'repeat')); }
   return HATCH.get(c);
-}
-// A risograph print of whatever is on the canvas. Each pixel is split into how much of each of the look's three inks would print it
-// (log colour = sum of density x log ink: colours the inks cannot make drift towards ones they can), then the three plates are
-// printed again: each a little off register, mid densities screened into dots at the plate's own angle, the ink grainy and here
-// and there missing. The register and the grain jump a few times a second, like sheets coming off the drum.
-const RISO = {};
-function risoPrint() {
-  const w = cv.width, h = cv.height, n = w * h;
-  if (RISO.w !== w || RISO.h !== h) {
-    const hex = c => { const v = parseInt(c.slice(1), 16); return [v >> 16 & 255, v >> 8 & 255, v & 255]; };
-    const P = hex(LOOKS.riso.col.bg), I = (LOOK.inks || LOOKS.riso.inks).map(hex), A = [0, 1, 2].map(j => I.map(c => Math.log(Math.max(c[j], 6) / 255)));
-    const [[a, b, c], [d, e, f], [g, hh, i]] = A, det = a * (e * i - f * hh) - b * (d * i - f * g) + c * (d * hh - e * g);
-    RISO.inv = [e * i - f * hh, c * hh - b * i, b * f - c * e, f * g - d * i, a * i - c * g, c * d - a * f, d * hh - e * g, b * g - a * hh, a * e - b * d].map(v => v / det);
-    RISO.lut = new Float32Array(768); for (let j = 0; j < 3; j++) for (let v = 0; v < 256; v++) RISO.lut[j * 256 + v] = Math.log(Math.max(v, 1) / P[j]);
-    RISO.scr = [15, 75, 0].map(deg => {            // a dot screen per plate: ink prints where the density is above it
-      const s = new Uint8Array(n), t = deg * Math.PI / 180, cs = Math.cos(t), sn = Math.sin(t), k = 2 * Math.PI / 6.5;
-      for (let y = 0, q = 0; y < h; y++) for (let x = 0; x < w; x++, q++) s[q] = 16 + 0.847 * (127.5 + 63.75 * (Math.cos((x * cs + y * sn) * k) + Math.cos((y * cs - x * sn) * k)));
-      return s;
-    });
-    const r = mulberry(77); RISO.grain = new Uint8Array(512 * 512); for (let q = 0; q < 512 * 512; q++) { const v = r(); RISO.grain[q] = v < 0.0025 ? 0 : 150 + v * 105; }      // 0: a pinhole
-    // how much ink a wanted density really gets: nothing below a trace, a visible tint for pale colours, a solid from 72% up
-    RISO.tone = new Uint8Array(256); for (let v = 0; v < 256; v++) { const d = v / 255; RISO.tone[v] = 255 * (d < 0.03 ? 0 : d < 0.3 ? lerp(0.24, 0.46, (d - 0.03) / 0.27) : d < 0.72 ? lerp(0.46, 1, (d - 0.3) / 0.42) : 1); }
-    Object.assign(RISO, { w, h, P, I, d: [0, 1, 2].map(() => new Uint8Array(n)) });
-  }
-  const img = ctx.getImageData(0, 0, w, h), px = img.data, { inv, lut, P, I, grain, tone } = RISO, [d0, d1, d2] = RISO.d;
-  for (let q = 0, p = 0; q < n; q++, p += 4) {
-    const a = lut[px[p]], b = lut[256 + px[p + 1]], c = lut[512 + px[p + 2]];
-    let x = inv[0] * a + inv[1] * b + inv[2] * c, y = inv[3] * a + inv[4] * b + inv[5] * c, z = inv[6] * a + inv[7] * b + inv[8] * c;
-    x = x <= 0 ? 0 : x >= 1 ? 1 : x; y = y <= 0 ? 0 : y >= 1 ? 1 : y; z = z <= 0 ? 0 : z >= 1 ? 1 : z;
-    // there is no grey ink: what the three plates share goes to the blue one alone, unless it is dark enough to be the overprint's near-black
-    const m = x < y ? (x < z ? x : z) : (y < z ? y : z), key = m * (m < 0.5 ? 1 : m > 0.8 ? 0 : (0.8 - m) / 0.3);
-    x = x + key * 0.55; if (x > 1) x = 1; y -= key; z -= key;
-    d0[q] = tone[(x * 255) | 0]; d1[q] = tone[(y * 255) | 0]; d2[q] = tone[(z * 255) | 0];
-  }
-  const step = Math.floor(G.f / 6), kick = k => Math.round(h1(step * 1.7 + k * 9.1) * 2 - 1), gx = Math.floor(h1(Math.floor(G.f / 3) * 2.3) * 512), gy = Math.floor(h1(Math.floor(G.f / 3) * 3.1 + 7) * 512);
-  const off = [[2 + kick(0), -1], [-2, 1 + kick(1)], [kick(2), 2]].map(([ox, oy]) => -oy * w - ox);
-  for (let k = 0; k < 3; k++) {
-    const D = RISO.d[k], S = RISO.scr[k], o = off[k], m0 = 1 - I[k][0] / 255, m1 = 1 - I[k][1] / 255, m2 = 1 - I[k][2] / 255, first = k === 0;
-    for (let y = 0, q = 0; y < h; y++) {
-      const gr = ((y + gy + k * 131) & 511) * 512;
-      for (let x = 0; x < w; x++, q++) {
-        const p = q * 4, j = q + o, d = j >= 0 && j < n ? D[j] : 0;
-        if (first) { const t = 0.972 + 0.028 * grain[gr + ((x + gx + 257) & 511)] / 255; px[p] = P[0] * t; px[p + 1] = P[1] * t; px[p + 2] = P[2] * t; px[p + 3] = 255; }
-        if (d < 10) continue;
-        let cov = (d - S[q]) / 26 + 0.5; if (cov <= 0) continue; if (cov > 1) cov = 1;
-        const gv = grain[gr + ((x + gx) & 511)]; cov *= gv ? 0.8 + 0.2 * gv / 255 : 0.2;
-        px[p] *= 1 - cov * m0; px[p + 1] *= 1 - cov * m1; px[p + 2] *= 1 - cov * m2;
-      }
-    }
-  }
-  ctx.putImageData(img, 0, 0);
 }
 // wax on paper, as a repeating tile in colour c: the wax takes where the paper's tooth stands proud and the crayon is pressed hard
 // enough, so the sheet shows through as specks, and the strokes of the colouring-in show as diagonal streaks (kind 0); a line drawn
@@ -460,15 +398,6 @@ const ART_STYLE = {
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 21, boil + 5)) * amp, band, H);
       ctx.restore();
-      for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
-    },
-  },
-  // riso: the finished scene is printed again as a three-ink risograph (see risoPrint); the type is set afterwards and stays sharp
-  riso: {
-    pre() { G.later = []; },
-    post() {
-      const list = G.later || []; G.later = null;
-      risoPrint();
       for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
     },
   },
