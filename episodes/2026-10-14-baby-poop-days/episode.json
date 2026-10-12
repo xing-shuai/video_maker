@@ -1,0 +1,75 @@
+{
+  "format": "portrait",
+  "date": "2026-10-14",
+  "title": "宝宝两天没拉，正常吗？",
+  "publishTitle": "别数他几天没拉了，该看的是拉出来软不软",
+  "tag": "攒肚",
+  "cover": { "title": "两天没拉\n*他不着急*", "style": "outline", "badge": "要紧吗", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定（“再做一期，宝宝拉屎的，两天不拉屎正常吗？”；母婴方向连更，计划 10 月 14 日发）。日常：换尿布发现又是干净的，家长开始数日子、着急、想办法——老人管这叫“攒肚”。它背后有一个看不见、画得出的原因：母乳几乎被吸收光了，剩下的渣很少，要攒几天才够拉一次。",
+  "field": "人体",
+  "principle": "母乳消化吸收后剩下的固体残渣很少，所以大约 3–6 周以后，有的母乳宝宝一周只排便一次也是正常的，只要便是软的、不费劲；配方奶宝宝一般每天至少一次，隔一两天也常见；便秘看的是便又干又硬、排得痛苦，而不是间隔天数；9 个月以内的健康婴儿排便前使劲、哭、脸憋红十分钟以上而排出软便，是还没学会在使劲的同时放松盆底（婴儿排便困难），几周内自己学会；未满月的宝宝一天不到一次可能是没吃够，便干硬、带血、腹胀并呕吐要就医",
+  "keywords": ["便便", "攒肚", "两天不拉", "母乳", "便秘", "排便"],
+  "next": "宝宝的便便为什么有时是绿的？",
+  "moment": "早上换尿布，你打开一看又是干干净净——这已经是第二天了",
+  "fun": {
+    "character": "一粒奶渣“小渣”：喝下去的奶被肠子收走以后剩下的那一点点。它想出门，可一个人凑不成一趟车，只好坐在车上等同伴",
+    "analogy": "肠子的尽头像一趟班车：坐满才发车。母乳剩的渣少，上车的来得慢，所以好几天才发一班；奶粉剩的渣多一些，车就勤一些。当然肠子里没有司机，是攒到一定的量才会想拉",
+    "twist": "你以为他憋得满脸通红就是便秘，其实只要拉出来是软的，那只是他还没学会一边使劲、一边放松"
+  },
+  "look": "cream",
+  "art": "cutout",
+  "theme": "sunset",
+  "mood": "playful",
+  "music": { "groove": "swing" },
+  "voice": "wan",
+  "transition": "mix",
+  "guess": { "q": "满月后的*母乳宝宝*，几天不拉还算正常？", "options": ["一周左右", "三四天", "两天"], "answer": 0, "common": 2, "at": [0, 1], "reveal": [1, 2, 0.45] },
+  "nudges": [ { "at": [2, 1], "kind": "share", "text": "天天数日子的家人" } ],
+  "sources": [
+    { "title": "美国国立儿童健康与人类发育研究所 NICHD：What are some of the basics of infant health?（大约 3–6 周起，有的母乳宝宝一周只排便一次，这是正常的，因为母乳剩下的固体残渣很少；配方奶宝宝应每天至少一次，少于这个数并且因为便硬而使劲，可能是便秘）", "url": "https://www.nichd.nih.gov/health/topics/infantcare/conditioninfo/basics" },
+    { "title": "美国儿科学会 HealthyChildren.org：How Can I Tell If My Baby is Constipated?（配方奶宝宝多数日子至少一次，也可能隔 1–2 天；母乳宝宝头一个月一天不到一次可能是没吃够，之后可以隔几天甚至一周；使劲、哭、脸红不一定有问题；便异常硬、带血、使劲十分钟以上仍排不出才提示便秘）", "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Infant-Constipation.aspx" },
+    { "title": "西雅图儿童医院 Seattle Children's：Constipation（满月后的母乳宝宝每 4–7 天排一次软的、量大、不痛的便可以是正常的；未满月时排便不够可能是奶没吃够；小婴儿使劲、哼哼、脸红是正常的，仰面躺着没有重力帮忙；呕吐两次以上并且肚子比平时胀、未满月且吃母乳等情况要尽快就医）", "url": "https://www.seattlechildrens.org/conditions/a-z/constipation/" },
+    { "title": "MDCalc：Rome IV Diagnostic Criteria for Infant Dyschezia（9 个月以内的健康婴儿，排出软便前使劲、哭至少 10 分钟；原因是还要学会在使劲的同时放松盆底，几周内自己学会；不建议刺激肛门或用泻药；报警信号：便秘、便血、呕吐、腹胀、发热等）", "url": "https://www.mdcalc.com/calc/10314/rome-iv-diagnostic-criteria-infant-dyschezia" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "absorb", "kicker": "每日一问", "title": "两天没拉，*正常吗*？" },
+      "cues": [
+        { "say": "两天没拉，他可能真没东西可拉——哪怕你已经翻了三回尿布。", "sub": "两天没拉，他可能真没东西可拉，哪怕你已经翻了三回尿布" },
+        { "say": "母乳宝宝几天不拉还算正常？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "absorb", "chapter": "奶去哪了", "fallback": { "type": "compare", "props": { "heading": "满月以后，多久拉一次", "left": { "label": "吃母乳", "icon": "🤱", "title": "一周一次也可能正常", "points": ["剩的渣很少"], "tone": "good" }, "right": { "label": "吃奶粉", "icon": "🍼", "title": "一般每天都有", "points": ["隔一两天也常见"], "tone": "neutral" } } } },
+      "cues": [
+        { "say": "母乳太好吸收，喝下去几乎全被肠子收走，剩不下多少渣。" },
+        { "say": "渣少，就得攒。攒够一车，才发一趟。", "gap": 0.5 },
+        { "say": "所以满月以后，吃母乳的宝宝一周只拉一次，也可能正常；吃奶粉的会勤一些。", "sub": "所以满月以后，母乳宝宝一周只拉一次也可能正常；奶粉的勤一些", "gap": 0.7 },
+        { "say": "那他憋得满脸通红呢？拉出来是软的，就只是还没学会边使劲边放松。", "sub": "那他憋得满脸通红呢？拉出来是软的，就只是还没学会边使劲边放松" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "check", "chapter": "该看什么", "fallback": { "type": "bullets", "props": { "heading": "别数天数，看这几样", "variant": "list", "items": [ { "icon": "🚩", "title": "干硬、带血、肚子胀还吐：看医生" }, { "icon": "🍼", "title": "未满月：一天没拉就问" }, { "icon": "✅", "title": "软的、糊的：多半不是便秘" } ] } } },
+      "cues": [
+        { "say": "但有几种别等：又干又硬像小球、带血，或者肚子胀还吐，去看医生。", "sub": "但有几种别等：又干又硬像小球、带血，或肚子胀还吐，去看医生" },
+        { "say": "还没满月的，一天没拉就该问。这条转给天天数日子的家人。", "sub": "还没满月的，一天没拉就该问。这条转给天天数日子的家人" },
+        { "say": "平时别光数天数，看拉出来的：软的、糊的，多半就不是便秘。" }
+      ] },
+    { "type": "statement", "props": { "text": "不看几天\n*看软不软*", "moment": "moment" },
+      "cues": [ { "say": "下次尿布又是干净的，你先别急：摸摸他肚子软不软，看他吃得香不香。看懂了，打个加一。", "sub": "下次尿布又干净，先摸摸肚子软不软，看吃得香不香。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.1, "type": "pour", "dur": 1.4, "amp": 0.06 },
+    { "scene": 1, "cue": 0, "at": 0.45, "type": "sparkle", "dur": 0.8, "n": 6, "amp": 0.08 },
+    { "scene": 1, "cue": 0, "at": 0.85, "type": "tap" },
+    { "scene": 1, "cue": 1, "at": 0.15, "type": "count", "n": 5, "dur": 2.2 },
+    { "scene": 1, "cue": 1, "at": 0.92, "type": "ding" },
+    { "scene": 1, "cue": 2, "at": 0.06, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 2, "at": 0.72, "type": "pop" },
+    { "scene": 1, "cue": 3, "at": 0.12, "type": "brake" },
+    { "scene": 1, "cue": 3, "at": 0.3, "type": "rise", "dur": 1.2, "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.82, "type": "drop" },
+    { "scene": 2, "cue": 0, "at": 0.22, "type": "thud" },
+    { "scene": 2, "cue": 0, "at": 0.84, "type": "stamp" },
+    { "scene": 2, "cue": 1, "at": 0.2, "type": "click" },
+    { "scene": 2, "cue": 2, "at": 0.16, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.5, "type": "success" },
+    { "scene": 2, "cue": 2, "at": 0.8, "type": "fail" }
+  ]
+}

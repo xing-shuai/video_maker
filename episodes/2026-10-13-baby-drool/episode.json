@@ -1,0 +1,80 @@
+{
+  "format": "portrait",
+  "date": "2026-10-13",
+  "title": "宝宝为什么总流口水？",
+  "publishTitle": "口水比牙先到一步：他只是还没学会咽",
+  "tag": "口水巾",
+  "cover": { "title": "牙还没长\n*口水成河*", "style": "block", "badge": "正常吗", "draw": "cover", "hi": "#2FA8F0" },
+  "origin": "日常",
+  "why": "用户指定（“做一期宝宝流口水的视频，讲一下为啥流，如何管理”；母婴方向连更，计划 10 月 13 日发）。日常：两三个月以后的宝宝口水巾一天换好几条，家长最常问的是“是不是要长牙了”“要不要管”。它背后有一个看不见、画得出的原因：口水腺开工了，可吞咽还没跟上。",
+  "field": "人体",
+  "principle": "婴儿的口水腺大约在 2–3 个月时活跃起来，而管吞咽和闭嘴的肌肉还没发育好，口水来不及咽下去就流出来；成年人每天分泌约 1.5 升口水，靠不自觉的吞咽处理掉；出牙通常在 4–7 个月才开始，流口水往往比牙先到；多数孩子在 18 个月前后到 2 岁逐渐不流；口水长时间泡着皮肤会起口水疹，护理是轻轻蘸干、不来回擦、涂一层凡士林类的隔离膏；突然流得特别多并伴发烧、吞咽困难或看起来病了要就医",
+  "keywords": ["流口水", "口水", "口水腺", "吞咽", "口水疹", "出牙"],
+  "next": "出牙真的会让宝宝发烧吗？",
+  "moment": "刚给他换上一条干的口水巾，你一低头，他下巴上又挂着一串亮晶晶的口水",
+  "fun": {
+    "character": "口水腺“小龙头”：两三个月时被拧开的一只小水龙头，干劲十足地往嘴里放水，一心想把活干好；可水池的下水口还没修通，水漫出去的时候它一脸懵",
+    "analogy": "嘴是个小水池：水龙头（口水腺）已经开了，下水口（吞咽）还不通畅，水就从池沿漫出来；你的龙头开得更大，可下水口一直通着。当然嘴里没有下水口，“下水”靠的是他自己一口一口咽",
+    "twist": "你以为流口水是要长牙了，其实口水比牙先到一步——出牙一般要到四到七个月"
+  },
+  "look": "notebook",
+  "art": "pen",
+  "theme": "ice",
+  "mood": "bright",
+  "music": { "groove": "dembow" },
+  "voice": "lingxin",
+  "transition": "mix",
+  "guess": { "q": "他的口水，为什么*兜不住*？", "options": ["快长牙了", "口水太多了", "还不会咽"], "answer": 2, "common": 0, "at": [0, 1], "reveal": [1, 2, 0.5] },
+  "nudges": [ { "at": [2, 2], "kind": "share", "text": "天天给他擦下巴的人" } ],
+  "sources": [
+    { "title": "美国儿科学会 HealthyChildren.org：Drooling and Your Baby（口水腺在 2–3 个月时活跃起来，吞咽的肌肉还没发育好，咽不完的就流出来；大约 2–18 个月流口水，18 个月后逐渐减少；口水的作用；口水疹的护理：软棉口水巾、勤换、轻轻擦、向儿科医生问隔离膏；流得特别多并且看起来病了、发烧或吞咽困难时联系儿科医生，突然流口水并有呛噎或呼吸困难时叫急救）", "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Drooling-and-Your-Baby.aspx" },
+    { "title": "Hockstein NG, Samadi DS, Gendron K, Handler SD. Sialorrhea: A Management Challenge. American Family Physician 2004;69(11):2628-2634（每天分泌约 1.5 升唾液；正常情况下人靠吞咽处理增多的唾液；婴儿流口水是正常的，通常 15–18 个月停止，4 岁以后仍流才算病理性）", "url": "https://www.aafp.org/pubs/afp/issues/2004/0601/p2628.html" },
+    { "title": "美国儿科学会 HealthyChildren.org：Teething: 4 to 7 Months（出牙通常在 4–7 个月开始，先出的一般是两颗门牙；出牙偶尔会让口水增多）", "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Teething-4-to-7-Months.aspx" },
+    { "title": "Scripps Health：Baby's Drool Rash: How to Treat and Prevent It（用温水轻轻洗、软布蘸干，不要擦、不要用粗糙的毛巾；皮肤干了以后薄涂凡士林或类似的护肤膏，在皮肤和口水之间隔一层）", "url": "https://www.scripps.org/news_items/7230-baby-s-drool-rash-how-to-treat-and-prevent-it" },
+    { "title": "Cleveland Clinic：Drooling（出生后头两年流口水是正常的，因为婴儿还没完全学会控制嘴周围的肌肉）", "url": "https://my.clevelandclinic.org/health/symptoms/22384-drooling" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "sink", "kicker": "每日一问", "title": "为什么总*流口水*？" },
+      "cues": [
+        { "say": "你每天也流一升多口水，可湿透口水巾的，只有你怀里这个。", "sub": "你每天也流 1 升多口水，可湿透口水巾的，只有你怀里这个" },
+        { "say": "那他的口水，为什么兜不住？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "sink", "chapter": "口水去哪了", "fallback": { "type": "compare", "props": { "heading": "口水都在产，差在咽不咽", "left": { "label": "你", "icon": "🧑", "title": "一天约 1.5 升", "points": ["隔一会儿咽一口"], "tone": "good" }, "right": { "label": "他", "icon": "👶", "title": "2–3 个月开工", "points": ["还不会及时咽"], "tone": "neutral" } } } },
+      "cues": [
+        { "say": "两三个月起，他的口水腺开工了，口水一下多起来。", "sub": "两三个月起，他的口水腺开工了，口水一下多起来" },
+        { "say": "你的更多，一天快三瓶矿泉水。可你隔一会儿就咽一口。", "sub": "你的更多，一天快 3 瓶矿泉水。可你隔一会儿就咽一口", "gap": 0.6 },
+        { "say": "他呢？管吞咽和闭嘴的肌肉都还没练好，口水来不及咽，就漫出来了。", "sub": "他呢？管吞咽和闭嘴的肌肉还没练好，来不及咽，就漫出来了", "gap": 0.7 },
+        { "say": "那是要长牙了吗？多半还早：出牙一般在四到七个月，口水先到一步。", "sub": "那是要长牙了吗？多半还早：出牙一般在 4–7 个月" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "care", "chapter": "要管的是皮肤", "fallback": { "type": "bullets", "props": { "heading": "口水不用治，皮肤要护着", "variant": "list", "items": [ { "icon": "🧻", "title": "轻轻蘸干，别来回擦" }, { "icon": "🧴", "title": "薄涂一层凡士林" }, { "icon": "🌡️", "title": "突然变多还发烧：看医生" } ] } } },
+      "cues": [
+        { "say": "这种口水不用治。但要是突然流得特别多，还发烧、咽东西费劲，别等，去看医生。", "sub": "这种口水不用治。但突然特别多，还发烧、咽东西费劲：去看医生" },
+        { "say": "平时要管的，是被口水泡着的皮肤：软布轻轻蘸干，别来回擦。" },
+        { "say": "再薄薄抹一层凡士林，把口水隔开。这招转给天天给他擦下巴的人。", "sub": "再薄薄抹一层凡士林，把口水隔开。转给天天给他擦下巴的人" },
+        { "say": "多数孩子到一岁半、两岁，就自己兜住了。", "sub": "多数孩子到 1 岁半、2 岁，就自己兜住了" }
+      ] },
+    { "type": "statement", "props": { "text": "口水先到\n*吞咽还在练*", "moment": "moment" },
+      "cues": [ { "say": "下次口水巾又湿了，别急着数牙，换一条，轻轻蘸干就好。看懂了，打个加一。", "sub": "下次口水巾又湿了，别急着数牙，换一条，轻轻蘸干。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.12, "type": "click" },
+    { "scene": 1, "cue": 0, "at": 0.3, "type": "bubble", "n": 5 },
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "pour", "dur": 1.6, "amp": 0.06 },
+    { "scene": 1, "cue": 1, "at": 0.62, "type": "tap" },
+    { "scene": 1, "cue": 1, "at": 0.82, "type": "tap" },
+    { "scene": 1, "cue": 2, "at": 0.12, "type": "rise", "dur": 1.6, "amp": 0.07 },
+    { "scene": 1, "cue": 2, "at": 0.46, "type": "drop" },
+    { "scene": 1, "cue": 3, "at": 0.08, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 3, "at": 0.3, "type": "pop" },
+    { "scene": 1, "cue": 3, "at": 0.6, "type": "ding" },
+    { "scene": 2, "cue": 0, "at": 0.3, "type": "brake" },
+    { "scene": 2, "cue": 0, "at": 0.78, "type": "stamp" },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "tap" },
+    { "scene": 2, "cue": 1, "at": 0.62, "type": "tap" },
+    { "scene": 2, "cue": 1, "at": 0.86, "type": "fail" },
+    { "scene": 2, "cue": 2, "at": 0.12, "type": "sweep", "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.36, "type": "bloom" },
+    { "scene": 2, "cue": 3, "at": 0.3, "type": "rise", "dur": 1.0, "amp": 0.07 },
+    { "scene": 2, "cue": 3, "at": 0.75, "type": "success" }
+  ]
+}
