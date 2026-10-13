@@ -1,0 +1,77 @@
+{
+  "format": "portrait",
+  "date": "2026-10-21",
+  "title": "宝宝老打喷嚏，是感冒了吗？",
+  "publishTitle": "我是一小团绒毛，他那个喷嚏是为了把我轰出去",
+  "tag": "打喷嚏",
+  "structure": "self",
+  "cover": { "layout": "minimal", "title": "阿嚏！阿嚏！\n*感冒了*", "mark": "?", "colors": ["#2F8FE8", "#FFE23D"], "style": "block", "badge": "不一定", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定方向（母婴连更）并要求用新的文案结构做样例：这一期是“角色自述”结构——全片由一小团绒毛用第一人称讲，它被吸进宝宝的鼻子、又被一个喷嚏轰出来。日常：换季了，新生儿一天打好多个喷嚏，家长第一反应是着凉了、感冒了，赶紧加衣服。季节：十月下旬刚好是添衣服、翻出毛毯毛衣的时候，绒毛多。往期没讲过喷嚏。",
+  "field": "人体",
+  "principle": "打喷嚏是鼻腔受到刺激时的反射。新生儿的鼻腔比大人窄得多，更容易被堵；他们主要靠鼻子呼吸，又还不会擤鼻涕、不会主动吸鼻子，所以靠打喷嚏把鼻子里的灰尘、绒毛、奶、黏液清出去，这是一种天然的防御。偶尔打喷嚏是正常的，不一定是感冒。要联系医生的情况：喷嚏很频繁并伴有咳嗽、呼吸比平时快或费力、吃得比平时少、比平时困或没精神、发烧到 38℃ 或以上",
+  "keywords": ["打喷嚏", "新生儿", "鼻腔窄", "清理鼻子", "感冒", "鼻塞"],
+  "next": "宝宝鼻子里呼噜呼噜响，是有痰吗？",
+  "moment": "你刚给他换好衣服，他小脸一皱，“阿嚏、阿嚏”连打两个，全家人一起看过来：是不是着凉了？",
+  "fun": {
+    "character": "一小团绒毛“毛毛”：从你刚抖开的小毯子上飘起来的，只想找个暖和地方待着；被他一口气吸进了鼻子，卡在那条窄窄的小道里，最后被一个喷嚏轰了出来",
+    "analogy": "他的鼻子像一条只有吸管那么窄的单行道，还不会自己“倒车”擤出来；喷嚏就是这条道上唯一的清障车。当然鼻子里没有车，是鼻腔一受刺激，身体自动猛喷一口气",
+    "twist": "你以为喷嚏是着凉、感冒的信号；其实多数时候是他的鼻子在自己打扫——要留意的不是喷嚏本身，是跟它一起来的别的东西"
+  },
+  "look": "cream",
+  "art": "cutout",
+  "theme": "sunset",
+  "mood": "playful",
+  "music": { "groove": "bossa" },
+  "voice": "lingxin",
+  "transition": "mix",
+  "guess": { "q": "我*卡*在他鼻子里了，然后呢？", "label": "猜下一步", "style": "side", "options": ["被他吸进去", "被轰出来"], "answer": 1, "at": [0, 1], "reveal": [1, 3, 0.5], "revealLabel": "结局", "revealText": "一个喷嚏 · 轰出来" },
+  "nudges": [ { "at": [2, 2, 0.75], "kind": "share", "text": "一打喷嚏就加衣服的人" } ],
+  "signoff": { "label": "暗号", "text": "评论区打个“阿嚏”", "key": "阿嚏" },
+  "sources": [
+    { "title": "Valley Children's Healthcare（StayWell 供稿，经医学审阅，2025-06 复审）：Stuffy Nose, Sneezing, and Hiccups in Newborns（宝宝打喷嚏是为了把病菌和颗粒清出鼻子，是天然的防御；偶尔打喷嚏是正常的，不一定是感冒；宝宝只会用鼻子呼吸，鼻子堵了就费劲；出现咳嗽、喷嚏很频繁、呼吸比平时快、吃得比平时少、比平时困或没精神、发烧 38℃ 或以上要联系医生）", "url": "https://health.valleychildrens.org/ear-nose-and-throat/sintomas/stuffy-nose-sneezing-and-hiccups-newborns" },
+    { "title": "Healthline：Newborn Sneezing（打喷嚏是鼻腔受刺激时的反射；新生儿的鼻腔比大人小，更容易堵；喷嚏清掉的可以是母乳、黏液、烟、灰尘团；新生儿还在适应用鼻子呼吸；喷嚏频繁并伴咳嗽、呼吸困难、拒奶、过度疲倦或发烧 38℃ 以上要看医生；引 Cleveland Clinic：新生儿打喷嚏完全常见）", "url": "https://www.healthline.com/health/parenting/newborn-sneezing" },
+    { "title": "Stanford Medicine Children's Health（Bayside Medical Group）：Caring for Your Newborn（新生儿打喷嚏、鼻子有响声常见；呼吸停顿超过 10–15 秒、发青、持续又快又费力要马上联系医生）", "url": "https://deprod.stanfordchildrens.org/content/dam/sch/content-public/pcha/pdf/bayside-medical-group/BMG_PCHA_CaringForNewborn_FN_5-21-13.pdf" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "ride", "kicker": "每日一问", "title": "老打喷嚏，*感冒了*？" },
+      "cues": [
+        { "say": "我是一小团绒毛。三秒钟前，你抖了抖小毯子，我就被他一口气吸进了鼻子。", "sub": "我是一小团绒毛。三秒钟前你抖了抖小毯子，我就被他一口气吸进了鼻子" },
+        { "say": "猜猜我接下来会怎样？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "ride", "chapter": "卡在鼻子里", "fallback": { "type": "flow", "props": { "heading": "一个喷嚏是怎么来的", "nodes": [ { "id": "a", "icon": "🧶", "label": "绒毛进了鼻子", "x": 500, "y": 120 }, { "id": "b", "icon": "👃", "label": "鼻道太窄，卡住", "x": 500, "y": 500 }, { "id": "c", "icon": "💨", "label": "一个喷嚏轰出去", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "吸气", "at": 0 }, { "from": "b", "to": "c", "label": "鼻子发痒", "at": 3 } ] } } },
+      "cues": [
+        { "say": "这儿可真窄。大人的鼻子是条马路，他的只有吸管那么细。" },
+        { "say": "我卡住了。旁边还挤着一点奶、一点鼻涕。" },
+        { "say": "他还不会自己把鼻子清干净，又只习惯用鼻子喘气，堵不得。", "sub": "他还不会自己把鼻子清干净，又只习惯用鼻子喘气，堵不得" },
+        { "say": "他只有一招。鼻子一痒——阿嚏！我就被轰出来了。", "gap": 0.6 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "after", "chapter": "外面的大人", "fallback": { "type": "bullets", "props": { "heading": "打喷嚏，要不要紧", "variant": "list", "items": [ { "icon": "🧹", "title": "喷嚏：鼻子在打扫" }, { "icon": "🚩", "title": "咳嗽、喘得快、不肯吃、发烧：看医生" }, { "icon": "😊", "title": "吃得好睡得好：不用加衣服" } ] } } },
+      "cues": [
+        { "say": "外面的大人慌了：是不是着凉了？快加衣服！" },
+        { "say": "不是的。他只是在打扫鼻子，扫的就是我。" },
+        { "say": "要留意的是跟喷嚏一起来的：咳嗽、喘得比平时快、不肯吃、没精神、发烧，那才要去看医生。这句转给一打喷嚏就给他加衣服的人。", "sub": "要留意跟喷嚏一起来的：咳嗽、喘得快、不肯吃、没精神、发烧，看医生" },
+        { "say": "他吃得好、睡得好，那就让他打。" }
+      ] },
+    { "type": "statement", "props": { "text": "喷嚏\n*是在打扫*", "moment": "moment" },
+      "cues": [ { "say": "下次他再阿嚏一声，别急着翻衣柜。我先飘走了，评论区打个阿嚏，送送我。", "sub": "下次他再“阿嚏”，别急着翻衣柜。我先飘走了，评论区打个“阿嚏”送我" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.15, "type": "sweep", "amp": 0.07 },
+    { "scene": 1, "cue": 0, "at": 0.7, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "thud" },
+    { "scene": 1, "cue": 1, "at": 0.6, "type": "bubble", "n": 3 },
+    { "scene": 1, "cue": 2, "at": 0.15, "type": "brake" },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "brake" },
+    { "scene": 1, "cue": 2, "at": 0.85, "type": "brake" },
+    { "scene": 1, "cue": 3, "at": 0.35, "type": "rise", "dur": 0.7, "amp": 0.08 },
+    { "scene": 1, "cue": 3, "at": 0.55, "type": "whoosh", "amp": 0.1 },
+    { "scene": 2, "cue": 0, "at": 0.3, "type": "zap" },
+    { "scene": 2, "cue": 1, "at": 0.4, "type": "sparkle", "dur": 0.7, "n": 5, "amp": 0.08 },
+    { "scene": 2, "cue": 2, "at": 0.1, "type": "tap" },
+    { "scene": 2, "cue": 2, "at": 0.25, "type": "tap" },
+    { "scene": 2, "cue": 2, "at": 0.4, "type": "tap" },
+    { "scene": 2, "cue": 2, "at": 0.6, "type": "stamp" },
+    { "scene": 2, "cue": 3, "at": 0.5, "type": "success" }
+  ]
+}

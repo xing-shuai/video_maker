@@ -52,7 +52,7 @@ function guessCard(t) {
     const tw2 = (cw - pad * 2 - 26) / 2, cols = [COL.accent, COL.accent2];
     g.options.forEach((s, i) => {
       const k = E.back(prog(t, g.t0 + 0.45 + i * 0.35, g.t0 + 0.85 + i * 0.35)); if (k <= 0.01) return;
-      const r = { x: x + pad + i * (tw2 + 26), y: oy, w: tw2, h: sh }, who = (g.sides || [])[i], os = fitSize(s, r.w - 44, PORTRAIT ? 64 : 54, { weight: 900 });
+      const r = { x: x + pad + i * (tw2 + 26), y: oy, w: tw2, h: sh }, who = (g.sides || [])[i], os = fitSize(s, r.w - 96, PORTRAIT ? 64 : 54, { weight: 900 });
       ctx.save(); ctx.globalAlpha *= clamp(k); ctx.translate(r.x + r.w / 2, r.y + sh / 2); ctx.scale(0.86 + 0.14 * k, 0.86 + 0.14 * k); ctx.rotate((i ? 1 : -1) * 0.025); ctx.translate(-r.x - r.w / 2, -r.y - sh / 2);
       fillR(r, cols[i], 34);
       if (who) { const ws = PORTRAIT ? 42 : 36, ww = tw(who, { size: ws, weight: 900 }) + ws * 1.3; fillR({ x: r.x + r.w / 2 - ww / 2, y: r.y + 30, w: ww, h: ws * 1.8 }, COL.on, ws * 0.9); txt(who, r.x + r.w / 2, r.y + 30 + ws * 0.9 + 2, { size: ws, weight: 900, color: cols[i], align: 'center', base: 'middle' }); }
