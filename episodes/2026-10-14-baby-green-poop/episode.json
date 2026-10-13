@@ -1,0 +1,80 @@
+{
+  "format": "portrait",
+  "date": "2026-10-14",
+  "title": "宝宝的便便，为什么是绿的？",
+  "publishTitle": "尿布里那抹绿，是胆汁没来得及换颜色",
+  "tag": "便便颜色",
+  "cover": { "layout": "comic", "colors": ["#E8457A", "#FFE23D"], "say": "别慌", "title": "一打开尿布\n*绿的*", "style": "band", "badge": "要紧吗", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定（母婴方向连更，从候选里点的，计划 10 月 14 日发；也是上一期「两天没拉」留下的问题）。日常：打开尿布看到一摊绿的，家长第一反应是着凉了、消化不良、吃坏了。它背后有一个看不见、画得出的过程：胆汁本来是黄绿色的，一路被肠道细菌改成黄、改成棕，走得快就来不及改。和 10-14「两天没拉」不重复：那期讲多久拉一次，这期只讲颜色。",
+  "field": "人体",
+  "principle": "便便的颜色来自胆汁：胆汁本身是黄绿色的，进入肠道后其中的胆红素被肠道细菌一步步转化，最后生成粪胆素，便便才变成棕色；在肠子里走得快（比如拉肚子时），来不及转化完，出来就是绿的。绿便在吃奶粉的宝宝里更常见（配方奶里的铁也会让便偏绿），吃母乳的宝宝也会有，两种都可以是正常的；只有红、黑、白三种颜色可能和疾病有关：灰白色要尽快让医生看（可能是肝胆的问题），胎便排完以后的黑色、带红带血也要问医生",
+  "keywords": ["绿便", "便便颜色", "胆汁", "肠道细菌", "奶粉里的铁", "灰白便"],
+  "allowRepeat": true,
+  "next": "宝宝一吃就拉，是没吸收吗？",
+  "moment": "换尿布的时候，你一打开，里面是一摊绿的——手停在半空，心里咯噔一下",
+  "fun": {
+    "character": "一滴胆汁“小绿”：肝脏派来帮忙消化奶的，出门时一身黄绿。它想在路上被细菌慢慢改成棕色再出站，可路走得太快，还没改完就到站了",
+    "analogy": "肠子是一条改色的流水线：胆汁上线时是绿的，沿路的细菌一道一道给它改色，走得慢改成黄、改成棕，走得快没改完就下线。当然细菌手里没有刷子，是它们把胆汁里的色素一步步变成了别的东西",
+    "twist": "你盯着绿色发愁，可绿色是不用怕的那一个；真正该让你紧张的是红、黑，尤其是发白"
+  },
+  "look": "storybook",
+  "art": "crayon",
+  "theme": "forest",
+  "mood": "bright",
+  "music": { "groove": "clave" },
+  "voice": "shurou",
+  "transition": "mix",
+  "guess": { "q": "便便的*绿色*，是哪来的？", "options": ["着凉了", "胆汁的颜色", "消化不良"], "answer": 1, "common": 2, "at": [0, 1], "reveal": [1, 2, 0.2] },
+  "nudges": [ { "at": [2, 1], "kind": "share", "text": "天天换尿布的那个人" } ],
+  "sources": [
+    { "title": "西雅图儿童医院 Seattle Children's：Stools - Unusual Color（深绿色的便多数是胆汁造成的；绿便在吃配方奶的婴儿里比吃母乳的更常见，两种都可以是正常的；拉肚子时更常见，因为在肠道里走得快；配方奶里的铁也会让便变绿；只有红、黑、白三种颜色可能由疾病引起；灰白色的便出现两次以上要联系医生，绿便除外）", "url": "https://www.seattlechildrens.org/conditions/a-z/stools---unusual-color/" },
+    { "title": "美国儿科学会 HealthyChildren.org：The Many Colors of Poop（胎便之后，各种深浅的黄、棕甚至绿都可以接受；红色可能是血，要告诉儿科医生；胎便之后的黑色要留意；白色少见，可能是肝脏的问题，要尽快让医生看）", "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/The-Many-Colors-of-Poop.aspx" },
+    { "title": "The Conversation：Why is my poo green?（胆汁是绿色的；到了结肠，胆红素被细菌分解，最后生成的粪胆素让便变成棕色；食物在肠道里走得很快时，绿色的胆汁来不及完全分解，便就是绿的；吃配方奶的婴儿绿便常和配方奶含铁多有关，吃母乳的婴儿黄绿或绿色的便也是正常的）", "url": "https://theconversation.com/why-is-my-poo-green-120975" },
+    { "title": "Wikipedia：Stercobilin（胆红素在肠道里被细菌转化为尿胆素原、粪胆素原，再氧化成粪胆素，粪胆素是粪便呈棕色的主要色素）", "url": "https://en.wikipedia.org/wiki/Stercobilin" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "dye", "kicker": "每日一问", "title": "便便为什么是*绿的*？" },
+      "cues": [
+        { "say": "绿的便便，多半不是他肚子出了事——哪怕你刚打开尿布吓了一跳。", "sub": "绿的便便，多半不是他肚子出了事，哪怕你刚被吓了一跳" },
+        { "say": "那这绿色，是哪来的？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "dye", "chapter": "绿从哪来", "fallback": { "type": "flow", "props": { "heading": "便便的颜色是怎么来的", "nodes": [ { "id": "a", "icon": "🟢", "label": "胆汁 · 黄绿", "x": 500, "y": 120 }, { "id": "b", "icon": "🦠", "label": "细菌改色", "x": 500, "y": 500 }, { "id": "c", "icon": "🟤", "label": "变成棕色", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "往下走", "at": 1 }, { "from": "b", "to": "c", "label": "走得慢", "at": 2 } ] } } },
+      "cues": [
+        { "say": "奶一进肠子，肝脏就送来一种汁，帮忙消化。" },
+        { "say": "它叫胆汁，本来就是黄绿色的。" },
+        { "say": "往下走的路上，肠子里的细菌给它慢慢改色：绿变黄，再变棕。", "sub": "往下走的路上，肠子里的细菌给它慢慢改色：绿变黄，再变棕" },
+        { "say": "走快了，还没改完就到站，出来就是绿的。", "gap": 0.6 },
+        { "say": "吃奶粉的更常见，奶粉里的铁也会添点绿；吃母乳的偶尔绿，一样正常。", "sub": "吃奶粉的更常见，铁也会添点绿；吃母乳的偶尔绿，一样正常", "gap": 0.8 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "flags", "chapter": "该怕哪种色", "fallback": { "type": "bullets", "props": { "heading": "要当心的是这三种颜色", "variant": "list", "items": [ { "icon": "⚪", "title": "灰白像陶土：尽快看医生" }, { "icon": "⚫", "title": "胎便后又发黑：去问" }, { "icon": "🔴", "title": "带红带血：去问" } ] } } },
+      "cues": [
+        { "say": "真要当心的不是绿，是这三种：红的、黑的、发白的。" },
+        { "say": "尤其是灰白、像陶土的，尽快让医生看。这条转给天天换尿布的那个人。", "sub": "尤其是灰白、像陶土的，尽快让医生看。这条转给换尿布的人" },
+        { "say": "胎便排完以后又发黑，或者带红带血，也要去问。" }
+      ] },
+    { "type": "statement", "props": { "text": "绿的别慌\n*白的别等*", "moment": "moment" },
+      "cues": [ { "say": "下次再看到尿布是绿的，你先看他精神好不好、吃得香不香。都好，擦干净就行。看懂了，打个加一。", "sub": "下次尿布是绿的，先看他精神好不好、吃得香不香。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.1, "type": "pour", "dur": 1.2, "amp": 0.06 },
+    { "scene": 1, "cue": 0, "at": 0.55, "type": "bubble", "n": 3 },
+    { "scene": 1, "cue": 1, "at": 0.15, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.7, "type": "ding" },
+    { "scene": 1, "cue": 2, "at": 0.3, "type": "count", "n": 5, "dur": 2.4 },
+    { "scene": 1, "cue": 2, "at": 0.95, "type": "tap" },
+    { "scene": 1, "cue": 3, "at": 0.08, "type": "whoosh" },
+    { "scene": 1, "cue": 3, "at": 0.45, "type": "thud" },
+    { "scene": 1, "cue": 3, "at": 0.7, "type": "sparkle", "dur": 0.7, "n": 5, "amp": 0.08 },
+    { "scene": 1, "cue": 4, "at": 0.1, "type": "click" },
+    { "scene": 1, "cue": 4, "at": 0.85, "type": "success" },
+    { "scene": 2, "cue": 0, "at": 0.1, "type": "brake" },
+    { "scene": 2, "cue": 0, "at": 0.62, "type": "stamp" },
+    { "scene": 2, "cue": 0, "at": 0.76, "type": "stamp" },
+    { "scene": 2, "cue": 0, "at": 0.9, "type": "thud" },
+    { "scene": 2, "cue": 1, "at": 0.15, "type": "rise", "dur": 0.9, "amp": 0.07 },
+    { "scene": 2, "cue": 1, "at": 0.42, "type": "chime" },
+    { "scene": 2, "cue": 2, "at": 0.2, "type": "pop" },
+    { "scene": 2, "cue": 2, "at": 0.6, "type": "pop" }
+  ]
+}
