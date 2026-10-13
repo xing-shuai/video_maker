@@ -81,7 +81,7 @@
     const up = E.io(S.F(0, 0.5, 0.7)), bx = lerp(ST[0] + 40, CX, clamp(up * 2)), by = lerp(ST[1] - 40, 440, up);
     if (S.B(0, 0.01) > 0 && up < 1) bub(bx, by, 34);
     burst('嗝', CX + 250, 330, S.W(0, '嗝', 0.3) * (1 - S.B(1, 0.3, 0.3)), 0.8);
-    popAt(240, 540, S.W(0, '往上', 0.35) * (1 - swal), () => { chip('往上 · 嗝', 240, 540, COL.accent, 1, 44); });
+    popAt(230, 470, S.W(0, '往上', 0.35) * (1 - swal), () => { chip('往上 · 嗝', 230, 470, COL.accent, 1, 44); });
     noArt(() => arrow(CX - 90, 620, CX - 90, 500, COL.accent, 14, S.W(0, '往上', 0.35) * (1 - swal), 30));
     // 1：小气往下走 → 屁
     const done = p1 >= 1, [gx, gy] = t < S.beat(1) ? [ST[0], ST[1] + 6] : ptAt(p1 * LEN);
@@ -118,7 +118,8 @@
       ctx.fillStyle = GUT; ctx.beginPath(); ctx.moveTo(70, 520); ctx.lineTo(560, 520); ctx.lineTo(800, 640); ctx.lineTo(800, 780); ctx.lineTo(560, 900); ctx.lineTo(70, 900); ctx.closePath(); ctx.fill();
       noArt(() => { ctx.fillStyle = GUT_IN; ctx.beginPath(); ctx.moveTo(70, 570); ctx.lineTo(550, 570); ctx.lineTo(800, 676); ctx.lineTo(800, 744); ctx.lineTo(550, 850); ctx.lineTo(70, 850); ctx.closePath(); ctx.fill(); });
       const x = lerp(260, 1000, E.in(clamp(go * 1.1))), sq = clamp(1 - Math.abs(x - 760) / 200);
-      for (let i = 1; i <= 3; i++) bub(x - i * 120 - 40, 710 + (i % 2 ? 30 : -30) * (1 - sq), 40 - i * 4);
+      for (let i = 1; i <= 3; i++) { const bx2 = x - i * 120 - 40; if (bx2 > 130) bub(bx2, 710 + (i % 2 ? 30 : -30) * (1 - sq), 40 - i * 4); }
+      chip('肠子的尽头', 290, 620, GUT, 1, 38, COL.ink);
       if (x < 990) gas(x, 710, 92, go > 0.05 ? 'joy' : 'neutral', { sx: 1 + 0.5 * sq, sy: 1 - 0.55 * sq, look: [0.8, 0] });
       noArt(() => { ctx.strokeStyle = COL.ink; ctx.lineWidth = 10; ctx.lineCap = 'round'; for (let i = 0; i < 3; i++) { ctx.globalAlpha = P; ctx.beginPath(); ctx.arc(820, 710, 90 + i * 55, -0.7, 0.7); ctx.stroke(); } ctx.globalAlpha = 1; });
       burst('噗', 860, 420, clamp(go * 3), 1);
@@ -172,7 +173,7 @@
     fillR({ x: 70, y: 250, w: 940, h: 1160 }, MAT, 80);
     at(CX, 780 - 30 * P, 0, 1, () => lying({ mood: close || P > 0.2 || k1 > 0.5 ? 'joy' : 'neutral', kick: close ? Math.sin(S.t * 6) : -P * 5 + Math.sin(S.t * 6) * 0.6, look: [0, 0.9] }));
     if (!close) {
-      [k1, k2].forEach((k, j) => { if (k <= 0 || k >= 1) return; const r = 60 + 150 * E.out(k), y = 1010 + 120 * E.out(k), x = CX + (j ? 60 : -40); cloud(x, y, r, 1 - k * k);
+      [k1, k2].forEach((k, j) => { if (k <= 0 || k >= 1) return; const r = 60 + 150 * E.out(k), y = 1010 + 120 * E.out(k), x = CX + (j ? 60 : -40); cloud(x, y, r, k < 0.75 ? 1 : 1 - (k - 0.75) * 4); burst('噗', x + 250, y - 250, clamp(k * 6) * (k < 0.75 ? 1 : 1 - (k - 0.75) * 4), 0.9);
         noArt(() => { ctx.strokeStyle = COL.ink; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.globalAlpha = 1 - k; for (let i = -2; i <= 2; i++) { const a = Math.PI / 2 + i * 0.4; ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * (r + 30), y - 60 + Math.sin(a) * (r * 0.7 + 30)); ctx.lineTo(x + Math.cos(a) * (r + 90), y - 60 + Math.sin(a) * (r * 0.7 + 90)); ctx.stroke(); } ctx.globalAlpha = 1; }); });
       emote('bang', CX + 330, 560, clamp(k1 * 5) * (1 - clamp((k1 - 0.7) * 4)) + clamp(k2 * 5), { size: 150 });
     } else emote('heart', CX + 330, 480, 1, { size: 120 });
