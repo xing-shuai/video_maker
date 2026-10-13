@@ -191,6 +191,11 @@ function cvTag(s, x, y, size, bg, fg, rot = 0, rad = 26) { if (!s) return; const
 const cvBrand = (x, y, fg, bg) => { const s = TL.meta.channel || TL.meta.series || ''; if (s) { const w = cvW(s, 34, 800) + 44; cvR(x + w / 2, y, w, 60, bg, 30); cvT(s, x + w / 2, y + 12, 34, { fill: fg, weight: 800 }); } };
 const cvLines = c => String(c.title || '').split('\n').map(s => s.replace(/\*/g, ''));
 
+// the faces a chat cover can show (cover.people): hair colour and cut
+const CV_PEOPLE = {
+  granny: { hair: '#C9CBD3', bun: true }, grandpa: { hair: '#C9CBD3', bald: true, glasses: true }, mom: { hair: '#3A2A22', long: true }, dad: { hair: '#23262F', short: true },
+  auntie: { hair: '#B5562B', curly: true }, friend: { hair: '#E0A030', short: true, glasses: true },
+};
 const COVER_LAYOUT = {
   // bigtype — the type is the picture: two huge lines on black, a hazard stripe, the subject looking up from the bottom edge.  title (2 lines, 2–4 characters each reads best), badge
   bigtype(c, sub) {
@@ -209,10 +214,24 @@ const COVER_LAYOUT = {
     cvFull(K[0]); cvDots('#FFFFFF', 0.04, 80, 20);
     cvT(c.time || '凌晨 2:14', 540, 330, 44, { fill: 'rgba(255,255,255,0.55)', weight: 700 });
     const bub = (x, y, w, h, col, left) => { cvR(x, y, w, h, col, 46); ctx.fillStyle = col; ctx.beginPath(); const ex = left ? x - w / 2 : x + w / 2, sg = left ? -1 : 1; ctx.moveTo(ex - sg * 10, y - 30); ctx.lineTo(ex + sg * 38, y - 4); ctx.lineTo(ex - sg * 10, y + 26); ctx.fill(); };
-    const av = (x, y, mood, hair, bun) => { ctx.fillStyle = '#F6D2B5'; ell(x, y, 62, 62); ctx.fillStyle = hair; ell(x, y - 46, 50, 26); if (bun) ell(x + 2, y - 78, 22, 20); face(x, y + 6, 50, mood, {}); };
-    const w0 = Math.min(820, cvW(m[0], 150) + 110); av(120, 520, 'scared', '#C9CBD3', true); bub(190 + w0 / 2 + 10, 540, w0, 250, '#FFFFFF', true); cvT(m[0], 200 + w0 / 2, 595, 150, { fill: CV_INK, max: w0 - 90 });
-    if (m[1]) { const w1 = Math.min(800, cvW(m[1], 74, 800) + 100); av(120, 850, 'scared', '#C9CBD3', true); bub(200 + w1 / 2, 850, w1, 150, '#FFFFFF', true); cvT(m[1], 200 + w1 / 2, 880, 74, { fill: CV_INK, weight: 800, max: w1 - 70 }); }
-    if (m[2]) { const w2 = Math.min(760, cvW(m[2], 74, 800) + 100); av(960, 1080, 'sad', '#5A3B2A', false); bub(880 - w2 / 2, 1080, w2, 150, K[1], false); cvT(m[2], 880 - w2 / 2, 1110, 74, { fill: CV_INK, weight: 800, max: w2 - 70 }); }
+    // who is in the chat: c.people = [the one asking, the one replying], each one of CV_PEOPLE; left out, the pair is picked from the episode id so two chat covers do not show the same two faces
+    const pairs = [['granny', 'mom'], ['mom', 'dad'], ['dad', 'mom'], ['grandpa', 'dad'], ['mom', 'auntie'], ['dad', 'granny'], ['auntie', 'mom'], ['mom', 'grandpa']];
+    const id = String(TL.meta.id || TL.meta.title || ''), hsh = [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), who = (Array.isArray(c.people) && c.people.length === 2 ? c.people : pairs[hsh % pairs.length]).map(n => CV_PEOPLE[n] ? n : 'mom'), md = c.moods || ['scared', 'sad'];
+    const av = (x, y, mood, name) => {
+      const P = CV_PEOPLE[name];
+      if (P.long) { ctx.fillStyle = P.hair; ell(x, y + 8, 74, 80); }
+      ctx.fillStyle = P.skin || '#F6D2B5'; ell(x, y, 62, 62); ctx.fillStyle = P.hair;
+      if (P.bald) { ell(x - 54, y - 14, 16, 24); ell(x + 54, y - 14, 16, 24); }
+      else if (P.curly) { for (let i = -2; i <= 2; i++) ell(x + i * 24, y - 50 + Math.abs(i) * 8, 22, 22); }
+      else if (P.long) { ctx.beginPath(); ctx.arc(x, y - 6, 62, Math.PI * 1.05, Math.PI * 1.95); ctx.closePath(); ctx.fill(); }
+      else ell(x, y - 46, P.short ? 56 : 50, P.short ? 22 : 26);
+      if (P.bun) ell(x + 2, y - 78, 22, 20);
+      face(x, y + 6, 50, mood, {});
+      if (P.glasses) { ctx.strokeStyle = '#3A2A22'; ctx.lineWidth = 5; for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(x + sg * 22, y, 19, 0, 7); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(x - 4, y); ctx.lineTo(x + 4, y); ctx.stroke(); }
+    };
+    const w0 = Math.min(820, cvW(m[0], 150) + 110); av(120, 520, md[0], who[0]); bub(190 + w0 / 2 + 10, 540, w0, 250, '#FFFFFF', true); cvT(m[0], 200 + w0 / 2, 595, 150, { fill: CV_INK, max: w0 - 90 });
+    if (m[1]) { const w1 = Math.min(800, cvW(m[1], 74, 800) + 100); av(120, 850, md[0], who[0]); bub(200 + w1 / 2, 850, w1, 150, '#FFFFFF', true); cvT(m[1], 200 + w1 / 2, 880, 74, { fill: CV_INK, weight: 800, max: w1 - 70 }); }
+    if (m[2]) { const w2 = Math.min(760, cvW(m[2], 74, 800) + 100); av(960, 1080, md[1], who[1]); bub(880 - w2 / 2, 1080, w2, 150, K[1], false); cvT(m[2], 880 - w2 / 2, 1110, 74, { fill: CV_INK, weight: 800, max: w2 - 70 }); }
     sub({ x: 90, y: 1210, w: 660, h: 600 }, { w: 16 });
     if (c.say) cvTag(c.say, 830, 1420, 110, CV_YEL, CV_INK, -0.08, 44);
     cvBrand(60, 1700, '#FFFFFF', 'rgba(255,255,255,0.16)');

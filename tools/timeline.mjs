@@ -117,6 +117,12 @@ else {
     if (lay === 'number' && len(cover.number) > 6) warns.push(`cover.number "${cover.number}" is ${len(cover.number)} characters: it shrinks to fit, keep it within 6`);
     if (lay === 'card' && !(cover.card && cover.card.big)) errors.push('cover.layout "card" needs cover.card: { big: "50", unit: "元", note: "满 300 可用", head: "优 惠 券" }');
     if (lay === 'chat' && !(Array.isArray(cover.chat) && cover.chat.length >= 2)) errors.push('cover.layout "chat" needs cover.chat: [the headline message, a second one, the reply]');
+    if (lay === 'chat') {
+      const P = ['granny', 'grandpa', 'mom', 'dad', 'auntie', 'friend'];            // engine/cover.js CV_PEOPLE
+      if (cover.people && !(Array.isArray(cover.people) && cover.people.length === 2 && cover.people.every(n => P.includes(n)))) errors.push(`cover.people: [who asks, who replies], each one of ${P.join(', ')}`);
+      else if (!cover.people) warns.push(`cover.layout "chat" without cover.people: say who is in the chat — [who asks, who replies], each one of ${P.join(', ')} — so it is the people this film is about, and not the same two as the last chat cover`);
+      else { const lc = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999') && e.cover && e.cover.layout === 'chat').pop(); if (lc && String(lc.cover.people || ['granny', 'mom']) === String(cover.people)) warns.push(`cover.people ${JSON.stringify(cover.people)} are the same two as on the last chat cover (${lc.id}): change at least one`); }
+    }
     if (lay === 'chat' && Array.isArray(cover.chat) && len(cover.chat[0]) > 7) warns.push(`cover.chat[0] "${cover.chat[0]}" is ${len(cover.chat[0])} characters: the first message is the headline, keep it within 7`);
     if (['bigtype', 'lens', 'comic', 'minimal', 'magazine'].includes(lay) && cl.length < 2) warns.push(`cover.layout "${lay}" sets the title's two lines apart: write cover.title as two lines`);
     if (lay === 'bigtype' && cl2.some(l => len(l) > 4)) warns.push('cover.layout "bigtype": the lines are set huge, 2–4 characters each reads best');
@@ -213,10 +219,25 @@ const guess = episode.guess, nudges = episode.nudges || [], NUDGES = ['try', 'as
 // how the film is built (docs/AUTHORING.md "互动"): the same goal — keep the viewer in, give them something to do — reached another way
 const STRUCTURES = { guess: '先猜后揭晓', judge: '家庭裁判', which: '对号入座', self: '角色自述', try: '跟做实验', rewind: '先讲错的再推翻' };
 const signoff = series.signoff && episode.signoff ? { ...series.signoff, ...episode.signoff } : series.signoff;
-if (episode.structure) {
-  if (!STRUCTURES[episode.structure]) errors.push(`structure "${episode.structure}": use one of ${Object.keys(STRUCTURES).join(', ')}`);
-  const two = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).slice(-2).map(e => e.structure || 'guess');
-  if (two.includes(episode.structure)) warns.push(`structure "${episode.structure}" was used in one of the last two episodes (${two.join(', ')}): build this one another way`);
+// the way the film is told (docs/ROUTINE.md "结构"): one of six, never the same as either of the two films before it; each asks for its own opening
+const isEpisode = path.resolve(ep).split(path.sep).includes('episodes'), structure = episode.structure || 'guess';
+{
+  const before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')), two = before.slice(-2);
+  if (episode.structure && !STRUCTURES[episode.structure]) errors.push(`structure "${episode.structure}": use one of ${Object.keys(STRUCTURES).join(', ')}`);
+  else if (isEpisode && (episode.scenes || []).some(x => x.type === 'hero')) {
+    if (!episode.structure) warns.push(`"structure" is missing: say how this film is told — one of ${Object.entries(STRUCTURES).map(([k, v]) => `${k}（${v}）`).join(', ')} (docs/ROUTINE.md "结构")`);
+    const used = two.map(e => e.structure || 'guess');
+    if (used.includes(structure)) warns.push(`structure "${structure}" was used in one of the last two episodes (${used.join(', ')}): tell this one another way — ${Object.keys(STRUCTURES).filter(k => !used.includes(k)).join(', ')}`);
+    if (structure === 'judge' && !(guess && guess.style === 'side' && guess.sides)) warns.push('structure "judge": the opening card is two people taking sides — guess.style "side" with guess.sides (who says which)');
+    if (structure === 'which' && !(guess && guess.open)) warns.push('structure "which": the opening card has no right answer — guess.open true, the viewer says which one is theirs');
+    if (structure === 'rewind' && guess) warns.push('structure "rewind": the film opens by acting out the wrong idea, no guess card — leave "guess" out');
+    if (structure === 'try' && !nudges.some(n => n.kind === 'try')) warns.push('structure "try": the film is a small experiment the viewer follows — the nudge is kind "try"');
+    // the ending and the middle change too
+    const endOf = e => (e.signoff && e.signoff.text) || '+1', mine = endOf(episode);
+    if (mine === '+1' ? two.some(e => endOf(e) === '+1') : two.some(e => endOf(e) === mine)) warns.push(`the ending (${mine === '+1' ? '“打个加一”' : `signoff "${mine}"`}) is the same as in one of the last two episodes: give this one its own (episode.signoff — docs/ROUTINE.md "互动")`);
+    const prev = before[before.length - 1], pk = prev && (prev.nudges || []).map(n => n.kind)[0];
+    if (pk && nudges[0] && nudges[0].kind === pk) warns.push(`the nudge is "${pk}" again, as in the previous episode (${prev.id}): pick another of ${NUDGES.filter(k => k !== pk).join(', ')}`);
+  }
 }
 {
   const scs = episode.scenes || [], cueAt = (where, a) => {
