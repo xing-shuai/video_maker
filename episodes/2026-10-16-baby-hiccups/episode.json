@@ -4,12 +4,31 @@
   "title": "宝宝为什么老打嗝？",
   "publishTitle": "他打嗝一抖一抖，急的是你，他自己多半没感觉",
   "tag": "打嗝",
-  "cover": { "layout": "bigtype", "peek": true, "colors": ["#1C2B7A", "#FFE23D"], "title": "刚喂完\n*嗝不停*", "style": "block", "badge": "他难受吗", "draw": "cover", "hi": "#FFE23D" },
+  "cover": {
+    "layout": "bigtype",
+    "peek": true,
+    "colors": [
+      "#1C2B7A",
+      "#FFE23D"
+    ],
+    "title": "刚喂完\n*嗝不停*",
+    "style": "block",
+    "badge": "他难受吗",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
   "origin": "日常",
   "why": "用户指定（母婴方向连更，从候选里点的，计划 10 月 16 日发）。日常：刚喂完奶，宝宝就一抖一抖地打嗝，停不下来，家长怕他难受、怕是着凉了，到处找止嗝的办法。它背后有一个看不见、画得出的过程：胃鼓起来顶到膈肌，膈肌猛地一抽，嗓子关上。",
   "field": "人体",
   "principle": "打嗝是膈肌（胸腔和腹腔之间那层管呼吸的肌肉）突然痉挛，气吸到一半时声带猛地关上，发出“嗝”的一声；婴儿打嗝的确切原因没有完全弄清，一般认为和胃里的气多有关：吃得太急、太多、吞了空气，胃鼓起来刺激到膈肌；打嗝通常不让宝宝难受，困扰的多是家长，会自己停；喂奶时打嗝可以换个姿势、拍嗝、让他放松，5–10 分钟还不停可以再喂几口；胎儿在孕 9 周就会打嗝，有研究推测它在帮大脑学习控制呼吸；频繁打嗝并伴有咳嗽、吐奶、烦躁哭闹、弓背，可能和胃食管反流有关，要问医生",
-  "keywords": ["打嗝", "膈肌", "吞空气", "拍嗝", "胎儿打嗝", "止嗝"],
+  "keywords": [
+    "打嗝",
+    "膈肌",
+    "吞空气",
+    "拍嗝",
+    "胎儿打嗝",
+    "止嗝"
+  ],
   "next": "吃奶为什么要拍嗝？拍不出来怎么办？",
   "moment": "刚喂完奶，你把他竖起来抱着，他“嗝”地一抖，又一抖，停不下来",
   "fun": {
@@ -21,58 +40,311 @@
   "art": "cutout",
   "theme": "mint",
   "mood": "warm",
-  "music": { "groove": "shuffle" },
+  "music": {
+    "groove": "shuffle"
+  },
   "voice": "lingxin",
   "transition": "mix",
-  "guess": { "q": "宝宝打嗝，他*自己*难受吗？", "options": ["多半不难受", "有点憋气", "很难受"], "answer": 0, "common": 2, "at": [0, 1], "reveal": [2, 0, 0.35] },
-  "nudges": [ { "at": [2, 1, 0.6], "kind": "share", "text": "一打嗝就着急的家人" } ],
+  "nudges": [
+    {
+      "at": [
+        2,
+        1,
+        0.6
+      ],
+      "kind": "share",
+      "text": "一打嗝就着急的家人"
+    }
+  ],
   "sources": [
-    { "title": "美国儿科学会 HealthyChildren.org：Baby Burping, Hiccups and Spit-Up（多数宝宝时不时打嗝，困扰的通常是家长而不是宝宝；喂奶时打嗝就换个姿势、拍嗝或让他放松，等停了再喂；5–10 分钟还不停，可以再喂几分钟，通常就停了；常打嗝的宝宝，在他平静、还没饿极的时候喂）", "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx" },
-    { "title": "克利夫兰诊所 Cleveland Clinic：Here’s What To Do When Your Baby Has the Hiccups（打嗝是膈肌受刺激或痉挛，使声带猛地关上；可能和胃里的气多有关：吃得太多或吃的时候吞了空气；宝宝出生前就会打嗝；打嗝会自己停，不让宝宝难受，不一定要处理；伴有咳嗽、吐奶、烦躁哭闹、弓背时可能是胃食管反流，要和医生谈）", "url": "https://health.clevelandclinic.org/heres-what-to-do-when-your-baby-has-the-hiccups/" },
-    { "title": "克利夫兰诊所 Cleveland Clinic：Hiccups（打嗝的机制：膈肌不自主收缩，声带关闭发出声音）", "url": "https://my.clevelandclinic.org/health/diseases/17672-hiccups" },
-    { "title": "伦敦大学学院 UCL 新闻：Newborn baby hiccups could be key to brain development（Whitehead 等 2019，Clinical Neurophysiology：13 名新生儿，每次打嗝都在大脑里引出一串脑电波；胎儿在孕 9 周就开始打嗝；早产儿约 1% 的时间在打嗝，每天约 15 分钟；作者推测这可能帮助大脑学会监控呼吸肌，是假说）", "url": "https://www.ucl.ac.uk/news/2019/nov/newborn-baby-hiccups-could-be-key-brain-development" }
+    {
+      "title": "美国儿科学会 HealthyChildren.org：Baby Burping, Hiccups and Spit-Up（多数宝宝时不时打嗝，困扰的通常是家长而不是宝宝；喂奶时打嗝就换个姿势、拍嗝或让他放松，等停了再喂；5–10 分钟还不停，可以再喂几分钟，通常就停了；常打嗝的宝宝，在他平静、还没饿极的时候喂）",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Baby-Burping-Hiccups-and-Spit-Up.aspx"
+    },
+    {
+      "title": "克利夫兰诊所 Cleveland Clinic：Here’s What To Do When Your Baby Has the Hiccups（打嗝是膈肌受刺激或痉挛，使声带猛地关上；可能和胃里的气多有关：吃得太多或吃的时候吞了空气；宝宝出生前就会打嗝；打嗝会自己停，不让宝宝难受，不一定要处理；伴有咳嗽、吐奶、烦躁哭闹、弓背时可能是胃食管反流，要和医生谈）",
+      "url": "https://health.clevelandclinic.org/heres-what-to-do-when-your-baby-has-the-hiccups/"
+    },
+    {
+      "title": "克利夫兰诊所 Cleveland Clinic：Hiccups（打嗝的机制：膈肌不自主收缩，声带关闭发出声音）",
+      "url": "https://my.clevelandclinic.org/health/diseases/17672-hiccups"
+    },
+    {
+      "title": "伦敦大学学院 UCL 新闻：Newborn baby hiccups could be key to brain development（Whitehead 等 2019，Clinical Neurophysiology：13 名新生儿，每次打嗝都在大脑里引出一串脑电波；胎儿在孕 9 周就开始打嗝；早产儿约 1% 的时间在打嗝，每天约 15 分钟；作者推测这可能帮助大脑学会监控呼吸肌，是假说）",
+      "url": "https://www.ucl.ac.uk/news/2019/nov/newborn-baby-hiccups-could-be-key-brain-development"
+    }
   ],
   "scenes": [
-    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "jump", "kicker": "每日一问", "title": "宝宝为什么*老打嗝*？" },
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "hero": "jump",
+        "kicker": "每日一问",
+        "title": "宝宝为什么*老打嗝*？"
+      },
       "cues": [
-        { "say": "打嗝不是着凉，也不是吓着了——哪怕你刚喂完，他就一抖一抖停不下来。", "sub": "打嗝不是着凉，也不是吓着了，哪怕你刚喂完他就抖个不停" },
-        { "say": "那他自己难受吗？" }
-      ] },
-    { "type": "hero", "transition": "zoom", "props": { "name": "jump", "chapter": "嗝从哪来", "fallback": { "type": "flow", "props": { "heading": "一个嗝是怎么来的", "nodes": [ { "id": "a", "icon": "🍼", "label": "吃急了吞了气", "x": 500, "y": 120 }, { "id": "b", "icon": "🎈", "label": "胃鼓起来", "x": 500, "y": 500 }, { "id": "c", "icon": "⚡", "label": "膈肌一抽", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "气多了", "at": 1 }, { "from": "b", "to": "c", "label": "顶到它", "at": 2 } ] } } },
+        {
+          "say": "刚喂完，他嗝地一抖，又一抖，停不下来。你急了。"
+        },
+        {
+          "say": "奶奶说：着凉了，快捂上。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "jump",
+        "chapter": "嗝从哪来",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "一个嗝是怎么来的",
+            "nodes": [
+              {
+                "id": "a",
+                "icon": "🍼",
+                "label": "吃急了吞了气",
+                "x": 500,
+                "y": 120
+              },
+              {
+                "id": "b",
+                "icon": "🎈",
+                "label": "胃鼓起来",
+                "x": 500,
+                "y": 500
+              },
+              {
+                "id": "c",
+                "icon": "⚡",
+                "label": "膈肌一抽",
+                "x": 500,
+                "y": 880
+              }
+            ],
+            "links": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "气多了",
+                "at": 1
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "顶到它",
+                "at": 2
+              }
+            ]
+          }
+        }
+      },
       "cues": [
-        { "say": "胸口和肚子中间隔着一层肌肉，叫膈肌。它一上一下，他才能喘气。" },
-        { "say": "奶喝急了、吞了空气，胃鼓起来，就会顶到它。" },
-        { "say": "它猛地一抽，气吸到一半，嗓子啪地关上——嗝。", "gap": 0.6 },
-        { "say": "原因还没完全弄清，但吃得急、吃得撑最常见。", "gap": 0.7 }
-      ] },
-    { "type": "hero", "transition": "push", "props": { "name": "calm", "chapter": "他难受吗", "fallback": { "type": "bullets", "props": { "heading": "他打嗝的时候", "variant": "list", "items": [ { "icon": "😊", "title": "他自己多半不难受" }, { "icon": "🚩", "title": "总吐、咳、哭闹：问医生" }, { "icon": "🍼", "title": "停一停，换姿势拍拍嗝" } ] } } },
+        {
+          "say": "停。倒回去看：胸口和肚子中间有层肌肉，叫膈肌。它一上一下，他才能喘气。",
+          "sub": "停。倒回去看：胸口和肚子中间有层肌肉，叫膈肌。它一上一下，他才能喘气"
+        },
+        {
+          "say": "奶喝急了、吞了空气，胃鼓起来，就会顶到它。"
+        },
+        {
+          "say": "它猛地一抽，气吸到一半，嗓子啪地关上——嗝。",
+          "gap": 0.6
+        },
+        {
+          "say": "所以不是着凉。原因还没完全弄清，但吃得急、吃得撑最常见。",
+          "gap": 0.7
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "calm",
+        "chapter": "他难受吗",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "他打嗝的时候",
+            "variant": "list",
+            "items": [
+              {
+                "icon": "😊",
+                "title": "他自己多半不难受"
+              },
+              {
+                "icon": "🚩",
+                "title": "总吐、咳、哭闹：问医生"
+              },
+              {
+                "icon": "🍼",
+                "title": "停一停，换姿势拍拍嗝"
+              }
+            ]
+          }
+        }
+      },
       "cues": [
-        { "say": "他自己呢？多半不难受。儿科医生说，烦到的是大人。" },
-        { "say": "但要是老打嗝，还总吐、咳、哭闹，去问医生。这条转给着急的家人。", "sub": "但要是老打嗝，还总吐、咳、哭闹，去问医生。转给着急的家人" },
-        { "say": "他在娘胎里九周就会打嗝了。有研究猜，是大脑在练习管呼吸。", "sub": "他在娘胎里 9 周就会打嗝了。有研究猜，是大脑在练习管呼吸" },
-        { "say": "喂奶时打起来，就停一停，换个姿势拍拍嗝；五到十分钟还不停，再喂几口。", "sub": "喂奶时打起来就停一停，换姿势拍拍嗝；5–10 分钟不停再喂几口" }
-      ] },
-    { "type": "statement", "props": { "text": "嗝个不停\n*他没事*", "moment": "moment" },
-      "cues": [ { "say": "下次他又打嗝，你先等一等，他没事，多半自己就停。看懂了，打个加一。", "sub": "下次他又打嗝，你先等一等，他没事，多半自己就停。看懂了打个 +1" } ] }
+        {
+          "say": "他自己呢？多半不难受。儿科医生说，烦到的是大人。"
+        },
+        {
+          "say": "但要是老打嗝，还总吐、咳、哭闹，去问医生。这条转给着急的家人。",
+          "sub": "但要是老打嗝，还总吐、咳、哭闹，去问医生。转给着急的家人"
+        },
+        {
+          "say": "他在娘胎里九周就会打嗝了。有研究猜，是大脑在练习管呼吸。",
+          "sub": "他在娘胎里 9 周就会打嗝了。有研究猜，是大脑在练习管呼吸"
+        },
+        {
+          "say": "喂奶时打起来，就停一停，换个姿势拍拍嗝；五到十分钟还不停，再喂几口。",
+          "sub": "喂奶时打起来就停一停，换姿势拍拍嗝；5–10 分钟不停再喂几口"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "嗝个不停\n*他没事*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次他又打嗝，你先等一等，多半自己就停。评论区打个嗝，陪他一个。",
+          "sub": "下次他又打嗝，你先等一等，多半自己就停。评论区打个“嗝”"
+        }
+      ]
+    }
   ],
   "sfx": [
-    { "scene": 1, "cue": 0, "at": 0.35, "type": "pop" },
-    { "scene": 1, "cue": 0, "at": 0.7, "type": "wind", "dur": 1.2, "amp": 0.05 },
-    { "scene": 1, "cue": 1, "at": 0.1, "type": "pour", "dur": 1.0, "amp": 0.06 },
-    { "scene": 1, "cue": 1, "at": 0.45, "type": "bubble", "n": 4 },
-    { "scene": 1, "cue": 1, "at": 0.85, "type": "tap" },
-    { "scene": 1, "cue": 2, "at": 0.15, "type": "zap" },
-    { "scene": 1, "cue": 2, "at": 0.62, "type": "click" },
-    { "scene": 1, "cue": 2, "at": 0.92, "type": "thud" },
-    { "scene": 1, "cue": 3, "at": 0.55, "type": "stamp" },
-    { "scene": 1, "cue": 3, "at": 0.75, "type": "stamp" },
-    { "scene": 2, "cue": 0, "at": 0.3, "type": "bloom" },
-    { "scene": 2, "cue": 1, "at": 0.15, "type": "brake" },
-    { "scene": 2, "cue": 1, "at": 0.45, "type": "ding" },
-    { "scene": 2, "cue": 2, "at": 0.1, "type": "swell", "dur": 1.0, "amp": 0.07 },
-    { "scene": 2, "cue": 2, "at": 0.7, "type": "sparkle", "dur": 0.8, "n": 5, "amp": 0.08 },
-    { "scene": 2, "cue": 3, "at": 0.15, "type": "pop" },
-    { "scene": 2, "cue": 3, "at": 0.4, "type": "pop" },
-    { "scene": 2, "cue": 3, "at": 0.8, "type": "success" }
-  ]
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.35,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.7,
+      "type": "wind",
+      "dur": 1.2,
+      "amp": 0.05
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.1,
+      "type": "pour",
+      "dur": 1.0,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.45,
+      "type": "bubble",
+      "n": 4
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.85,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.15,
+      "type": "zap"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.62,
+      "type": "click"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.92,
+      "type": "thud"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.55,
+      "type": "stamp"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.75,
+      "type": "stamp"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.3,
+      "type": "bloom"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.15,
+      "type": "brake"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.45,
+      "type": "ding"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.1,
+      "type": "swell",
+      "dur": 1.0,
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.7,
+      "type": "sparkle",
+      "dur": 0.8,
+      "n": 5,
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.15,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.4,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.8,
+      "type": "success"
+    }
+  ],
+  "structure": "rewind",
+  "signoff": {
+    "label": "暗号",
+    "text": "评论区打个“嗝”",
+    "key": "嗝"
+  }
 }

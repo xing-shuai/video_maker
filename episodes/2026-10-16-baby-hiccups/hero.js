@@ -2,7 +2,7 @@
 // 宝宝为什么老打嗝 —— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 pop + 画风 cutout（每个实心形状自带投影）。
 // 角色：膈肌“小膈”——胸口和肚子之间那层会一上一下的肌肉，想稳稳地帮他喘气；胃一鼓起来顶到它，它吓得一抽。比方：膈肌是楼上楼下之间的弹力楼板，胃是楼下的气球。
 //   jump：膈肌一上一下他才喘得了气 → 奶喝急了吞了气，胃鼓起来顶到它 → 它猛地一抽，嗓子关上：嗝 → 确切原因没弄清，吃得急、吃得撑最常见
-//   calm：他多半不难受，烦到的是大人（揭晓 / 反转）→ 老打嗝还总吐、咳、哭闹：问医生 → 娘胎里 9 周就会打嗝 → 停一停、换姿势拍拍嗝，5–10 分钟不停再喂几口
+//   calm：他多半不难受，烦到的是大人（反转）→ 老打嗝还总吐、咳、哭闹：问医生 → 娘胎里 9 周就会打嗝 → 停一停、换姿势拍拍嗝，5–10 分钟不停再喂几口
 // moment：刚喂完奶，你把他竖起来抱着，他一抖、又一抖（开场）；结尾是同一个画面，他不打了，冲你笑。cover：封面海报。
 (() => {
   const CX = W / 2, SKIN = '#F9D3B4', BLUSH = '#F2877C', HAIR = '#8A5A3C', BODY = '#FDE7D3', LUNG = '#F59AA5', MUSCLE = '#D95B43', STOM = '#F7B24A', THROAT = '#F3B3A6', RED = '#E5484D', OKC = '#1F9D63', SLEEVE = '#7A4FD0', SUIT = '#58B7F0', BGY = '#FFD44D', WOMB = '#F58FA8', WOMB_IN = '#FBD3DB', TAB = '#4F8FE0';
@@ -77,6 +77,13 @@
     popAt(620, 1255, S.W(3, '吃得撑', 0.35), () => chip('吃得撑', 620, 1255, COL.hot, 1, 50));
     popAt(290, 262, S.B(3, 0.4, 0.2), () => chip('确切原因还没完全弄清', 290, 262, COL.ink, 1, 34, COL.bg));
     txt('身体里面 · 示意', 90, 1305, { size: 28, color: COL.dim });
+    // 倒带：一开口先喊“停”，再“倒回去”（这一期的结构是先讲错的再推翻）
+    if (!S.cover) {
+      const st = S.B(0, 0.2, 0), rw = clamp((t - S.beat(0) - 0.7) / 0.9);
+      popAt(CX, 700, st * (1 - clamp(rw * 3)), () => { noArt(() => { ctx.fillStyle = RED; ell(CX, 700, 180, 180); }); txt('停', CX, 764, { size: 200, weight: 900, color: '#FFFFFF', align: 'center' }); });
+      if (rw > 0 && rw < 1) noArt(() => { ctx.strokeStyle = COL.ink; ctx.lineWidth = 8; for (let i = 0; i < 9; i++) { const yy = 300 + i * 118 + (i % 2) * 30, f = (t * 3 + i * 0.17) % 1; ctx.globalAlpha = 0.45 * (1 - Math.abs(f - 0.5) * 2); ctx.beginPath(); ctx.moveTo(60 + f * 300, yy); ctx.lineTo(560 + f * 300, yy); ctx.stroke(); } ctx.globalAlpha = 1; });
+      popAt(CX, 330, clamp(rw * 4) * (1 - clamp((rw - 0.8) * 5)), () => chip('◀◀ 倒回去 · 不是着凉', CX, 330, COL.ink, 1, 56, COL.bg));
+    }
   };
 
   // ======================================================================================= calm：他难受吗
@@ -143,6 +150,7 @@
     if (!close) {
       at(905, 1150, 0.5, 1, () => { fillR({ x: -58, y: -90, w: 116, h: 190 }, '#FFFFFF', 30); fillR({ x: -44, y: -126, w: 88, h: 42 }, TAB, 12); ctx.fillStyle = '#F2C29B'; ell(0, -154, 26, 32); });
       emote('bang', CX + 330, 420, clamp(P * 4), { size: 160 }); emote('puff', CX - 340, 520, clamp(P * 4), { size: 120 });
+      bubble('*着凉*了吧？', 290, 430, { k: E.out(clamp((u - 2.2) / 0.3)), side: -1, size: 54 });
     } else emote('heart', CX + 330, 420, 1, { size: 120 });
     ctx.restore();
   };

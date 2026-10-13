@@ -82,10 +82,10 @@
     fade(cmp, () => {
       const late = S.W(3, '过一会儿', 0.4);
       popAt(300, 640, S.B(3, 0.4, 0.2), () => { fillR({ x: 100, y: 400, w: 400, h: 520 }, CLOTH, 44); puddle(300, 640, 1.1); });
-      popAt(300, 330, S.B(3, 0.4, 0.2), () => chip('刚吃完就吐', 300, 330, COL.ink, 1, 44, COL.bg));
+      popAt(300, 330, S.B(3, 0.4, 0.2), () => chip('① 刚吃完就吐', 300, 330, COL.ink, 1, 44, COL.bg));
       popAt(300, 990, S.W(3, '奶的样子', 0.35), () => chip('还是奶的样子', 300, 990, COL.panel, 1, 44, COL.ink));
       popAt(780, 640, late, () => { fillR({ x: 580, y: 400, w: 400, h: 520 }, CLOTH, 44); curd(700, 590, 62); curd(860, 640, 54); curd(740, 760, 58); curd(880, 800, 40); });
-      popAt(780, 330, late, () => chip('过一会儿再吐', 780, 330, COL.ink, 1, 44, COL.bg));
+      popAt(780, 330, late, () => chip('② 过一会儿再吐', 780, 330, COL.ink, 1, 44, COL.bg));
       popAt(780, 990, S.W(3, '豆腐渣', 0.35), () => chip('成了豆腐渣', 780, 990, COL.hot, 1, 44));
       noArt(() => arrow(510, 640, 570, 640, COL.ink, 14, late, 30));
       popAt(CX, 1180, S.F(3, 0.6, 0.4), () => chip('成渣 = 在胃里待过一会儿', CX, 1180, OKC, 1, 50, '#FFFFFF'));
@@ -102,8 +102,8 @@
       milk(CX, 640, 190, 1, ok > 0.5 ? 'smug' : 'neutral', { look: [0, 0.3] });
       chip('那口“豆腐渣”', CX, 330, COL.ink, 1, 46, COL.bg);
       popAt(CX + 290, 470, ok, () => mark(true, CX + 290, 470, 2));
-      popAt(CX, 960, ok, () => chip('成不成渣 · 不要紧', CX, 960, OKC, 1, 54, '#FFFFFF'));
-      popAt(CX, 1130, S.W(0, '另外', 0.35), () => chip('要看的是另外几样', CX, 1130, COL.ink, 1, 50, COL.bg));
+      popAt(CX, 960, ok, () => chip('① ② 成不成渣 · 不要紧', CX, 960, OKC, 1, 54, '#FFFFFF'));
+      popAt(CX, 1130, S.W(0, '另外', 0.35), () => chip('要当心的是第 ③ 种', CX, 1130, COL.ink, 1, 50, COL.bg));
       noArt(() => arrow(CX, 1200, CX, 1280, COL.ink, 16, S.W(0, '另外', 0.35), 34));
     });
     // ---- 1：四个要去看医生的信号
@@ -118,7 +118,7 @@
         const x = i % 2 ? 780 : 300, y = i < 2 ? 470 : 830;
         popAt(x, y, S.W(1, w, 0.35), () => { fillR({ x: x - 205, y: y - 160, w: 410, h: 320 }, i === 1 || i === 3 ? COL.panel : CLOTH, 40); ICON[i](x, y - 40); txt(name, x, y + 122, { size: 54, weight: 900, color: COL.ink, align: 'center' }); });
       });
-      popAt(CX, 1120, S.W(1, '别等', 0.35), () => chip('别等 · 去看医生', CX, 1120, COL.hot, 1, 66));
+      popAt(CX, 1120, S.W(1, '别等', 0.35), () => chip('③ 别等 · 去看医生', CX, 1120, COL.hot, 1, 66));
     });
     // ---- 2：照样笑、照样吃、体重在长
     fade(fine, () => {

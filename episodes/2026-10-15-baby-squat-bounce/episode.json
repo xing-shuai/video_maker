@@ -4,12 +4,25 @@
   "title": "抱娃做萝卜蹲，为什么管用？",
   "publishTitle": "你蹲到腿抖他才不哭：萝卜蹲骗过了他的“赶路”开关",
   "tag": "续集",
-  "cover": { "title": "一蹲就不哭\n*一停就嚎*", "style": "outline", "badge": "腿快废了", "draw": "cover", "hi": "#FFE23D" },
+  "cover": {
+    "title": "一蹲就不哭\n*一停就嚎*",
+    "style": "outline",
+    "badge": "腿快废了",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
   "origin": "日常",
   "why": "用户指定（母婴方向连更，用户自己问的“为什么萝卜蹲有效”，计划 10 月 15 日发）。日常：抱着哭闹的宝宝左右摇没用，一做上下蹲起（“萝卜蹲”）他就安静，大人蹲到腿抖。续集：2026-10-11「抱着走就不哭，一坐下就哭？」讲的是搬运反应本身（走 5 分钟、坐 5–8 分钟再放）；这一期换角度，讲为什么偏偏是上下方向的颠管用、左右摇差一些（1969、1973 年的摇晃实验），搬运反应只用一句带过。",
   "field": "心理",
   "principle": "婴儿被抱着移动时会进入安静状态（搬运反应：几十秒内少哭、少动、心率下降，坐着抱没有这个效果，摇动的小床有类似效果）；抱着走路带来的是有节奏的上下颠，萝卜蹲原地复刻了这种上下的运动。上世纪的小样本实验里，两个月大的婴儿上下方向的摇晃比左右摇晃更能让他们安静，每分钟 60–90 下的较快频率比 30 下更有效；这种安静是动着才有的，一停就容易解除；任何时候都不能用力摇晃婴儿",
-  "keywords": ["萝卜蹲", "上下颠", "哄睡", "摇晃方向", "前庭", "深蹲哄娃"],
+  "keywords": [
+    "萝卜蹲",
+    "上下颠",
+    "哄睡",
+    "摇晃方向",
+    "前庭",
+    "深蹲哄娃"
+  ],
   "allowRepeat": true,
   "next": "宝宝为什么一放下就醒？",
   "moment": "半夜他哭个不停，你抱着左右摇了半天没用，一做萝卜蹲他就安静了——你的腿已经在抖",
@@ -22,59 +35,314 @@
   "art": "comic",
   "theme": "violet",
   "mood": "lofi",
-  "music": { "groove": "reggae" },
+  "music": {
+    "groove": "reggae"
+  },
   "voice": "ruorou",
   "transition": "mix",
-  "guess": { "q": "为什么偏偏*上下蹲*管用？", "options": ["蹲着抱得更紧", "把他晃晕了", "像被抱着赶路"], "answer": 2, "common": 1, "at": [0, 1], "reveal": [1, 3, 0.55] },
-  "nudges": [ { "at": [2, 0, 0.6], "kind": "share", "text": "半夜陪你蹲的那个人" } ],
+  "guess": {
+    "q": "为什么偏偏*上下蹲*管用？",
+    "options": [
+      "蹲着抱得更紧",
+      "把他晃晕了",
+      "像被抱着赶路"
+    ],
+    "answer": 2,
+    "common": 1,
+    "at": [
+      0,
+      1
+    ],
+    "reveal": [
+      1,
+      3,
+      0.55
+    ],
+    "label": "先猜再试"
+  },
+  "nudges": [
+    {
+      "at": [
+        1,
+        1,
+        0.3
+      ],
+      "kind": "try",
+      "text": "抱稳他，原地蹲几下"
+    }
+  ],
   "sources": [
-    { "title": "Pederson, Champagne & Pederson (1969)：Relative Soothing Effects of Vertical and Horizontal Rocking（ERIC ED046504；13 名平均 58 天大的婴儿，每人两天各试一种：左右摇和上下约 4 英寸的摇动，上下的方式更能让婴儿安静；作者提醒样本小，还要排除声音的影响）", "url": "https://eric.ed.gov/?id=ED046504" },
-    { "title": "Ter Vrugt & Pederson (1973)：The effects of vertical rocking frequencies on the arousal level in two-month-old infants（Child Development 44:205–209；两个月大的婴儿，上下摇每分钟 30、60、90 下，较快的频率安抚效果更好）", "url": "https://doi.org/10.2307/1127705" },
-    { "title": "Ohmura 等 (2022)：A method to soothe and promote sleep in crying infants utilizing the transport response（Current Biology；21 名婴儿，抱着走时 30 秒内哭声和心率下降，摇动的小床有类似效果，坐着抱没有；抱着走 5 分钟后哭着的婴儿都不哭了、近一半睡着；刚睡着就放下，超过三分之一在 20 秒内醒；建议走 5 分钟后再坐着抱 5–8 分钟再放。论文回顾里提到 0.5–1.5 Hz 范围内较快的上下摇动更能降低婴儿的唤醒水平）", "url": "https://www.cell.com/current-biology/fulltext/S0960-9822(22)01363-X" },
-    { "title": "ScienceDaily / Cell Press 新闻稿：Stop the crying: carrying babies for five minutes（上面那篇论文的摘要报道）", "url": "https://www.sciencedaily.com/releases/2022/09/220913110154.htm" },
-    { "title": "美国疾控中心 CDC：About Abusive Head Trauma（用力摇晃婴儿会造成严重的脑损伤，任何时候都不是对哭闹的正确回应；安抚可以轻轻摇、抱着走；自己烦躁时先把宝宝放在安全的地方）", "url": "https://www.cdc.gov/child-abuse-neglect/about/about-abusive-head-trauma.html" }
+    {
+      "title": "Pederson, Champagne & Pederson (1969)：Relative Soothing Effects of Vertical and Horizontal Rocking（ERIC ED046504；13 名平均 58 天大的婴儿，每人两天各试一种：左右摇和上下约 4 英寸的摇动，上下的方式更能让婴儿安静；作者提醒样本小，还要排除声音的影响）",
+      "url": "https://eric.ed.gov/?id=ED046504"
+    },
+    {
+      "title": "Ter Vrugt & Pederson (1973)：The effects of vertical rocking frequencies on the arousal level in two-month-old infants（Child Development 44:205–209；两个月大的婴儿，上下摇每分钟 30、60、90 下，较快的频率安抚效果更好）",
+      "url": "https://doi.org/10.2307/1127705"
+    },
+    {
+      "title": "Ohmura 等 (2022)：A method to soothe and promote sleep in crying infants utilizing the transport response（Current Biology；21 名婴儿，抱着走时 30 秒内哭声和心率下降，摇动的小床有类似效果，坐着抱没有；抱着走 5 分钟后哭着的婴儿都不哭了、近一半睡着；刚睡着就放下，超过三分之一在 20 秒内醒；建议走 5 分钟后再坐着抱 5–8 分钟再放。论文回顾里提到 0.5–1.5 Hz 范围内较快的上下摇动更能降低婴儿的唤醒水平）",
+      "url": "https://www.cell.com/current-biology/fulltext/S0960-9822(22)01363-X"
+    },
+    {
+      "title": "ScienceDaily / Cell Press 新闻稿：Stop the crying: carrying babies for five minutes（上面那篇论文的摘要报道）",
+      "url": "https://www.sciencedaily.com/releases/2022/09/220913110154.htm"
+    },
+    {
+      "title": "美国疾控中心 CDC：About Abusive Head Trauma（用力摇晃婴儿会造成严重的脑损伤，任何时候都不是对哭闹的正确回应；安抚可以轻轻摇、抱着走；自己烦躁时先把宝宝放在安全的地方）",
+      "url": "https://www.cdc.gov/child-abuse-neglect/about/about-abusive-head-trauma.html"
+    }
   ],
   "scenes": [
-    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "bob", "kicker": "每日一问", "title": "萝卜蹲为什么*管用*？" },
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "hero": "bob",
+        "kicker": "每日一问",
+        "title": "萝卜蹲为什么*管用*？"
+      },
       "cues": [
-        { "say": "左右摇没用，一做萝卜蹲他就不哭了——哪怕你的腿已经在抖。", "sub": "左右摇没用，一做萝卜蹲他就不哭了，哪怕你腿已经在抖" },
-        { "say": "为什么偏偏是上下蹲管用？" }
-      ] },
-    { "type": "hero", "transition": "zoom", "props": { "name": "bob", "chapter": "上下才算数", "fallback": { "type": "compare", "props": { "heading": "两个月的宝宝，哪种摇法更安静", "left": { "label": "上下颠", "icon": "↕️", "title": "更容易安静", "points": ["像被抱着走"], "tone": "good" }, "right": { "label": "左右晃", "icon": "↔️", "title": "差一些", "points": ["小样本实验"], "tone": "neutral" } } } },
+        {
+          "say": "先别划走。他正哭的话，你抱稳他，原地蹲几下——安静了吧？",
+          "sub": "先别划走。他正哭的话，你抱稳他，原地蹲几下，安静了吧？"
+        },
+        {
+          "say": "为什么偏偏是上下蹲管用？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "bob",
+        "chapter": "第一步：蹲",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "两个月的宝宝，哪种摇法更安静",
+            "left": {
+              "label": "上下颠",
+              "icon": "↕️",
+              "title": "更容易安静",
+              "points": [
+                "像被抱着走"
+              ],
+              "tone": "good"
+            },
+            "right": {
+              "label": "左右晃",
+              "icon": "↔️",
+              "title": "差一些",
+              "points": [
+                "小样本实验"
+              ],
+              "tone": "neutral"
+            }
+          }
+        }
+      },
       "cues": [
-        { "say": "宝宝耳朵深处有个平衡器，身体怎么动它都知道。" },
-        { "say": "被你抱着走路的时候，它收到的是一上一下的颠。" },
-        { "say": "这个信号一来，他就少哭、少动、心跳放慢，上一期讲过。", "gap": 0.7 },
-        { "say": "萝卜蹲一步没走，可那一上一下，很可能让他以为正在赶路。", "sub": "萝卜蹲一步没走，可那一上一下，很可能让他以为正在赶路" },
-        { "say": "老实验里，两个月的宝宝，上下颠比左右晃更容易安静，快一点更管用。", "sub": "老实验里，两个月的宝宝，上下颠比左右晃更容易安静，快一点更管用", "gap": 0.8 }
-      ] },
-    { "type": "hero", "transition": "push", "props": { "name": "stop", "chapter": "一停就哭", "fallback": { "type": "steps", "props": { "heading": "哄睡的顺序", "steps": [ { "icon": "↕️", "label": "稳稳地动", "desc": "大约 5 分钟" }, { "icon": "🪑", "label": "坐着再抱", "desc": "睡着后 5–8 分钟" }, { "icon": "🛏️", "label": "再放下", "desc": "太早放容易醒" } ] } } },
+        {
+          "say": "宝宝耳朵深处有个平衡器，身体怎么动它都知道。"
+        },
+        {
+          "say": "你现在蹲的时候，它收到的，就是走路那种一上一下的颠。"
+        },
+        {
+          "say": "这个信号一来，他就少哭、少动、心跳放慢。",
+          "gap": 0.7
+        },
+        {
+          "say": "萝卜蹲一步没走，可那一上一下，很可能让他以为正在赶路。",
+          "sub": "萝卜蹲一步没走，可那一上一下，很可能让他以为正在赶路"
+        },
+        {
+          "say": "老实验里，两个月的宝宝，上下颠比左右晃更容易安静，快一点更管用。",
+          "sub": "老实验里，两个月的宝宝，上下颠比左右晃更容易安静，快一点更管用",
+          "gap": 0.8
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "stop",
+        "chapter": "第二步：停",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "哄睡的顺序",
+            "steps": [
+              {
+                "icon": "↕️",
+                "label": "稳稳地动",
+                "desc": "大约 5 分钟"
+              },
+              {
+                "icon": "🪑",
+                "label": "坐着再抱",
+                "desc": "睡着后 5–8 分钟"
+              },
+              {
+                "icon": "🛏️",
+                "label": "再放下",
+                "desc": "太早放容易醒"
+              }
+            ]
+          }
+        }
+      },
       "cues": [
-        { "say": "不过动作要稳，托住头和脖子，绝不能使劲摇。这条转给陪你蹲的那个人。", "sub": "不过动作要稳，托住头和脖子，绝不能使劲摇。转给陪你蹲的人" },
-        { "say": "而且这份安静，动着才有。你一停，信号断了，他又哭。" },
-        { "say": "二二年的研究建议：动够五分钟，睡着后再坐着抱五到八分钟再放。", "sub": "研究建议：动够 5 分钟，睡着后再坐着抱 5–8 分钟再放", "gap": 1.0 }
-      ] },
-    { "type": "statement", "props": { "text": "不是晃舒服了\n是*以为在赶路*", "moment": "moment" },
-      "cues": [ { "say": "下次他半夜哭，你稳稳地蹲，睡着了也别急着放。看懂了，打个加一。", "sub": "下次他半夜哭，你稳稳地蹲，睡着了也别急着放。看懂了打个 +1" } ] }
+        {
+          "say": "先说要紧的：动作要稳，托住头和脖子，绝不能使劲摇。"
+        },
+        {
+          "say": "第二步，你停下来试试：信号一断，他又哭了。"
+        },
+        {
+          "say": "二二年的研究建议：动够五分钟，睡着后再坐着抱五到八分钟再放。",
+          "sub": "研究建议：动够 5 分钟，睡着后再坐着抱 5–8 分钟再放",
+          "gap": 1.0
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "不是晃舒服了\n是*以为在赶路*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次他半夜哭，你稳稳地蹲，睡着了也别急着放。你最多蹲过多少下？评论区报个数。",
+          "sub": "下次他半夜哭，你稳稳地蹲，睡着了别急着放。你最多蹲过多少下？"
+        }
+      ]
+    }
   ],
   "sfx": [
-    { "scene": 1, "cue": 0, "at": 0.3, "type": "pop" },
-    { "scene": 1, "cue": 0, "at": 0.75, "type": "ding" },
-    { "scene": 1, "cue": 1, "at": 0.1, "type": "whoosh", "amp": 0.08 },
-    { "scene": 1, "cue": 1, "at": 0.55, "type": "count", "n": 4, "dur": 1.8 },
-    { "scene": 1, "cue": 2, "at": 0.2, "type": "drop" },
-    { "scene": 1, "cue": 2, "at": 0.6, "type": "bloom" },
-    { "scene": 1, "cue": 3, "at": 0.1, "type": "brake" },
-    { "scene": 1, "cue": 3, "at": 0.6, "type": "stamp" },
-    { "scene": 1, "cue": 4, "at": 0.12, "type": "click" },
-    { "scene": 1, "cue": 4, "at": 0.55, "type": "success" },
-    { "scene": 1, "cue": 4, "at": 0.85, "type": "tick", "dur": 0.8, "every": 0.2 },
-    { "scene": 2, "cue": 0, "at": 0.12, "type": "tap" },
-    { "scene": 2, "cue": 0, "at": 0.42, "type": "thud" },
-    { "scene": 2, "cue": 1, "at": 0.5, "type": "brake" },
-    { "scene": 2, "cue": 1, "at": 0.78, "type": "fail" },
-    { "scene": 2, "cue": 2, "at": 0.3, "type": "pop" },
-    { "scene": 2, "cue": 2, "at": 0.6, "type": "pop" },
-    { "scene": 2, "cue": 2, "at": 0.92, "type": "chime" }
-  ]
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.3,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.75,
+      "type": "ding"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.1,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.55,
+      "type": "count",
+      "n": 4,
+      "dur": 1.8
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.2,
+      "type": "drop"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.6,
+      "type": "bloom"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.1,
+      "type": "brake"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.6,
+      "type": "stamp"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.12,
+      "type": "click"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.55,
+      "type": "success"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.85,
+      "type": "tick",
+      "dur": 0.8,
+      "every": 0.2
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.12,
+      "type": "tap"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.42,
+      "type": "thud"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.5,
+      "type": "brake"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.78,
+      "type": "fail"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.3,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.6,
+      "type": "pop"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.92,
+      "type": "chime"
+    }
+  ],
+  "structure": "try",
+  "signoff": {
+    "label": "评论区",
+    "text": "你最多蹲过多少下？报个数",
+    "key": "报个数"
+  }
 }
