@@ -1,0 +1,78 @@
+{
+  "format": "portrait",
+  "date": "2026-10-20",
+  "title": "哄睡着了，为什么一放就醒？",
+  "publishTitle": "抱睡着了先别放：看一眼，他是这三种睡里的哪一种",
+  "tag": "一放就醒",
+  "structure": "which",
+  "cover": { "layout": "bigtype", "title": "哄睡着\n*一放就醒*", "badge": "放早了？", "peek": true, "colors": ["#0E4D45", "#FFC2DD"], "style": "band", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定方向（母婴连更）并要求用新的文案结构做样例：这一期是“对号入座”结构——不考观众对错，而是给三种样子，让他看一眼自己怀里的娃是哪一种。日常：好不容易哄睡着，一放到床上就醒。它是 10-15「萝卜蹲」留下的 next。10-11「抱着走就不哭」最后一句提过“睡沉了再放”，但没讲怎么看出睡沉没有；这一期只答这个：婴儿的觉分活动睡眠和安静睡眠，刚睡着先进的是浅的那种，所以放早了就醒。",
+  "field": "人体",
+  "principle": "新生儿的睡眠大约一半是活动睡眠（快速眼动睡眠），一半是安静睡眠（非快速眼动睡眠）。入睡的顺序是：瞌睡 → 活动睡眠 → 浅睡 → 越来越深的安静睡眠。活动睡眠时眼珠在闭着的眼皮下转动，胳膊腿会抽动，呼吸不规则，可以停 5–10 秒再接上（婴儿期正常的周期性呼吸，肤色不变就不用担心）；安静睡眠时抽动停止、呼吸规则，更难叫醒。所以刚睡着就放下，正放在浅的那一段上：2022 年一项 21 个婴儿的研究里，入睡后马上放下的，超过三分之一在 20 秒内醒来，研究者建议坐着再抱 5–8 分钟再放",
+  "keywords": ["一放就醒", "活动睡眠", "安静睡眠", "浅睡", "眼皮在动", "落地醒"],
+  "allowRepeat": true,
+  "next": "宝宝睡着了，为什么会突然一哆嗦？",
+  "moment": "半夜，你好不容易把他哄睡着，屏住气、弯下腰，往小床上一放——他眼睛睁开了",
+  "fun": {
+    "character": "他脑袋里的“小哨兵”：一个戴小帽子的黄色圆球，专管站岗。他刚睡着时，哨兵还睁着眼四处看，一有动静就拉警报；等他睡沉了，哨兵自己也打起了呼噜",
+    "analogy": "睡觉像下水：刚睡着时还浮在水面上，一碰就醒；要等他沉到水底，才放得下。当然他没在水里，是大脑这时候的活动不一样",
+    "twist": "你以为一放就醒是自己手太重；其实多半是放早了——他那时候眼皮在动、手脚在抽，根本还浮在水面上"
+  },
+  "look": "storybook",
+  "art": "crayon",
+  "theme": "violet",
+  "mood": "calm",
+  "music": { "groove": "waltz" },
+  "voice": "ruorou",
+  "transition": "mix",
+  "guess": { "q": "他睡着了，是*哪一种*？", "label": "对号入座", "marks": "123", "open": true, "options": ["眼皮动、手脚抽", "一动不动气匀", "眼半睁迷糊"], "at": [0, 1] },
+  "nudges": [ { "at": [2, 2, 0.5], "kind": "look", "text": "他的眼皮和手脚" } ],
+  "signoff": { "label": "评论区", "text": "回个数字：第几种", "key": "第几种" },
+  "sources": [
+    { "title": "美国儿科学会 HealthyChildren.org：Phases of Sleep（新生儿的睡眠大约一半是快速眼动睡眠、一半是非快速眼动睡眠，顺序是：瞌睡 → 快速眼动睡眠（活动睡眠：胳膊腿可能抽动，眼珠在闭着的眼皮下转动，呼吸常常不规则，可能停 5–10 秒，这是婴儿期正常的周期性呼吸，肤色不随之改变就不用担心）→ 浅睡（呼吸变得规则）→ 深的非快速眼动睡眠（安静睡眠：抽动和其他动作停止，更难叫醒））", "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Phases-of-Sleep.aspx" },
+    { "title": "Ohmura et al. (2022), A method to soothe and promote sleep in crying infants utilizing the transport response, Current Biology（21 个婴儿；入睡后马上放下，超过三分之一在 20 秒内醒来；坐着再抱 5–8 分钟后放下更不容易醒）", "url": "https://www.riken.jp/en/news_pubs/research_news/pr/2022/20220914_1/index.html" },
+    { "title": "ScienceDaily / Cell Press：How to soothe a crying baby（同一项研究的新闻稿）", "url": "https://www.sciencedaily.com/releases/2022/09/220913110154.htm" },
+    { "title": "Stanford Medicine Children's Health：Newborn Sleep Patterns（宝宝在一个睡眠周期里短暂醒来时，不一定能自己再睡回去；想睡的信号：揉眼睛、打哈欠、移开视线、闹）", "url": "https://www.stanfordchildrens.org/en/topic/default?id=newborn-sleep-patterns-90-P02632" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "types", "kicker": "每日一问", "title": "为什么*一放就醒*？" },
+      "cues": [
+        { "say": "好不容易哄睡着，你屏住气往床上一放——他眼睛睁开了。", "sub": "好不容易哄睡着，你屏住气往床上一放，他眼睛睁开了" },
+        { "say": "放之前看一眼：他是哪种睡？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "types", "chapter": "三种睡", "fallback": { "type": "bullets", "props": { "heading": "他是哪一种睡", "variant": "list", "items": [ { "icon": "1️⃣", "title": "眼皮动、手脚抽：浅，一碰就醒" }, { "icon": "2️⃣", "title": "一动不动、气匀：沉了" }, { "icon": "3️⃣", "title": "眼半睁：还没睡着" } ] } } },
+      "cues": [
+        { "say": "第一种：眼皮底下眼珠在转，手脚一抽一抽，还哼两声。", "sub": "第 1 种：眼皮底下眼珠在转，手脚一抽一抽，还哼两声" },
+        { "say": "这叫活动睡眠，像还浮在水面上，一碰就醒。刚睡着，先进的就是它。", "sub": "这叫活动睡眠，像还浮在水面上，一碰就醒。刚睡着先进的就是它" },
+        { "say": "这时候呼吸忽快忽慢、停几秒也常见；可嘴唇发青，要马上就医。", "sub": "这时候呼吸忽快忽慢、停几秒也常见；可嘴唇发青，要马上就医" },
+        { "say": "第二种：一动不动，呼吸又慢又匀。这是沉到水底了，不容易醒。", "sub": "第 2 种：一动不动，呼吸又慢又匀。这是沉到水底了，不容易醒" },
+        { "say": "第三种：眼睛半睁半闭。这是还没睡着。", "sub": "第 3 种：眼睛半睁半闭。这是还没睡着", "gap": 0.6 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "put", "chapter": "什么时候放", "fallback": { "type": "bullets", "props": { "heading": "什么时候放", "variant": "list", "items": [ { "icon": "⏱️", "title": "刚睡着就放：三个里一个多 20 秒内醒" }, { "icon": "🪑", "title": "坐下再抱 5–8 分钟" }, { "icon": "😴", "title": "不抽了、气匀了，再放" } ] } } },
+      "cues": [
+        { "say": "所以一放就醒，多半不是你手重，是放在了第一种上。", "sub": "所以一放就醒，多半不是你手重，是放在了第 1 种上" },
+        { "say": "有个小实验：刚睡着就放，三个里有一个多，二十秒内就醒。", "sub": "有个小实验：刚睡着就放，三个里有一个多，20 秒内就醒" },
+        { "say": "办法是坐下再抱五到八分钟，等他不抽了、呼吸匀了，再放。", "sub": "办法是坐下再抱 5–8 分钟，等他不抽了、呼吸匀了，再放" }
+      ] },
+    { "type": "statement", "props": { "text": "不是手重\n*是放早了*", "moment": "moment" },
+      "cues": [ { "say": "下次放之前，先看三秒眼皮和手脚。你怀里这个是第几种？评论区回个数字。", "sub": "下次放之前，先看三秒眼皮和手脚。你怀里这个是第几种？回个数字" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.3, "type": "tick", "dur": 1.2, "every": 0.3 },
+    { "scene": 1, "cue": 0, "at": 0.85, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "bubble", "n": 3 },
+    { "scene": 1, "cue": 1, "at": 0.6, "type": "ding" },
+    { "scene": 1, "cue": 2, "at": 0.15, "type": "wind", "dur": 1.2, "amp": 0.04 },
+    { "scene": 1, "cue": 2, "at": 0.8, "type": "brake" },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "sweep", "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.7, "type": "bloom" },
+    { "scene": 1, "cue": 4, "at": 0.15, "type": "rise", "dur": 0.6, "amp": 0.06 },
+    { "scene": 2, "cue": 0, "at": 0.55, "type": "thud" },
+    { "scene": 2, "cue": 0, "at": 0.8, "type": "zap" },
+    { "scene": 2, "cue": 1, "at": 0.45, "type": "count", "n": 3, "dur": 1.0 },
+    { "scene": 2, "cue": 1, "at": 0.8, "type": "stamp" },
+    { "scene": 2, "cue": 2, "at": 0.2, "type": "tick", "dur": 1.6, "every": 0.25 },
+    { "scene": 2, "cue": 2, "at": 0.9, "type": "success" }
+  ]
+}
