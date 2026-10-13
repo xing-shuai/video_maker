@@ -1,0 +1,322 @@
+{
+ "format": "portrait",
+ "date": "2026-10-23",
+ "title": "宝宝睡着了笑，是梦见什么了？",
+ "publishTitle": "奶奶说“梦婆婆在逗他”——停，这一段倒回去再看一遍",
+ "tag": "睡着笑",
+ "structure": "rewind",
+ "cover": {
+  "layout": "magazine",
+  "title": "睡着睡着\n*他笑了*",
+  "badge": "梦见啥了",
+  "lines": [
+   "梦婆婆在逗他？",
+   "还是做了好梦？"
+  ],
+  "colors": [
+   "#2B3A7A",
+   "#FFD84D"
+  ],
+  "style": "block",
+  "draw": "cover",
+  "hi": "#FFE23D"
+ },
+ "origin": "日常",
+ "why": "用户指定方向（母婴连更）并要求用新的文案结构做样例：这一期是“先讲错的再推翻”结构——先把老人的说法（梦婆婆在逗他）当真演一遍，喊“停、倒回去”，再用同一个画面讲真的。日常：新生儿睡着时嘴角一翘笑了，全家围着看，老人说是梦婆婆在逗他/教他。往期没讲过睡着笑（10-20 讲的是一放就醒，只带过活动睡眠）。",
+ "field": "人体",
+ "principle": "新生儿睡着时的笑通常是反射性的、自发的，不一定代表高兴；绝大多数发生在活动睡眠（眼球快速转动）时，这时婴儿的身体不像成人快速眼动睡眠那样不能动，会抽动、吮吸、动手脚、笑或皱眉；这种笑多是闭着嘴的；可能有助于锻炼笑要用到的肌肉；婴儿是否做梦、梦到什么，研究者无法确定；第一个真正的（社交性的）笑大约在 2 个月，醒着、对着人、多是张着嘴；约 3 个月还不会对人笑要问儿科医生",
+ "keywords": [
+  "睡着笑",
+  "梦婆婆",
+  "活动睡眠",
+  "反射性微笑",
+  "社交性微笑",
+  "两个月"
+ ],
+ "next": "宝宝为什么盯着灯看个不停？",
+ "moment": "夜里他睡着睡着，嘴角一翘笑了，你凑过去看",
+ "fun": {
+  "character": "梦婆婆：坐在一朵云上的小老太太，拿着一根星星棒，被喊“停”以后一脸无辜——“不是我”",
+  "analogy": "睡着的笑是彩排，两个月后睁着眼冲你的那个笑才是正式演出。彩排时台下没有观众，他也不是演给谁看",
+  "twist": "你以为他梦见了好事、或者梦婆婆在逗他；倒回去一看，他眼皮底下眼珠在转、手脚也在抽——嘴角那一翘是自己冒出来的，多半不是因为高兴"
+ },
+ "look": "sky",
+ "art": "crayon",
+ "theme": "ice",
+ "mood": "warm",
+ "music": {"groove": "shuffle"},
+ "voice": "wan",
+ "transition": "mix",
+ "nudges": [
+  {
+   "at": [
+    2,
+    0,
+    0.5
+   ],
+   "kind": "share",
+   "text": "说“梦婆婆在逗他”的人"
+  }
+ ],
+ "signoff": {
+  "label": "评论区",
+  "text": "他第一次冲你笑 · 是哪天？",
+  "key": "哪天"
+ },
+ "sources": [
+  {
+   "title": "Sleep Foundation（经儿科医生 Nilong Vyas 医学审阅）：Why Do Babies Smile in Their Sleep?（新生儿的笑通常更像反射；睡着时的笑绝大多数发生在眼球快速转动时；活动睡眠时婴儿不像成人那样不能动，会抽动、吮吸、动手脚、笑或皱眉；可能有助于锻炼笑要用到的肌肉；很难说婴儿是不是像大人一样因为梦而笑；第一个完整的笑约 2 个月；睡着的自发笑多闭着嘴，醒着的社交笑多张着嘴；约 3 个月还不笑要问儿科医生）",
+   "url": "https://www.sleepfoundation.org/baby-sleep/why-do-babies-smile-in-their-sleep"
+  },
+  {
+   "title": "美国儿科学会 HealthyChildren.org：Emotional and Social Development: Birth to 3 Months（起初是试探性的咧嘴和怪相；第二个月起变成真正表达愉快和友好的信号；3 个月的里程碑：你对他说话或微笑时他会笑）",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-Birth-to-3-Months.aspx"
+  },
+  {
+   "title": "美国儿科学会 HealthyChildren.org：Phases of Sleep（新生儿的觉约一半是活动睡眠：眼球在动、手脚和脸会抽动）",
+   "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/Phases-of-Sleep.aspx"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "props": {
+    "style": "cold",
+    "moment": "moment",
+    "hero": "rewind",
+    "kicker": "每日一问",
+    "title": "睡着了笑\n*梦见什么了*？"
+   },
+   "cues": [
+    {
+     "say": "他睡着睡着，嘴角一翘，笑了。你凑过去看：梦见什么好事了？"
+    },
+    {
+     "say": "奶奶说：是梦婆婆在逗他呢。"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "zoom",
+   "props": {
+    "name": "rewind",
+    "chapter": "倒回去看",
+    "fallback": {
+     "type": "flow",
+     "props": {
+      "heading": "倒回去看",
+      "nodes": [
+       {
+        "id": "a",
+        "icon": "👀",
+        "label": "眼珠在转",
+        "x": 500,
+        "y": 120
+       },
+       {
+        "id": "b",
+        "icon": "🦶",
+        "label": "手脚在抽",
+        "x": 500,
+        "y": 500
+       },
+       {
+        "id": "c",
+        "icon": "🙂",
+        "label": "嘴角一翘",
+        "x": 500,
+        "y": 880
+       }
+      ],
+      "links": [
+       {
+        "from": "a",
+        "to": "b",
+        "label": "最浅的觉",
+        "at": 1
+       },
+       {
+        "from": "b",
+        "to": "c",
+        "label": "一样",
+        "at": 2
+       }
+      ]
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "停。这一段倒回去：他笑的时候，眼皮底下，眼珠在转。",
+     "sub": "停。这一段倒回去：他笑的时候，眼皮底下，眼珠在转"
+    },
+    {
+     "say": "这是他睡得最浅的那种觉，身体没被锁住，手脚会抽，嘴会咂。",
+     "sub": "这是他睡得最浅的那种觉，身体没被锁住，手脚会抽，嘴会咂"
+    },
+    {
+     "say": "嘴角那一翘，跟手脚那一抽一样，是自己冒出来的。"
+    },
+    {
+     "say": "所以多半不是高兴才笑。他做没做梦，科学家也说不准。",
+     "gap": 0.5
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "transition": "push",
+   "props": {
+    "name": "truth",
+    "chapter": "真的笑",
+    "fallback": {
+     "type": "bullets",
+     "props": {
+      "heading": "真的笑，什么时候来",
+      "variant": "list",
+      "items": [
+       {
+        "icon": "🎭",
+        "title": "睡着的笑：像彩排"
+       },
+       {
+        "icon": "😊",
+        "title": "两个月左右：睁眼冲你笑"
+       },
+       {
+        "icon": "📅",
+        "title": "三个月还不会：问医生"
+       }
+      ]
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "有人猜，他是在练笑的那几块肌肉，像一场彩排。"
+    },
+    {
+     "say": "正式演出，要等到两个月左右：睁着眼，看着你，张开嘴笑。",
+     "sub": "正式演出，要等到两个月左右：睁着眼，看着你，张开嘴笑"
+    },
+    {
+     "say": "要是三个月了，还不会对着人笑，问问医生。"
+    },
+    {
+     "say": "至于梦婆婆，就让她留在奶奶的故事里吧。"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "props": {
+    "text": "先彩排\n*再冲你笑*",
+    "moment": "moment"
+   },
+   "cues": [
+    {
+     "say": "所以下次他睡着笑了，你就当看了场彩排。他第一次冲你笑，是哪天？评论区报个日子。",
+     "sub": "下次他睡着笑了，就当看了场彩排。他第一次冲你笑是哪天？"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.05,
+   "type": "brake"
+  },
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.2,
+   "type": "sweep",
+   "amp": 0.08
+  },
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.8,
+   "type": "blip"
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.6,
+   "type": "tap"
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.85,
+   "type": "pop"
+  },
+  {
+   "scene": 1,
+   "cue": 2,
+   "at": 0.15,
+   "type": "pop"
+  },
+  {
+   "scene": 1,
+   "cue": 2,
+   "at": 0.75,
+   "type": "bloom"
+  },
+  {
+   "scene": 1,
+   "cue": 3,
+   "at": 0.25,
+   "type": "drop"
+  },
+  {
+   "scene": 1,
+   "cue": 3,
+   "at": 0.75,
+   "type": "blip"
+  },
+  {
+   "scene": 2,
+   "cue": 0,
+   "at": 0.7,
+   "type": "click"
+  },
+  {
+   "scene": 2,
+   "cue": 1,
+   "at": 0.3,
+   "type": "chime"
+  },
+  {
+   "scene": 2,
+   "cue": 1,
+   "at": 0.85,
+   "type": "sparkle",
+   "dur": 0.6,
+   "n": 4,
+   "amp": 0.08
+  },
+  {
+   "scene": 2,
+   "cue": 2,
+   "at": 0.2,
+   "type": "stamp"
+  },
+  {
+   "scene": 2,
+   "cue": 2,
+   "at": 0.8,
+   "type": "ding"
+  },
+  {
+   "scene": 2,
+   "cue": 3,
+   "at": 0.5,
+   "type": "whoosh",
+   "amp": 0.08
+  }
+ ]
+}

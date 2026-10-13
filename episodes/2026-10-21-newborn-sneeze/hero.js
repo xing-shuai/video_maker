@@ -109,9 +109,9 @@
     });
     // 3：鼻子一痒——阿嚏
     fade(c3, () => {
-      popAt(CX, 360, S.W(3, '一招', 0.3) * (1 - go), () => chip('他只有一招', CX, 360, COL.ink, 1, 56, COL.bg));
+      popAt(CX, 360, S.W(3, '一招', 0.3) * (1 - clamp(go * 4)), () => chip('他只有一招', CX, 360, COL.ink, 1, 56, COL.bg));
       if (itch > 0.05) noArt(() => { ctx.strokeStyle = RED; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = itch; for (const [x0, y0] of [[CX - 200, yc - h / 2 - 22], [CX + 120, yc - h / 2 - 22], [CX - 60, yc + h / 2 + 22]]) { ctx.beginPath(); for (let i = 0; i < 6; i++) ctx.lineTo(x0 + i * 26, y0 + (i % 2 ? -14 : 14)); ctx.stroke(); } ctx.globalAlpha = 1; });
-      popAt(CX, yc - h / 2 - 150, itch, () => chip('鼻子一痒', CX, yc - h / 2 - 150, COL.panel, 1, 50, RED));
+      popAt(CX, yc + h / 2 + 160, itch, () => chip('鼻子一痒', CX, yc + h / 2 + 160, COL.panel, 1, 50, RED));
       burst('阿嚏', CX, 430, go, 1.2);
       popAt(CX, 1100, clamp(go * 2), () => chip('一个喷嚏 · 把我轰了出来', CX, 1100, COL.accent, 1, 54));
     });
