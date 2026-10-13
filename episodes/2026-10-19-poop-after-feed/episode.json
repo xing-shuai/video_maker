@@ -1,0 +1,80 @@
+{
+  "format": "portrait",
+  "date": "2026-10-19",
+  "title": "宝宝一吃就拉，是白吃了吗？",
+  "publishTitle": "奶奶说他“直肠子”，可尿布里这一泡根本不是刚喝的那顿",
+  "tag": "一吃就拉",
+  "structure": "judge",
+  "cover": { "layout": "comic", "title": "刚吃就拉\n*白吃了*", "say": "又拉了", "punct": "?!", "colors": ["#F2542D", "#FFE23D"], "style": "block", "badge": "奶奶说", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定方向（母婴连更）并要求用新的文案结构做样例：这一期是“家庭裁判”结构——开头是奶奶和妈妈的两种说法，观众先站队，片子给两边各一回合再判。日常：喂着奶尿布就响，老人说“直肠子、吃了就拉、白吃了”，新手爸妈担心没吸收。它是 10-14「绿便便」留下的 next。和 10-14「两天没拉」不重复：那期讲隔好几天不拉，这期讲吃一顿拉一回，原理是胃结肠反射。",
+  "field": "人体",
+  "principle": "胃结肠反射：胃被食物撑开时，胃里的神经给结肠发信号，让结肠蠕动、把之前的内容物往外排，给新来的食物腾地方；排出来的是之前吃的，不是刚吃下去的这一顿。这个反射在小婴儿身上很活跃，所以很多宝宝吃完就拉，吃母乳的尤其常见：头两个月可能每顿都拉，便稀、带颗粒都属正常；之后反射变得不那么活跃，有的母乳宝宝 3–6 周后甚至一周才拉一次。要警惕的是腹泻：次数突然比平时多、更稀，带血、带大量黏液，或者伴有吃得差、发烧、看起来病了",
+  "keywords": ["一吃就拉", "直肠子", "胃结肠反射", "吃完就拉", "没吸收", "腹泻信号"],
+  "next": "宝宝拉便便，为什么憋得满脸通红？",
+  "moment": "你正喂着奶，他才喝了两口，尿布里“噗”的一声——又拉了；奶奶在旁边说“直肠子，白吃了”",
+  "fun": {
+    "character": "胃“小胃”：一个管进货的仓库管理员，奶一进门它就被撑圆，立刻朝肠子那头喊“新货到了，腾地方”",
+    "analogy": "肚子像一间一头进货、一头出货的仓库：新货从前门进来，管理员喊一声，后门就把最早的旧货挪出去。当然肚子里没有人喊话，是胃被撑开后神经给肠子发了信号",
+    "twist": "你以为拉出来的就是刚喝下去的那口奶；其实那口奶才刚到胃，尿布里的是前面几顿剩下的"
+  },
+  "look": "pop",
+  "art": "comic",
+  "theme": "ocean",
+  "mood": "bright",
+  "music": { "groove": "boombap" },
+  "voice": "shurou",
+  "transition": "mix",
+  "guess": { "q": "一吃就拉，是*白吃*了吗？", "label": "你站谁", "style": "side", "sides": ["奶奶", "妈妈"], "options": ["全白吃了", "这是正常的"], "answer": 1, "at": [0, 1], "reveal": [1, 3, 0.55], "revealLabel": "裁判", "revealText": "不是白吃 · 是在腾地方" },
+  "nudges": [ { "at": [2, 3, 0.8], "kind": "save", "text": "该看医生的这几样" } ],
+  "signoff": { "label": "转给", "text": "跟你争的那个人", "key": "转给" },
+  "sources": [
+    { "title": "美国儿科学会 HealthyChildren.org：Baby's First Days: Bowel Movements & Urination（很多宝宝每次吃完奶不久就排便，这是胃结肠反射：胃里一有食物，消化系统就活跃起来；3–6 周后有的母乳宝宝一周只排一次也正常；腹泻的信号是次数突然增多到每顿不止一次、便里的水分特别多；便里有大量血、黏液或水要马上联系儿科医生；3 个月内发烧 38℃ 要联系医生）", "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Babys-First-Days-Bowel-Movements-and-Urination.aspx" },
+    { "title": "Cleveland Clinic：Gastrocolic Reflex（主要的触发是胃被撑开；胃里的神经察觉到后给结肠的肌肉发信号，把废物往外推；新一批食物开始消化时，身体把上一批挪出去腾地方；婴儿吃完就拉是正常的，这个反射在小孩身上来得更快）", "url": "https://my.clevelandclinic.org/health/body/gastrocolic-reflex" },
+    { "title": "西雅图儿童医院 Seattle Children's：Diarrhea (0-12 Months)（母乳宝宝的正常便是稀的，常常又稀又带颗粒；两个月以前可能每次吃完都拉，一天常常超过 6 次；次数和稀的程度突然增加、连续 3 次以上要怀疑腹泻；带黏液、带血或很臭提示腹泻，吃得差、看起来病了、发烧也是线索；便里有血、超过 8 小时没有尿要马上就医）", "url": "https://www.seattlechildrens.org/conditions/a-z/diarrhea-0-12-months/" },
+    { "title": "Healthline（经医学审阅）：Gastrocolic Reflex（多数宝宝在头几周胃结肠反射很活跃，吃完马上排便，母乳宝宝尤其如此，完全正常；之后反射变得不那么活跃）", "url": "https://www.healthline.com/health/gastrocolic-reflex" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "round1", "kicker": "每日一问", "title": "一吃就拉，*白吃了*？" },
+      "cues": [
+        { "say": "尿布又响了，他才喝了两口奶。奶奶说：直肠子，吃的全白吃了。", "sub": "尿布又响了，他才喝了两口奶。奶奶说：直肠子，吃的全白吃了" },
+        { "say": "妈妈说，这是正常的。你站谁？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "round1", "chapter": "先听奶奶的", "fallback": { "type": "flow", "props": { "heading": "吃一口，为什么就拉", "nodes": [ { "id": "a", "icon": "🍼", "label": "奶到了胃", "x": 500, "y": 120 }, { "id": "b", "icon": "📣", "label": "胃给肠子发信号", "x": 500, "y": 500 }, { "id": "c", "icon": "💩", "label": "旧的往外挪", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "胃被撑开", "at": 1 }, { "from": "b", "to": "c", "label": "腾地方", "at": 3 } ] } } },
+      "cues": [
+        { "say": "先听奶奶的。要是奶从嘴到尿布是一条直道，那确实白吃了。", "sub": "先听奶奶的。要是奶从嘴到尿布是一条直道，那确实白吃了" },
+        { "say": "可这口奶，现在才刚到胃。" },
+        { "say": "尿布里那一泡，是前面几顿剩下的。" },
+        { "say": "胃一撑开，就给肠子发信号：新货到了，旧的往外挪。", "gap": 0.6 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "round2", "chapter": "再听妈妈的", "fallback": { "type": "bullets", "props": { "heading": "一吃就拉，要不要紧", "variant": "list", "items": [ { "icon": "🍼", "title": "头两个月每顿都拉：正常" }, { "icon": "🚩", "title": "突然更多更稀、带血、发烧：看医生" }, { "icon": "⚖️", "title": "吃得香、体重在长：没白吃" } ] } } },
+      "cues": [
+        { "say": "这叫胃结肠反射，大人也有，小宝宝的特别灵。" },
+        { "say": "吃母乳的，头两个月可能每顿都拉，稀稀的带点颗粒，也算正常。", "sub": "吃母乳的，头两个月可能每顿都拉，稀稀的带点颗粒，也算正常" },
+        { "say": "这一局妈妈赢。可妈妈也别大意。" },
+        { "say": "突然比平时多好几次、更稀，带血、带很多黏液，或者不肯吃、发烧，就得去看医生。这几样存一下。", "sub": "突然多好几次、更稀，带血、很多黏液，或不肯吃、发烧，去看医生" },
+        { "say": "他吃得香、体重在长，就没有白吃。" }
+      ] },
+    { "type": "statement", "props": { "text": "不是白吃\n*是在腾地方*", "moment": "moment" },
+      "cues": [ { "say": "下次再为这泡尿布争起来，把这条转给跟你争的那个人。", "sub": "下次再为这泡尿布争起来，把这条转给跟你争的那个人" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.45, "type": "sweep", "amp": 0.07 },
+    { "scene": 1, "cue": 0, "at": 0.85, "type": "brake" },
+    { "scene": 1, "cue": 1, "at": 0.5, "type": "thud" },
+    { "scene": 1, "cue": 2, "at": 0.3, "type": "pop" },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "rise", "dur": 0.6, "amp": 0.07 },
+    { "scene": 1, "cue": 3, "at": 0.45, "type": "ding" },
+    { "scene": 1, "cue": 3, "at": 0.85, "type": "bubble", "n": 3 },
+    { "scene": 2, "cue": 0, "at": 0.25, "type": "stamp" },
+    { "scene": 2, "cue": 0, "at": 0.8, "type": "zap" },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "count", "n": 3, "dur": 1.5 },
+    { "scene": 2, "cue": 2, "at": 0.2, "type": "success" },
+    { "scene": 2, "cue": 2, "at": 0.7, "type": "brake" },
+    { "scene": 2, "cue": 3, "at": 0.05, "type": "tap" },
+    { "scene": 2, "cue": 3, "at": 0.3, "type": "tap" },
+    { "scene": 2, "cue": 3, "at": 0.55, "type": "tap" },
+    { "scene": 2, "cue": 3, "at": 0.72, "type": "stamp" },
+    { "scene": 2, "cue": 4, "at": 0.4, "type": "sparkle", "dur": 0.7, "n": 5, "amp": 0.08 }
+  ]
+}

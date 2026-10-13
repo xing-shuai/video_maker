@@ -3,13 +3,15 @@
 // tools/timeline.mjs checks them and resolves them to times (TIMELINE.interact):
 //   guess   { q, options, answer, common, t0, t1, reveal }   a card early in the film asks the viewer to pick an answer
 //           before the film gives it; at `reveal` a strip gives the right one and, with `common`, the wrong one many people
-//           pick ("答案 · B 铁粉 · 不少人选 A") — it does not ask the viewer to score themselves
+//           pick ("答案 · B 铁粉 · 不少人选 A") — it does not ask the viewer to score themselves. `label` changes the card's
+//           tab ("你站谁"), `style: 'side'` sets two answers facing each other (with `sides`, who says each), `marks: '123'`
+//           numbers the options, and with no `reveal` (an open question: which one is yours?) no answer strip follows
 //   nudges  [{ kind, text, t0, t1 }]   a strip in the HUD row: "试一下" (something to do right now), "评论区" (something to
 //           answer), "转给" (who to send this film to), and — added by timeline.mjs on the film's last line — the channel's
 //           sign-off (series.json "signoff")
 // None of it counts as on-screen text, and none of it is touched by the art style.
 const IA = TL.interact || {};
-const IA_LABEL = { try: '试一下', ask: '评论区', share: '转给', reveal: '答案' };
+const IA_LABEL = { try: '试一下', ask: '评论区', share: '转给', save: '存一下', look: '看一眼', reveal: '答案' };
 
 // a strip in the HUD row (where the chapter marker goes): a capsule with the label, then one short line
 function nudgeStrip(kind, text, a, own) {
@@ -34,24 +36,38 @@ function guessCard(t) {
   const a = E.out5(prog(t, g.t0, g.t0 + 0.35)) * (1 - E.in(prog(t, g.t1, g.t1 + 0.3))); if (a <= 0.01) return;
   const cw = PORTRAIT ? 900 : 1060, n = g.options.length, oh = PORTRAIT ? 128 : 100, gap = 22, pad = PORTRAIT ? 56 : 50;
   const Q = fitLines(g.q, cw - pad * 2, PORTRAIT ? [68, 60, 54, 48] : [60, 54, 48], 2, { weight: 900, color: COL.ink, hi: COL.accent2 }), qlh = Q.size * 1.3;
-  const ch = 84 + Q.lines.length * qlh + 34 + n * (oh + gap) + 36, x = W / 2 - cw / 2, y = (PORTRAIT ? SAFE.y + SAFE.h / 2 : H / 2 - 30) - ch / 2;
+  const side = g.style === 'side' && n === 2, sh = PORTRAIT ? 330 : 250;
+  const ch = 84 + Q.lines.length * qlh + 34 + (side ? sh + gap : n * (oh + gap)) + 36, x = W / 2 - cw / 2, y = (PORTRAIT ? SAFE.y + SAFE.h / 2 : H / 2 - 30) - ch / 2;
   ctx.save(); ctx.globalAlpha = a;
   ctx.fillStyle = veil(0.8); ctx.fillRect(0, 0, W, H);
   ctx.translate(0, (1 - a) * 40);
   fillR({ x: x + 12, y: y + 14, w: cw, h: ch }, shade(0.35), 40);
   fillR({ x, y, w: cw, h: ch }, COL.panel, 40); strokeR({ x, y, w: cw, h: ch }, COL.accent2, 6, 40);
-  const lab = '先猜一个', ls = PORTRAIT ? 40 : 36, lw = tw(lab, { size: ls, weight: 900 }) + ls * 2;
+  const lab = g.label || '先猜一个', marks = g.marks === '123' ? '123' : 'ABC', ls = PORTRAIT ? 40 : 36, lw = tw(lab, { size: ls, weight: 900 }) + ls * 2;
   fillR({ x: W / 2 - lw / 2, y: y - ls, w: lw, h: ls * 2 }, COL.accent2, ls);
   txt(lab, W / 2, y + 2, { size: ls, weight: 900, color: COL.on, align: 'center', base: 'middle' });
   Q.lines.forEach((ln, i) => segsA(ln, W / 2, y + 84 + Q.size * 0.86 + i * qlh, { size: Q.size, weight: 900, align: 'center' }));
   let oy = y + 84 + Q.lines.length * qlh + 34;
-  g.options.forEach((s, i) => {
+  if (side) {                                                  // two answers facing each other: who says it on top, what they say below
+    const tw2 = (cw - pad * 2 - 26) / 2, cols = [COL.accent, COL.accent2];
+    g.options.forEach((s, i) => {
+      const k = E.back(prog(t, g.t0 + 0.45 + i * 0.35, g.t0 + 0.85 + i * 0.35)); if (k <= 0.01) return;
+      const r = { x: x + pad + i * (tw2 + 26), y: oy, w: tw2, h: sh }, who = (g.sides || [])[i], os = fitSize(s, r.w - 44, PORTRAIT ? 64 : 54, { weight: 900 });
+      ctx.save(); ctx.globalAlpha *= clamp(k); ctx.translate(r.x + r.w / 2, r.y + sh / 2); ctx.scale(0.86 + 0.14 * k, 0.86 + 0.14 * k); ctx.rotate((i ? 1 : -1) * 0.025); ctx.translate(-r.x - r.w / 2, -r.y - sh / 2);
+      fillR(r, cols[i], 34);
+      if (who) { const ws = PORTRAIT ? 42 : 36, ww = tw(who, { size: ws, weight: 900 }) + ws * 1.3; fillR({ x: r.x + r.w / 2 - ww / 2, y: r.y + 30, w: ww, h: ws * 1.8 }, COL.on, ws * 0.9); txt(who, r.x + r.w / 2, r.y + 30 + ws * 0.9 + 2, { size: ws, weight: 900, color: cols[i], align: 'center', base: 'middle' }); }
+      txt(s, r.x + r.w / 2, r.y + sh * (who ? 0.66 : 0.5) + 2, { size: os, weight: 900, color: COL.on, align: 'center', base: 'middle' });
+      ctx.restore();
+    });
+    const kv = E.back(prog(t, g.t0 + 0.9, g.t0 + 1.3)), vr = PORTRAIT ? 50 : 42;
+    if (kv > 0.01) { ctx.save(); ctx.globalAlpha *= clamp(kv); ctx.fillStyle = COL.panel; ell(W / 2, oy + sh / 2, vr * kv, vr * kv); ctx.strokeStyle = COL.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(W / 2, oy + sh / 2, vr * kv, 0, Math.PI * 2); ctx.stroke(); txt('VS', W / 2, oy + sh / 2 + 3, { size: vr * 0.86, weight: 900, fam: F.disp, color: COL.ink, align: 'center', base: 'middle' }); ctx.restore(); }
+  } else g.options.forEach((s, i) => {
     const k = E.back(prog(t, g.t0 + 0.45 + i * 0.3, g.t0 + 0.8 + i * 0.3)); if (k <= 0.01) { oy += oh + gap; return; }
     const r = { x: x + pad, y: oy, w: cw - pad * 2, h: oh }, br = oh * 0.34, os = fitSize(s, r.w - oh - 40, PORTRAIT ? 56 : 48, { weight: 800 });
     ctx.save(); ctx.globalAlpha *= clamp(k); ctx.translate(r.x + r.w / 2, r.y + oh / 2); ctx.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k); ctx.translate(-r.x - r.w / 2, -r.y - oh / 2);
     fillR(r, rgba(COL.ink, 0.07), oh / 2); strokeR(r, rgba(COL.ink, 0.5), 3, oh / 2);
     ctx.fillStyle = COL.accent; ell(r.x + oh / 2, r.y + oh / 2, br, br);
-    txt('ABC'[i], r.x + oh / 2, r.y + oh / 2 + 2, { size: br * 1.15, weight: 900, fam: F.disp, color: COL.on, align: 'center', base: 'middle' });
+    txt(marks[i], r.x + oh / 2, r.y + oh / 2 + 2, { size: br * 1.15, weight: 900, fam: F.disp, color: COL.on, align: 'center', base: 'middle' });
     txt(s, r.x + oh + 6, r.y + oh / 2 + 2, { size: os, weight: 800, color: COL.ink, base: 'middle' });
     ctx.restore();
     oy += oh + gap;
@@ -83,7 +99,8 @@ function interactFrame(t) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
   guessCard(t);
   const g = IA.guess;
-  if (g && g.reveal) nudgeStrip('reveal', `${'ABC'[g.answer]} ${g.options[g.answer]}${g.common != null ? ` · 不少人选 ${'ABC'[g.common]}` : ''}`, stripAlpha(t, g.reveal.t0, g.reveal.t1));
+  if (g && g.reveal) { const mk = g.marks === '123' ? '123' : 'ABC';
+    nudgeStrip('reveal', g.revealText || `${mk[g.answer]} ${g.options[g.answer]}${g.common != null ? ` · 不少人选 ${mk[g.common]}` : ''}`, stripAlpha(t, g.reveal.t0, g.reveal.t1), g.revealLabel); }
   for (const n of IA.nudges || []) nudgeStrip(n.kind, n.text, stripAlpha(t, n.t0, n.t1), n.label);
   ctx.restore();
   G.counting = was; G.art = art;
