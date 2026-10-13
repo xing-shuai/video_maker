@@ -1,0 +1,87 @@
+{
+  "format": "portrait",
+  "date": "2026-10-13",
+  "title": "金属把手，为什么比木门凉？",
+  "publishTitle": "门把手没有更冷，是它把你手上的热抽走了",
+  "tag": "降温了",
+  "cover": { "title": "温度一样\n*偏它冰手*", "style": "outline", "layout": "bigtype", "badge": "降温天", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "日常 + 应时：中央气象台 10 月 12–13 日预报冷空气影响北方，大部降温 4–6℃、局地 8–12℃，东北 14–15 日或创下半年新低，“降温”是这两天天气类的头条；降温后的早上出门握门把手、扶手，凉得一缩是人人都有的瞬间，而“金属本身更冷”是人人都信的说法。今天微博、百度、抖音的当日榜单检索不到正文，能查到的热点是这次冷空气、13 日起南方强降雨、双十一开卖（京东 10 月 12 日、淘宝 15 日预售）、北京供暖试水和 5 天后的重阳节；取日常题目清单里物理领域“摸金属比摸木头冷”这一条，正好应了降温。",
+  "next": "冬天的被窝，为什么刚钻进去那么冰？",
+  "field": "物理",
+  "principle": "放在同一环境里的金属和木头温度相同；皮肤里的冷感受器感受的是皮肤自身的温度和它下降的快慢（热流），不是物体的温度；金属导热比木头快得多（钢约 45–60 W/m·K，木材约 0.1–0.14 W/m·K，相差几百倍），手一碰热量被迅速带走、皮肤表面很快降温，所以觉得冰；木头导热慢，热量留在皮肤附近；物体比皮肤热时方向反过来，同样温度的金属比木头烫得多，所以桑拿房的凳子用木头",
+  "keywords": ["金属更凉", "门把手", "导热", "皮肤冷感受器", "热流", "木头"],
+  "moment": "降温的早上出门，你一握单元门的金属把手，凉得一缩手，旁边的木门板却不冰",
+  "fun": {
+    "character": "你手心里的一团热“小暖”（橙色小圆球）：只想待在你手上；一碰金属就被粗吸管往外吸，吓得直喊；碰木头时安安稳稳；到了很烫的金属跟前，它又被外面涌进来的热挤得冒汗",
+    "analogy": "金属像喝珍珠奶茶的粗吸管，木头是一根细得吸不动的细吸管：同样吸一口，粗吸管一下把你手上的热吸走。当然热不是奶茶，是钢传热大约比木头快几百倍",
+    "twist": "你以为金属就是“凉”的东西，其实粗吸管两头都通：东西比你热的时候，同样的温度，金属比木头烫得多"
+  },
+  "look": "pop",
+  "art": "comic",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": { "groove": "bossa" },
+  "voice": "fengyue",
+  "transition": "mix",
+  "guess": { "q": "把手的*凉*，是哪来的？", "options": ["金属吸了寒气", "把手上有潮气", "手上的热被抽走"], "answer": 2, "common": 0, "at": [0, 1], "reveal": [1, 2, 0.55] },
+  "nudges": [ { "at": [2, 2, 0.1], "kind": "try", "text": "摸摸金属，再摸木头" } ],
+  "sources": [
+    { "title": "tec-science：Why does metal feel colder than wood?（皮肤感受的不是温度而是热流；金属导热远高于木头；物体高于皮肤温度时金属反而更烫）", "url": "https://www.tec-science.com/thermodynamics/heat/why-does-metal-feel-colder-than-wood/" },
+    { "title": "Thermtest：Touch Metal, Touch Wood Experiment（同一室温下的金属和木头温度相同，金属把皮肤的热带走得更快）", "url": "https://thermtest.com/thermal-conductivity-experiment-metal-wood" },
+    { "title": "Wikipedia：Thermoreceptor（冷感受器在皮肤降温时放电加快、升温时减慢）", "url": "https://en.wikipedia.org/wiki/Thermoreceptor" },
+    { "title": "American Wood Council FAQ：What is the thermal conductivity of wood?（含水率 12% 的结构用软木 0.7–1.0 Btu·in/(h·ft²·°F)，钢 310；换算约 0.10–0.14 与 45 W/m·K）", "url": "https://awc.org/faq/what-is-the-thermal-conductivity-of-wood-and-how-does-it-compare-to-other-materials/" },
+    { "title": "Engineering ToolBox：Thermal Conductivity of Common Materials", "url": "https://engineeringtoolbox.com/thermal-conductivity-d_429.html" },
+    { "title": "Siemens Simcenter Blog：Touch temperature, part 1: why metal sauna benches aren’t a thing（桑拿房里同样温度的木头和金属，接触相同时间后皮肤温度相差很大）", "url": "https://blogs.sw.siemens.com/simcenter/touch-temperature-part-1-why-metal-sauna-benches-arent-a-thing/" },
+    { "title": "中新网：冷空气继续影响北方 明日起南方有较强降雨过程（2026-10-12，中央气象台）", "url": "https://www.chinanews.com.cn/sh/2026/10-12/10711186.shtml" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "touch", "kicker": "每日一问", "title": "金属把手为什么*更凉*？" },
+      "cues": [
+        { "say": "金属把手并不比木门冷——哪怕早上你一握，凉得直缩手。", "sub": "金属把手并不比木门冷——哪怕早上你一握，凉得直缩手" },
+        { "say": "那这股凉，是哪来的？" }
+      ] },
+    { "type": "hero", "transition": "zoom",
+      "props": { "name": "touch", "chapter": "热被吸走了",
+        "fallback": { "type": "flow", "props": { "heading": "把手为什么冰手", "nodes": [ { "id": "a", "icon": "✋", "label": "手是热的", "x": 500, "y": 120 }, { "id": "b", "icon": "🚪", "label": "金属传热快", "x": 500, "y": 500 }, { "id": "c", "icon": "🥶", "label": "皮肤凉得快", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "热被吸走", "at": 1 }, { "from": "b", "to": "c", "label": "觉得冰", "at": 2 } ] } } },
+      "cues": [
+        { "say": "放了一夜，把手和门板，温度一模一样。" },
+        { "say": "可你的皮肤，量的不是它有多冷，是自己凉得有多快。", "sub": "可你的皮肤量的不是它有多冷，是自己凉得有多快" },
+        { "say": "金属像喝奶茶的粗吸管，手上的热一下被吸走，皮肤凉得快，你就觉得冰。", "sub": "金属像喝奶茶的粗吸管，手上的热一下被吸走，皮肤凉得快，就觉得冰" },
+        { "say": "木头是根细吸管，吸不动，热还留在你手上。" },
+        { "say": "当然，热不是奶茶：是钢传热，大约比木头快几百倍。", "sub": "当然热不是奶茶：是钢传热大约比木头快几百倍", "gap": 0.8 }
+      ] },
+    { "type": "hero", "transition": "push",
+      "props": { "name": "flip", "chapter": "热的时候它更烫",
+        "fallback": { "type": "bullets", "props": { "heading": "粗吸管两头都通", "variant": "list", "items": [ { "icon": "🔥", "title": "热的金属更烫" }, { "icon": "✋", "title": "摸摸金属和木头" }, { "icon": "🧣", "title": "套层布就不冰" } ] } } },
+      "cues": [
+        { "say": "可粗吸管，两头都通。" },
+        { "say": "汗蒸房的凳子全用木头：同样的温度，换成金属，一坐就烫人。", "sub": "汗蒸房的凳子全用木头：同样的温度，换成金属，一坐就烫人" },
+        { "say": "不信你现在摸摸身边的金属，再摸摸木头：凉的总是金属。", "sub": "不信你现在摸摸身边的金属，再摸摸木头：凉的总是金属" },
+        { "say": "所以天冷了，给把手套层布，就是把粗吸管换成细的。", "sub": "所以天冷了，给把手套层布，就是把粗吸管换成细的" }
+      ] },
+    { "type": "statement", "props": { "text": "它没有更冷\n是你的热*走得太快*", "moment": "moment" },
+      "cues": [
+        { "say": "下次你再被门把手冰到，记住：它没更冷，是你的热走得太快。看懂了，打个加一。", "sub": "下次再被门把手冰到：它没更冷，是你的热走得太快。看懂了打个 +1" }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.05, "type": "shutter" },
+    { "scene": 1, "cue": 0, "at": 0.7, "type": "ding" },
+    { "scene": 1, "cue": 1, "at": 0.1, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 1, "at": 0.6, "type": "tick", "dur": 0.5 },
+    { "scene": 1, "cue": 2, "at": 0.1, "type": "pop" },
+    { "scene": 1, "cue": 2, "at": 0.35, "type": "sweep", "amp": 0.08 },
+    { "scene": 1, "cue": 2, "at": 0.75, "type": "drop" },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "tap" },
+    { "scene": 1, "cue": 3, "at": 0.6, "type": "blip" },
+    { "scene": 1, "cue": 4, "at": 0.5, "type": "stamp" },
+    { "scene": 2, "cue": 0, "at": 0.3, "type": "brake" },
+    { "scene": 2, "cue": 1, "at": 0.1, "type": "bubble", "n": 4 },
+    { "scene": 2, "cue": 1, "at": 0.7, "type": "zap" },
+    { "scene": 2, "cue": 2, "at": 0.3, "type": "tap" },
+    { "scene": 2, "cue": 2, "at": 0.5, "type": "tap" },
+    { "scene": 2, "cue": 3, "at": 0.45, "type": "rise", "dur": 0.5, "amp": 0.07 },
+    { "scene": 2, "cue": 3, "at": 0.8, "type": "success" }
+  ]
+}
