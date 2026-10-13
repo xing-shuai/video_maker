@@ -1,0 +1,77 @@
+{
+  "format": "portrait",
+  "date": "2026-10-18",
+  "title": "宝宝的屁，为什么又多又响？",
+  "publishTitle": "这么小的人放这么响的屁，大半是他自己吞进去的空气",
+  "tag": "屁",
+  "cover": { "layout": "chat", "chat": ["谁放的屁", "这么响？！", "……是娃"], "say": "是我", "time": "晚上 9:40", "colors": ["#3B1E63", "#FFD84D"], "title": "这么小的人\n*这么响的屁*", "style": "outline", "badge": "正常吗", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定（母婴方向连更，从候选里点的，计划 10 月 18 日发）。日常：抱着宝宝、给他换尿布，他一蹬腿就是一个响屁，一天好多个，家长担心是胀气、肠胃不好。它背后有一个看不见、画得出的过程：吞进去的空气在肚子里只有两个出口，往上是嗝，往下是屁。和 10-16「打嗝」不重复：那期讲膈肌被顶到，这期讲气从哪来、为什么响。",
+  "field": "人体",
+  "principle": "婴儿肚子里的气主要来自吞进去的空气（吃奶、哭的时候都会吞），其余是肠道细菌分解没消化完的奶时产生的；气要么往上以嗝排出，要么顺着肠子往下以屁排出；婴儿消化道还在发育，频繁排气是正常的，排完舒服就没事；屁响不响取决于气的多少、排得多快和出口收得多紧，婴儿还不会控制着慢慢放；需要警惕的不是屁多，而是肚子又硬又胀、呕吐（尤其绿色或带血）、发烧、持续哭闹哄不好等情况；拍嗝、帮他做蹬自行车的动作、清醒时趴一趴有助于排气",
+  "keywords": ["放屁", "排气", "胀气", "吞空气", "肠道细菌", "屁响"],
+  "next": "宝宝肚子为什么总是鼓鼓的？",
+  "moment": "晚上你把他放在腿上换尿布，他两腿一蹬，“噗”的一声，响得全家都回头",
+  "fun": {
+    "character": "一个气泡“小气”：他吃奶时吞进肚子的一口空气，一心想出去。往上挤不出去，就顺着肠子一路逛到终点，痛痛快快冲出去",
+    "analogy": "肚子里的气像进了一条只有两个出站口的地铁：上面那个口出去是嗝，坐到终点站出去就是屁。当然肠子里没有站台，是肠子一下一下蠕动把气往前推",
+    "twist": "你以为屁多是肠胃出了毛病；其实大半是他自己吞进去的空气，能放出来说明路是通的——要当心的反而是气出不来"
+  },
+  "look": "cream",
+  "art": "comic",
+  "theme": "festive",
+  "mood": "playful",
+  "music": { "groove": "disco" },
+  "voice": "wan",
+  "transition": "mix",
+  "guess": { "q": "宝宝的*屁*，大半是哪来的？", "options": ["吃坏了肚子", "吞进去的空气", "着凉了"], "answer": 1, "common": 0, "at": [0, 1], "reveal": [1, 2, 0.4] },
+  "nudges": [ { "at": [2, 2, 0.7], "kind": "share", "text": "嫌他屁多的那个人" } ],
+  "sources": [
+    { "title": "Norton Children's（诺顿儿童医院）：Is my newborn sick or just gassy?（气多常是吃奶或哭的时候吞了空气；婴儿的消化系统还在发育，肠道细菌等也有份；正常的排气：喂后打嗝、使劲、蜷腿、频繁排气，排完就好；发烧、呕吐或腹泻、吃得差、精神变差提示生病；绿色或带血的呕吐、肚子又硬又胀、3 个月内发烧 38℃ 以上马上去急诊；拍嗝、喂后竖抱、蹬腿、趴一趴有助于排气）", "url": "https://nortonchildrens.com/news/gas-relief-for-babies/" },
+    { "title": "美国儿科学会 HealthyChildren.org：Breaking Up Gas（吞进去的空气越多，气可能越多；喂奶中途和喂完都拍嗝；帮宝宝做蹬自行车的动作、在看护下趴一趴，可以帮气排出来；食物不是婴儿胀气的唯一原因）", "url": "https://www.healthychildren.org/English/ages-stages/baby/diapers-clothing/Pages/Breaking-Up-Gas.aspx" },
+    { "title": "Britannica：Intestinal gas（肠道里的气一部分是吞进去的空气，一部分是结肠细菌分解食物残渣产生的氢气、甲烷等；气味来自很少量的含硫气体）", "url": "https://www.britannica.com/science/intestinal-gas" },
+    { "title": "theSkimm 采访消化科医生 Joseph Weiss：Why Are Some Farts So Loud?（屁响不响取决于气的多少、排出的快慢和肛门括约肌收得多紧；能控制括约肌的人可以慢慢地、不出声地放）", "url": "https://www.theskimm.com/digestive-health/why-are-some-farts-loud" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "air", "kicker": "每日一问", "title": "屁为什么*又多又响*？" },
+      "cues": [
+        { "say": "屁这么多，不是他肠胃坏了——哪怕你抱着他，他响得像个大人。", "sub": "屁这么多，不是他肠胃坏了，哪怕你抱着他，他响得像个大人" },
+        { "say": "这么多气，是哪来的？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "air", "chapter": "气从哪来", "fallback": { "type": "flow", "props": { "heading": "肚子里的气，两个出口", "nodes": [ { "id": "a", "icon": "🍼", "label": "吞进空气", "x": 500, "y": 120 }, { "id": "b", "icon": "⬆️", "label": "往上：嗝", "x": 250, "y": 600 }, { "id": "c", "icon": "⬇️", "label": "往下：屁", "x": 750, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "一部分", "at": 0 }, { "from": "a", "to": "c", "label": "剩下的", "at": 1 } ] } } },
+      "cues": [
+        { "say": "气进了肚子，只有两条路。往上走，是嗝。" },
+        { "say": "往下走，一路逛到出口，就是屁。" },
+        { "say": "这些气，大半是他自己吞的：吃奶吞，哭也吞。", "gap": 0.6 },
+        { "say": "还有一些，是肠子里的细菌吃剩奶的时候放出来的。", "gap": 0.8 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "loud", "chapter": "为什么响", "fallback": { "type": "bullets", "props": { "heading": "屁多屁响，要不要紧", "variant": "list", "items": [ { "icon": "💨", "title": "出口小、气又急：所以响" }, { "icon": "🚩", "title": "肚子硬鼓、吐、发烧：看医生" }, { "icon": "🚲", "title": "多拍嗝，蹬蹬小自行车" } ] } } },
+      "cues": [
+        { "say": "那为什么这么响？出口小，气又急，一冲就响。" },
+        { "say": "你会憋着慢慢放，他还不会。", "gap": 0.6 },
+        { "say": "要当心的反而是气出不来：肚子又硬又鼓、吐、发烧、哭得哄不住，去看医生。这条转给嫌他屁多的人。", "sub": "要当心的是气出不来：肚子又硬又鼓、吐、发烧、哄不住，去看医生" },
+        { "say": "平时多拍嗝，帮他蹬蹬小自行车。" }
+      ] },
+    { "type": "statement", "props": { "text": "能放出来\n*就是通的*", "moment": "moment" },
+      "cues": [ { "say": "下次他又噗的一声，你别皱眉，这是路通了。看懂了，打个加一。", "sub": "下次他又“噗”的一声，你别皱眉，这是路通了。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.1, "type": "bubble", "n": 3 },
+    { "scene": 1, "cue": 0, "at": 0.8, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.15, "type": "sweep", "amp": 0.07 },
+    { "scene": 1, "cue": 1, "at": 0.9, "type": "thud" },
+    { "scene": 1, "cue": 2, "at": 0.4, "type": "ding" },
+    { "scene": 1, "cue": 2, "at": 0.75, "type": "bubble", "n": 4 },
+    { "scene": 1, "cue": 3, "at": 0.3, "type": "tick", "dur": 0.9, "every": 0.2 },
+    { "scene": 1, "cue": 3, "at": 0.8, "type": "pop" },
+    { "scene": 2, "cue": 0, "at": 0.55, "type": "rise", "dur": 0.6, "amp": 0.07 },
+    { "scene": 2, "cue": 0, "at": 0.85, "type": "thud" },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "wind", "dur": 0.9, "amp": 0.05 },
+    { "scene": 2, "cue": 1, "at": 0.85, "type": "zap" },
+    { "scene": 2, "cue": 2, "at": 0.08, "type": "brake" },
+    { "scene": 2, "cue": 2, "at": 0.3, "type": "stamp" },
+    { "scene": 2, "cue": 2, "at": 0.6, "type": "chime" },
+    { "scene": 2, "cue": 3, "at": 0.3, "type": "tap" },
+    { "scene": 2, "cue": 3, "at": 0.7, "type": "success" }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "format": "portrait",
+  "date": "2026-10-17",
+  "title": "吐出来的奶，为什么像豆腐渣？",
+  "publishTitle": "那一口“豆腐渣”不是奶坏了，是他的胃在点豆腐",
+  "tag": "续集",
+  "cover": { "layout": "lens", "title": "喝的是奶\n吐的是*豆腐渣*", "style": "band", "badge": "坏了吗", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户指定（母婴方向连更，从候选里点的，计划 10 月 17 日发）。日常：宝宝吐出来的奶一块一块像豆腐渣，还有点酸味，家长以为奶坏了、消化不良。续集：往期三期吐奶（10-05 讲为什么吐、10-09 讲时间线、10-11 讲为什么越大越凶）都没讲“吐出来的东西为什么是这个样子”；这一期只答这一个问题——奶遇到胃酸凝成块，是消化的第一步，为什么吐只用一句带过。",
+  "field": "人体",
+  "principle": "奶进到胃里和酸性的胃液混在一起，奶里的酪蛋白在酸和胃蛋白酶的作用下聚集、凝结成块，这是消化蛋白质的第一步；所以刚吃完马上吐出来的还是奶的样子，在胃里待过一阵再吐出来就是一块一块的凝乳，带点酸味；凝不凝块本身不说明有问题，宝宝精神好、吃得好、体重在长就不用担心；喷射状呕吐、吐出绿色或黄色的液体（胆汁）、带血、体重不长、拒食要看医生",
+  "keywords": ["豆腐渣", "奶瓣", "凝乳", "胃酸", "酪蛋白", "吐奶的样子"],
+  "allowRepeat": true,
+  "next": "奶为什么会从鼻子里喷出来？",
+  "moment": "喂完奶过了一会儿，你抱着他，他“噗”地吐出一口——一块一块白的，像豆腐渣，还有点酸",
+  "fun": {
+    "character": "一滴奶“小奶”：滑溜溜的一滴，想就这么舒舒服服地待着；可一掉进胃里的酸，它身上的蛋白就抱成了团，变成一粒白疙瘩",
+    "analogy": "胃在点豆腐：豆浆点了卤会凝成豆花，奶碰到胃酸也凝成一块一块的，这是消化的第一步。当然胃里放的不是卤水，是胃酸和消化酶",
+    "twist": "你以为成了渣是奶坏了、消化不良；其实恰恰说明胃在干活——刚吃完就吐的，反而还是奶的样子"
+  },
+  "look": "storybook",
+  "art": "crayon",
+  "theme": "sunset",
+  "mood": "curious",
+  "music": { "groove": "tresillo" },
+  "voice": "fengyue",
+  "transition": "mix",
+  "guess": { "q": "吐奶像*豆腐渣*，说明什么？", "options": ["奶坏了", "消化不良", "在胃里待过一会儿"], "answer": 2, "common": 1, "at": [0, 1], "reveal": [1, 3, 0.6] },
+  "nudges": [ { "at": [2, 1, 0.65], "kind": "share", "text": "帮你带娃的那个人" } ],
+  "sources": [
+    { "title": "WebMD：Why Is a Baby Spitting Up Curdled Milk?（吐出来的奶如果已经和胃酸混过，就会是凝块状；刚喂完就吐的多半还是顺滑的奶样；宝宝清醒、体重在长、没有别的不适时不用担心；带血、发绿发黄、体重下降、拒食要联系医生）", "url": "https://www.webmd.com/baby/why-is-a-baby-spitting-up-curdled-milk" },
+    { "title": "Healthline（经注册护士、国际认证泌乳顾问医学审阅）：Baby Spitting Up Curdled Milk（母乳或配方奶和酸性的胃液混合后凝结；喂完马上吐的像奶，过一阵再吐的更容易是凝块；喷射状呕吐、体重下降提示幽门狭窄，要马上就医）", "url": "https://www.healthline.com/health/baby/baby-spitting-up-curdled-milk" },
+    { "title": "西雅图儿童医院 Seattle Children's：Reflux (Spitting Up)（正常的吐奶：一次一两口、不费劲、不哭；约一半的宝宝会有，多数一岁前好转；吐血或吐胆汁——绿色或黄色的液体——马上去急诊；用力的呕吐一天好几次、长得不好、不肯吃、呛咳喘要联系医生；幽门狭窄多在 2 周到 2 个月出现喷射状呕吐）", "url": "https://www.seattlechildrens.org/conditions/a-z/reflux-spitting-up/" },
+    { "title": "Frontiers in Nutrition (2024)：婴儿配方奶在模拟胃消化中的凝块（体外实验：酪蛋白胶束在酸和胃蛋白酶作用下凝聚成凝块，之后蛋白再被逐步水解；酪蛋白比例高的凝得更多）", "url": "https://www.frontiersin.org/articles/10.3389/fnut.2024.1507093/full" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "hero": "curd", "kicker": "每日一问", "title": "吐的奶为什么像*豆腐渣*？" },
+      "cues": [
+        { "say": "吐出来一块一块像豆腐渣，不是奶坏了——哪怕你闻着还有点酸。", "sub": "吐出来一块一块像豆腐渣，不是奶坏了，哪怕你闻着还有点酸" },
+        { "say": "那像豆腐渣，说明什么？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "curd", "chapter": "奶怎么成渣", "fallback": { "type": "flow", "props": { "heading": "奶在胃里发生了什么", "nodes": [ { "id": "a", "icon": "🍼", "label": "奶进了胃", "x": 500, "y": 120 }, { "id": "b", "icon": "🧪", "label": "碰到胃酸", "x": 500, "y": 500 }, { "id": "c", "icon": "🧀", "label": "凝成小块", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "泡进去", "at": 1 }, { "from": "b", "to": "c", "label": "蛋白抱团", "at": 2 } ] } } },
+      "cues": [
+        { "say": "奶一进胃，就泡进了胃酸里。" },
+        { "say": "奶里的蛋白一碰酸，就抱成一团一团的小块，像点豆腐。" },
+        { "say": "这是消化的第一步：先凝成块，再慢慢拆开。", "gap": 0.7 },
+        { "say": "所以刚吃完就吐，还是奶的样子；过一会儿再吐，就成了豆腐渣。", "sub": "所以刚吃完就吐，还是奶的样子；过一会儿再吐，就成了豆腐渣", "gap": 0.8 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "watch", "chapter": "该看什么", "fallback": { "type": "bullets", "props": { "heading": "别看渣，看这几样", "variant": "list", "items": [ { "icon": "🚩", "title": "喷着吐、发绿发黄、带血：看医生" }, { "icon": "⚖️", "title": "不长肉：看医生" }, { "icon": "😊", "title": "照样笑照样吃：没事" } ] } } },
+      "cues": [
+        { "say": "为什么会吐，前几期讲过。渣不渣不要紧，要看的是另外几样。", "sub": "为什么会吐，前几期讲过。渣不渣不要紧，要看的是另外几样" },
+        { "say": "喷着吐、吐出来发绿发黄、带血，或者不长肉，别等，去看医生。这条转给帮你带娃的人。", "sub": "喷着吐、发绿发黄、带血，或不长肉，别等，去看医生。转给带娃的人" },
+        { "say": "他吐完照样笑、照样吃，体重在长，那就只是多洗件衣服的事。", "sub": "他吐完照样笑、照样吃，体重在长，那就只是多洗件衣服的事" }
+      ] },
+    { "type": "statement", "props": { "text": "成了渣\n是*胃在干活*", "moment": "moment" },
+      "cues": [ { "say": "下次他又吐出一口豆腐渣，你先看他：精神好、吃得香，擦干净就行。看懂了，打个加一。", "sub": "下次他又吐豆腐渣，你先看他：精神好、吃得香就行。看懂了打个 +1" } ] }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.15, "type": "pour", "dur": 1.0, "amp": 0.06 },
+    { "scene": 1, "cue": 0, "at": 0.7, "type": "bubble", "n": 4 },
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "count", "n": 4, "dur": 1.4 },
+    { "scene": 1, "cue": 1, "at": 0.85, "type": "pop" },
+    { "scene": 1, "cue": 2, "at": 0.2, "type": "ding" },
+    { "scene": 1, "cue": 2, "at": 0.7, "type": "tick", "dur": 0.9, "every": 0.22 },
+    { "scene": 1, "cue": 3, "at": 0.12, "type": "whoosh", "amp": 0.08 },
+    { "scene": 1, "cue": 3, "at": 0.68, "type": "thud" },
+    { "scene": 2, "cue": 0, "at": 0.6, "type": "success" },
+    { "scene": 2, "cue": 1, "at": 0.06, "type": "stamp" },
+    { "scene": 2, "cue": 1, "at": 0.22, "type": "stamp" },
+    { "scene": 2, "cue": 1, "at": 0.36, "type": "tap" },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "brake" },
+    { "scene": 2, "cue": 2, "at": 0.2, "type": "bloom" },
+    { "scene": 2, "cue": 2, "at": 0.8, "type": "sparkle", "dur": 0.7, "n": 5, "amp": 0.08 }
+  ]
+}
