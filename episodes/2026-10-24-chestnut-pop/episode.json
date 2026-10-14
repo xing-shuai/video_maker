@@ -1,0 +1,400 @@
+{
+  "format": "portrait",
+  "date": "2026-10-24",
+  "title": "栗子不划一刀，为什么会炸？",
+  "publishTitle": "给栗子划的那一刀，其实是给一口小高压锅开了个阀",
+  "tag": "炒栗子",
+  "structure": "guess",
+  "cover": {
+    "title": "没人碰它\n*自己炸了*",
+    "style": "band",
+    "badge": "忘划一刀",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "日常 + 应时：十月中是新栗子上市、糖炒栗子摆满街的时候，十月中旬起北方一轮轮冷空气降温（中央气象台预报 10 月 11–13 日北方大部降温 4–6℃，东北 14–15 日气温新低），霜降（10-23）刚过，正是买栗子回家自己烤的时节；家里用空气炸锅、烤箱、微波炉烤栗子，没划口的会在锅里“嘭”地炸开，是很多人真碰到过的事。背后有一个看不见、画得出的过程：栗肉里的水变成蒸汽，被硬壳封住，压力越憋越大。往期做过柿子涩、苹果变黄、螃蟹变红（都是色素或单宁的化学），没有做过蒸汽压力；最近两期都是人体，这期换厨房。今天的微博、百度、抖音榜单没有检索到当天的具体条目（搜索只拿到 10-12 的霸王茶姬买一送一、郑钦文中网夺冠等，前者是促销、后者是赛事，和日常科普搭不上）。 计划 10 月 24 日发（10-14 至 10-23 已经各排了一期，这期接在队列后面）。",
+  "field": "厨房",
+  "principle": "生栗肉里四成多是水；加热时水变成水蒸气，体积在常压下胀大约 1600 多倍，而又硬又韧的栗子壳把蒸汽封在里面出不去，壳里的压力越憋越高，直到壳撑不住而炸裂，烫的栗肉和碎壳一起飞出；壳里那点空气受热也会膨胀，但按气体定律从室温加热到一两百度只胀大一半上下，不是主因；烤之前在壳上划一刀或扎个孔，就给蒸汽留了出口，压力憋不起来",
+  "keywords": [
+    "栗子",
+    "划口",
+    "爆开",
+    "水蒸气",
+    "蒸汽压力",
+    "空气炸锅"
+  ],
+  "next": "糖炒栗子，为什么要放在沙子里炒？",
+  "moment": "晚上你把一把刚买的生栗子倒进空气炸锅，没划口就按下了开关，几分钟后锅里“嘭”的一声",
+  "fun": {
+    "character": "栗肉里的一滴水“小水”：它只想出去透口气。一受热就变成一团蒸汽，越胀越大，挤在壳里出不去，急得满头大汗，最后连壳带它一起“嘭”地冲了出去；划了口以后，它顺着口子嘶嘶地溜了出去",
+    "analogy": "一颗栗子就是一口没装阀门的小高压锅：锅里的水烧成蒸汽，阀门不开，压力就一直往上顶；划的那一刀就是给它装上的泄气阀。当然栗子壳没有钢锅结实，顶不住了就裂",
+    "twist": "你以为是壳里的空气被烤胀了把它撑炸的；其实空气只能胀大一半上下，真正撑炸它的是它自己身上的水——它是被自己憋炸的"
+  },
+  "look": "pop",
+  "art": "comic",
+  "theme": "festive",
+  "mood": "playful",
+  "music": {
+    "groove": "tresillo"
+  },
+  "voice": "fengyue",
+  "transition": "mix",
+  "guess": {
+    "label": "猜猜看",
+    "q": "把它*撑炸*的，是什么？",
+    "options": [
+      "壳里的空气",
+      "栗子里的油",
+      "栗肉里的水"
+    ],
+    "answer": 2,
+    "common": 0,
+    "at": [
+      0,
+      1
+    ],
+    "reveal": [
+      1,
+      2,
+      0.45
+    ]
+  },
+  "nudges": [
+    {
+      "at": [
+        2,
+        1,
+        0.1
+      ],
+      "kind": "look",
+      "text": "栗子壳上有没有口子"
+    }
+  ],
+  "signoff": {
+    "label": "评论区",
+    "text": "你家炸过栗子吗？回个“炸过”",
+    "key": "炸过"
+  },
+  "sources": [
+    {
+      "title": "Michigan State University Extension：Chestnuts history and roasting tips（烤之前要在壳上扎一两个孔或划个 X，否则壳里的蒸汽压力会让栗子带着很大的响声和力道炸开）",
+      "url": "https://www.canr.msu.edu/news/chestnuts_history_and_roasting_tips"
+    },
+    {
+      "title": "USDA FoodData Central：Nuts, chestnuts, chinese, raw（FDC ID 170164：每 100 克含水约 44 克）",
+      "url": "https://fdc.nal.usda.gov/food-details/170164/nutrients"
+    },
+    {
+      "title": "University of Illinois Physics Van Q&A：Water Expanding the Most（常压下 100℃ 的水变成水蒸气，体积约胀大 1600 倍）",
+      "url": "https://van.physics.illinois.edu/qa/listing.php?id=1734"
+    },
+    {
+      "title": "MIT 10.213 Expansion Problem（蒸汽表：100℃ 液态水比容 1.044 cm³/g，饱和水蒸气 1673 cm³/g）",
+      "url": "https://web.mit.edu/10.213/oldpages/f99/examples/expansion/solution/work/index.html"
+    },
+    {
+      "title": "Britannica：Charles's law（压力不变时，气体体积与绝对温度成正比：从 20℃ 加热到 200℃，体积约为原来的 1.6 倍）",
+      "url": "https://www.britannica.com/science/Charless-law"
+    },
+    {
+      "title": "Tasting Table：The Reason You'll Want To Score Chestnuts Before Roasting（划口让蒸汽有出口；烤完顺着口子更好剥）",
+      "url": "https://www.tastingtable.com/1385296/score-chestnuts-before-roasting"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "hero": "inside",
+        "kicker": "每日一问",
+        "title": "栗子为什么*自己炸了*？"
+      },
+      "cues": [
+        {
+          "say": "栗子没人碰，自己在锅里炸了——就因为你没划这一刀。",
+          "sub": "栗子没人碰，自己在锅里炸了，就因为你没划这一刀"
+        },
+        {
+          "say": "把它撑炸的，是什么？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "inside",
+        "chapter": "壳里憋着啥",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "壳里发生了什么",
+            "nodes": [
+              {
+                "id": "a",
+                "icon": "🌰",
+                "label": "栗肉四成多是水",
+                "x": 500,
+                "y": 100
+              },
+              {
+                "id": "b",
+                "icon": "♨️",
+                "label": "水变蒸汽",
+                "x": 500,
+                "y": 400
+              },
+              {
+                "id": "c",
+                "icon": "🔒",
+                "label": "硬壳封住",
+                "x": 500,
+                "y": 680
+              },
+              {
+                "id": "d",
+                "icon": "💥",
+                "label": "撑不住就炸",
+                "x": 500,
+                "y": 930
+              }
+            ],
+            "links": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "一受热",
+                "at": 2
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "胀 1600 倍",
+                "at": 3
+              },
+              {
+                "from": "c",
+                "to": "d",
+                "label": "越憋越高",
+                "at": 5
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "切开看：硬壳里塞满了栗肉，快一半是水。",
+          "sub": "切开看：硬壳里塞满了栗肉，快一半（约 44%）是水"
+        },
+        {
+          "say": "锅一热，壳里的空气是会胀，可也就胀一半上下。",
+          "gap": 0.8
+        },
+        {
+          "say": "真正撑炸它的，是它自己的水——它是被自己憋炸的。",
+          "sub": "真正撑炸它的，是它自己的水：它是被自己憋炸的"
+        },
+        {
+          "say": "水变成蒸汽，胀大一千六百多倍：二十来滴水，就能撑满一个大饮料瓶。",
+          "sub": "水变成蒸汽胀 1600 多倍：20 来滴水撑满一个大饮料瓶"
+        },
+        {
+          "say": "可栗子壳又硬又韧，蒸汽出不去，像一口没装阀门的高压锅。"
+        },
+        {
+          "say": "壳没锅结实，憋到撑不住，嘭！烫栗肉和碎壳一起飞出来。",
+          "sub": "壳没锅结实，憋到撑不住——嘭！烫栗肉和碎壳一起飞出来"
+        },
+        {
+          "say": "所以没划口的栗子，别直接进烤箱、空气炸锅和微波炉。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "cut",
+        "chapter": "划一刀",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "划不划这一刀",
+            "left": {
+              "label": "不划",
+              "icon": "💥",
+              "title": "蒸汽出不去",
+              "points": [
+                "越憋越高",
+                "撑炸"
+              ],
+              "tone": "bad"
+            },
+            "right": {
+              "label": "划一刀",
+              "icon": "♨️",
+              "title": "蒸汽有出口",
+              "points": [
+                "嘶嘶跑掉",
+                "憋不起来"
+              ],
+              "tone": "good"
+            },
+            "verdict": "那一刀就是泄气阀"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "划一刀，就是给它装个阀：蒸汽从口子嘶嘶跑掉，压力憋不起来。"
+        },
+        {
+          "say": "看一眼你买的栗子，壳上有没有一道口子？"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "给蒸汽\n*留条路*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次你把栗子倒进锅前，先给它留条路。炸过栗子吗？回个“炸过”。",
+          "sub": "下次你把栗子倒进锅前，先给它留条路。炸过栗子吗？回个“炸过”"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.0,
+      "dt": 1.4,
+      "type": "thud",
+      "amp": 0.9
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.15,
+      "type": "shutter"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.6,
+      "type": "whoosh"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.85,
+      "type": "pour",
+      "dur": 0.8,
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.3,
+      "type": "up"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.8,
+      "type": "drop"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.35,
+      "type": "bubble",
+      "n": 4
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.15,
+      "type": "rise",
+      "dur": 1.2,
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.7,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.35,
+      "type": "stamp"
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.6,
+      "type": "heartbeat"
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.42,
+      "type": "thud",
+      "amp": 1.0
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.45,
+      "type": "zap"
+    },
+    {
+      "scene": 1,
+      "cue": 6,
+      "at": 0.3,
+      "type": "click"
+    },
+    {
+      "scene": 1,
+      "cue": 6,
+      "at": 0.75,
+      "type": "fail"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.15,
+      "type": "tap"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.45,
+      "type": "wind",
+      "dur": 1.2,
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.85,
+      "type": "success"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.2,
+      "type": "shutter"
+    }
+  ]
+}
