@@ -1,0 +1,30 @@
+{
+ "cabinet": {
+  "title": "This traffic light controller, at the corner of Princess and Front, is more complicated than I would have imagined, 2014 01 13 (6).jpg",
+  "author": "booledozer",
+  "license": "公有领域",
+  "licenseUrl": "",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:This_traffic_light_controller,_at_the_corner_of_Princess_and_Front,_is_more_complicated_than_I_would_have_imagined,_2014_01_13_(6).jpg",
+  "id": "commons:30649653",
+  "credit": "booledozer · 公有领域 · Wikimedia Commons",
+  "kind": "image",
+  "file": "cabinet.jpg",
+  "w": 1920,
+  "h": 1440
+ },
+ "loops": {
+  "title": "Traffic signal loop markings, Seattle",
+  "author": "joshua_putnam",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "Flickr",
+  "page": "https://www.flickr.com/photos/97437961@N00/9246621367",
+  "id": "openverse:2eeef331-5474-461e-86ad-5a4d2f6a6183",
+  "credit": "joshua_putnam · CC BY 2.0 · Flickr",
+  "kind": "image",
+  "file": "loops.jpg",
+  "w": 1024,
+  "h": 715
+ }
+}
