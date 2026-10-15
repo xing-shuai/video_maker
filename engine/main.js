@@ -49,8 +49,7 @@ function hud(t, sc) {
   ctx.save(); ctx.globalAlpha = a;
   // portrait: below the platform's own top bar, on the content column's edges
   const x = PORTRAIT ? SAFE.x : 48, y = PORTRAIT ? 204 : 56, k = PORTRAIT ? 1.2 : 1;
-  const w = txt(M.series || '', x, y, { size: 24 * k, weight: 900, fam: F.serif, color: COL.accent });
-  txt('  ' + (M.date || '').replace(/-/g, '.'), x + w, y - 1, { size: 18 * k, fam: F.mono, weight: 500, color: COL.dim });
+  txt(M.series || '', x, y, { size: 24 * k, weight: 900, fam: F.serif, color: COL.accent });
   if (M.tag) txt(M.tag, W - x, y - 1, { size: 20 * k, weight: 700, color: COL.dim, align: 'right', ls: 2 });
   ctx.restore();
   ctx.fillStyle = COL.line; ctx.fillRect(0, H - 4, W, 4);

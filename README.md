@@ -27,8 +27,8 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 
 | 领域 | 风格候选 | 画风候选 |
 |---|---|---|
-| 数码 | 蓝图 `blueprint` → 复古终端 `crt` → 手绘笔记 `notebook` | 线稿 `line` → 像素 `pixel` → 钢笔手绘 `pen` |
-| 网络通信 | 深色霓虹 `night` → 蓝图 `blueprint` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 线稿 `line` → 钢笔手绘 `pen` |
+| 数码 | 蓝图 `blueprint` → 复古终端 `crt` → 黑白线稿 `lineart` → 手绘笔记 `notebook` | 线稿 `line` → 像素 `pixel` → 黑白线稿 `lineart` → 钢笔手绘 `pen` |
+| 网络通信 | 深色霓虹 `night` → 蓝图 `blueprint` → 黑白线稿 `lineart` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 线稿 `line` → 黑白线稿 `lineart` → 钢笔手绘 `pen` |
 | 数学 | 黑板 `chalk` → 纸面 `paper` → 手绘笔记 `notebook` | 手绘 `sketch` → 平涂 `flat` → 钢笔手绘 `pen` |
 | 物理 | 黑板 `chalk` → 蓝图 `blueprint` → 手绘笔记 `notebook` | 手绘 `sketch` → 线稿 `line` → 钢笔手绘 `pen` |
 | 天文历法 | 深色霓虹 `night` → 晚霞 `dusk` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 平涂 `flat` → 钢笔手绘 `pen` |
@@ -37,7 +37,7 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 | 人体 | 手写白板 `memo` → 绘本 `storybook` → 奶油 `cream` → 纸面 `paper` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 蜡笔 `crayon` → 剪纸叠层 `cutout` → 平涂 `flat` → 钢笔手绘 `pen` |
 | 厨房 | 手写白板 `memo` → 拼贴剪纸 `collage` → 牛皮纸 `kraft` → 绘本 `storybook` → 奶油 `cream` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 剪纸叠层 `cutout` → 手绘 `sketch` → 蜡笔 `crayon` → 钢笔手绘 `pen` |
 | 交通 | 蓝图 `blueprint` → 撞色贴纸 `pop` → 手绘笔记 `notebook` | 线稿 `line` → 漫画描边 `comic` → 钢笔手绘 `pen` |
-| 工程 | 蓝图 `blueprint` → 牛皮纸 `kraft` → 手绘笔记 `notebook` | 线稿 `line` → 剪纸叠层 `cutout` → 钢笔手绘 `pen` |
+| 工程 | 蓝图 `blueprint` → 牛皮纸 `kraft` → 黑白线稿 `lineart` → 手绘笔记 `notebook` | 线稿 `line` → 剪纸叠层 `cutout` → 黑白线稿 `lineart` → 钢笔手绘 `pen` |
 | 消费 | 手写白板 `memo` → 拼贴剪纸 `collage` → 撞色贴纸 `pop` → 奶油 `cream` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 漫画描边 `comic` → 剪纸叠层 `cutout` → 钢笔手绘 `pen` |
 | 心理 | 手写白板 `memo` → 绘本 `storybook` → 晚霞 `dusk` → 奶油 `cream` → 手绘笔记 `notebook` | 简笔线条 `doodle` → 蜡笔 `crayon` → 平涂 `flat` → 剪纸叠层 `cutout` → 钢笔手绘 `pen` |
 | 声音 | 晚霞 `dusk` → 深色霓虹 `night` → 手绘笔记 `notebook` | 霓虹光管 `neon` → 平涂 `flat` → 钢笔手绘 `pen` |
@@ -46,12 +46,13 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 怎么读这张表：
 
 - **默认是每行的第一个**：除了天文历法（深色霓虹 + 霓虹光管），所有领域都是手绘笔记 `notebook` + 钢笔手绘 `pen`。连着很多期用它是正常的。
-- **三种按题目类型选的风格**（不是轮换，题目合适才用）：
+- **四种按题目类型选的风格**（不是轮换，题目合适才用）：
 
   | 风格 + 画风 | 在哪些领域 | 什么题目用 | 什么题目不用 |
   |---|---|---|---|
   | 手写白板 `memo` + 简笔线条 `doodle` | 人体、心理、消费、厨房 | “一个习惯 / 一个误区 / 该怎么做”，画个小人、一个圈、几个箭头就能讲清 | 要靠颜色区分几组数据、需要 3D、要画精确结构 |
   | 拼贴剪纸 `collage` + 剪纸叠层 `cutout` | 消费、厨房 | 主角是实物：商品、券、小票、食材、厨具 | 细线图表、数据密集、需要 3D |
+  | 黑白线稿 `lineart` + 黑白线稿 `lineart` | 数码、网络通信、工程 | 讲一样东西、一套机制怎么运转：几个方框、箭头、一个小人就能画清 | 需要 3D、要靠颜色区分很多组数据 |
   | 绘本 `storybook` + 蜡笔 `crayon` | 人体、心理、生物、自然、厨房 | 母婴和孩子的题目首选；别的题目温和、东西能画得大而圆时也可以 | 需要 3D、要画精确结构或细密图表 |
 
   讲“人怎么做”用白板，讲“东西怎么回事”用拼贴；两个都不明显合适时用默认的手绘笔记。

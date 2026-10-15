@@ -94,6 +94,12 @@ const LOOKS = {
     themes: th3('#2F9E6E', '#E0474C', '#E0474C', '#3B7DDD', '#E0474C', '#E0474C', '#E0474C', '#3B7DDD', '#E0474C', '#E0474C', '#3B7DDD', '#E0474C', '#7A5CA8', '#E0474C', '#E0474C', '#2F9E6E', '#3B7DDD', '#E0474C', '#3B7DDD', '#E0474C', '#E0474C'),
     card: { rad: 0, lw: 4, rough: true, bare: true }, fonts: { sans: '"Hand","Noto Sans CJK SC"', serif: '"Hand","Noto Sans CJK SC"', disp: '"Hand","Noto Sans CJK SC"' },
   },
+  lineart: {    // black pen line art on warm off-white paper, one orange accent; panels cast a hatched shadow (art "lineart")
+    dark: false, on: '#FBF8F2', veil: '248,243,235', marker: true, markerColor: 'accent',
+    col: { bg: '#F8F3EB', ink: '#262626', dim: '#6B6862', faint: '#BDB6AA', line: '#DED6C8', panel: '#FBF8F2', mint: '#4E8F5A', hot: '#D9483B', sun: '#F0B43C', violet: '#7A5CA8', blue: '#3F6FA8' },
+    themes: th3('#E8743B', '#3F6FA8', '#D9483B', '#E8743B', '#3F6FA8', '#D9483B', '#E8743B', '#4E8F5A', '#D9483B', '#E8743B', '#3F6FA8', '#D9483B', '#E8743B', '#7A5CA8', '#D9483B', '#E8743B', '#4E8F5A', '#D9483B', '#E8743B', '#3F6FA8', '#D9483B'),
+    card: { rad: 0, lw: 3, rough: true, hatch: true }, penLabel: true, fonts: { serif: '"Noto Sans CJK SC"', disp: '"Noto Sans CJK SC"' },
+  },
   collage: {    // cut-and-paste: cardboard ground, torn paper pieces, washi-tape labels, headline letters each on its own scrap
     dark: false, on: '#F7F1E3', veil: '196,167,123', marker: 'ransom', tape: true,
     col: { bg: '#C4A77B', ink: '#1B1B1B', dim: '#5A4830', faint: '#A68B62', line: '#B39669', panel: '#F7F1E3', mint: '#1E6B63', hot: '#D9442B', sun: '#F0B93B', violet: '#7C5C9C', blue: '#3F7FA6' },
@@ -253,7 +259,7 @@ function segs(list, x, y, o = {}, n = Infinity) {
       G.art = art;
     } else if (LOOK.marker && c === COL.accent && (o.size || 32) >= 44 && part.trim()) {      // the look marks big key words with a highlighter instead of colouring them
       const z = o.size || 32, w = tw(part, o), my = y - (o.base === 'middle' ? 0 : z * 0.34);
-      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= 0.6 * (o.alpha ?? 1); ctx.strokeStyle = COL.sun; ctx.lineWidth = z * 0.62;
+      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha *= 0.6 * (o.alpha ?? 1); ctx.strokeStyle = COL[LOOK.markerColor] || COL.sun; ctx.lineWidth = z * 0.62;
       ctx.beginPath(); ctx.moveTo(cx - 6, my + z * 0.04); ctx.lineTo(cx + w + 6, my - z * 0.02); ctx.stroke(); ctx.restore();
       cx += txt(part, cx, y, { ...o, color: COL.ink });
     } else cx += txt(part, cx, y, { ...o, color: c || o.color });
@@ -285,6 +291,14 @@ function pill(s, x, y, o = {}) {
     ctx.lineTo(w / 2 + 10, -hgt / 2); for (let i = 1; i <= 4; i++) ctx.lineTo(w / 2 + (i % 2 ? 4 : 10), -hgt / 2 + hgt * i / 4);
     ctx.lineTo(-w / 2 - 10, hgt / 2); for (let i = 3; i >= 0; i--) ctx.lineTo(-w / 2 - (i % 2 ? 4 : 10), -hgt / 2 + hgt * i / 4); ctx.fill(); ctx.restore();
     txt(s, -w / 2 + padX, 1, { size, weight: o.weight || 700, fam: o.fam || F.sans, color: c === COL.ink ? COL.panel : COL.ink, base: 'middle', ls: o.ls });
+    ctx.restore(); G.art = art; return w;
+  }
+  if (LOOK.penLabel && (o.bg || o.border)) {      // a label in a pen box with a hatched shadow: a wash of its colour on paper, the type in ink
+    const c = o.bg || o.border, dark = c === COL.ink, K = LOOK.col, art = G.art; G.art = false;      // the look's own ink and paper: over a photo COL is the night palette
+    ctx.save(); ctx.globalAlpha *= o.alpha ?? 1;
+    hatchShadow(r, 6, 1, K.ink); fillR(r, dark ? K.ink : K.panel); if (!dark && o.bg) fillR(r, c, 0, 0.3);
+    roughBox(r, K.ink, 2.5);
+    txt(s, rx + padX, y + 1, { size, weight: o.weight || 600, fam: o.fam || F.sans, color: dark ? '#FFFFFF' : K.ink, base: 'middle', ls: o.ls });      // pure white: the art style leaves it alone
     ctx.restore(); G.art = art; return w;
   }
   ctx.save(); ctx.globalAlpha *= o.alpha ?? 1;
@@ -380,6 +394,16 @@ function roughBox(r, color, lw = 3, a = 1) {
   }
   ctx.restore();
 }
+// diagonal hatching in the L-shaped strip a box casts down and to the right (d px)
+function hatchShadow(r, d = 12, a = 1, color = COL.ink) {
+  ctx.save(); ctx.globalAlpha *= 0.75 * a;
+  ctx.beginPath();
+  ctx.moveTo(r.x + r.w, r.y + d); ctx.lineTo(r.x + r.w + d, r.y + d); ctx.lineTo(r.x + r.w + d, r.y + r.h + d);
+  ctx.lineTo(r.x + d, r.y + r.h + d); ctx.lineTo(r.x + d, r.y + r.h); ctx.lineTo(r.x + r.w, r.y + r.h); ctx.closePath(); ctx.clip();
+  ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.beginPath();
+  for (let s = r.x - r.h; s < r.x + r.w + d * 2; s += 6) { ctx.moveTo(s, r.y + r.h + d + 2); ctx.lineTo(s + r.h + d + 4, r.y - 2); }
+  ctx.stroke(); ctx.restore();
+}
 // a card in the look's manner: o.bg, o.border, o.lw, o.rad override it; o.flat skips the look's shadow
 function card(r, o = {}) {
   const K = LOOK.card, rad = o.rad ?? K.rad, plain_ = !o.border || o.border === COL.line, bc = plain_ ? (K.border ? COL[K.border] || K.border : COL.line) : o.border;
@@ -396,9 +420,10 @@ function card(r, o = {}) {
     if (!plain_) { ctx.save(); ctx.translate(r.x + r.w * 0.5, r.y - 2); ctx.rotate(-0.035); ctx.globalAlpha *= 0.85; ctx.fillStyle = o.border; ctx.fillRect(-90, -18, 180, 36); ctx.restore(); }
     G.art = art; return;
   }
-  if (K.rough) {      // a sheet of paper with a flat offset shadow, edged by hand (bare: only the hand-drawn edge)
+  if (K.rough) {      // a sheet of paper with a flat offset shadow (hatch: a hatched one), edged by hand (bare: only the hand-drawn edge)
     const art = G.art; G.art = false;
-    if (!K.bare) { ctx.save(); ctx.globalAlpha *= 0.16; ctx.fillStyle = COL.ink; ctx.fillRect(r.x + 10, r.y + 10, r.w, r.h); ctx.restore(); fillR(r, o.bg || COL.panel, 0); }
+    if (K.hatch) { hatchShadow(r); fillR(r, o.bg || COL.panel, 0); }
+    else if (!K.bare) { ctx.save(); ctx.globalAlpha *= 0.16; ctx.fillStyle = COL.ink; ctx.fillRect(r.x + 10, r.y + 10, r.w, r.h); ctx.restore(); fillR(r, o.bg || COL.panel, 0); }
     roughBox(r, plain_ ? COL.ink : o.border, Math.max(K.lw, o.lw || 0));
     G.art = art; return;
   }

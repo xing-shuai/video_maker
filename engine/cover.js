@@ -310,7 +310,7 @@ const COVER_LAYOUT = {
     cvFull(K[0]);
     const m = name.match(/^(.*?)(\+\d+)?$/) || [0, name, ''];
     cvT(m[1], m[2] ? 500 : 540, 500, 210, { fill: K[1], fam: CVS, ls: -6, max: m[2] ? 820 : 980 }); if (m[2]) cvT(m[2], 960, 500, 150, { fill: K[1], fam: CVS });
-    cvT(`${(TL.meta.date || '').replace(/-/g, '.')} · ${TL.meta.series || ''}`, 1020, 580, 40, { fill: CV_INK, align: 'right', weight: 700 });
+    cvT(TL.meta.series || '', 1020, 580, 40, { fill: CV_INK, align: 'right', weight: 700 });
     sub(c.close ? { x: 40, y: 620, w: 1040, h: 1160 } : { x: 190, y: 600, w: 860, h: 760 }, { w: 0, dy: 20, blur: 40, shadow: 'rgba(0,40,80,0.35)' });
     cvT(a, 60, 1410, 230, { align: 'left', fill: '#FFFFFF', stroke: CV_INK, sw: 30, max: 620 });
     if (b) cvT(b, 60, 1640, 230, { align: 'left', fill: CV_YEL, stroke: CV_INK, sw: 30, max: 620 });

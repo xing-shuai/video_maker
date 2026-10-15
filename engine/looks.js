@@ -151,7 +151,6 @@ const LOOK_FX = {
       txt(String(sc.idx + 1), x + 26 * k, y + 2, { size: 26 * k, weight: 800, align: 'center', base: 'middle' });
       const w = txt(M.series || '', x + 66 * k, y + 10 * k, { size: 26 * k, weight: 700 });
       line(x + 64 * k, y + 22 * k, x + 70 * k + w, y + 21 * k, tint, 3);
-      txt((M.date || '').replace(/-/g, '.'), x + 82 * k + w, y + 9 * k, { size: 18 * k, fam: F.mono, weight: 500, color: COL.dim });
       if (M.tag) txt(M.tag, W - x, y + 9 * k, { size: 22 * k, weight: 600, color: COL.dim, align: 'right' });
       const x0 = 56, x1 = W - 56, py = H - 26, px = lerp(x0, x1, t / TL.total);
       line(x0, py, x1, py, COL.faint, 2); line(x0, py, Math.max(x0 + 2, px), py + 1, COL.ink, 4);
@@ -170,6 +169,17 @@ const LOOK_FX = {
     },
     // a marker running dry: specks of the board show through every line and letter
     over() { tileOver(this.dust || (this.dust = dustTile(hexRGB(COL.bg), 5, 0.5)), 1, 0, true); },
+    finish() {},
+  },
+  lineart: {
+    sub: [null, null, 0],      // no box: the type carries an outline in the paper's colour
+    back(g) {
+      g.fillStyle = COL.bg; g.fillRect(0, 0, W, H);
+      const r = mulberry(9);
+      for (let i = 0; i < 9000 * H / 1080; i++) { g.fillStyle = `rgba(${r() < 0.6 ? '110,95,75' : '255,255,255'},${0.025 + r() * 0.04})`; g.fillRect(r() * W, r() * H, 1 + r() * 1.5, 1 + r() * 1.5); }
+      for (let i = 0; i < 70; i++) { g.fillStyle = 'rgba(90,80,70,0.18)'; g.beginPath(); g.arc(r() * W, r() * H, 0.8 + r() * 1.4, 0, 7); g.fill(); }      // a few specks
+      const v = g.createRadialGradient(W / 2, H / 2, 600, W / 2, H / 2, 1300); v.addColorStop(0, 'rgba(120,100,70,0)'); v.addColorStop(1, 'rgba(120,100,70,0.10)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    },
     finish() {},
   },
   collage: {
@@ -283,6 +293,7 @@ const LOOK_FX = {
 };
 LOOK_FX.memo.hud = LOOK_FX.notebook.hud;
 LOOK_FX.storybook.hud = LOOK_FX.notebook.hud;
+LOOK_FX.lineart.hud = LOOK_FX.notebook.hud;
 const FX = LOOK_FX[LOOK_NAME] || LOOK_FX.night;
 let BACKDROP = null;
 function background(t) {
@@ -304,6 +315,12 @@ const HATCH = new Map();
 function hatch(c) {
   if (!HATCH.has(c)) { const t = new OffscreenCanvas(18, 18), g = t.getContext('2d'); g.strokeStyle = c; g.lineWidth = 4; g.lineCap = 'square'; g.beginPath(); g.moveTo(-4, 22); g.lineTo(22, -4); g.moveTo(-13, 13); g.lineTo(5, -5); g.moveTo(13, 31); g.lineTo(31, 13); g.stroke(); HATCH.set(c, ctx.createPattern(t, 'repeat')); }
   return HATCH.get(c);
+}
+// fine diagonal pen hatching in ink, for shadows (art "lineart")
+let HATCH_FINE = null;
+function hatchFine() {
+  if (!HATCH_FINE) { const t = new OffscreenCanvas(8, 8), g = t.getContext('2d'); g.strokeStyle = rgba(COL.ink, 0.8); g.lineWidth = 1.4; g.beginPath(); g.moveTo(-2, 10); g.lineTo(10, -2); g.moveTo(-6, 6); g.lineTo(6, -6); g.moveTo(2, 14); g.lineTo(14, 2); g.stroke(); HATCH_FINE = ctx.createPattern(t, 'repeat'); }
+  return HATCH_FINE;
 }
 // wax on paper, as a repeating tile in colour c: the wax takes where the paper's tooth stands proud and the crayon is pressed hard
 // enough, so the sheet shows through as specks, and the strokes of the colouring-in show as diagonal streaks (kind 0); a line drawn
@@ -415,6 +432,34 @@ const ART_STYLE = {
     },
     // type that was meant to sit on a solid colour now sits on paper: set it in ink
     post() { for (const it of G.later || []) if (it[3] && (it[3].color === COL.on || it[3].color === COL.bg || it[3].color === COL.panel)) it[3] = { ...it[3], color: COL.ink }; ART_STYLE.pen.post(); },
+  },
+  // lineart: black pen line art — every solid shape becomes a sheet of paper with a faint wash of its colour (the accent a stronger one,
+  // a black one hatching instead),
+  // a black pen outline gone over twice and a hatched shadow down and to the right; lines in the accent sit on a highlighter halo;
+  // the drawing re-settles a few times a second; type stays sharp, and type meant for a solid colour is set in ink
+  lineart: {
+    pre() { G.later = []; },
+    fill(f, a) {
+      if (ctx.globalAlpha < 0.6 || typeof ctx.fillStyle !== 'string' || ctx.fillStyle[0] !== '#') return f(...a);      // translucent strips (credits, veils) stay as they are
+      const c = ctx.fillStyle, n = parseInt(c.slice(1), 16), lum = (0.3 * (n >> 16 & 255) + 0.59 * (n >> 8 & 255) + 0.11 * (n & 255)) / 255;
+      const p = a[0] instanceof Path2D ? [a[0]] : [], u = unit(), acc = c === COL.accent.toLowerCase() || c === COL.hot.toLowerCase();
+      ctx.save(); ctx.shadowColor = 'transparent'; ctx.setLineDash([]);
+      const wash = lum < 0.2 ? 0 : lum < 0.82 ? (acc ? 0.4 : 0.2) : 1, al = ctx.globalAlpha;
+      ctx.save(); ctx.translate(10 / u, 10 / u); ctx.fillStyle = hatchFine(); f(...a); ctx.restore();     // the hatched shadow
+      ctx.fillStyle = COL.panel; f(...a);                                                                  // paper over it
+      if (wash) { ctx.globalAlpha = al * wash; ctx.fillStyle = c; f(...a); ctx.globalAlpha = al; }        // a wash of the shape's colour
+      else { ctx.fillStyle = hatchFine(); f(...a); }                                                       // a black shape is shaded in by hatching
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 3.4 / u; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.shadowColor = rgba(COL.ink, 0.5); ctx.shadowOffsetX = 1.8; ctx.shadowOffsetY = 1.3; ctx.stroke(...p);     // the pen, and its second pass
+      ctx.restore();
+    },
+    stroke(f, a) {
+      if (ctx.globalAlpha < 0.5 || !solid(ctx.strokeStyle) || ctx.lineWidth * unit() > 14) return f(...a);
+      ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      if (ctx.strokeStyle === COL.accent.toLowerCase()) { const lw = ctx.lineWidth, al = ctx.globalAlpha; ctx.globalAlpha = al * 0.22; ctx.lineWidth = lw * 5.5; f(...a); ctx.globalAlpha = al; ctx.lineWidth = lw; }
+      ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1.8; ctx.shadowOffsetY = 1.3; f(...a); ctx.restore();
+    },
+    post() { ART_STYLE.doodle.post(); },
   },
   // comic: a dark outline around every solid shape
   comic: {
