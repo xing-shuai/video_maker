@@ -81,6 +81,13 @@
   `shurou`（谢舒柔，`xieshurou_v3.1`）、`ruorou`（安若柔，`anruorou_v3.1`）。
 其余的音色（`xiaochen`（`xiaxiaochen_v3.1`，试听后没留）、`anran`、`lufeng`、`anzhi`、`anlang` 和 MiniMax 的 `teacher`、`senior`、`bestie`、`hunyin`、`gentleman`）用户不要了，已经从池里去掉，不要再用；
 往期的 `episode.json` 里还写着这些键，重配往期的旁白前先把它的 `voice` 换成池里的一个。`narrator` 更早就去掉了。
+2026-10-16 用户要求把 `video_maker_bilibili` 里用 Breeze-TTS-2 做的本地音色（`breeze-casual-m/f/f2`、`breeze-lingxin`）搬过来，和池里五个 Qwen 音色对比试听；
+先以 `rotate: false` 加入，不进轮换，等用户听完再定。
+同天用户听完对比后去掉了 Qwen 的 `lingxin`、`shurou` 和 Breeze 的 `casual-f2`、`breeze-lingxin`，轮换只剩 `wan`、`fengyue`、`ruorou`；
+并让用 Breeze 克隆这三个 Qwen 音色：参考片段是各自 1.0 倍速读的同一句话（约 9–11 秒），存成 `wan` / `fengyue` / `ruorou.breeze`，`speed` 先沿用 Qwen 原音色的。
+用户听了克隆版后去掉了 `breeze-fengyue`，并说 Qwen 原版的 `wan` “先屏蔽掉”：它改成 `rotate: false`，默认音色（`series.json` 的 `voice`）改成 `fengyue`，轮换只剩 `fengyue`、`ruorou` 两个交替。
+接着用户说“原本的 qwen 的都屏蔽掉”：三个 Qwen 原版都改成 `rotate: false`，轮换换成 `breeze-wan`（默认）、`breeze-ruorou`、`breeze-casual-m`、`breeze-casual-f`。
+克隆版的字数范围按这次同稿试听的时长换算（`breeze-wan` 比 Qwen 原版快约 11%，`breeze-ruorou` 快约 3%），之后按真实出片再校。按场景整段合成是 bilibili 那边 2026-10-16 用户 A/B 后定的（逐句合成每句从头起调，听着机械）。
 
 ## AUTHORING · 封面画面
 

@@ -10,16 +10,22 @@ Voice settings live in engine/series.json: "voice" is the default, "voices" the 
 "voice": "<key>" in its episode.json. Each voice names its engine: "qwen" is Alibaba Bailian's Qwen-Audio-TTS
 (DASHSCOPE_API_KEY, and optionally DASHSCOPE_WORKSPACE for the workspace's own endpoint), "minimax" is MiniMax
 (MINIMAX_API_KEY). Keys are read from ./.env. Without the key for the picked voice it falls back to Edge TTS so the
-pipeline still runs.
+pipeline still runs. "breeze" is Breeze-TTS-2 run on this machine (no key): its breeze-server at BREEZE_URL is used if it
+is up, otherwise one is started from BREEZE_HOME for this run; "voice_id" names a saved voice (tools/breeze_voice.py).
+Breeze speaks a whole scene per request and cuts it back into cues (see breeze_scene).
 """
+import array
 import asyncio
 import base64
 import hashlib
 import json
+import math
 import os
 import pathlib
 import subprocess
 import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -37,6 +43,8 @@ VOICE = dict(SERIES["voice"])
 KEY = os.environ.get("MINIMAX_API_KEY", "")
 ENGINE = os.environ.get("TTS_ENGINE", VOICE.get("engine", "minimax") if KEY else "edge")
 EDGE_VOICE, EDGE_RATE = "zh-CN-XiaoxiaoNeural", "+8%"
+BREEZE_HOME = pathlib.Path(os.environ.get("BREEZE_HOME", pathlib.Path.home() / "Code/python/Breeze-TTS-2"))
+BREEZE_URL = os.environ.get("BREEZE_URL", "http://127.0.0.1:8137")
 
 
 def duration(path):
@@ -94,10 +102,201 @@ def qwen_synth(text, path):
     path.write_bytes(audio)
 
 
-async def synth(cue, vo, ep, sem):
+def breeze_up():
+    try:
+        with urllib.request.urlopen(f"{BREEZE_URL}/health", timeout=2) as r:
+            return r.status == 200
+    except OSError:
+        return False
+
+
+def breeze_start(log_path):
+    """Start a breeze-server for this run unless one is already listening; returns the process to stop afterwards."""
+    if breeze_up():
+        return None
+    import time
+    model = BREEZE_HOME / "models" / f"breeze-tts-2-{VOICE['model']}.gguf"
+    if not model.exists():
+        sys.exit(f"Breeze model not found: {model} (see BREEZE_HOME)")
+    port = BREEZE_URL.rsplit(":", 1)[1].split("/")[0]
+    log = open(log_path, "w")
+    proc = subprocess.Popen([str(BREEZE_HOME / "src/build/breeze-server"), str(model), "--host", "127.0.0.1", "--port", port,
+                             "--ws-port", "-1", "--voices-dir", str(BREEZE_HOME / "voices")], stdout=log, stderr=subprocess.STDOUT)
+    for _ in range(240):
+        if breeze_up():
+            return proc
+        if proc.poll() is not None:
+            sys.exit(f"breeze-server exited ({proc.returncode}), see {log_path}")
+        time.sleep(0.5)
+    proc.kill()
+    sys.exit(f"breeze-server did not come up in 120 s, see {log_path}")
+
+
+def breeze_pcm(text):
+    """Saved voice (voice_id) or, without one, a voice designed from the instruction; raw 24 kHz s16le PCM at VOICE speed."""
+    form = {"text": text, "seed": VOICE.get("seed", 42), "cfg_scale": VOICE.get("cfg_scale", 1.0)}
+    if VOICE.get("voice_id"):
+        form["voice_id"] = VOICE["voice_id"]
+    if VOICE.get("instruction"):
+        form["instruction"] = VOICE["instruction"]
+    req = urllib.request.Request(f"{BREEZE_URL}/v1/audio/speech", data=urllib.parse.urlencode(form).encode())
+    try:
+        with urllib.request.urlopen(req, timeout=600) as r:
+            pcm = r.read()
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(f"Breeze: HTTP {exc.code} {exc.read().decode(errors='replace')[:200]}") from None
+    if len(pcm) < 24000:                                       # under half a second: a truncated stream
+        raise RuntimeError("Breeze: the stream ended without audio")
+    speed = VOICE.get("speed", 1.0)                           # the model has no speed control
+    if speed != 1.0:
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
+                              "-af", f"atempo={speed}", "-f", "s16le", "-"], input=pcm, capture_output=True, check=True).stdout
+    return pcm
+
+
+def pcm_mp3(pcm, path):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "-",
+                    "-ar", "44100", "-b:a", "192k", str(path)], input=pcm, check=True)
+
+
+def breeze_synth(text, path):
+    pcm_mp3(even_edges(breeze_pcm(text)), path)
+
+
+def align(x, rate, lines):
+    """[earliest, latest] seconds of each boundary between lines, from faster-whisper word times (tools/breeze_align.py,
+    run in Breeze-TTS-2's own environment); [None, None] everywhere when that environment is missing."""
+    py = BREEZE_HOME / ".conda" / "bin" / "python"
+    if not py.exists() or len(lines) < 2:
+        return [[None, None]] * (len(lines) - 1)
+    import tempfile
+    import wave
+    with tempfile.NamedTemporaryFile(suffix=".wav") as tmp:
+        with wave.open(tmp.name, "wb") as w:
+            w.setnchannels(1), w.setsampwidth(2), w.setframerate(rate), w.writeframes(x.tobytes())
+        out = subprocess.run([str(py), str(ROOT / "tools" / "breeze_align.py"), tmp.name, json.dumps(lines, ensure_ascii=False)],
+                             capture_output=True, text=True, env={**os.environ, "HF_HUB_OFFLINE": "1"})
+    if out.returncode != 0:
+        print("breeze_align failed, cutting by character count:", out.stderr.strip().splitlines()[-1:])
+        return [[None, None]] * (len(lines) - 1)
+    return json.loads(out.stdout.strip().splitlines()[-1])
+
+
+def levels(x, win):
+    return [sum(v * v for v in x[i:i + win]) / win for i in range(0, len(x) - win + 1, win)]
+
+
+def breeze_scene(cues, paths):
+    """Speak a whole scene in one request, so the lines carry on from each other the way read prose does (one request per
+    line restarts the intonation every time and sounds mechanical), then cut it back into one clip per cue: speech
+    recognition with word times says between which words each line ends (align), and the cut goes in the longest pause
+    there. Returns False when the cuts cannot be placed in order."""
+    text = "".join(c["say"] if c["say"].rstrip()[-1:] in "。！？；，…!?;," else c["say"] + "。" for c in cues)
+    x = array.array("h", even_edges(breeze_pcm(text)))
+    win, rate = 240, 24000                                    # 10 ms frames
+    quiet = [e < (32768 * 10 ** (-45 / 20)) ** 2 for e in levels(x, win)]
+    pauses, i = [], 0                                         # (centre in frames, length in frames), inside the speech only
+    while i < len(quiet):
+        j = i
+        while j < len(quiet) and quiet[j] == quiet[i]:
+            j += 1
+        if quiet[i] and i > 0 and j < len(quiet) and j - i >= 12:
+            pauses.append(((i + j) // 2, j - i))
+        i = j
+    windows = align(x, rate, [c["say"] for c in cues])
+    weights = [len(c["say"]) for c in cues]
+    picks = []
+    for k, (lo, hi) in enumerate(windows):
+        if lo is None or hi is None:                          # the recogniser lost the words here: guess from the character count
+            guess = sum(weights[:k + 1]) / sum(weights) * len(x) / rate
+            lo, hi = (lo if lo is not None else guess - 1.0), (hi if hi is not None else guess + 1.0)
+        inside = [p for p in pauses if lo - 0.15 <= p[0] / 100 <= hi + 0.15]
+        if inside:
+            cut = max(inside, key=lambda p: p[1])[0] * win    # the longest pause between the two lines
+        else:                                                 # no clear pause: the quietest 10 ms between them
+            frames = range(max(0, int(lo * 100)), min(len(quiet), int(hi * 100) + 1))
+            if not frames:
+                return False
+            lv = levels(x, win)
+            cut = min(frames, key=lambda f: lv[f]) * win
+        if picks and cut <= picks[-1]:
+            return False
+        picks.append(cut)
+    bounds = [0, *picks, len(x)]
+    for k, path in enumerate(paths):
+        pcm_mp3(x[bounds[k]:bounds[k + 1]].tobytes(), path)
+    return True
+
+
+def even_edges(pcm, rate=24000, lead=0.12, trail=0.28, floor_db=-50, fade=0.03):
+    """Breeze leaves 0–0.4 s of silence at either end, at random, so the pause between lines would wander (0.4–0.8 s).
+    Keep the clip's own quiet (breath, decay, room tone) out to lead / trail seconds around the speech, fade where it is
+    cut, and pad with digital silence only when the clip had less, so every engine gives the same edges and a cue's
+    "gap" means the same."""
+    x = array.array("h", pcm)
+    win = rate // 100
+    level = [sum(v * v for v in x[i:i + win]) / win for i in range(0, len(x) - win + 1, win)]
+    loud = [i for i, e in enumerate(level) if e > (32768 * 10 ** (floor_db / 20)) ** 2]
+    if not loud:
+        return pcm
+    a = max(0, loud[0] * win - int(lead * rate))
+    b = min(len(x), (loud[-1] + 1) * win + int(trail * rate))
+    y = x[a:b]
+    n = int(fade * rate)
+    for i in range(min(n, len(y))):
+        g = 0.5 - 0.5 * math.cos(math.pi * i / n)              # raised-cosine ramp
+        if a > 0:
+            y[i] = int(y[i] * g)
+        if b < len(x):
+            y[-1 - i] = int(y[-1 - i] * g)
+    pad_a = int(lead * rate) - (loud[0] * win - a)
+    pad_b = int(trail * rate) - (b - (loud[-1] + 1) * win)
+    return bytes(2 * max(pad_a, 0)) + y.tobytes() + bytes(2 * max(pad_b, 0))
+
+
+def voice_tag():
     tag = (f"{ENGINE}|{VOICE['model']}|{VOICE['voice_id']}|{VOICE.get('speed', 1.0)}" + (f"|{VOICE['instruction']}" if VOICE.get("instruction") else "")
            if ENGINE != "edge" else f"{EDGE_VOICE}|{EDGE_RATE}")
-    key = hashlib.sha1(f"{tag}|{cue['say']}".encode()).hexdigest()[:10]
+    if ENGINE == "breeze":
+        tag += f"|{VOICE.get('seed', 42)}|{VOICE.get('cfg_scale', 1.0)}|edges2"
+    return tag
+
+
+async def scene_synth(cues, vo, ep):
+    """Breeze: one request per scene (see breeze_scene). Inside a scene the model's own pauses separate the lines, so a
+    cue's gap is 0 there unless episode.json sets one; any change to the scene's text re-speaks the whole scene."""
+    key = hashlib.sha1(f"{voice_tag()}|scene2|{'|'.join(c['say'] for c in cues)}".encode()).hexdigest()[:10]
+    paths = [vo / f"{c['id']}.{key}.mp3" for c in cues]
+    if any(c["id"] in REDO for c in cues):                    # --redo of one line re-speaks its whole scene
+        for p in paths:
+            p.unlink(missing_ok=True)
+    if not all(p.exists() for p in paths):
+        attempt, busy = 0, 0
+        while True:
+            try:
+                ok = await asyncio.to_thread(breeze_scene, cues, paths)
+                break
+            except Exception as exc:
+                if "HTTP 409" in str(exc) and busy < 360:      # the shared server is speaking for video_maker_bilibili: wait (up to an hour)
+                    busy += 1
+                    if busy % 6 == 1:
+                        print(f"scene {cues[0]['scene']}: breeze-server is busy with another run, waiting")
+                    await asyncio.sleep(10.0)
+                    continue
+                attempt += 1
+                if attempt == 8 or "HTTP 404" in str(exc) or "HTTP 400" in str(exc):
+                    raise
+                print("retry scene", cues[0]["scene"], exc)
+                await asyncio.sleep(2.0 * attempt)
+        if not ok:
+            print(f"scene {cues[0]['scene']}: pauses did not line up with the cues, spoke it line by line instead")
+            return [await synth(c, vo, ep, asyncio.Semaphore(1)) for c in cues]
+    return [{**c, "gap": c["gap"] if c["gap_set"] or k == len(cues) - 1 else 0.0, "file": str(p.relative_to(ep)), "dur": round(duration(p), 3)}
+            for k, (c, p) in enumerate(zip(cues, paths))]
+
+
+async def synth(cue, vo, ep, sem):
+    key = hashlib.sha1(f"{voice_tag()}|{cue['say']}".encode()).hexdigest()[:10]
     mp3 = vo / f"{cue['id']}.{key}.mp3"
     if cue["id"] in REDO:
         mp3.unlink(missing_ok=True)
@@ -109,15 +308,17 @@ async def synth(cue, vo, ep, sem):
                         await asyncio.to_thread(mm_synth, cue["say"], mp3)
                     elif ENGINE == "qwen":
                         await asyncio.to_thread(qwen_synth, cue["say"], mp3)
+                    elif ENGINE == "breeze":
+                        await asyncio.to_thread(breeze_synth, cue["say"], mp3)
                     else:
                         import edge_tts
                         await edge_tts.Communicate(cue["say"], EDGE_VOICE, rate=EDGE_RATE).save(str(mp3))
                     break
                 except Exception as exc:
-                    if attempt == 7:
+                    if attempt == 7 or (ENGINE == "breeze" and ("HTTP 400" in str(exc) or "HTTP 404" in str(exc))):
                         raise
                     print("retry", cue["id"], exc)
-                    await asyncio.sleep(20.0 if "1002" in str(exc) else 2.0 * (attempt + 1))   # 1002 = per-minute rate limit
+                    await asyncio.sleep(20.0 if "1002" in str(exc) else 1.0 if "HTTP 409" in str(exc) else 2.0 * (attempt + 1))   # 1002 = per-minute rate limit
     return {**cue, "file": str(mp3.relative_to(ep)), "dur": round(duration(mp3), 3)}
 
 
@@ -133,7 +334,7 @@ async def main():
     global ENGINE
     if "TTS_ENGINE" not in os.environ:                       # the picked voice decides the engine; no key for it -> Edge
         ENGINE = VOICE.get("engine", "minimax")
-        if not os.environ.get("DASHSCOPE_API_KEY" if ENGINE == "qwen" else "MINIMAX_API_KEY"):
+        if ENGINE != "breeze" and not os.environ.get("DASHSCOPE_API_KEY" if ENGINE == "qwen" else "MINIMAX_API_KEY"):
             ENGINE = "edge"
     vo = ep / "build" / "vo"
     vo.mkdir(parents=True, exist_ok=True)
@@ -141,9 +342,20 @@ async def main():
     for si, sc in enumerate(episode["scenes"]):
         for ci, c in enumerate(sc["cues"]):
             cues.append({"id": f"s{si}c{ci}", "scene": si, "say": c["say"], "sub": c.get("sub", c["say"]),
-                         "gap": c.get("gap", 0.8 if ci == len(sc["cues"]) - 1 else 0.35)})
-    sem = asyncio.Semaphore(4 if ENGINE == "edge" else 1)   # MiniMax accounts have a low requests-per-minute cap
-    timed = await asyncio.gather(*(synth(c, vo, ep, sem) for c in cues))
+                         "gap": c.get("gap", 0.8 if ci == len(sc["cues"]) - 1 else 0.35), "gap_set": "gap" in c})
+    sem = asyncio.Semaphore(4 if ENGINE == "edge" else 1)   # MiniMax accounts have a low requests-per-minute cap; breeze-server takes one at a time
+    server = breeze_start(ep / "build" / "breeze-server.log") if ENGINE == "breeze" else None
+    try:
+        if ENGINE == "breeze":
+            timed = []
+            for si in sorted({c["scene"] for c in cues}):
+                timed += await scene_synth([c for c in cues if c["scene"] == si], vo, ep)
+        else:
+            timed = await asyncio.gather(*(synth(c, vo, ep, sem) for c in cues))
+        timed = [{k: v for k, v in c.items() if k != "gap_set"} for c in timed]
+    finally:
+        if server:
+            server.terminate()
     (ep / "build" / "cues.timed.json").write_text(json.dumps(timed, ensure_ascii=False, indent=1))
     keep = {pathlib.Path(c["file"]).name for c in timed}
     for f in vo.glob("*.mp3"):

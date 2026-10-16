@@ -10,9 +10,9 @@
   "coverHold": 0.3,
   "voiceLead": 0.2,
   "voice": {
-    "engine": "qwen",
-    "model": "qwen-audio-3.1-tts-flash",
-    "voice_id": "longwan_v3.1",
+    "engine": "breeze",
+    "model": "q4_k",
+    "voice_id": "wan",
     "speed": 1.25
   },
   "voices": {
@@ -21,54 +21,79 @@
       "model": "qwen-audio-3.1-tts-flash",
       "voice_id": "longwan_v3.1",
       "speed": 1.25,
-      "note": "龙婉（女）：细腻、柔声；默认音色，题材不限",
+      "note": "龙婉（女）：细腻、柔声；2026-10-16 用户说原本的 Qwen 都先屏蔽，暂不轮换",
       "chars": [
         235,
         275
-      ]
-    },
-    "lingxin": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.0-tts-plus",
-      "voice_id": "longanlingxin",
-      "speed": 1.1,
-      "note": "龙安灵心（女）：知心、温暖；生活、消费、身体、家里的小事（plus）",
-      "chars": [
-        250,
-        295
-      ]
+      ],
+      "rotate": false
     },
     "fengyue": {
       "engine": "qwen",
       "model": "qwen-audio-3.0-tts-flash",
       "voice_id": "longanfengyue",
       "speed": 1.1,
-      "note": "龙安风悦（女）：自然、亲切；日常、厨房、消费",
+      "note": "龙安风悦（女）：自然、亲切；日常、厨房、消费；2026-10-16 用户说原本的 Qwen 都先屏蔽，暂不轮换",
       "chars": [
         245,
         285
-      ]
-    },
-    "shurou": {
-      "engine": "qwen",
-      "model": "qwen-audio-3.1-tts-flash",
-      "voice_id": "xieshurou_v3.1",
-      "speed": 1.25,
-      "note": "谢舒柔（女）：柔和、自然、知性；自然、人体、心理",
-      "chars": [
-        235,
-        280
-      ]
+      ],
+      "rotate": false
     },
     "ruorou": {
       "engine": "qwen",
       "model": "qwen-audio-3.1-tts-flash",
       "voice_id": "anruorou_v3.1",
       "speed": 1.05,
-      "note": "安若柔（女）：带气声、知性；天文、节气、传统、安静的题目",
+      "note": "安若柔（女）：带气声、知性；天文、节气、传统、安静的题目；2026-10-16 用户说原本的 Qwen 都先屏蔽，暂不轮换",
       "chars": [
         260,
         305
+      ],
+      "rotate": false
+    },
+    "breeze-casual-m": {
+      "engine": "breeze",
+      "model": "q4_k",
+      "voice_id": "casual-m",
+      "speed": 1.09,
+      "note": "Breeze 口语化青年男声，像 UP 主唠嗑；数码、网络、工程、轻松的题目（本机合成，权重仅限非商用）",
+      "chars": [
+        275,
+        330
+      ]
+    },
+    "breeze-casual-f": {
+      "engine": "breeze",
+      "model": "q4_k",
+      "voice_id": "casual-f",
+      "speed": 1.09,
+      "note": "Breeze 口语化青年女声，随口聊天带笑意；日常、厨房、消费、母婴（本机合成，权重仅限非商用）",
+      "chars": [
+        270,
+        320
+      ]
+    },
+    "breeze-wan": {
+      "engine": "breeze",
+      "model": "q4_k",
+      "voice_id": "wan",
+      "speed": 1.25,
+      "note": "Breeze 克隆的龙婉（女）：细腻、柔声；默认音色，题材不限（本机合成，权重仅限非商用）",
+      "chars": [
+        265,
+        310
+      ]
+    },
+    "breeze-ruorou": {
+      "engine": "breeze",
+      "model": "q4_k",
+      "voice_id": "ruorou",
+      "speed": 1.05,
+      "note": "Breeze 克隆的安若柔（女）：带气声、知性；天文、节气、传统、安静的题目（本机合成，权重仅限非商用）",
+      "chars": [
+        265,
+        310
       ]
     }
   },

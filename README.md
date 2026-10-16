@@ -137,7 +137,7 @@ MINIMAX_API_KEY=MiniMax 的密钥
 
 音色池在 `engine/series.json` 的 `voices` 里，每个音色写明自己的引擎（`qwen` 或 `minimax`）、模型、音色 ID 和语速。
 池里现在都是阿里百炼 Qwen-Audio-TTS 的音色（北京地域；音色和模型一一对应，不能跨模型用；MiniMax 的引擎还在，池里暂时没有它的音色）；缺哪家的密钥，那一家的音色就会退回 Edge。
-音色池里现在是用户挑定的五个 Qwen 音色：`wan`（默认）、`lingxin`（plus 模型，按量计费）、`fengyue`、`shurou`、`ruorou`，每期轮换（见 `docs/AUTHORING.md` 的“音色”）。
+每期轮换的是本机 Breeze-TTS-2 的四个音色：`breeze-wan`（默认）、`breeze-ruorou`（这两个克隆自同名的 Qwen 音色）、`breeze-casual-m`、`breeze-casual-f`（见 `docs/more/breeze.md`）；Qwen 原版的 `wan`、`fengyue`、`ruorou` 用户说先屏蔽（见 `docs/AUTHORING.md` 的“音色”）。
 想用业务空间专属地址时再加一行 `DASHSCOPE_WORKSPACE=业务空间 ID`，不写就走通用地址。
 
 ### 4. 试跑

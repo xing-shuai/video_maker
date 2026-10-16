@@ -39,7 +39,7 @@
   "theme": "sunset",       // 强调色的色系：mint | ocean | sunset | festive | violet | forest | ice（每种风格有自己的一套配色），或 {"name":"mint","accent":"#..","accent2":"#.."}
   "mood": "curious",       // 配乐的情绪：curious | bright | calm | warm | playful | tech | wonder | mystery | lofi，见“配乐”
   "music": { "groove": "bossa" },   // 配乐的律动（鼓型和节奏感觉），每期写明、每期换；还可以指定乐器、速度等，见“配乐”
-  "voice": "wan",          // 旁白音色：engine/series.json 里 voices 的键（wan、lingxin、fengyue、shurou、ruorou 五个，`node tools/topics.mjs` 会列出），见“音色”
+  "voice": "breeze-wan",   // 旁白音色：engine/series.json 里 voices 的键（轮换的是 breeze-wan、breeze-ruorou、breeze-casual-m、breeze-casual-f 四个，`node tools/topics.mjs` 会列出），见“音色”
   "transition": "mix",     // 转场：mix（每个切换都不同）或某一种，见“转场”；单个场景可以用自己的 "transition" 覆盖
   "format": "portrait",    // 必写：画幅。"portrait" 竖屏 1080×1920（默认，用户没说就是它）| "landscape" 横屏 1920×1080（用户要求横屏时）。见“画幅”一节
   "cover": { "title": "不插电\n凭什么*烫半天*？", "style": "block", "hero": "flask", "at": 25.6 },   // 封面：成片的第 0 帧，见“封面”一节
@@ -61,7 +61,7 @@
 
 每句旁白（cue）单独配音，画面时间完全由配音时长决定：一个场景从它第一句开始前 0.45 秒起，到下一个场景开始为止。
 所以**“第 i 句开始的时刻”就是画面节拍**：模板里“每句出现一项”，主场景里用 `S.beat(i)` / `S.B(i)` 对齐。
-句间默认停 0.35 秒，场景最后一句后停 0.8 秒（可在 cue 上写 `"gap": 1.2` 调整）。
+句间默认停 0.35 秒，场景最后一句后停 0.8 秒（可在 cue 上写 `"gap": 1.2` 调整）。Breeze 音色按场景整段合成，场景内句间不加停顿（模型自己停），只有写明的 `gap` 才额外加。
 
 ### 文字规则
 
@@ -347,11 +347,11 @@ HERO.cover = S => {
 ### 音色
 
 `engine/series.json` 的 `voices` 是音色池，`episode.json` 里写 `"voice": "<键>"`。**每期换一个，不要和上一期相同**
-（`node tools/topics.mjs` 会列出往期用的音色和每个音色的说明），按题目气质来选，五个都要轮到。
-池里是五个阿里百炼 Qwen-Audio-TTS 的音色：`wan`（**默认音色**：没写 `voice` 时用它，题材不明显偏向别的音色时也先考虑它，但仍然不和上一期相同）、
-`lingxin`（plus 模型）、`fengyue`、`shurou`、`ruorou`。池外的音色不要用；往期的 `episode.json` 里还写着池外的键，重配往期的旁白前先把它的 `voice` 换成池里的一个。
-音色和模型一一对应，不能跨模型用（flash 的音色 ID 拿到 plus 模型上会返回 InvalidParameter）。每个音色在 `series.json` 里自带引擎、模型和语速（`speed`，是按用户“原来偏慢”的意见调过的，不要在一期里另改）。
-`lingxin` 用的 plus 模型按量计费：百炼控制台里“仅使用免费额度”开着或账户欠费时，`tts.py` 会报 “Free quota exhausted”，把这一行原样汇报给用户，换池里另一个音色做完这一期。
+（`node tools/topics.mjs` 会列出往期用的音色和每个音色的说明），按题目气质来选，四个都要轮到。
+轮换的是四个本机 Breeze-TTS-2 的音色：`breeze-wan`（**默认音色**，没写 `voice` 时用它；克隆自 Qwen 的龙婉）、`breeze-ruorou`（克隆自安若柔）、
+`breeze-casual-m`（口语化男声）、`breeze-casual-f`（口语化女声）。用 Breeze 前先读 `docs/more/breeze.md`（共用的服务、按场景合成、许可）。
+Qwen 原版的 `wan`、`fengyue`、`ruorou` 还在 `series.json` 里，但用户说先屏蔽，不要选。池外的音色不要用；往期的 `episode.json` 里还写着池外的键，重配往期的旁白前先把它的 `voice` 换成池里的一个。
+每个音色在 `series.json` 里自带引擎、模型和语速（`speed`），不要在一期里另改。
 不同音色语速不同，**旁白字数按该音色的建议范围写**（`topics.mjs` 会列出），`tts.py` 会打印成片预计时长，落在 55–65 秒才算合适（建议范围是按 60 秒标定的；`targetSeconds` 另写时按比例放大）。
 
 **动画插槽 `draw`**：下面这些位置可以填一个 `VIS` 里的名字（在 hero.js 里注册的小动画，见后文），用动画代替图标或文字：
