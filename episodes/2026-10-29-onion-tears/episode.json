@@ -1,0 +1,62 @@
+{
+  "format": "portrait",
+  "date": "2026-10-29",
+  "title": "切洋葱，为什么会流泪？",
+  "publishTitle": "我是洋葱的催泪因子，你那一刀落下之前，我还不存在",
+  "tag": "切洋葱",
+  "structure": "self",
+  "cover": { "layout": "comic", "title": "没溅进眼里\n*照样哭*", "say": "怪我咯", "punct": "?!", "style": "band", "badge": "一刀就哭", "draw": "cover", "hi": "#FFE23D" },
+  "origin": "日常",
+  "why": "用户排的题（requests.md“用户排的题”第一条）。日常：做饭切洋葱，几刀下去眼睛就酸、眼泪直流，几乎人人碰到过；大家通常以为是洋葱汁溅进了眼睛。查证后：让人流泪的催泪因子在完整的洋葱里并不存在，是切开时细胞里分开存放的原料和酶混到一起才现做出来的，它是一种会挥发的气体，飘到眼睛上；切的时候确实也会溅出汁水小液滴（钝刀更多），但小液滴是否带着催泪物质，研究还没证实。上一期是材料领域，这期是厨房，往期没做过洋葱。",
+  "field": "厨房",
+  "principle": "洋葱细胞里，含硫的原料（1-丙烯基半胱氨酸亚砜）存在细胞质里，分解它的蒜氨酸酶关在液泡里，平时碰不着；切开时细胞破裂，两者混合，酶先把原料变成丙烯次磺酸，再由催泪因子合成酶把它变成催泪因子（顺式丙硫醛-S-氧化物），损伤后大约 30 秒生成得最多。它易挥发，飘到眼睛上被角膜的神经末梢感知，大脑反射性地让泪腺分泌泪液把它冲走。切的时候还会溅出汁水小液滴，刀越钝、切得越快溅得越多；用快刀、在通风处或开着油烟机切，可以少接触这股气",
+  "keywords": ["切洋葱", "流泪", "催泪因子", "蒜氨酸酶", "液泡", "快刀"],
+  "next": "为什么炒熟的洋葱是甜的，不辣也不呛？",
+  "moment": "傍晚你站在案板前切洋葱，刚切了两三刀，眼睛一酸，眼泪先下来了",
+  "fun": {
+    "character": "一缕淡紫色的催泪因子“小呛”：洋葱一被切开它才出生，一出生就只想往上飘、钻到你的眼睛跟前；被眼泪冲、被油烟机抽，最后只好认输",
+    "analogy": "洋葱细胞像一根没掰的荧光棒：两样东西分装在里面，隔着一层薄壁，平时什么也不发生；刀一下去就是把荧光棒掰断，两样一混，马上起反应。当然洋葱里没有玻璃管，隔开它们的是细胞里的液泡膜",
+    "twist": "你以为让你流泪的是早就在洋葱汁里的东西、被刀溅进了眼睛；其实它在切之前根本不存在，是刀落下那一刻现做出来的，主要是变成一缕气飘到你眼前"
+  },
+  "look": "storybook",
+  "art": "crayon",
+  "theme": "mint",
+  "mood": "playful",
+  "music": { "groove": "shuffle" },
+  "voice": "breeze-casual-f",
+  "transition": "mix",
+  "guess": { "q": "我是怎么*钻进*你眼睛的？", "label": "猜猜看", "options": ["变成气飘上去", "跟着汁溅进去"], "answer": 0, "common": 1, "at": [0, 1], "reveal": [1, 3, 0.35], "revealText": "主要靠飘 · 不是汁溅的" },
+  "nudges": [ { "at": [2, 2, 0.72], "kind": "share", "text": "切洋葱总掉泪的那个人" } ],
+  "signoff": { "label": "报结果", "text": "切完没掉泪 · 回个“没哭”", "key": "没哭" },
+  "sources": [
+    { "title": "Imai S. et al., Nature 419, 685 (2002): An onion enzyme that makes the eyes water（催泪因子由此前未知的催泪因子合成酶 LFS 专门合成，而不是蒜氨酸酶作用后自发生成）", "url": "https://www.nature.com/articles/419685a" },
+    { "title": "美国国会图书馆 Everyday Mysteries：Why does chopping an onion make you cry?（切开洋葱后生成顺式丙硫醛-S-氧化物，气体进入空气接触眼睛，引起流泪）", "url": "https://www.loc.gov/everyday-mysteries/food-and-nutrition/item/why-does-chopping-an-onion-make-you-cry/" },
+    { "title": "Scientific American（Thomas Scott, 特拉华大学）：What is the chemical process that causes my eyes to tear when I peel an onion?（催泪因子在损伤后约 30 秒生成得最多；角膜的游离神经末梢感知它，反射性地让泪腺分泌泪液冲走刺激物；在通风处切可以减少接触）", "url": "https://www.scientificamerican.com/article/what-is-the-chemical-proc/" },
+    { "title": "Lancaster & Collin / 洋葱根蒜氨酸酶研究，Plant Physiology (2000)：S-烷(烯)基半胱氨酸亚砜底物位于细胞质，蒜氨酸酶分隔在液泡中", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC58963/" },
+    { "title": "Wu Z., Jung S. et al.（康奈尔大学）, Droplet Outbursts from Onion Cutting（arXiv 2505.06016，后发表于 PNAS 2025）：切洋葱会溅出液滴，初速 1–40 m/s；刀越钝、切得越快，液滴越多越快；建议把刀磨快；液滴是否携带催泪物质未测", "url": "https://arxiv.org/abs/2505.06016" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "kicker": "每日一问", "title": "切洋葱，为什么*流泪*？" },
+      "cues": [
+        { "say": "一整颗洋葱里，本来没有让你流泪的东西。是你这一刀，现做出了我。", "sub": "一整颗洋葱里，本来没有让你流泪的东西。是你这一刀，现做出了我" },
+        { "say": "猜猜，我是怎么钻进你眼睛的？" }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "born", "chapter": "一刀下去", "fallback": { "type": "flow", "props": { "heading": "一刀下去，催泪因子出生了", "nodes": [ { "id": "a", "icon": "🧅", "label": "原料 · 酶 分开住", "x": 500, "y": 120 }, { "id": "b", "icon": "🔪", "label": "一刀切破细胞", "x": 500, "y": 500 }, { "id": "c", "icon": "💨", "label": "催泪因子飘上去", "x": 500, "y": 880 } ], "links": [ { "from": "a", "to": "b", "label": "隔着一层壁", "at": 1 }, { "from": "b", "to": "c", "label": "一碰就生成", "at": 2 } ] } } },
+      "cues": [
+        { "say": "我叫催泪因子。没切时，我的原料和一种酶，分住在洋葱细胞的两个小房间。", "sub": "我叫催泪因子。没切时，原料和一种酶分住在洋葱细胞的两个小房间" },
+        { "say": "就像一根没掰的荧光棒，两样东西隔着一层薄壁，碰不着面。" },
+        { "say": "你一刀下去，壁破了，它们一碰头，我就出生了，大约半分钟造得最多。", "sub": "你一刀下去，壁破了，它们一碰头，我就出生了，大约半分钟造得最多", "gap": 0.8 },
+        { "say": "然后我不靠溅，靠飘：一缕气，往上一飘，就到你眼前。" }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "eye", "chapter": "眼睛反击", "fallback": { "type": "steps", "props": { "heading": "眼泪是来冲走它的", "steps": [ { "icon": "👁️", "label": "神经报警", "desc": "眼睛表面的神经碰到催泪因子" }, { "icon": "💧", "label": "开闸放水", "desc": "大脑让泪腺流泪，把它冲走" }, { "icon": "🔪", "label": "刀磨快", "desc": "钝刀溅出的汁水更多" }, { "icon": "🌀", "label": "开油烟机", "desc": "气还没飘到脸上就被抽走" } ] } } },
+      "cues": [
+        { "say": "你眼睛表面的神经一碰到我就喊疼，大脑马上下令：开闸放水。" },
+        { "say": "所以眼泪不是我弄伤你，是眼睛派来冲走我的。唉，人家才刚出生，命苦。", "sub": "眼泪不是我弄伤你，是眼睛派来冲走我的。唉，人家才刚出生，命苦" },
+        { "say": "想少哭，先把刀磨快：钝刀溅出的汁水珠更多、更快。这招转给切洋葱总掉泪的那个人。", "sub": "想少哭先磨刀：钝刀溅出的汁水珠更多、更快。转给切洋葱总掉泪的人" },
+        { "say": "再开着油烟机切，我还没飘到你脸上，就被抽走了。" }
+      ] },
+    { "type": "statement", "props": { "text": "刀磨快\n*开着油烟机*", "moment": "moment" },
+      "cues": [ { "say": "下次你切洋葱，刀磨快，开着油烟机，我就够不着你了。没掉泪的，回个没哭。", "sub": "下次你切洋葱：刀磨快、开油烟机，我就够不着你。没掉泪回个“没哭”" } ] }
+  ],
+  "sfx": [{"scene": 0, "cue": 0, "at": 0, "dt": -0.15, "type": "thud", "amp": 0.7}, {"scene": 0, "cue": 0, "at": 0, "dt": 0.55, "type": "thud", "amp": 0.7}, {"scene": 0, "cue": 0, "at": 0, "dt": 0.85, "type": "bloom"}, {"scene": 1, "cue": 0, "at": 0.05, "type": "shutter"}, {"scene": 1, "cue": 0, "at": 0.6, "type": "pop"}, {"scene": 1, "cue": 1, "at": 0.3, "type": "tap"}, {"scene": 1, "cue": 2, "at": 0.05, "type": "whoosh", "amp": 0.1}, {"scene": 1, "cue": 2, "at": 0.2, "type": "thud"}, {"scene": 1, "cue": 2, "at": 0.6, "type": "sparkle", "dur": 0.6, "n": 5, "amp": 0.08}, {"scene": 1, "cue": 3, "at": 0.3, "type": "rise", "dur": 1.2, "amp": 0.08}, {"scene": 2, "cue": 0, "at": 0.3, "type": "zap"}, {"scene": 2, "cue": 0, "at": 0.75, "type": "pour", "dur": 1.2, "amp": 0.07}, {"scene": 2, "cue": 1, "at": 0.75, "type": "drop"}, {"scene": 2, "cue": 2, "at": 0.2, "type": "stamp"}, {"scene": 2, "cue": 3, "at": 0.2, "type": "wind", "dur": 1.6, "amp": 0.08}]
+}
