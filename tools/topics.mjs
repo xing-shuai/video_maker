@@ -65,9 +65,17 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   const origins = eps.slice(-5).map(e => e.origin || '?');
   console.log(`最近 ${origins.length} 期的选题类型: ${origins.join(' → ')}（优先级：日常相关 > 热点和节日 > 自由发挥）`);
   // requests.md: questions viewers asked in the comments, pasted in by the user; the open ones come first when picking a topic
-  const reqFile = path.join(ROOT, 'requests.md'), open = fs.existsSync(reqFile) ? fs.readFileSync(reqFile, 'utf8').split('\n').filter(l => /^\s*-\s*\[ \]/.test(l)).map(l => l.replace(/^\s*-\s*\[ \]\s*/, '')) : [];
+  // lines under "## 用户排的题" are the user's own picks: after viewer requests, before auto-picking, never credited to a viewer
+  const reqFile = path.join(ROOT, 'requests.md'), open = [], mine = [];
+  let inMine = false;
+  for (const l of fs.existsSync(reqFile) ? fs.readFileSync(reqFile, 'utf8').split('\n') : []) {
+    if (/^##\s/.test(l)) inMine = /用户排的题/.test(l);
+    else if (/^\s*-\s*\[ \]/.test(l)) (inMine ? mine : open).push(l.replace(/^\s*-\s*\[ \]\s*/, ''));
+  }
   console.log(`\n观众点题（requests.md 里还没做的，${open.length} 条；选题时排在最前面，见 docs/ROUTINE.md “观众点题”）:`);
   console.log(open.length ? open.map(l => '    ' + l).join('\n') : '    没有。');
+  console.log(`\n用户排的题（requests.md “用户排的题”里还没做的，${mine.length} 条；排在观众点题之后、自动选题之前）:`);
+  console.log(mine.length ? mine.map(l => '    ' + l).join('\n') : '    没有。');
   // "next": the question an episode had no room for (one film answers one question) — a ready topic for a later film
   const nx = eps.slice(-8).filter(e => e.next).map(e => `    ${e.next}（${e.id} 留下的）`);
   console.log(`\n往期没讲完、留给下一期的问题（episode.json 的 "next"；还没做过的可以直接当题目，见 docs/ROUTINE.md “一期只答一个问题”）:`);
