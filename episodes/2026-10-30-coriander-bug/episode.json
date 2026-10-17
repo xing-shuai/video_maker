@@ -1,0 +1,365 @@
+{
+  "format": "portrait",
+  "date": "2026-10-30",
+  "title": "香菜和臭屁虫，*为啥一个味*？",
+  "publishTitle": "香菜那股冲劲，和臭屁虫喷出来的是同一种分子",
+  "tag": "香菜",
+  "structure": "which",
+  "cover": {
+    "layout": "bigtype",
+    "colors": ["#1E5A2C", "#FFE23D"],
+    "title": "香菜=\n*臭屁虫*?",
+    "badge": "闻过都懂",
+    "style": "block",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "用户指定。日常：香菜几乎家家吃，爱它的和恨它的能吵起来；讨厌的人常说它“一股臭虫味”。查证后这不是夸张：香菜叶里最主要的气味分子反式-2-癸烯醛，正是茶翅蝽（俗称臭屁虫）防御分泌物的主要成分之一。也应时：深秋茶翅蝽正往屋里钻着过冬，这几天纱窗上常见。上一期是厨房，这期放在生物。",
+  "field": "生物",
+  "principle": "香菜叶的气味主要来自一组醛，其中含量最高的是反式-2-癸烯醛（还有癸醛、反式-2-十二烯醛等）；茶翅蝽受惊时从胸部腹面的臭腺喷出防御液，主要的两种醛是反式-2-辛烯醛和反式-2-癸烯醛。两者共有同一种分子，所以闻着像。人对它的感受不一样：一项调查里约 21% 的东亚人说讨厌香菜，基因研究发现这和一个对醛类敏感的嗅觉受体基因 OR6A2 附近的变异有关，但它只解释一小部分原因",
+  "keywords": [
+    "香菜",
+    "臭屁虫",
+    "茶翅蝽",
+    "癸烯醛",
+    "气味分子",
+    "讨厌香菜"
+  ],
+  "next": "讨厌香菜，真的是基因决定的吗？",
+  "moment": "深秋的晚上，你一抬手把纱窗上的臭屁虫弹下去，手指上一股冲味儿，跟桌上那碗面里的香菜一个味",
+  "fun": {
+    "character": "反式-2-癸烯醛分子“小癸”：一颗黄绿色的圆脑袋，头顶顶着一颗红色的氧原子，身后拖一条锯齿小尾巴；在香菜里被夸香，正得意，转头发现自己在臭屁虫身上被骂臭，委屈地喊冤；听说有人就爱它，又高兴起来",
+    "analogy": "香菜和臭屁虫“撞香水”了：同一瓶香水，两个都喷了，有人闻着清香，有人闻着冲鼻。当然没人给它们发香水，是它们各自造出了同一种分子",
+    "twist": "你以为香菜的香和臭屁虫的臭是两种味；其实冲你鼻子的那股，是同一种分子"
+  },
+  "look": "paper",
+  "art": "sketch",
+  "theme": "forest",
+  "mood": "curious",
+  "music": {
+    "groove": "tresillo"
+  },
+  "voice": "breeze-casual-m",
+  "transition": "mix",
+  "guess": {
+    "q": "你闻香菜，是*哪一种*？",
+    "label": "对号入座",
+    "options": [
+      "清香提味",
+      "一股臭虫味"
+    ],
+    "marks": "123",
+    "open": true,
+    "at": [
+      0,
+      1
+    ]
+  },
+  "nudges": [
+    {
+      "at": [
+        2,
+        3,
+        0.1
+      ],
+      "kind": "look",
+      "text": "看一眼你家纱窗"
+    }
+  ],
+  "signoff": {
+    "label": "对号入座",
+    "text": "你是第几种 · 回个数字",
+    "key": "回个数字"
+  },
+  "sources": [
+    {
+      "title": "Wikipedia：Coriander（叶子里主要的气味物质是醛类 2-癸烯醛和 2-十二烯醛；名字可能源自希腊语 κόρις“臭虫”；OR6A2 变异让一些人觉得它像肥皂；一项调查里 21% 的东亚人、17% 的欧洲人、14% 的非洲裔说讨厌香菜，南亚人 7%、西语裔 4%、中东人 3%）",
+      "url": "https://en.wikipedia.org/wiki/Coriander"
+    },
+    {
+      "title": "Wikipedia：2-Decenal（香菜叶和香菜精油里有它；它是茶翅蝽防御分泌物的主要成分；和 2-十二烯醛一起，与 OR6A2 变异者讨厌香菜有关，引 Callaway, Nature 2012）",
+      "url": "https://en.wikipedia.org/wiki/2-Decenal"
+    },
+    {
+      "title": "Wikipedia：Brown marmorated stink bug（原产中国、日本、韩国等地；秋天傍晚转凉时成虫钻进房屋过冬；受到触碰、伤害或被挪动时从胸部的孔放出气味；气味被形容为“像香菜的刺鼻味”，来自反式-2-癸烯醛和反式-2-辛烯醛）",
+      "url": "https://en.wikipedia.org/wiki/Brown_marmorated_stink_bug"
+    },
+    {
+      "title": "Sagun S. et al., Scientific Reports 2016：Alarm Odor Compounds of the Brown Marmorated Stink Bug Exhibit Antibacterial Activity（茶翅蝽防御分泌物的主要成分是反式-2-辛烯醛和反式-2-癸烯醛两种醛，由胸部腹面和腹部背面的腺体放出）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5027987/"
+    },
+    {
+      "title": "Neffati M. & Marzouk B. (2008), Industrial Crops and Products：香菜叶精油的主要成分是 (E)-2-癸烯醛（约 52%），其次是癸醛、十二醛、(E)-2-十三烯醛、(E)-2-十二烯醛（含量随品种、产地、生长条件变化）",
+      "url": "https://taylorandfrancis.com/knowledge/Medicine_and_healthcare/Pharmaceutical_medicine/2-Decenal"
+    },
+    {
+      "title": "Live Science 2017：Stink Bugs Could Add Cilantro Flavor to Red Wine（俄勒冈州立大学：酿酒时压碎的茶翅蝽带进反式-2-癸烯醛，香菜里也有这种物质；每串葡萄 3 只虫时酒里约 2 微克/升，消费者就能尝出来）",
+      "url": "https://livescience.com/57626-stink-bugs-add-flavor-to-red-wine.html"
+    },
+    {
+      "title": "Zhang et al. 麻皮蝽报警信息素（Pherobase 文献摘要）：中国常见的麻皮蝽臭腺分泌物里同样鉴定出 (E)-2-癸烯醛",
+      "url": "https://pherobase.com/literature/data/details/B/15219"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "kicker": "每日一问",
+        "title": "香菜和臭屁虫，*为啥一个味*？"
+      },
+      "cues": [
+        {
+          "say": "香菜和臭屁虫，是一个味儿。你刚弹走纱窗上那只，手指那股冲劲，跟碗里香菜一样。",
+          "sub": "香菜和臭屁虫是一个味儿：手指那股冲劲，跟碗里香菜一样"
+        },
+        {
+          "say": "你闻香菜，是哪一种？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "twins",
+        "chapter": "撞了香水",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "两边飘出同一种分子",
+            "left": {
+              "label": "香菜叶",
+              "icon": "🌿",
+              "title": "一揉就飘",
+              "points": [
+                "最多的是反式-2-癸烯醛"
+              ],
+              "tone": "good"
+            },
+            "right": {
+              "label": "臭屁虫",
+              "icon": "🐞",
+              "title": "一吓就喷",
+              "points": [
+                "主力之一也是它"
+              ],
+              "tone": "bad"
+            },
+            "verdict": "同一种分子"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "香菜叶一揉，飘出来最多的那种分子，叫反式二癸烯醛。",
+          "sub": "香菜叶一揉，飘出来最多的分子，叫反式-2-癸烯醛"
+        },
+        {
+          "say": "臭屁虫一受惊，身子底下的小孔喷出一股，主力里也有它。"
+        },
+        {
+          "say": "就像撞了同一瓶香水。当然没人发香水，是它俩各自造出了同一种分子。",
+          "sub": "就像撞了同一瓶香水。当然没人发，是它俩各自造出了同一种分子",
+          "gap": 0.8
+        },
+        {
+          "say": "你以为一个香一个臭？冲你鼻子的是同一个它。在菜里被夸，在虫身上挨骂，挺冤。",
+          "sub": "你以为一香一臭？冲你鼻子的是同一个它。在菜里被夸，在虫身上挨骂"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "noses",
+        "chapter": "两种鼻子",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "同一个分子，两种鼻子",
+            "variant": "cards",
+            "items": [
+              {
+                "icon": "🧬",
+                "title": "和一个嗅觉基因有关",
+                "desc": "但不全是它"
+              },
+              {
+                "icon": "🙅",
+                "title": "约五分之一东亚人讨厌",
+                "desc": "一项调查"
+              },
+              {
+                "icon": "📜",
+                "title": "名字可能来自“臭虫”",
+                "desc": "古希腊语"
+              },
+              {
+                "icon": "🪟",
+                "title": "看一眼纱窗",
+                "desc": "用纸兜走，别捏"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "那为什么有人爱有人恨？研究发现，和一个闻这类分子的基因有关，但不全是它。",
+          "sub": "有人爱有人恨？研究发现和一个嗅觉基因有关，但不全是它"
+        },
+        {
+          "say": "一项调查里，东亚人大约五个就有一个说讨厌香菜。你要是第二种，不算挑食。",
+          "sub": "一项调查里，东亚人大约五个就有一个讨厌香菜。第二种不算挑食"
+        },
+        {
+          "say": "古希腊人早闻出来了，香菜的名字，很可能就来自臭虫这个词。"
+        },
+        {
+          "say": "看一眼你家纱窗，天凉了它们正往屋里钻。赶它用纸兜走，别捏。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "同一个分子\n*一香一臭*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次你闻到这股味，别光骂虫子，它俩撞的是同一瓶香水。你是第几种？回个数字。",
+          "sub": "下次闻到这股味别光骂虫子，它俩撞了同一瓶香水。第几种？回个数字"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0,
+      "dt": 1.0,
+      "type": "whoosh",
+      "amp": 0.12
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0,
+      "dt": 1.12,
+      "type": "tap"
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0,
+      "dt": 2.25,
+      "type": "bloom"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.03,
+      "type": "shutter"
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.25,
+      "type": "wind",
+      "dur": 1.2,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.75,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.03,
+      "type": "shutter"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.4,
+      "type": "sweep",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.85,
+      "type": "pop"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.25,
+      "type": "sparkle",
+      "dur": 0.6,
+      "n": 5,
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.4,
+      "type": "stamp"
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.75,
+      "type": "drop"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.2,
+      "type": "ding"
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.65,
+      "type": "chime"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.15,
+      "type": "count",
+      "n": 5,
+      "dur": 0.9
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.05,
+      "type": "whoosh",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.6,
+      "type": "thud"
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.75,
+      "type": "click"
+    }
+  ]
+}
