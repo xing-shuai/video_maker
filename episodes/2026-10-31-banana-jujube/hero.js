@@ -1,9 +1,8 @@
 'use strict';
 // 香蕉配冬枣，为啥有鸡屎味 —— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 cream + 画风 cutout（实心形状带投影）。
-// 结构：先猜后揭晓（用哪儿尝出来的：舌头 / 鼻子）。角色：你的鼻子“小鼻”，圆鼻头上一张脸，认气味的高手，这回认岔了。
-// 比方：鼻子认气味像认字，“日”和“月”挨在一块，它读成了“明”。
-//   nose：头的剖面——舌头只管五种基本味 → 香味分子从喉咙后面绕进鼻子（揭晓：鼻子）→ 日+月=明 → 两股香在鼻子里拼成一股怪味（小鼻晕了）
-//   mix ：草莓味 + 焦糖味 = 更像菠萝 → 香蕉 + 冬枣 = ？还没人测过、化学反应只是猜测 → 记者实测：先吃枣再吃香蕉，淡很多
+// 结构：一条主线（line）。具体问题（两样单吃都没这股味）→ 跟着这一口：舌头只尝到甜酸 → 香从喉咙后面飘进鼻子 → 捏住鼻子香就没了、一松又回来 → 才说“鼻后嗅觉”
+//   → 鼻子把同时飘上来的香整股来认 → 两股混成一股新味（停一拍）→ 实验：草莓 + 焦糖 → 更像菠萝 → 一句限定：哪几种分子还没人测过 → 回到那一口。
+// 不用角色、比方和互动：画面从头到尾是同一个头的剖面、香蕉的黄点和冬枣的绿点。
 // moment：一张脸的特写，左手香蕉、右手冬枣一起塞进嘴里，嚼两下脸皱成一团，嘴边冒出一股橄榄色的怪味（开场）；结尾同一张脸，两样分开拿着，一脸明白。
 (() => {
   const CX = W / 2, SKIN = '#F6C9A3', SKIN2 = '#E9AE86', HAIR = '#4A3A2E', SLEEVE = '#5B8DEF', SLEEVE2 = '#F08A5D',
@@ -43,15 +42,6 @@
         for (let k = 0; k <= 10; k++) { const yy = y - f * hgt * 0.4 - k * hgt * 0.06; ctx.lineTo(xx + Math.sin(k * 0.8 + T * 3 + i) * 18, yy); } ctx.stroke(); }
       ctx.restore(); });
   }
-  // ---------- 小鼻：一个圆鼻头，带两个鼻孔，脸画在上面 ----------
-  function noseChar(x, y, r, mood, o = {}) {
-    const wob = Math.sin(T * 3) * 0.04;
-    ctx.save(); ctx.translate(x, y); ctx.scale(1 + wob, 1 - wob);
-    ctx.fillStyle = SKIN; ctx.beginPath(); ctx.moveTo(-r * 0.35, -r * 1.25); ctx.quadraticCurveTo(-r * 0.55, -r * 0.2, -r * 1.0, r * 0.35); ctx.quadraticCurveTo(-r * 1.05, r * 0.95, 0, r * 0.95); ctx.quadraticCurveTo(r * 1.05, r * 0.95, r * 1.0, r * 0.35); ctx.quadraticCurveTo(r * 0.55, -r * 0.2, r * 0.35, -r * 1.25); ctx.closePath(); ctx.fill();
-    noArt(() => { ctx.fillStyle = '#B97B5B'; ell(-r * 0.38, r * 0.72, r * 0.16, r * 0.09); ell(r * 0.38, r * 0.72, r * 0.16, r * 0.09); ctx.fillStyle = SKIN2; ctx.globalAlpha *= 0.6; ell(-r * 0.6, r * 0.45, r * 0.18, r * 0.1); ell(r * 0.6, r * 0.45, r * 0.18, r * 0.1); });
-    ctx.restore();
-    face(x, y + r * 0.05, Math.max(52, r * 0.55), mood, { seed: 3, look: o.look, talk: o.talk });
-  }
   // 小颗粒：沿一条路径走（pts 是折线），k 是进度
   function along(pts, k, n, col, seed, size = 16) {
     if (k <= 0.01) return;
@@ -62,13 +52,6 @@
         ctx.globalAlpha = 0.55; ell(px, py, size, size); }
       ctx.restore(); });
   }
-  // 一个方块字
-  function glyph(ch, x, y, s, bg, a = 1) {
-    if (a <= 0.01) return;
-    ctx.save(); ctx.globalAlpha *= a; card({ x: x - s / 2, y: y - s / 2, w: s, h: s }, { bg }); ctx.restore();
-    txt(ch, x, y + s * 0.04, { size: s * 0.7, weight: 900, color: COL.ink, align: 'center', base: 'middle', alpha: a });
-  }
-
   // ======================================================================================= moment：一张脸的特写
   // 开场（'open'）：左手香蕉、右手冬枣，0.2–0.7 秒一起塞进嘴里；嚼两下，1.2 秒脸皱成一团，嘴边冒出橄榄色的怪味，冒汗。
   // 结尾（'close'）：同一张脸，两样分开拿着，眉眼舒展，一脸明白。
@@ -107,122 +90,144 @@
     ctx.restore();
   };
 
-  // ======================================================================================= nose：头的剖面
-  // 0 舌头只管五种味，鸡屎味不在里面  1 香味分子从喉咙后面绕进鼻子，是鼻子闻出来的（揭晓）  2 认字：日 + 月 = 明  3 两股香拼成另一种味（小鼻晕了）
-  HERO.nose = S => {
-    T = S.t;
-    const t = S.t, c1 = E.io(S.B(1, 0.5)), c2 = E.io(S.B(2, 0.5)), c3 = E.io(S.B(3, 0.5));
-    // ---------- 头的剖面（侧脸朝右） ----------
+  // ---------- 头的剖面（侧脸朝右）：鼻腔、闻气味的地方、喉咙、嘴和舌头。lit 0..1 是闻气味那一块亮不亮，tongue 0..1 是舌头亮不亮 ----------
+  function headCut(lit, tongue) {
     ctx.fillStyle = SKIN; ctx.beginPath();
     ctx.moveTo(180, 1120); ctx.lineTo(200, 760); ctx.quadraticCurveTo(110, 480, 300, 330); ctx.quadraticCurveTo(520, 220, 760, 320); ctx.quadraticCurveTo(830, 360, 840, 440);
     ctx.quadraticCurveTo(930, 540, 960, 600); ctx.quadraticCurveTo(930, 640, 860, 640); ctx.quadraticCurveTo(880, 700, 870, 730); ctx.quadraticCurveTo(900, 760, 880, 800);
     ctx.quadraticCurveTo(900, 900, 820, 960); ctx.quadraticCurveTo(700, 1010, 600, 980); ctx.lineTo(560, 1120); ctx.closePath(); ctx.fill();
     noArt(() => {
       ctx.fillStyle = HAIR; ell(720, 410, 16, 22); ctx.strokeStyle = HAIR; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(680, 360); ctx.quadraticCurveTo(720, 345, 760, 362); ctx.stroke();
-      // 鼻腔
       ctx.fillStyle = NASAL; ctx.beginPath(); ctx.moveTo(380, 520); ctx.quadraticCurveTo(560, 450, 860, 590); ctx.quadraticCurveTo(700, 640, 400, 640); ctx.closePath(); ctx.fill();
-      // 嗅区（鼻腔顶上那一小块）
-      const lit = clamp(S.W(1, '钻进鼻子', 0.5) * 2) * (1 - 0.3 * c2);
-      ctx.fillStyle = mix(OLF, '#FFE89A', 0.5); ctx.globalAlpha = 0.5 + 0.5 * lit; ell(560, 500, 90, 30); ctx.globalAlpha = 1;
-      // 喉咙：从鼻腔后面一直往下
+      ctx.fillStyle = mix('#F3E3C8', OLF, lit); ctx.globalAlpha = 0.55 + 0.45 * lit; ell(560, 500, 90, 30); ctx.globalAlpha = 1;
+      if (lit > 0.05) { ctx.save(); ctx.globalAlpha = 0.35 * lit; ctx.fillStyle = OLF; ell(560, 500, 130 + Math.sin(T * 6) * 8, 50); ctx.restore(); }
       ctx.fillStyle = NASAL; rr({ x: 330, y: 560, w: 90, h: 560 }, 40); ctx.fill();
-      // 嘴和舌头
       ctx.fillStyle = MOUTH; ctx.beginPath(); ctx.moveTo(400, 740); ctx.quadraticCurveTo(640, 700, 860, 770); ctx.quadraticCurveTo(640, 880, 400, 840); ctx.closePath(); ctx.fill();
-      const tl = 0.5 + 0.5 * S.W(0, '舌头', 0.4) * (1 - c1);
-      ctx.fillStyle = mix(TONG, '#FFB3C0', tl - 0.5); ctx.beginPath(); ctx.moveTo(410, 830); ctx.quadraticCurveTo(560, 750, 800, 790); ctx.quadraticCurveTo(620, 860, 410, 850); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = mix(TONG, '#FFB3C0', tongue); ctx.beginPath(); ctx.moveTo(410, 830); ctx.quadraticCurveTo(560, 750, 800, 790); ctx.quadraticCurveTo(620, 860, 410, 850); ctx.closePath(); ctx.fill();
+      // 嘴里嚼着的一小块香蕉和冬枣
+      ctx.fillStyle = BANF; ell(620, 790, 34, 22); ctx.fillStyle = JUJ; ell(690, 795, 26, 20);
     });
-    // 告诉观众这是头的剖面
-    fade(1 - c2, () => { chip('头 · 侧面剖开', 230, 300, COL.panel, 1, 36, COL.ink); chip('嘴', 640, 680, MOUTH, S.B(0, 0.4) * (1 - c1), 34, '#FFFFFF'); chip('鼻子', 905, 680, SKIN2, S.B(0, 0.4), 34, COL.ink); });
-    // 嗅区的标签
-    popAt(560, 420, S.W(1, '钻进鼻子', 0.35) * (1 - c2), () => chip('闻气味的地方', 560, 420, OLF, 1, 32, COL.ink));
-    // ---------- 0：五种基本味 ----------
-    fade(1 - c2, () => {
-      const tastes = ['甜', '酸', '苦', '咸', '鲜'];
-      tastes.forEach((s, i) => popAt(210 + i * 120, 1210, S.F(0, 0.1 + i * 0.08, 0.3), () => chip(s, 210 + i * 120, 1210, COL.panel, 1, 40, COL.ink)));
-      popAt(880, 1210, S.W(0, '鸡屎味', 0.35), () => { chip('鸡屎味', 880, 1210, COL.panel, 1, 44, RED); noArt(() => { ctx.strokeStyle = RED; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(800, 1180); ctx.lineTo(960, 1240); ctx.stroke(); }); });
-      popAt(560, 900, S.W(0, '舌头', 0.35) * (1 - c1), () => chip('舌头', 560, 900, TONG, 1, 36, COL.ink));
+  }
+  // 两根手指捏住鼻尖：k 0..1 是捏紧的程度
+  function pinch(k) {
+    if (k <= 0.01) return;
+    ctx.save(); ctx.globalAlpha *= clamp(k * 3);
+    const g = 26 * (1 - k);
+    ctx.fillStyle = SKIN2;
+    ctx.save(); ctx.translate(925, 548 - g); ctx.rotate(-0.35); rr({ x: -20, y: -150, w: 54, h: 170 }, 27); ctx.fill(); ctx.restore();
+    ctx.save(); ctx.translate(925, 652 + g); ctx.rotate(0.35); rr({ x: -20, y: -20, w: 54, h: 170 }, 27); ctx.fill(); ctx.restore();
+    ctx.fillStyle = SLEEVE; rr({ x: 955, y: 470, w: 160, h: 260 }, 30); ctx.fill();
+    ctx.restore();
+  }
+  const PATH = [[640, 800], [430, 790], [375, 700], [375, 590], [470, 560], [560, 510]];
+
+  // ======================================================================================= nose：跟着这一口
+  // 0 舌头只尝得到甜、酸这几种基本味（舌头亮，五个字弹出）  1 香顺着喉咙后面飘进鼻子（黄点绿点沿虚线走，闻气味那块亮）
+  // 2 捏住鼻子再嚼：点卡在喉咙上面、那块暗下去，“只剩甜和酸”；一松手，点又上去、又亮（停一拍）  3 是鼻子闻出来的，名字这时才出：鼻后嗅觉
+  HERO.nose = S => {
+    T = S.t;
+    const t = S.t, c1 = E.io(S.B(1, 0.4)), tg = S.W(0, '舌头', 0.4);
+    const hold = S.W(2, '捏住', 0.4), let_ = S.W(2, '一松手', 0.4), pin = hold * (1 - let_);
+    const arrive = clamp((t - S.beat(1) - 1.2) / 1.0), lit = arrive * (1 - pin * 0.85);
+    headCut(lit, tg * (1 - c1 * 0.7));
+    fade(1 - S.B(3, 0.5), () => { chip('头 · 侧面剖开', 230, 300, COL.panel, 1, 36, COL.ink); });
+    chip('鼻子', 905, 700, SKIN2, S.B(0, 0.4) * (1 - pin), 34, COL.ink);
+    // 0：舌头 + 五种基本味
+    popAt(560, 905, tg * (1 - c1), () => chip('舌头', 560, 905, TONG, 1, 36, COL.ink));
+    const only = ['甜', '酸', '苦', '咸', '鲜'];
+    only.forEach((ch, i) => {
+      const k = S.F(0, 0.25 + i * 0.07, 0.3), keep = i < 2 ? 1 : 1 - 0.7 * pin;
+      popAt(250 + i * 145, 1210, k, () => chip(ch, 250 + i * 145, 1210, i < 2 && pin > 0.3 ? COL.accent : COL.panel, keep, 44, i < 2 && pin > 0.3 ? COL.on : COL.ink));
     });
-    // ---------- 1：香味分子绕上去 ----------
-    const path = [[640, 800], [430, 790], [375, 700], [375, 590], [470, 560], [560, 510]];
-    const walk = clamp((t - S.beat(1) - 0.3) / 2.2);
-    if (c3 < 0.5) { along(path, walk, 7, BAN, 11, 18); along(path, walk * 0.95, 7, JUJ2, 37, 18); }
-    fade(c1 * (1 - c2), () => noArt(() => { ctx.save(); ctx.setLineDash([18, 14]); ctx.lineDashOffset = -T * 50; ctx.strokeStyle = COL.ink; ctx.lineWidth = 7; ctx.globalAlpha *= 0.6;
-      ctx.beginPath(); path.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore(); }));
-    popAt(250, 450, S.W(1, '喉咙后面', 0.35) * (1 - c2), () => chip('喉咙后面', 250, 450, COL.panel, 1, 34, COL.ink));
-    // 小鼻：长在鼻子外面那个位置上
-    const nm = c3 > 0.4 ? 'dizzy' : c2 > 0.3 ? 'smug' : S.W(1, '鼻子闻', 0.4) > 0.5 ? 'joy' : S.W(1, '钻进鼻子', 0.4) > 0.5 ? 'surprised' : 'neutral';
-    noseChar(905, 520, 95, nm, { look: [-0.6, 0.2] });
-    if (!S.cover) bubble('是我闻的！', 860, 380, { k: E.out(S.W(1, '鼻子闻', 0.35)) * (1 - S.B(2, 0.3)), side: -1, size: 42 });
-    // ---------- 2：日 + 月 = 明 ----------
-    fade(c2 * (1 - c3), () => {
-      const m = E.io(S.W(2, '读成了明', 0.5));
-      glyph('日', lerp(330, 470, m), 1180, 150, BANF, 1 - m);
-      glyph('月', lerp(750, 610, m), 1180, 150, '#D9EFC2', 1 - m);
-      popAt(540, 1180, m, () => glyph('明', 540, 1180, 190, '#FFE3A8'));
-      if (m < 0.2) txt('+', 540, 1180, { size: 90, weight: 900, color: COL.ink, align: 'center', base: 'middle' });
-    });
-    // ---------- 3：两股香拼成一股怪味 ----------
-    fade(c3, () => {
-      const k = clamp((t - S.beat(3) - 0.4) / 1.8);
-      noArt(() => { ctx.save(); ctx.globalAlpha *= 0.55;
-        for (let i = 0; i < 6; i++) { const a = i * 1.05 + T * 0.8, rr2 = 90 * (1 - k) + 10; ctx.fillStyle = i % 2 ? BAN : JUJ2; ell(560 + Math.cos(a) * rr2, 530 + Math.sin(a) * rr2 * 0.4, 18, 18); }
-        ctx.restore(); });
-      popAt(560, 530, clamp(k * 1.5 - 0.5), () => { ctx.fillStyle = STINK; ell(560, 530, 50, 30); });
-      stink(960, 470, 120, 300, clamp(k * 1.5 - 0.5));
-      // 下面：香蕉 + 冬枣 → ？
-      banana(270, 1130, 200, 0.4); jujube(470, 1190, 50);
-      txt('→', 620, 1190, { size: 80, weight: 900, color: COL.ink, align: 'center', base: 'middle' });
-      popAt(820, 1190, S.W(3, '另一种味', 0.35), () => chip('认成另一种味', 820, 1190, STINK, 1, 38, '#FFFFFF'));
-      if (!S.cover) bubble('鸡…鸡屎？', 840, 370, { k: E.out(S.W(3, '凑一块儿', 0.35)) * (1 - S.F(3, 0.98, 0.3)), side: -1, size: 42 });
-    });
+    // 1：香往上飘
+    // 一直往上流的点：每颗沿路走一遍再从嘴里重来；捏住鼻子时走到喉咙上面就散掉
+    const flowOn = clamp((t - S.beat(1) - 0.1) / 0.4);
+    if (flowOn > 0.01) {
+      const segL = []; let PL = 0; for (let i = 1; i < PATH.length; i++) { const d = Math.hypot(PATH[i][0] - PATH[i - 1][0], PATH[i][1] - PATH[i - 1][1]); segL.push(d); PL += d; }
+      noArt(() => { for (let i = 0; i < 14; i++) {
+        let f = ((t - S.beat(1)) * 0.42 + i / 14) % 1; if ((t - S.beat(1)) * 0.42 + i / 14 < 1 && f > (t - S.beat(1)) * 0.42 + 0.02) continue;
+        const cap = 1 - pin * 0.45; let fade2 = 1; if (f > cap) { fade2 = clamp(1 - (f - cap) / 0.08); f = cap; }
+        let d = f * PL, j = 0; while (j < segL.length - 1 && d > segL[j]) { d -= segL[j]; j++; }
+        const u = clamp(d / segL[j]), px = lerp(PATH[j][0], PATH[j + 1][0], u) + Math.sin(T * 4 + i) * 8, py = lerp(PATH[j][1], PATH[j + 1][1], u) + Math.cos(T * 3 + i) * 6;
+        ctx.fillStyle = i % 2 ? JUJ2 : BAN2; ctx.globalAlpha = 0.85 * flowOn * fade2; ell(px, py, 17, 17); }
+        ctx.globalAlpha = 1; });
+    }
+    fade(c1, () => noArt(() => { ctx.save(); ctx.setLineDash([18, 14]); ctx.lineDashOffset = -T * 50; ctx.strokeStyle = COL.ink; ctx.lineWidth = 7; ctx.globalAlpha *= 0.5;
+      ctx.beginPath(); PATH.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.restore(); }));
+    popAt(240, 470, S.W(1, '喉咙后面', 0.35), () => chip('喉咙后面', 240, 470, COL.panel, 1, 34, COL.ink));
+    popAt(560, 420, S.W(1, '鼻子', 0.35), () => chip('闻香的地方', 560, 420, OLF, 1, 32, COL.ink));
+    // 小图例：黄点是香蕉的香，绿点是冬枣的香
+    fade(c1, () => { ctx.fillStyle = BAN2; ell(640, 1040, 16, 16); txt('香蕉的香', 668, 1042, { size: 30, weight: 700, color: COL.ink, base: 'middle' });
+      ctx.fillStyle = JUJ2; ell(640, 1100, 16, 16); txt('冬枣的香', 668, 1102, { size: 30, weight: 700, color: COL.ink, base: 'middle' }); });
+    // 2：捏鼻子
+    pinch(pin);
+    if (pin > 0.3) noArt(() => { ctx.save(); ctx.strokeStyle = RED; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.globalAlpha *= clamp((pin - 0.3) * 3);
+      ctx.beginPath(); ctx.moveTo(470, 560); ctx.lineTo(560, 620); ctx.moveTo(560, 560); ctx.lineTo(470, 620); ctx.stroke(); ctx.restore(); });
+    popAt(CX, 1110, S.W(2, '只剩', 0.35) * (1 - let_), () => chip('只剩甜和酸', CX - 180, 1110, COL.accent, 1, 40));
+    popAt(CX, 1110, let_ * (1 - S.B(3, 0.4)), () => chip('香又回来了', CX - 180, 1110, OKC, 1, 40, '#FFFFFF'));
+    // 3：名字
+    popAt(CX, 1110, S.W(3, '鼻后嗅觉', 0.4), () => chip('鼻后嗅觉', CX - 180, 1110, COL.hot, 1, 48));
     txt('示意', 100, 1300, { size: 28, color: COL.dim });
   };
 
-  // ======================================================================================= mix：拼出新味
-  // 0 像草莓的 + 像焦糖的，混在一起更像菠萝  1 香蕉 + 冬枣：哪几种分子还没人测过，化学反应只是猜测  2 记者试过：先吃枣再吃香蕉，淡了很多
+  // ======================================================================================= mix：两股香，一股新味
+  // 上面是“闻香的地方”放大的一块（和上一场同一个颜色、同一个名字），黄点绿点从下面飘进去。
+  // 0 同时飘上来的整股认（一圈虚线把两色点圈成一团）  1 认成一种两样里都没有的新味（点都变成橄榄色，停一拍）
+  // 2 实验：像草莓的 + 像焦糖的 → 更像菠萝（下面一行换成红点、棕点，并成菠萝）  3 香蕉配冬枣是哪几种分子，还没人测过（下面回到香蕉 + 冬枣 = ？）
   HERO.mix = S => {
     T = S.t;
-    const t = S.t, c1 = E.io(S.B(1, 0.5)), c2 = E.io(S.B(2, 0.5));
-    // ---- 0：草莓 + 焦糖 = 菠萝
-    fade(1 - c1, () => {
-      const y = 520, a = S.W(0, '草莓', 0.4), b = S.W(0, '焦糖', 0.4), c = S.W(0, '菠萝', 0.4);
-      popAt(200, y, a, () => { ctx.fillStyle = STRAW; ctx.beginPath(); ctx.moveTo(200, y + 110); ctx.quadraticCurveTo(90, y + 10, 140, y - 50); ctx.quadraticCurveTo(200, y - 80, 260, y - 50); ctx.quadraticCurveTo(310, y + 10, 200, y + 110); ctx.fill();
-        noArt(() => { ctx.fillStyle = '#FFE08A'; for (let i = 0; i < 9; i++) ell(160 + (i % 3) * 40, y - 20 + Math.floor(i / 3) * 40, 5, 7); ctx.fillStyle = PINE2; for (const d of [-40, 0, 40]) { ctx.beginPath(); ctx.moveTo(200, y - 60); ctx.lineTo(200 + d, y - 100); ctx.lineTo(200 + d * 0.3, y - 60); ctx.fill(); } }); chip('像草莓', 200, y + 180, COL.panel, 1, 36, COL.ink); });
-      popAt(430, y, b * 0.8, () => txt('+', 430, y, { size: 90, weight: 900, color: COL.ink, align: 'center', base: 'middle' }));
-      popAt(620, y, b, () => { ctx.fillStyle = CARA; rr({ x: 560, y: y - 50, w: 120, h: 100 }, 26); ctx.fill(); ctx.beginPath(); ctx.moveTo(560, y); ctx.lineTo(500, y - 50); ctx.lineTo(500, y + 50); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(680, y); ctx.lineTo(740, y - 50); ctx.lineTo(740, y + 50); ctx.closePath(); ctx.fill(); chip('像焦糖', 620, y + 180, COL.panel, 1, 36, COL.ink); });
-      popAt(860, y, c, () => { ctx.fillStyle = PINE; ell(870, y + 30, 80, 105);
-        noArt(() => { ctx.strokeStyle = '#C98A1C'; ctx.lineWidth = 6; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(800, y + 30 + i * 30 - 60); ctx.lineTo(940, y + 30 + i * 30 + 60); ctx.stroke(); } });
-        ctx.fillStyle = PINE2; for (const d of [-40, -15, 15, 40]) { ctx.beginPath(); ctx.moveTo(870, y - 65); ctx.lineTo(870 + d, y - 150); ctx.lineTo(870 + d * 0.2, y - 65); ctx.fill(); }
-        chip('更像菠萝', 870, y + 180, PINE, 1, 38, COL.ink); });
-      popAt(760, y, c * 0.8, () => txt('=', 755, y, { size: 80, weight: 900, color: COL.ink, align: 'center', base: 'middle' }));
-      chip('实验 · 混在一起闻', CX, 330, COL.accent, S.B(0, 0.4), 38);
-      noseChar(CX, 1050, 110, c > 0.5 ? 'surprised' : 'happy', { look: [0, -0.6] });
+    const t = S.t, wrap = E.io(S.W(0, '一整股', 0.6)), blend = E.io(S.W(1, '新味道', 0.8)), exp = E.io(S.B(2, 0.5)), back = E.io(S.B(3, 0.5));
+    const P = { x: 120, y: 290, w: 840, h: 470 }, pcx = P.x + P.w / 2, pcy = P.y + P.h / 2 + 20;
+    // 放大的闻香那一块
+    ctx.save(); ctx.globalAlpha *= 0.9; ctx.fillStyle = mix('#FFF4D6', OLF, 0.35); rr(P, 60); ctx.fill(); ctx.restore();
+    chip('鼻子里 · 闻香的地方', pcx, P.y + 10, OLF, 1, 34, COL.ink);
+    // 下面：香从哪儿来（香蕉 + 冬枣，或实验的两样）
+    const by = 1030;
+    fade(1 - exp * (1 - back), () => {
+      banana(230, by - 150, 260, 0.3); jujube(470, by + 10, 70);
+      chip('香蕉', 230, by + 140, BAN2, 1, 32, '#FFFFFF'); chip('冬枣', 470, by + 140, JUJ2, 1, 32, '#FFFFFF');
+      txt('+', 350, by + 10, { size: 80, weight: 900, color: COL.ink, align: 'center', base: 'middle' });
+      popAt(780, by + 10, back, () => { txt('= ?', 720, by + 10, { size: 100, weight: 900, color: STINK, align: 'center', base: 'middle' }); });
+      popAt(CX, 1230, S.W(3, '还没人测过', 0.35), () => chip('哪几种分子 · 还没人测过', CX, 1230, COL.panel, 1, 40, RED));
     });
-    // ---- 1：香蕉 + 冬枣 = ？
-    fade(c1 * (1 - c2), () => {
-      banana(260, 360, 360, 0.3); txt('+', 450, 520, { size: 90, weight: 900, color: COL.ink, align: 'center', base: 'middle' }); jujube(600, 520, 100); chip('冬枣', 600, 680, JUJ2, 1, 34, '#FFFFFF'); chip('香蕉', 240, 680, BAN2, 1, 34, '#FFFFFF');
-      txt('= ?', 830, 520, { size: 120, weight: 900, color: STINK, align: 'center', base: 'middle' });
-      popAt(CX, 820, S.W(1, '没人测过', 0.35), () => chip('哪几种分子？还没人测过', CX, 820, COL.panel, 1, 42, COL.ink));
-      popAt(CX, 950, S.W(1, '只是猜测', 0.35), () => chip('化学反应？只是猜测', CX, 950, COL.panel, 1, 42, RED));
-      noseChar(CX, 1170, 85, 'sad', { look: [0, -0.5] });
+    // 实验那一行
+    fade(exp * (1 - back), () => {
+      const y = by;
+      ctx.fillStyle = STRAW; ctx.beginPath(); ctx.moveTo(190, y + 90); ctx.quadraticCurveTo(100, y + 10, 140, y - 40); ctx.quadraticCurveTo(190, y - 65, 240, y - 40); ctx.quadraticCurveTo(280, y + 10, 190, y + 90); ctx.fill();
+      noArt(() => { ctx.fillStyle = '#FFE08A'; for (let i = 0; i < 9; i++) ell(155 + (i % 3) * 35, y - 15 + Math.floor(i / 3) * 32, 5, 7); ctx.fillStyle = PINE2; for (const d of [-35, 0, 35]) { ctx.beginPath(); ctx.moveTo(190, y - 50); ctx.lineTo(190 + d, y - 85); ctx.lineTo(190 + d * 0.3, y - 50); ctx.fill(); } });
+      chip('像草莓', 190, y + 150, COL.panel, 1, 32, COL.ink);
+      txt('+', 330, y, { size: 80, weight: 900, color: COL.ink, align: 'center', base: 'middle' });
+      ctx.fillStyle = CARA; rr({ x: 420, y: y - 40, w: 100, h: 80 }, 22); ctx.fill(); ctx.beginPath(); ctx.moveTo(420, y); ctx.lineTo(370, y - 40); ctx.lineTo(370, y + 40); ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.moveTo(520, y); ctx.lineTo(570, y - 40); ctx.lineTo(570, y + 40); ctx.closePath(); ctx.fill();
+      chip('像焦糖', 470, y + 150, COL.panel, 1, 32, COL.ink);
+      const pk = S.W(2, '菠萝', 0.4);
+      txt('→', 650, y, { size: 80, weight: 900, color: COL.ink, align: 'center', base: 'middle', alpha: pk });
+      popAt(830, y, pk, () => { ctx.fillStyle = PINE; ell(830, y + 20, 70, 92);
+        noArt(() => { ctx.strokeStyle = '#C98A1C'; ctx.lineWidth = 6; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(770, y + 20 + i * 26 - 50); ctx.lineTo(890, y + 20 + i * 26 + 50); ctx.stroke(); } });
+        ctx.fillStyle = PINE2; for (const d of [-35, -12, 12, 35]) { ctx.beginPath(); ctx.moveTo(830, y - 60); ctx.lineTo(830 + d, y - 135); ctx.lineTo(830 + d * 0.2, y - 60); ctx.fill(); }
+        chip('更像菠萝', 830, y + 150, PINE, 1, 34, COL.ink); });
+      chip('实验 · 混在一起闻', CX, 1260, COL.accent, S.B(2, 0.4), 36);
     });
-    // ---- 2：吃的顺序
-    fade(c2, () => {
-      chip('记者实测 · 2017', CX, 330, COL.accent, 1, 38);
-      const row = (y, first, label, good, k) => {
-        popAt(CX, y, k, () => {
-          if (first === 'ban') { banana(160, y - 90, 220, 0.3); jujube(380, y, 60); } else { jujube(170, y, 60); banana(360, y - 90, 220, 0.3); }
-          chip(first === 'ban' ? '先香蕉 · 后吃枣' : '先吃枣 · 后香蕉', 270, y - 150, COL.panel, 1, 32, COL.ink);
-          txt('→', 520, y, { size: 70, weight: 900, color: COL.ink, align: 'center', base: 'middle' });
-          noseChar(670, y - 10, 70, good ? 'happy' : 'dizzy', { look: [-0.4, 0] });
-          if (!good) stink(670, y - 90, 100, 110, 1);
-          chip(label, 880, y, good ? OKC : STINK, 1, 40, '#FFFFFF');
-        });
-      };
-      row(620, 'ban', '怪味', false, S.F(2, 0.15, 0.4));
-      row(940, 'juj', '淡很多', true, S.W(2, '再吃香蕉', 0.4));
-      popAt(CX, 1180, S.W(2, '像什么', 0.35), () => chip('你吃出来像什么？', CX, 1180, COL.panel, 1, 40, COL.ink));
+    // 点：从下面飘进那一块，晃着；整股认时被一圈虚线圈住，混成新味时都变成同一种颜色
+    const inK = clamp((t - S.t0) / 1.4), useExp = exp * (1 - back);
+    const cA = useExp > 0.5 ? STRAW : BAN2, cB = useExp > 0.5 ? CARA : JUJ2;
+    const reset = useExp > 0.5 ? E.io(clamp((t - S.beat(2) - 0.3) / 1.2)) : back > 0.5 ? 1 : inK;
+    const mixK = useExp > 0.5 ? E.io(S.W(2, '混起来', 0.8)) : back > 0.5 ? 1 : blend;
+    const newCol = useExp > 0.5 ? PINE : STINK;
+    noArt(() => {
+      for (let i = 0; i < 16; i++) {
+        const a = i % 2 === 0, sx = a ? 230 : 470, sy = by - 40;
+        const ang = i * 0.39 * Math.PI + T * 0.6 * (a ? 1 : -1), rad = lerp(220 + (i % 4) * 25, 120 + (i % 5) * 18, wrap);
+        const tx = pcx + Math.cos(ang) * rad * (a ? 1 : 0.9), ty = pcy + Math.sin(ang) * rad * 0.42;
+        const f = clamp(reset * 1.3 - h1(i + 5) * 0.3), x = lerp(sx, tx, E.out(f)), y = lerp(sy, ty, E.out(f));
+        if (f <= 0.01) continue;
+        ctx.fillStyle = mix(a ? cA : cB, newCol, mixK); ctx.globalAlpha = 0.9; ell(x, y, 22, 22);
+      }
+      ctx.globalAlpha = 1;
     });
+    fade(wrap * (1 - mixK * 0.3), () => noArt(() => { ctx.save(); ctx.strokeStyle = COL.ink; ctx.lineWidth = 6; ctx.setLineDash([16, 12]); ctx.lineDashOffset = -T * 30; ctx.globalAlpha *= 0.5;
+      ctx.beginPath(); ctx.ellipse(pcx, pcy, 330, 150, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); }));
+    popAt(pcx, P.y + P.h - 30, blend * (1 - exp * (1 - back)), () => chip('两样里都没有的新味', pcx, P.y + P.h - 30, STINK, 1, 36, '#FFFFFF'));
+    if (blend > 0.3 && exp < 0.5 && !S.cover) stink(pcx + 330, pcy - 60, 100, 200, blend);
     txt('示意', 100, 1300, { size: 28, color: COL.dim });
   };
 

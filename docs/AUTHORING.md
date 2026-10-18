@@ -49,9 +49,9 @@
     { "type": "title", "props": { … }, "cues": [ { "say": "念出来的文字", "sub": "字幕（可省，默认同 say）" } ] }
   ],
   "sfx": [ { "scene": 1, "cue": 2, "at": 0.5, "type": "pop" } ],    // 可选，见“音效”
-  "guess": { "q": "暖宝宝里*发热*的是什么？", "options": ["一小块电池", "一包铁粉", "化学药水"], "answer": 1, "common": 0, "at": [0, 1], "reveal": [1, 3] },   // 开头让观众先猜，见“互动”
-  "nudges": [ { "at": [2, 3], "kind": "try", "text": "摸摸袋子上的小孔" } ],    // 中段让观众做一件事或答一句，见“互动”
-  "fun": { "character": "杯子里那杯热水：想一直烫着", "analogy": "热量要逃走有三条路，保温杯把它们一条条堵上", "twist": "保温杯自己不产生一点热" },   // 角色、贯穿全片的比方、反转，见 ROUTINE.md 第 3 步的“趣味”
+  "guess": { "q": "暖宝宝里*发热*的是什么？", "options": ["一小块电池", "一包铁粉", "化学药水"], "answer": 1, "common": 0, "at": [0, 1], "reveal": [1, 3] },   // 可选：开头让观众先猜，见“互动”
+  "nudges": [ { "at": [2, 3], "kind": "try", "text": "摸摸袋子上的小孔" } ],    // 可选：中段让观众做一件事或答一句，见“互动”
+  "fun": { "character": "杯子里那杯热水：想一直烫着", "analogy": "热量要逃走有三条路，保温杯把它们一条条堵上", "twist": "保温杯自己不产生一点热" },   // 可选：角色、贯穿全片的比方、反转，用了才写，见 ROUTINE.md 第 3 步的“趣味”
   "moment": "早上出门前灌了一杯开水，下午在办公桌前拧开杯盖，还冒着热气",   // 观众是在哪一刻遇到这件事的（什么时候、在哪儿、正在做什么），见 ROUTINE.md 第 3 步的“场景感”
   "request": { "text": "观众在评论区的原话", "by": "昵称" }    // 可选：这一期是观众点的题，见 ROUTINE.md “观众点题”
 }
@@ -74,7 +74,7 @@
 
 | type | 用途 | props |
 |---|---|---|
-| `title` | 开场钩子 | `style`（见“开头样式”）、`kicker`（小标签）、`title`（≤ 2 行，用 `\n` 换行，每行 ≤ 13 字）、`sub`（副标题，第 2 句时出现）、`motif`、`draw`、`image`（素材键）；`cold` 样式另有 `hero`、`from`、`speed`、`hold` |
+| `title` | 开场钩子 | `style`（见“开头样式”）、`kicker`（小标签）、`title`（≤ 2 行，用 `\n` 换行，每行 ≤ 13 字）、`sub`（副标题，第 2 句时出现）、`motif`、`draw`、`image`（素材键）；`cold` 样式另有 `hero`、`from`、`speed`、`hold`、`showTitle` |
 | `bullets` | 2–4 个要点 | `heading`、`variant`: `"list"`（竖排，右侧大图标）或 `"cards"`（横排卡片）、`items: [{icon, title, desc}]` |
 | `compare` | 两者对比 / 误区与真相 | `heading`、`left` / `right`: `{label, icon, title, points:[≤4], tone: "bad"｜"good"｜"neutral"}`、`verdict` |
 | `steps` | 3–5 步的流程 | `heading`、`steps: [{icon, label(≤8字), desc(≤22字)}]` |
@@ -134,6 +134,7 @@ HERO.moment = S => {
   最抓人的那个动作落在第 1–2 秒；第一句旁白说的就是画面上正在发生的事。
 - `title` 写了 `moment` 时，冷开场放的是它，`hero` / `from` 不再起作用（留着无妨：`HERO.moment` 出错时不会用到它们，开场会退回普通标题）。
   开头有 `guess` 选择卡时，标题不再砸下来（它刚出现就会被卡片盖住），生活画面一直放到卡片弹出。
+  `title` 写 `"showTitle": false` 时标题也不砸下来，生活画面一直放完——开头两句旁白都在说画面上那件事（具体的问题）时用它，别让标题把正在讲的画面盖住。
 - `statement` 写了 `moment` 时，同一个画面在落点那句后面再放一遍（约一秒后压暗，字压在上面），`draw` 和 `motif` 不再画。
   用 `S.moment === 'close'` 让它直接停在最后的样子，也可以多画一样观众现在看得懂的东西（杯壁里那层真空亮一下）。
 - 可以把实拍放进来：`media('键名', {x: 0, y: 240, w: W, h: 1100}, S)` 铺一段视频或一张照片当底，上面再画东西（“素材”一节）。
@@ -168,7 +169,7 @@ HERO.moment = S => {
 - **答案条和提示条**：出现在画面顶上的角标那一行（和章节序号条同一个位置），各停三秒多；正好撞上章节序号条时会自动等它收走再出来。
   它们不占内容区，主场景不用给它们让位置。
 - **结尾的 +1 条**不用写：`engine/series.json` 里有 `signoff` 时，片子在最后一句旁白自动弹出“看懂了 · 评论区打个 +1”，一直留到片尾。
-  这一期写了自己的 `signoff` 就弹它那一条（见下面）；没写时最后一句旁白要以“……打个加一”收尾（`sub` 写“+1”），否则 `timeline.mjs` 给 WARNING。
+  这一期写了自己的 `signoff` 就弹它那一条（见下面）；写 `"signoff": false` 就不弹任何结尾条（结尾不做引导时）；都没写时最后一句旁白要以“……打个加一”收尾（`sub` 写“+1”），否则 `timeline.mjs` 给 WARNING。
 - 音效是自动配的（选择卡一声弹出加几下滴答，答案条一声“答对”，提示条一声弹出），不用再往 `sfx` 里写。
 - **结尾的 +1 条压在全片最后一句上**：60 秒的片子默认不接 `outro`，最后一个场景是 `statement`，结尾条就出在它的最后一句上。
   结尾卡上原来那行声明（“旁白为 AI 合成语音 · 画面为代码绘制的示意动画”）改由片子自动在最后三秒多显示成字幕上方的一行小字，不用自己画；资料来源和素材的完整署名写在 `publish.md` 里。
@@ -177,7 +178,7 @@ HERO.moment = S => {
 **结构、卡片的几种样子、每期自己的结尾**（什么时候用哪种见 `docs/ROUTINE.md` 第 3 步的“结构”和“互动”；每种结构的范例见 `docs/more/structures.md`）：
 
 ```jsonc
-"structure": "judge",                 // 这一期的结构，每期都写：guess 先猜后揭晓｜judge 家庭裁判｜which 对号入座｜self 角色自述｜try 跟做实验｜rewind 先讲错的再推翻。和前两期相同给 WARNING；judge 要站队卡、which 要 open、try 要一条 try 提示条、rewind 不写 guess
+"structure": "judge",                 // 这一期的结构，每期都写：line 一条主线（默认，不出卡，可连用）｜guess 先猜后揭晓｜judge 家庭裁判｜which 对号入座｜self 角色自述｜try 跟做实验｜rewind 先讲错的再推翻。和前两期相同给 WARNING；judge 要站队卡、which 要 open、try 要一条 try 提示条、rewind 不写 guess
 "guess": {
   "label": "你站谁",                  // 卡片顶上那块小标签，≤ 6 字；不写是“先猜一个”
   "style": "side",                    // 两个选项左右对着摆（中间一个 VS），只能配 2 个选项

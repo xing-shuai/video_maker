@@ -203,22 +203,21 @@ if ((episode.scenes || []).some(s => s.type === 'hero') && !hasHero) errors.push
     if (ts && !(ts.props || {}).moment) warns.push('the film does not open on the viewer\'s moment: draw it (HERO.moment) and play it in the cold open — title props "moment"');
     if (st && !(st.props || {}).moment && ts && (ts.props || {}).moment) warns.push('the statement does not return to the opening moment: give it "moment" too, so the film ends where it began');
     if (all.length && !all.slice(0, 2).some(x => x.includes('你'))) warns.push('neither of the first two lines says “你”: open inside a moment of the viewer\'s own life');
-    if (all.length > 4 && !all.slice(-4).some(x => /下次|下回|以后|再遇到|再看到|再碰到|这时候|现在你/.test(x))) warns.push('the last lines never send the viewer back to their own life (“下次你……”): close on what they will notice or do next time');
+    if (all.length > 4 && !all.slice(-4).some(x => /下次|下回|以后|再遇到|再看到|再碰到|这时候|现在你|所以/.test(x))) warns.push('the last lines never send the viewer back to their own life (“下次你……”): close on what they will notice or do next time');
   }
 }
 // ---- fun: a character with a face, one comparison carried through the film, one turn (docs/ROUTINE.md "趣味")
 if ((episode.scenes || []).some(x => x.type === 'hero')) {
   const fun = episode.fun || {};
-  for (const [k, what] of [['character', 'who the film follows — the invisible thing given a face, and what it wants'], ['analogy', 'the one everyday comparison the film keeps coming back to'], ['twist', 'the moment the viewer\'s assumption is turned over']])
-    if (!fun[k]) warns.push(`episode.fun.${k} is missing: ${what} (docs/ROUTINE.md "趣味")`);
+  // a character, a comparison and a turn are optional since 2026-10-18 (docs/ROUTINE.md "讲法"): only when they help the viewer follow
   if (fun.character && !/\bface\s*\(/.test(heroSrc)) warns.push('episode.fun.character is set but hero.js never calls face(): give the character a face and let it react (docs/AUTHORING.md "角色")');
   if (last && last.fun && fun.analogy && norm(last.fun.analogy || '') === norm(fun.analogy)) warns.push(`same analogy as the previous episode (${last.id}): find this topic its own comparison`);
 }
 // ---- talking to the viewer: a guess early on, a nudge in the middle, the channel's sign-off on the last line (docs/ROUTINE.md "互动")
 const guess = episode.guess, nudges = episode.nudges || [], NUDGES = ['try', 'ask', 'share', 'save', 'look'];
 // how the film is built (docs/AUTHORING.md "互动"): the same goal — keep the viewer in, give them something to do — reached another way
-const STRUCTURES = { guess: '先猜后揭晓', judge: '家庭裁判', which: '对号入座', self: '角色自述', try: '跟做实验', rewind: '先讲错的再推翻' };
-const signoff = series.signoff && episode.signoff ? { ...series.signoff, ...episode.signoff } : series.signoff;
+const STRUCTURES = { line: '一条主线', guess: '先猜后揭晓', judge: '家庭裁判', which: '对号入座', self: '角色自述', try: '跟做实验', rewind: '先讲错的再推翻' };
+const signoff = episode.signoff === false ? null : series.signoff && episode.signoff ? { ...series.signoff, ...episode.signoff } : series.signoff;
 // the way the film is told (docs/ROUTINE.md "结构"): one of six, never the same as either of the two films before it; each asks for its own opening
 const isEpisode = path.resolve(ep).split(path.sep).includes('episodes'), structure = episode.structure || 'guess';
 {
@@ -227,14 +226,14 @@ const isEpisode = path.resolve(ep).split(path.sep).includes('episodes'), structu
   else if (isEpisode && (episode.scenes || []).some(x => x.type === 'hero')) {
     if (!episode.structure) warns.push(`"structure" is missing: say how this film is told — one of ${Object.entries(STRUCTURES).map(([k, v]) => `${k}（${v}）`).join(', ')} (docs/ROUTINE.md "结构")`);
     const used = two.map(e => e.structure || 'guess');
-    if (used.includes(structure)) warns.push(`structure "${structure}" was used in one of the last two episodes (${used.join(', ')}): tell this one another way — ${Object.keys(STRUCTURES).filter(k => !used.includes(k)).join(', ')}`);
+    if (structure !== 'line' && used.includes(structure)) warns.push(`structure "${structure}" was used in one of the last two episodes (${used.join(', ')}): tell this one another way — ${Object.keys(STRUCTURES).filter(k => !used.includes(k)).join(', ')}`);
     if (structure === 'judge' && !(guess && guess.style === 'side' && guess.sides)) warns.push('structure "judge": the opening card is two people taking sides — guess.style "side" with guess.sides (who says which)');
     if (structure === 'which' && !(guess && guess.open)) warns.push('structure "which": the opening card has no right answer — guess.open true, the viewer says which one is theirs');
     if (structure === 'rewind' && guess) warns.push('structure "rewind": the film opens by acting out the wrong idea, no guess card — leave "guess" out');
     if (structure === 'try' && !nudges.some(n => n.kind === 'try')) warns.push('structure "try": the film is a small experiment the viewer follows — the nudge is kind "try"');
     // the ending and the middle change too
-    const endOf = e => (e.signoff && e.signoff.text) || '+1', mine = endOf(episode);
-    if (mine === '+1' ? two.some(e => endOf(e) === '+1') : two.some(e => endOf(e) === mine)) warns.push(`the ending (${mine === '+1' ? '“打个加一”' : `signoff "${mine}"`}) is the same as in one of the last two episodes: give this one its own (episode.signoff — docs/ROUTINE.md "互动")`);
+    const endOf = e => e.signoff === false ? null : (e.signoff && e.signoff.text) || '+1', mine = endOf(episode);
+    if (mine === null) ; else if (mine === '+1' ? two.some(e => endOf(e) === '+1') : two.some(e => endOf(e) === mine)) warns.push(`the ending (${mine === '+1' ? '“打个加一”' : `signoff "${mine}"`}) is the same as in one of the last two episodes: give this one its own (episode.signoff — docs/ROUTINE.md "互动")`);
     const prev = before[before.length - 1], pk = prev && (prev.nudges || []).map(n => n.kind)[0];
     if (pk && nudges[0] && nudges[0].kind === pk) warns.push(`the nudge is "${pk}" again, as in the previous episode (${prev.id}): pick another of ${NUDGES.filter(k => k !== pk).join(', ')}`);
   }
@@ -266,15 +265,15 @@ const isEpisode = path.resolve(ep).split(path.sep).includes('episodes'), structu
     if (!guess.reveal) { if (!guess.open) errors.push('guess.reveal is missing: [scene, cue] of the line where the film gives the answer'); }
     else if (cueAt('guess.reveal', guess.reveal) && ok && (guess.reveal[0] < at[0] || (guess.reveal[0] === at[0] && (guess.reveal[1] ?? 0) <= (at[1] ?? 0)))) errors.push('guess.reveal must come after guess.at');
     if (!guess.open && last && last.guess && last.guess.answer === guess.answer && (last.guess.options || []).length === opts.length) warns.push(`the right answer of the guess sits in the same place as in the previous episode (${'ABC'[guess.answer]}): move it`);
-  } else if (episode.structure !== 'rewind' && scs.some(x => x.type === 'hero')) warns.push('no "guess": ask the viewer to pick an answer in the first seconds and confirm it later (docs/ROUTINE.md "互动")');
+  }
   nudges.forEach((n, i) => {
     if (!NUDGES.includes(n.kind)) errors.push(`nudges[${i}].kind "${n.kind}": use one of ${NUDGES.join(', ')}`);
     if (!n.text) errors.push(`nudges[${i}].text is missing`); else long(`nudges[${i}].text`, n.text, 14);
     cueAt(`nudges[${i}].at`, n.at);
   });
-  if (!nudges.length && scs.some(x => x.type === 'hero')) warns.push('no "nudges": give the viewer one thing to do or answer in the middle of the film (docs/ROUTINE.md "互动")');
   const lastCue = (scs[scs.length - 1] || {}).cues || [], lc = lastCue[lastCue.length - 1];
-  if (episode.signoff) {
+  if (episode.signoff === false) ;
+  else if (episode.signoff) {
     for (const k of ['label', 'text']) if (!episode.signoff[k]) errors.push(`signoff.${k} is missing: the strip on the film's last line reads "label · text"`);
     if (episode.signoff.label) long('signoff.label', episode.signoff.label, 5);
     if (episode.signoff.text) long('signoff.text', episode.signoff.text, 14);

@@ -236,7 +236,7 @@ const coldHold = (p, dur) => clamp(p.hold ?? Math.min(dur * 0.42, 3.2), 1.4, Mat
 TITLE.cold = S => {
   const p = S.props, mo = momentOf(p), hs = TL.scenes.find(s => s.type === 'hero' && !s.props.useFallback && (!p.hero || s.props.name === p.hero));
   if (!mo && (!hs || !HERO[hs.props.name])) return TITLE.kinetic(S);  // nothing to preview (the hero scene fell back): a plain opening
-  const hold = coldHold(p, S.dur), k = coldGate(S) - hold < 1.6 ? 0 : E.out5(prog(S.u, hold, hold + 0.6)), speed = p.speed || 1;
+  const hold = coldHold(p, S.dur), k = p.showTitle === false || coldGate(S) - hold < 1.6 ? 0 : E.out5(prog(S.u, hold, hold + 0.6)), speed = p.speed || 1;
   if (mo) playMoment(S, mo, 'open', 1 + 0.06 * k);
   else {
     const hd = hs.t1 - hs.t0, tt = hs.t0 + clamp(p.from ?? hd * 0.55, 0, Math.max(0, hd - S.dur * speed - 0.4)) + S.u * speed, now = G.t;
