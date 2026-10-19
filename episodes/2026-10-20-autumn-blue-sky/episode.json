@@ -1,0 +1,296 @@
+{
+  "format": "portrait",
+  "date": "2026-10-20",
+  "title": "秋天的天，为什么*特别蓝*？",
+  "publishTitle": "同一个楼顶拍的天，十月比八月蓝出一大截",
+  "tag": "秋高气爽",
+  "structure": "line",
+  "cover": {
+    "layout": "chat",
+    "chat": [
+      "天咋这么蓝",
+      "八月可没这么蓝",
+      "同一个楼顶拍的"
+    ],
+    "people": [
+      "auntie",
+      "dad"
+    ],
+    "moods": [
+      "surprised",
+      "happy"
+    ],
+    "time": "上午 10:12",
+    "say": "没修图",
+    "colors": [
+      "#14305E",
+      "#8CE66B"
+    ],
+    "title": "天咋\n*这么蓝*",
+    "style": "outline",
+    "badge": "没修图",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "日常 + 应时：十月下旬秋高气爽，晴天抬头就是一片深蓝，很多人会随手拍一张发朋友圈、家庭群，也会纳闷“夏天怎么没这么蓝”。背后是一个看不见但画得出的过程：空气分子专挑蓝光散射，夏天空气里多的灰尘和小水珠什么颜色都散射、把蓝冲淡成一层白，入秋雨水冲刷、空气变干，这层白薄了。今天联网查不到当天的热搜榜单，按季节选题。和第一期（人体，流清鼻涕）不同领域；和往期的秋叶变色、露水、桂花都不是同一个原理。",
+  "field": "自然",
+  "principle": "阳光是多种颜色的光混在一起，空气里的氮气、氧气分子比光的波长小得多，散射短波的蓝光比红光强得多（瑞利散射），所以满天都是散射来的蓝光；灰尘、吸了水的颗粒和小水珠个头大，对各种颜色散射得差不多（米氏散射），混出来是白色，夏天空气里这类大颗粒多、湿度大，天就蓝里泛白；入秋经过夏雨冲刷、气温降低空气变干，大颗粒和水汽少了，那层白变薄，天显得更蓝。起霾、沙尘时秋天的天照样发白",
+  "keywords": [
+    "秋天天蓝",
+    "蓝天",
+    "瑞利散射",
+    "米氏散射",
+    "秋高气爽",
+    "空气透明度"
+  ],
+  "next": "傍晚的天，为什么又变成橙红色？",
+  "moment": "十月下旬的上午，你走到阳台抬头，楼顶上的天蓝得发亮，掏出手机拍了一张，顺手翻到八月同一个角度拍的那张",
+  "look": "sky",
+  "art": "cutout",
+  "theme": "mint",
+  "mood": "wonder",
+  "music": {
+    "groove": "sixeight"
+  },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "signoff": false,
+  "nudges": [
+    {
+      "at": [
+        2,
+        0,
+        0.5
+      ],
+      "kind": "look",
+      "text": "抬头看一眼窗外的天"
+    }
+  ],
+  "sources": [
+    {
+      "title": "香港天文台 彭志健《水的四季形相——秋》（2011-12；夏雨冲刷后初秋空气中尘埃、较大微粒减少，大气透明度提高，蓝紫光的散射更突出，天空更蔚蓝）",
+      "url": "https://www.hko.gov.hk/sc/education/weather/weather-phenomena/00041-the-looks-of-water-in-autumn.html"
+    },
+    {
+      "title": "香港天文台《天空为什么是蓝色的？》（空气分子散射短波的蓝光比长波的红光强得多）",
+      "url": "https://www.hko.gov.hk/sc/education/earth-science/optical-phenomena/00364-why-is-the-sky-blue.html"
+    },
+    {
+      "title": "Weather Gamut（气象学者的科普博客）：Why the Sky Looks Bluer in Autumn（水汽和小水珠比氮、氧分子大得多，产生米氏散射，让天空发白发朦；秋天气温低，空气能含的水汽少，这层白减弱）",
+      "url": "https://www.weathergamut.com/2019/11/21/"
+    },
+    {
+      "title": "维基百科：瑞利散射（散射强度与波长的四次方成反比，天空因此呈蓝色）",
+      "url": "https://zh.wikipedia.org/wiki/%E7%91%9E%E5%88%A9%E6%95%A3%E5%B0%84"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "秋天的天，为什么*特别蓝*？"
+      },
+      "cues": [
+        {
+          "say": "你拍的同一个楼顶，今天的天比八月蓝了一大截。"
+        },
+        {
+          "say": "天还是那片天，多出来的蓝，是从哪儿来的？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "scatter",
+        "chapter": "往空气里看",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "同一个楼顶的天",
+            "left": {
+              "label": "八月",
+              "icon": "🌫️",
+              "title": "蓝里泛白",
+              "points": [
+                "灰尘、小水珠多",
+                "什么颜色都弹"
+              ],
+              "tone": "bad"
+            },
+            "right": {
+              "label": "今天",
+              "icon": "🌤️",
+              "title": "纯纯的蓝",
+              "points": [
+                "只剩空气分子",
+                "专弹蓝光"
+              ],
+              "tone": "good"
+            },
+            "verdict": "那层白被拿掉了"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "阳光看着是白的，其实是红橙黄绿蓝，好几种颜色混在一起。"
+        },
+        {
+          "say": "空气里的分子特别小，最爱把蓝光往四面八方弹。"
+        },
+        {
+          "say": "你一抬头，满眼都是弹过来的蓝光，天就是蓝的。",
+          "gap": 0.6
+        },
+        {
+          "say": "可八月的空气里，还飘着灰尘和小水珠，个头大得多，"
+        },
+        {
+          "say": "它们什么颜色都弹，混出来是一层白，把蓝冲淡了。",
+          "gap": 0.8
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "wash",
+        "chapter": "秋天擦了一遍",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "从八月到十月",
+            "steps": [
+              {
+                "icon": "🌧️",
+                "label": "雨冲灰尘",
+                "desc": "一场场雨把灰尘冲下来"
+              },
+              {
+                "icon": "🍂",
+                "label": "天凉变干",
+                "desc": "小水珠跟着少了"
+              },
+              {
+                "icon": "💙",
+                "label": "白变薄",
+                "desc": "剩下纯纯的蓝"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "一场场雨把灰尘冲下来，天凉了，空气也干了，小水珠跟着少了。"
+        },
+        {
+          "say": "那层白一薄，剩下的就是纯纯的蓝。",
+          "gap": 0.6
+        },
+        {
+          "say": "当然，哪天起了霾、刮了沙，秋天的天照样发白。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "不是天变蓝了\n是*那层白*被拿掉了",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "秋天的天不是被染蓝的，是那层白被拿掉了。"
+        },
+        {
+          "say": "下次你拍到这么蓝的天，那是一场场雨帮你擦过的空气。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.1,
+      "type": "whoosh",
+      "amp": 0.45
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.5,
+      "type": "shutter",
+      "amp": 0.7
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.5,
+      "type": "chime",
+      "amp": 0.45
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.6,
+      "type": "sparkle",
+      "dur": 1.2,
+      "amp": 0.4
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.6,
+      "type": "bloom",
+      "amp": 0.5
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.5,
+      "type": "pop",
+      "amp": 0.6
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.5,
+      "type": "drop",
+      "amp": 0.5
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.1,
+      "type": "tick",
+      "dur": 1.6,
+      "every": 0.08,
+      "amp": 0.15
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.5,
+      "type": "rise",
+      "dur": 1.0,
+      "amp": 0.45
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.5,
+      "type": "wind",
+      "dur": 1.5,
+      "amp": 0.1
+    }
+  ]
+}
