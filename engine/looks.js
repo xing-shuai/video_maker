@@ -350,10 +350,10 @@ function wax(c, kind) {
 }
 const ART_STYLE = {
   flat: {},
-  // hand-drawn: every line wavers a little, and the waver changes a few times a second, like frames drawn one by one
+  // hand-drawn: every line wavers a little; the waver is fixed (it does not change from frame to frame)
   sketch: {
     post() {
-      const boil = Math.floor(G.f / 5), amp = 3.2, per = 46, band = 6;
+      const boil = 0, amp = 3.2, per = 46, band = 6;
       ctx.save(); exceptMedia();                                   // photographs stay still: the wobble is for drawings
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 17, boil + 3)) * amp, y, W, band);
@@ -363,7 +363,7 @@ const ART_STYLE = {
     },
   },
   // pen: the reference hand-drawn manner — marker fill that sits a little off its outline, a pen line gone over twice round every
-  // solid shape and along every stroke, the whole drawing wavering and re-settling a few times a second; type stays sharp
+  // solid shape and along every stroke, the whole drawing wavering a little (a fixed waver, no frame-to-frame boil); type stays sharp
   pen: {
     pre() { G.later = []; },
     fill(f, a) {
@@ -379,7 +379,7 @@ const ART_STYLE = {
       ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 0; ctx.shadowOffsetX = 1.8; ctx.shadowOffsetY = 1.3; f(...a); ctx.restore();
     },
     post() {
-      const boil = Math.floor(G.f / 8), amp = 2.8, per = 52, band = 6, list = G.later || []; G.later = null;
+      const boil = 0, amp = 2.8, per = 52, band = 6, list = G.later || []; G.later = null;
       ctx.save(); exceptMedia();                                   // photographs stay still: the wobble is for drawings
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 19, boil + 3)) * amp, y, W, band);
@@ -390,7 +390,7 @@ const ART_STYLE = {
     },
   },
   // crayon: a picture book coloured in with wax crayons — every solid shape is filled with wax that lets the paper through, and outlined
-  // with a darker crayon (the look's plum, never black); lines are crayon lines; the drawing boils like one redrawn ten times a second,
+  // with a darker crayon (the look's plum, never black); lines are crayon lines; the drawing wavers a little (fixed, no frame-to-frame boil),
   // while the type stays sharp
   crayon: {
     pre() { G.later = []; },
@@ -408,7 +408,7 @@ const ART_STYLE = {
       ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = wax(ctx.strokeStyle, 1); f(...a); ctx.restore();
     },
     post() {
-      const boil = Math.floor(G.f / 3), amp = 2.4, per = 60, band = 6, list = G.later || []; G.later = null;
+      const boil = 0, amp = 2.4, per = 60, band = 6, list = G.later || []; G.later = null;
       ctx.save(); exceptMedia();                                   // photographs stay still: the boil is for drawings
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 21, boil + 3)) * amp, y, W, band);

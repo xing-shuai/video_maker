@@ -105,31 +105,37 @@
   // 结尾：两颗都煎好了，橘红的那颗表情平静下来。
   const P1 = { x: 360, y: 640 }, P2 = { x: 700, y: 900 }, PAN_C = { x: 540, y: 780 }, PAN_R = 470;
   function egg2(S, close, u) {
-    const crack1 = 0.45, crack2 = 1.3;
-    const d1 = close ? 1 : clamp((u - crack1) / 0.4), d2 = close ? 1 : clamp((u - crack2) / 0.4);
-    fried(P1.x, P1.y, 110, 3, d1, 3);
-    fried(P2.x, P2.y, 118, 12, d2, 7);
+    const crack1 = 0.5, crack2 = 1.4, land1 = crack1 + 0.35, land2 = crack2 + 0.4;
+    const d1 = close ? 1 : clamp((u - land1) / 0.35), d2 = close ? 1 : clamp((u - land2) / 0.35);
+    // 落进锅里那一下：蛋黄弹一弹
+    const wob = (t0) => close ? 1 : 1 + 0.12 * Math.sin(clamp((u - t0) / 0.9) * Math.PI * 3) * (1 - clamp((u - t0) / 0.9));
+    ctx.save(); ctx.translate(P1.x, P1.y); ctx.scale(wob(land1), wob(land1)); ctx.translate(-P1.x, -P1.y); fried(P1.x, P1.y, 110, 3, d1, 3); ctx.restore();
+    ctx.save(); ctx.translate(P2.x, P2.y); ctx.scale(wob(land2), wob(land2)); ctx.translate(-P2.x, -P2.y); fried(P2.x, P2.y, 118, 12, d2, 7); ctx.restore();
     // 蛋白边上的小泡
-    if (!S.cover) for (let i = 0; i < 14; i++) { const a = i / 14 * 6.283, P = i % 2 ? P1 : P2, d = i % 2 ? d1 : d2; if (d < 1) continue;
-      const ph = ((u * 1.3 + h1(i * 9)) % 1), r = 205 * (0.95 + 0.1 * h1(i));
-      ctx.save(); ctx.globalAlpha *= 0.5 * Math.sin(ph * Math.PI); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(P.x + Math.cos(a) * r, P.y + Math.sin(a) * r * 0.9, 6 + ph * 8, 0, 7); ctx.stroke(); ctx.restore(); }
-    // 掉下来的那一下：一团蛋液从上方落下、变大
-    const drop = (P, t0, L) => { const f = clamp((u - t0) / 0.25); if (close || f <= 0 || f >= 1) return; fillPath(yolkCol(L), () => ctx.arc(P.x, P.y - 60 * (1 - f), 60 + 40 * f, 0, 7)); };
-    drop(P1, crack1, 3); drop(P2, crack2, 12);
-    // 有脸的那颗
-    const fa = close ? 1 : E.out(clamp((u - 2.0) / 0.4));
-    if (fa > 0.01) face(P2.x, P2.y + 6, 62, close ? 'happy' : 'smug', { look: close ? [0, 0.2] : [-0.7, -0.3], alpha: fa, seed: 2 });
-    // 手和蛋壳
+    if (!S.cover) for (let i = 0; i < 18; i++) { const a = i / 18 * 6.283, P = i % 2 ? P1 : P2, d = i % 2 ? d1 : d2; if (d < 0.6) continue;
+      const ph = ((u * 1.6 + h1(i * 9)) % 1), r = 205 * (0.95 + 0.1 * h1(i));
+      ctx.save(); ctx.globalAlpha *= 0.7 * Math.sin(ph * Math.PI); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(P.x + Math.cos(a) * r, P.y + Math.sin(a) * r * 0.9, 7 + ph * 10, 0, 7); ctx.stroke(); ctx.restore(); }
+    // 蛋壳的位置：先在左边那颗上方，再挪到右边那颗上方
+    const mv = close ? 1 : E.io(clamp((u - 0.95) / 0.4));
+    const sx = lerp(P1.x + 30, P2.x - 20, mv), sy = lerp(P1.y - 250, P2.y - 270, mv);
+    // 从蛋壳里掉下来的蛋黄：从壳口落到锅里，越落越大
+    const fall = (P, t0, t1, L) => { if (close) return; const f = clamp((u - t0) / (t1 - t0)); if (f <= 0 || f >= 1) return;
+      const x = lerp(sx, P.x, f), y = lerp(sy + 40, P.y, E.in(f));
+      fillPath('#FFFDF4', () => ctx.ellipse(x, y - 30 * (1 - f), 50 + 40 * f, 70 + 20 * f, 0, 0, 7));
+      fillPath(yolkCol(L), () => ctx.arc(x, y, 48 + 50 * f, 0, 7)); };
+    fall(P1, crack1 + 0.05, land1, 3); fall(P2, crack2 + 0.05, land2, 12);
+    // 有脸的那颗：落稳就睁眼，一脸得意
+    const fa = close ? 1 : E.out(clamp((u - land2 - 0.3) / 0.35));
+    if (fa > 0.01) face(P2.x, P2.y + 6, 62 * wob(land2), close ? 'happy' : 'smug', { look: close ? [0, 0.2] : [-0.7, -0.3], alpha: fa, seed: 2 });
+    if (!close && !S.cover) emote('spark', P2.x + 110, P2.y - 110, E.out(clamp((u - land2 - 0.2) / 0.3)) * (1 - clamp((u - land2 - 1.6) / 0.4)), { size: 70 });
+    // 手和蛋壳：手从右下伸进来捏着一颗蛋，磕开，壳掰成两半，蛋液掉下去
     if (!close) {
-      const inA = E.out(clamp((u - 0.05) / 0.3)), out = E.io(clamp((u - 1.75) / 0.45));
-      const mv = E.io(clamp((u - 0.8) / 0.45));
-      const tx = lerp(P1.x + 40, P2.x + 40, mv), ty = lerp(P1.y - 150, P2.y - 150, mv);
-      const open = mv < 0.5 ? clamp((u - crack1 + 0.05) / 0.2) : clamp((u - crack2 + 0.05) / 0.2);
-      const shellA = mv > 0.02 && mv < 0.98 ? 0 : 1;
-      const hx = lerp(lerp(900, tx + 150, inA), 1100, out), hy = lerp(lerp(1500, ty + 230, inA), 1600, out);
+      const inA = E.out(clamp((u - 0.0) / 0.3)), out = E.io(clamp((u - land2 + 0.05) / 0.45));
+      const open = mv < 0.5 ? clamp((u - crack1) / 0.2) * (1 - clamp((u - 0.9) / 0.1)) : clamp((u - crack2) / 0.2);
+      const ox = lerp(0, 500, out), oy = lerp(0, 700, out), ix = lerp(500, 0, inA), iy = lerp(700, 0, inA);
       if (inA > 0.01 && out < 0.99) {
-        if (shellA) shell(hx - 150, hy - 230, 1.15, open, 0.15);
-        handAt(hx, hy, 3.4, -0.35);
+        shell(sx + ix + ox, sy + iy + oy, 1.25, open, 0.1);
+        handAt(sx + 210 + ix + ox, sy + 200 + iy + oy, 3.0, -0.75);
       }
     }
   }
