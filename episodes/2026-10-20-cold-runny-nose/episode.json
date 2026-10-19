@@ -1,0 +1,301 @@
+{
+  "format": "portrait",
+  "date": "2026-10-20",
+  "title": "天一冷，为什么就*流清鼻涕*？",
+  "publishTitle": "冷风一吹就挂鼻涕，其实是你的鼻子在给冷风加湿",
+  "tag": "降温了",
+  "structure": "line",
+  "cover": {
+    "layout": "magazine",
+    "close": false,
+    "title": "屋里不流\n*一出门就流*",
+    "badge": "没感冒",
+    "lines": [
+      "鼻子在加班",
+      "进屋就停"
+    ],
+    "colors": [
+      "#8FD3F4",
+      "#D5121F"
+    ],
+    "style": "band",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "日常 + 应时：十月下旬接连降温，霜降（10 月 23 日）就在这几天，早上推门出去、冷风一吹鼻尖就挂一滴清鼻涕，几乎人人有过，常被当成“冻感冒了”。它背后有一个看不见、但画得出来的过程：鼻子里那几道肉褶要在几厘米里把冷风焐热、加湿，冷风一来腺体加班出水，多出来的就淌出来。今天的热搜榜单联网查不到当天数据，按季节和节气选题。上几期是厨房、材料、消费，这期是人体。",
+  "field": "人体",
+  "principle": "鼻腔里铺满湿润的黏膜，吸进来的空气贴着几道鼻甲走一遍，到鼻咽时已被加热到约 34℃、加湿到接近饱和；吸进冷而干的空气时，鼻腔的感觉神经经胆碱能反射让腺体多分泌水和黏液，来给空气加湿，分泌得比被空气带走的多，多余的就从鼻孔流出来（冷空气诱发的鼻溢，不是感冒），回到温暖的室内很快就停",
+  "keywords": [
+    "清鼻涕",
+    "冷空气",
+    "鼻黏膜",
+    "加湿",
+    "鼻甲",
+    "流鼻涕"
+  ],
+  "next": "一进暖和屋，鼻子为什么反而堵了？",
+  "moment": "降温后的早上，你推开单元门，冷风迎面一吹，鼻尖上就挂了一滴清鼻涕",
+  "look": "paper",
+  "art": "flat",
+  "theme": "ice",
+  "mood": "curious",
+  "music": {
+    "groove": "shuffle"
+  },
+  "voice": "breeze-casual-f",
+  "transition": "mix",
+  "signoff": false,
+  "nudges": [
+    {
+      "at": [
+        2,
+        0,
+        0.6
+      ],
+      "kind": "ask",
+      "text": "你一出门就流吗？"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Harvard Health Publishing：Ask the doctor: Runny nose（鼻腔黏膜负责给吸入的空气加温加湿，冷而干的空气让它分泌更多水和黏液，越冷越干流得越多）",
+      "url": "https://www.health.harvard.edu/staying-healthy/runny-nose"
+    },
+    {
+      "title": "Ohio State University Wexner Medical Center：Is the cold weather causing your runny nose?（冷空气刺激鼻腔感觉神经，经胆碱能通路让腺体分泌，是为了给空气加湿加温的代偿；进屋暖和后仍流可能是感冒）",
+      "url": "https://wexnermedical.osu.edu/blog/is-the-cold-weather-causing-your-runny-nose"
+    },
+    {
+      "title": "Keck T, et al. Temperature profile in the nasal cavity. Laryngoscope 2000;110(4):651-654（PMID 10764013；50 名志愿者，鼻咽处空气约 34℃）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10764013/"
+    },
+    {
+      "title": "Northwestern Medicine：Why does the cold weather make my nose run?（用围巾挡住口鼻，空气到鼻子前先被焐暖）",
+      "url": "https://www.nm.org/healthbeat/healthy-tips/why-does-the-cold-weather-make-my-nose-run"
+    },
+    {
+      "title": "Mental Floss：Why Does Your Nose Run When It's Cold Outside?（另一份来源：鼻孔里的温暖水汽遇冷凝结，也会添一点水）",
+      "url": "https://www.mentalfloss.com/article/73958/why-does-your-nose-run-when-its-cold-outside"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "天一冷，为什么就*流清鼻涕*？"
+      },
+      "cues": [
+        {
+          "say": "门一开，鼻涕自己就下来了，你明明没感冒。"
+        },
+        {
+          "say": "冷风一吹就流，这些水到底是从哪儿冒出来的？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "inside",
+        "chapter": "把鼻子切开看",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "冷风走过鼻子",
+            "nodes": [
+              {
+                "id": "a",
+                "icon": "❄️",
+                "label": "冷风进来",
+                "x": 500,
+                "y": 120
+              },
+              {
+                "id": "b",
+                "icon": "👃",
+                "label": "湿黏膜",
+                "x": 500,
+                "y": 500
+              },
+              {
+                "id": "c",
+                "icon": "🌡️",
+                "label": "34℃ 湿空气",
+                "x": 500,
+                "y": 880
+              }
+            ],
+            "links": [
+              {
+                "from": "a",
+                "to": "b",
+                "label": "贴墙走",
+                "at": 1
+              },
+              {
+                "from": "b",
+                "to": "c",
+                "label": "焐热加湿",
+                "at": 2
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "把鼻子从中间切开：里面是几道弯弯的肉褶，铺满湿乎乎的黏膜。"
+        },
+        {
+          "say": "冷风从鼻孔进来，就贴着这些湿墙，一路往里走。"
+        },
+        {
+          "say": "等走到鼻子最里头，已经被暖到三十四度上下，还吸饱了水汽。",
+          "sub": "等走到鼻子最里头，已经被暖到 34℃ 上下，还吸饱了水汽。",
+          "gap": 0.8
+        },
+        {
+          "say": "这些水，是鼻子自己掏的：风一冷，鼻子里的神经就给腺体下令，多出水！",
+          "sub": "这些水是鼻子自己掏的：风一冷，神经就给腺体下令，多出水！",
+          "gap": 0.5
+        },
+        {
+          "say": "出得比风带走的还多，多的那些，就顺着鼻孔淌出来了。",
+          "gap": 0.6
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "indoor",
+        "chapter": "进屋试试",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "同一个鼻子",
+            "left": {
+              "label": "门外",
+              "icon": "❄️",
+              "title": "拼命出水",
+              "points": [
+                "冷风又干又冷",
+                "多的往外淌"
+              ],
+              "tone": "bad"
+            },
+            "right": {
+              "label": "屋里",
+              "icon": "🏠",
+              "title": "歇下来了",
+              "points": [
+                "空气暖和",
+                "过一会儿就停"
+              ],
+              "tone": "good"
+            },
+            "verdict": "不是冻感冒了"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "所以它不是冻感冒了。你一进暖和屋，空气不冷不干，鼻子不用加班，过一会儿就停了。",
+          "sub": "所以不是冻感冒。进了暖和屋，空气不冷不干，过会儿就停了。"
+        },
+        {
+          "say": "要是进屋还一直流，鼻涕变黄、还发烧，那就可能是真感冒了。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "流的是\n鼻子*加湿剩下的水*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "你流的不是病，是鼻子给冷风加湿剩下的水。"
+        },
+        {
+          "say": "下次你出门，把围巾往上拉一拉挡住鼻子，它就不用这么拼了。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.05,
+      "type": "wind",
+      "dur": 1.6,
+      "amp": 0.12
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.55,
+      "type": "tap",
+      "amp": 0.6
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.3,
+      "type": "whoosh",
+      "amp": 0.5
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.2,
+      "type": "wind",
+      "dur": 2.0,
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.55,
+      "type": "up",
+      "amp": 0.5
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.6,
+      "type": "bubble",
+      "n": 5,
+      "amp": 0.5
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.75,
+      "type": "tap",
+      "amp": 0.6
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.45,
+      "type": "click",
+      "amp": 0.5
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.5,
+      "type": "drop",
+      "amp": 0.5
+    }
+  ]
+}
