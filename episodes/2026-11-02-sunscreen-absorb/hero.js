@@ -1,18 +1,17 @@
 'use strict';
-// 防晒霜是怎么挡住太阳的 —— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 sky + 画风 flat。
-// 结构：一条主线（line）。具体问题（抹开就看不见的这一层，怎么挡的？）→ 钻进手背：没抹时紫外线钻进细胞、伤到基因（停一拍）
-//   → 抹上一层，里面挤满小分子 → 紫外线撞上来被一个分子整个吞下（停一拍）→ 变成一丁点热散掉，又接下一束
-//   → 反转：氧化锌、二氧化钛也不是镜子，弹回去的只有约 5%（停一拍）→ 一句限定：得抹够厚，按平常抹的量 SPF50 最多剩四成 → 回到手背那一刻。
-// 角色：防晒霜里的一个小分子（六边形，有脸），吞下紫外线时一愣、热得发晕冒汗、缓过来又笑；抹太薄时它一个吞不过来，吓坏了。
-// moment：手背特写（第一视角），一管防晒霜挤出一坨白的，另一只手的食指伸进来抹开，抹着抹着就看不见了；远处是山和太阳。
-//   结尾：同一只手背上抹了厚厚一层（亮亮的），紫外线落下来，碰到这层就没了，冒一小团热气。
+// 防晒霜是怎么挡住紫外线的 —— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 sky + 画风 flat。
+// 2026-11-02 按“先设计前三秒”重做。全片只围着一组对比：同一只手背，左半边抹了、右半边没抹。
+// 结构：一条主线（line）。开场就演出答案的一半（紫外线砸下来：右边打进去、泛红；左边一碰就没）→ 问：这层看不见，它把紫外线弄哪去了？
+//   → 推近这条分界线，变成皮肤剖面（左边有一层防晒霜，右边没有）→ 右边：紫外线打到细胞里的基因，晒红（停一拍）
+//   → 左边：一个小分子把它整个吞下（停一拍）→ 变成一丁点热，又接下一束 → 名字：防晒剂
+//   → 一句限定：左边那层抹薄了，分子稀了，紫外线从缝里漏下去；按平常抹的量 SPF50 最多剩四成 → 回到手背：整只手抹够厚，紫外线全被吞掉。
+// 角色：防晒霜里的一个小分子（六边形，有脸），吞下时一愣、热得发晕冒汗、缓过来又笑；层抹薄了，它吞不过来，吓坏了。
 (() => {
-  const CX = W / 2;
   const SKIN = '#F2C29B', SKIN_DK = '#D99F74', SKIN_EP = '#F6D2B4', DERM = '#EDB394', BURN = '#E8564A',
-    SLEEVE = '#2E8C6A', SLEEVE2 = '#1F6E8C', UV = '#7B3FE4', UV2 = '#B99BFF', HEAT = '#FF7A2E', SUNC = '#FFC233',
-    SKY1 = '#7DC3F0', SKY2 = '#DDF1FF', HILL1 = '#79BE86', HILL2 = '#4F9C6B', CREAM = '#FFFFFF', TUBE = '#F4F7FA', CAP = '#FF8A2A', ZNO = '#F4F6F8';
+    SLEEVE = '#2E8C6A', UV = '#7B3FE4', UV2 = '#B99BFF', HEAT = '#FF7A2E', SUNC = '#FFC233',
+    SKY1 = '#7DC3F0', SKY2 = '#DDF1FF', HILL1 = '#79BE86', HILL2 = '#4F9C6B', CREAM = '#FFFFFF';
   const fade = (a, fn) => { if (a <= 0.01) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); };
-  const chip = (s, x, y, bg, a = 1, size = 36, fg) => pill(s, x, y, { size, weight: 800, bg: bg || COL.panel, color: fg || (bg ? COL.on : COL.ink), align: 'center', h: size * 1.8, padX: size * 0.6, alpha: a });
+  const chip = (s, x, y, bg, a = 1, size = 38, fg) => pill(s, x, y, { size, weight: 800, bg: bg || COL.panel, color: fg || (bg ? COL.on : COL.ink), align: 'center', h: size * 1.8, padX: size * 0.6, alpha: a });
   const pop = k => clamp(E.back(clamp(k)), 0, 1.2);
   const popAt = (x, y, k, fn) => { if (k <= 0.01) return; ctx.save(); ctx.translate(x, y); ctx.scale(pop(k), pop(k)); ctx.translate(-x, -y); ctx.globalAlpha *= clamp(k * 3); fn(); ctx.restore(); };
   let T = 0;
@@ -40,14 +39,14 @@
   // 一个闪光：撞上的那一下
   function flash(x, y, k, col, r = 46) {
     if (k <= 0 || k >= 1) return;
-    ctx.save(); ctx.globalAlpha *= (1 - k); ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.lineCap = 'round';
+    ctx.save(); ctx.globalAlpha *= (1 - k); ctx.strokeStyle = col; ctx.lineWidth = 8; ctx.lineCap = 'round';
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + 0.3, r0 = r * (0.3 + k * 0.6), r1 = r * (0.7 + k); ctx.beginPath(); ctx.moveTo(x + Math.cos(a) * r0, y + Math.sin(a) * r0); ctx.lineTo(x + Math.cos(a) * r1, y + Math.sin(a) * r1); ctx.stroke(); }
     ctx.restore();
   }
   // ---------- 防晒剂分子：一个六边形环带两根小尾巴；ex 0..1 是被紫外线“撑”起来多少（变紫、发亮） ----------
   function hexPath(x, y, r) { ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = Math.PI / 6 + i * Math.PI / 3; ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.closePath(); }
   function mol(x, y, r, ex = 0, a = 1, rot = 0) {
-    if (a <= 0.01) return;
+    if (a <= 0.01 || r <= 0.5) return;
     ctx.save(); ctx.globalAlpha *= a; ctx.translate(x, y); ctx.rotate(rot);
     ctx.strokeStyle = mix('#8A7BB8', UV, ex); ctx.lineWidth = Math.max(4, r * 0.11); ctx.lineCap = 'round';
     ctx.beginPath(); ctx.moveTo(r * 0.87, -r * 0.5); ctx.lineTo(r * 1.45, -r * 0.85); ctx.moveTo(-r * 0.87, r * 0.5); ctx.lineTo(-r * 1.45, r * 0.85); ctx.stroke();
@@ -55,281 +54,246 @@
     hexPath(0, 0, r); ctx.fillStyle = mix('#F3EEFF', UV2, ex); ctx.fill(); ctx.stroke();
     ctx.restore();
   }
-
-  // ---------- 手背（第一视角）：ART.hand 放大，palm 中心在 (cx, cy)；burn 0..1 晒红 ----------
-  function backHand(cx, cy, s, rot, burn = 0) {
-    ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.scale(s, s); ctx.translate(-50, -87);
-    ctx.fillStyle = SLEEVE; rr({ x: 22, y: 112, w: 56, h: 300 }, 10); ctx.fill();
-    ART.hand.draw({ skin: mix(SKIN, BURN, burn * 0.5), skinDk: SKIN_DK, sleeve: SLEEVE });
-    ctx.fillStyle = SLEEVE2; ctx.globalAlpha *= 0.35; rr({ x: 22, y: 118, w: 56, h: 8 }, 4); ctx.fill();
-    ctx.restore();
-  }
-  // 另一只手伸出食指，指尖在 (tx, ty)
-  function pointHand(tx, ty, s, rot) {
-    ctx.save(); ctx.translate(tx, ty); ctx.rotate(rot); ctx.scale(s, s); ctx.translate(-37.5, -6);
-    ctx.fillStyle = SLEEVE; rr({ x: 28, y: 112, w: 52, h: 300 }, 10); ctx.fill();
-    ART.point.draw({ skin: SKIN, skinDk: SKIN_DK, sleeve: SLEEVE });
-    ctx.restore();
-  }
-  // 一坨防晒霜：m 1 是刚挤出来的一坨，0 是抹开了；sheen 是抹开后那层亮光
-  function creamBlob(x, y, m, sheen, rx = 150, ry = 110) {
-    if (sheen > 0.01) { ctx.save(); ctx.globalAlpha *= sheen; ctx.fillStyle = CREAM; ell(x, y, rx, ry);
-      ctx.globalAlpha *= 0.9; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(x - rx * 0.2, y - ry * 0.2, rx * 0.6, 3.6, 4.6); ctx.stroke(); ctx.restore(); }
-    if (m > 0.01) { ctx.save(); ctx.fillStyle = CREAM; ctx.translate(x, y); ctx.scale(1 + (1 - m) * 0.8, m);
-      ctx.beginPath(); ctx.moveTo(-70, 30); ctx.bezierCurveTo(-80, -30, -30, -60, 0, -86); ctx.bezierCurveTo(10, -60, 70, -40, 72, 26); ctx.bezierCurveTo(60, 56, -60, 56, -70, 30); ctx.fill();
-      ctx.strokeStyle = '#D6E2EC'; ctx.lineWidth = 5; ctx.stroke();
-      ctx.fillStyle = '#E6EEF5'; ell(26, 20, 26, 14); ctx.restore(); }
-  }
-  // 一管防晒霜（斜着，管口朝下指向 (nx, ny)）
-  function tube(nx, ny, a = 1) {
-    fade(a, () => { ctx.save(); ctx.translate(nx, ny); ctx.rotate(-0.55);
-      ctx.fillStyle = CAP; rr({ x: -26, y: -70, w: 52, h: 70 }, 12); ctx.fill();
-      ctx.fillStyle = TUBE; ctx.beginPath(); ctx.moveTo(-80, -70); ctx.lineTo(80, -70); ctx.lineTo(96, -420); ctx.lineTo(-96, -420); ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = '#B8C8D6'; ctx.lineWidth = 6; ctx.stroke();
-      ctx.fillStyle = SUNC; ell(0, -250, 46, 46); ctx.fillStyle = CAP; rr({ x: -60, y: -170, w: 120, h: 20 }, 10); ctx.fill();
-      ctx.restore(); });
-  }
   function sun(x, y, r, a = 1) {
     fade(a, () => { ctx.save(); ctx.strokeStyle = SUNC; ctx.lineWidth = 12; ctx.lineCap = 'round';
       for (let i = 0; i < 12; i++) { const an = i * Math.PI / 6 + T * 0.2, r0 = r * 1.25, r1 = r * (1.55 + 0.08 * Math.sin(T * 3 + i)); ctx.beginPath(); ctx.moveTo(x + Math.cos(an) * r0, y + Math.sin(an) * r0); ctx.lineTo(x + Math.cos(an) * r1, y + Math.sin(an) * r1); ctx.stroke(); }
       ctx.restore(); ctx.fillStyle = SUNC; ell(x, y, r, r); ctx.fillStyle = '#FFE08A'; ell(x - r * 0.25, y - r * 0.25, r * 0.45, r * 0.45); });
+  }
+
+  // ---------- 手背（第一视角）：ART.hand 放大；坐标换算和抹在上面的那层 ----------
+  // ART.hand 的原始坐标（100×150）里，手背是 x 21..78.5、y 56..118 的圆角块，四根手指在它上面，(50, 87) 是手背中心。
+  const HAND = { cx: 470, cy: 940, s: 5.6, rot: 0.28 };
+  const toS = (ax, ay, h = HAND) => { const x = (ax - 50) * h.s, y = (ay - 87) * h.s, c = Math.cos(h.rot), s = Math.sin(h.rot); return { x: h.cx + x * c - y * s, y: h.cy + x * s + y * c }; };
+  function handShape() {   // 手背加四根手指的轮廓（原始坐标），当裁切用
+    ctx.beginPath(); ctx.roundRect(21, 56, 57.5, 62, 14);
+    [[22, 42], [36, 50], [50, 48], [64, 38]].forEach(([x, h]) => ctx.roundRect(x, 62 - h, 13.5, h + 10, 6.5));
+  }
+  // left / right：左右两半抹没抹（0..1，层的不透明度）；burnL / burnR：左右两半晒红多少
+  function hand(h, left, right, burnL, burnR) {
+    ctx.save(); ctx.translate(h.cx, h.cy); ctx.rotate(h.rot); ctx.scale(h.s, h.s); ctx.translate(-50, -87);
+    ctx.fillStyle = SLEEVE; rr({ x: 22, y: 112, w: 56, h: 300 }, 10); ctx.fill();
+    ART.hand.draw({ skin: SKIN, skinDk: SKIN_DK, sleeve: SLEEVE });
+    ctx.save(); handShape(); ctx.clip();
+    const half = (x0, w, burn, lay) => {
+      if (burn > 0.01) { ctx.save(); ctx.globalAlpha *= burn * 0.5; ctx.fillStyle = BURN; ctx.fillRect(x0, 0, w, 130); ctx.restore(); }
+      if (lay > 0.01) { ctx.save(); ctx.globalAlpha *= lay * 0.72; ctx.fillStyle = CREAM; ctx.fillRect(x0, 0, w, 130); ctx.restore();
+        ctx.save(); ctx.globalAlpha *= lay * 0.9; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+        for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.moveTo(x0 + 6 + i * 9, 70 + i * 4); ctx.quadraticCurveTo(x0 + 14 + i * 9, 60 + i * 4, x0 + 22 + i * 9, 66 + i * 4); ctx.stroke(); } ctx.restore(); }
+    };
+    half(0, 50, burnL, left); half(50, 60, burnR, right);
+    ctx.restore();
+    if (left > 0.01 && right < 0.5) { ctx.save(); ctx.globalAlpha *= left; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1.4; ctx.setLineDash([3, 2.5]); ctx.beginPath(); ctx.moveTo(50, 8); ctx.lineTo(50, 118); ctx.stroke(); ctx.restore(); }
+    ctx.restore();
+  }
+  // 一管防晒霜（白管子、橙盖子、上面一个小太阳），(x, y) 是管身中心
+  function tube(x, y, rot) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.moveTo(-70, -150); ctx.lineTo(70, -150); ctx.lineTo(56, 130); ctx.lineTo(-56, 130); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#B8C8D6'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.fillStyle = '#FF8A2A'; rr({ x: -40, y: 130, w: 80, h: 60 }, 12); ctx.fill();
+    ctx.fillStyle = SUNC; ell(0, -40, 34, 34); ctx.fillStyle = '#FF8A2A'; rr({ x: -44, y: 30, w: 88, h: 16 }, 8); ctx.fill();
+    ctx.restore();
   }
   function landscape() {
     const g = ctx.createLinearGradient(0, 0, 0, 1340); g.addColorStop(0, SKY1); g.addColorStop(1, SKY2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.fillStyle = HILL1; ctx.beginPath(); ctx.moveTo(0, 1060); ctx.lineTo(220, 900); ctx.lineTo(420, 1010); ctx.lineTo(640, 860); ctx.lineTo(900, 1000); ctx.lineTo(W, 930); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
     ctx.fillStyle = HILL2; ctx.beginPath(); ctx.moveTo(0, 1180); ctx.lineTo(300, 1080); ctx.lineTo(620, 1170); ctx.lineTo(W, 1060); ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
   }
+  // 手背上的那一刻：u 是秒数；close 时整只手都抹了厚厚一层
+  const SUN_M = { x: 870, y: 360 };
+  function handScene(u, close) {
+    landscape(); sun(SUN_M.x, SUN_M.y, 92);
+    // 紫外线雨：每 0.24 秒一束，左右轮流落；右边（没抹）打进去、闪红，左边（抹了）一碰就没、冒一小团热
+    const every = 0.24, fl = 0.55;
+    const burnR = close ? 0 : clamp(u / 3.2) * 0.85;
+    hand(HAND, 1, close ? 1 : 0, 0, burnR);
+    tube(810, 1240, -1.25);
+    for (let k = 0; k < 400; k++) { const tk = -0.35 + k * every, age = u - tk; if (tk > u) break; if (age > fl + 0.7) continue;
+      const right = k % 2 === 1, ax = right ? 56 + h1(k * 3.1) * 18 : 26 + h1(k * 3.1) * 20, ay = 58 + h1(k * 5.7) * 50, p = toS(ax, ay);
+      if (age < fl) photon(SUN_M.x - 50, SUN_M.y + 80, p.x, p.y, E.sm(age / fl), 1, 9, 130);
+      else if (right && !close) flash(p.x, p.y, (age - fl) / 0.7, BURN, 46);
+      else heat(p.x, p.y - 10, (age - fl) / 0.7, 0.7); }
+  }
 
-  // ======================================================================================= moment：手背上抹防晒霜
-  // 开场（'open'）：0–0.5 秒管子挤出一坨；0.6–1.0 秒食指伸进来；1.0–2.6 秒打圈抹开，越抹越看不见；2.6–3.1 秒手指缩走；3 秒以后几道淡紫的光落下来，碰到手背就没了。
-  // 结尾（'close'）：同一只手背，抹了厚厚一层（亮亮的白），紫外线落下来碰到这层就没了，冒一小团热。
-  const PALM = { x: 470, y: 820 }, HS = 5.6, HROT = 0.28;
+  // ======================================================================================= moment：手背左半边抹了，右半边没抹
+  // 开场（'open'）：一开始紫外线就落下来；右半边被打中、一下下闪红，越来越红；左半边一碰就没，冒一小团热。
+  // 结尾（'close'）：同一只手背，整只手都抹了厚厚一层，紫外线落下来全没了。
   HERO.moment = S => {
     T = S.t;
-    const close = S.moment === 'close', u = S.u;
-    landscape();
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1340); ctx.clip();
-    sun(860, 380, 92);
-    backHand(PALM.x, PALM.y + 120, HS, HROT);
-    const bx = PALM.x + 14, by = PALM.y + 90;
-    if (close) {
-      creamBlob(bx, by, 0, 0.82, 190, 140);
-      // 紫外线落下来，碰到这一层就没了
-      for (let k = 0; k < 4; k++) { const f = ((u * 0.6 + k / 4) % 1), tx = bx - 120 + k * 80, ty = by - 60 + (k % 2) * 30;
-        if (f < 0.7) photon(860 - 60, 380 + 70, tx, ty, f / 0.7, 0.9, 8, 120); else { heat(tx, ty - 10, (f - 0.7) / 0.3, 0.8); } }
-    } else {
-      const squeeze = E.out(clamp(u / 0.45)), tubeA = 1 - E.io(clamp((u - 1.3) / 0.4));
-      const reach = E.out(clamp((u - 0.7) / 0.4)) * (1 - E.io(clamp((u - 2.6) / 0.5)));
-      const rub = clamp((u - 1.0) / 1.6);
-      const m = squeeze * (1 - E.io(rub)), sheen = clamp(rub * 2) * 0.5 * (1 - 0.7 * E.io(clamp((u - 1.6) / 1.0)));
-      creamBlob(bx, by, m, sheen, 180, 130);
-      if (tubeA > 0.01) tube(bx + 30 + (1 - tubeA) * 200, by - 110 - (1 - tubeA) * 300, tubeA);
-      if (reach > 0.01) {
-        const an = rub * Math.PI * 6, tx = bx + Math.cos(an) * 90 * (rub > 0 ? 1 : 0), ty = by + Math.sin(an) * 50 * (rub > 0 ? 1 : 0);
-        pointHand(lerp(1250, tx, reach), lerp(1700, ty, reach), 5.2, -0.62);
-      }
-      // 3 秒以后：几道淡紫的光落下来，碰到手背就没了
-      const late = clamp((u - 3.2) / 0.8);
-      if (late > 0) for (let k = 0; k < 3; k++) { const f = ((u * 0.5 + k / 3) % 1), tx = bx - 100 + k * 100, ty = by - 40 + (k % 2) * 30;
-        if (f < 0.75) photon(800, 450, tx, ty, f / 0.75, 0.55 * late, 7, 110); }
-    }
+    handScene(S.u + (S.moment === 'close' ? 3 : 0), S.moment === 'close');
     ctx.restore();
   };
 
-  // ======================================================================================= eat：钻进手背看看
-  // 上：太阳；中：皮肤表面（抹上以后多一层防晒霜，里面挤满小分子）；下：皮肤里的一排细胞，中间那个的细胞核里有一段基因（双螺旋）。
-  // 0 紫外线从太阳飞下来，钻进皮肤（标签：紫外线 · 看不见）  1 打在细胞核的基因上，闪红；皮肤泛红（伤到基因 / 晒红）（停一拍）
-  // 2 一层防晒霜铺上来，分子一个个冒出来，红退下去  3 一束紫外线扑向那个有脸的分子，被一口吞下：它变紫、愣住（停一拍）
-  // 4 冒出一小团热、它晕乎乎冒汗，缓过来笑了，又一束飞来又被吞下
-  const SURF = 780, LAY = 130, SUNP = { x: 200, y: 400 }, CELLS = [150, 345, 540, 735, 930], CY = SURF + 120, HM = { x: 540, y: SURF - 66 };
-  const MOLS = []; for (let i = 0; i < 10; i++) { const x = 110 + i * 95; if (Math.abs(x - HM.x) < 110) continue; MOLS.push({ x, y: SURF - LAY / 2 + (i % 2 ? 26 : -26), r: 32, rot: h1(i * 5) * 1 }); }
-  function skin(burn, y0 = SURF) {
-    ctx.fillStyle = DERM; ctx.fillRect(0, y0 + 230, W, H);
-    ctx.fillStyle = mix(SKIN_EP, BURN, burn * 0.45); ctx.fillRect(0, y0, W, 240);
-    ctx.save(); ctx.strokeStyle = SKIN_DK; ctx.lineWidth = 5; ctx.globalAlpha *= 0.5; for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.moveTo(-20, y0 + 300 + i * 70); for (let x = 0; x <= W + 40; x += 60) ctx.lineTo(x, y0 + 300 + i * 70 + Math.sin(x * 0.01 + i) * 16); ctx.stroke(); } ctx.restore();
-    ctx.strokeStyle = SKIN_DK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, y0); ctx.lineTo(W, y0); ctx.stroke();
+  // ======================================================================================= 皮肤剖面（两个主场景共用）
+  // 竖着一条分界线 x = 540：左边皮肤上有一层防晒霜（厚 lh，里面挤满分子），右边没有。下面一排细胞，细胞核里一段基因。
+  const SURF = 820, MIDX = 540, SUNP = { x: 540, y: 340 }, CY = SURF + 125, CELLS = [140, 350, 730, 940], HM = { x: 300 };
+  const GRID = []; for (let r = 0; r < 2; r++) for (let c = 0; c < 5; c++) { const x = 60 + c * 105 + (r ? 52 : 0); if (x > 500 || Math.abs(x - HM.x) < 95) continue; GRID.push({ x, r, c, rot: h1(r * 7 + c) }); }
+  function skin(burnL, burnR) {
+    ctx.fillStyle = DERM; ctx.fillRect(0, SURF + 240, W, H);
+    ctx.fillStyle = mix(SKIN_EP, BURN, burnL * 0.45); ctx.fillRect(0, SURF, MIDX, 250);
+    ctx.fillStyle = mix(SKIN_EP, BURN, burnR * 0.45); ctx.fillRect(MIDX, SURF, W - MIDX, 250);
+    ctx.save(); ctx.strokeStyle = SKIN_DK; ctx.lineWidth = 5; ctx.globalAlpha *= 0.5; for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(-20, SURF + 310 + i * 70); for (let x = 0; x <= W + 40; x += 60) ctx.lineTo(x, SURF + 310 + i * 70 + Math.sin(x * 0.01 + i) * 16); ctx.stroke(); } ctx.restore();
+    ctx.strokeStyle = SKIN_DK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, SURF); ctx.lineTo(W, SURF); ctx.stroke();
   }
   function cell(x, y, hurt, hot) {
-    ctx.fillStyle = '#FBE3CF'; ell(x, y, 88, 74); ctx.strokeStyle = SKIN_DK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, y, 88, 74, 0, 0, 7); ctx.stroke();
-    ctx.fillStyle = mix('#E8B49A', BURN, hot * 0.6); ell(x, y, 40, 36);
-    // 细胞核里的一段基因：两条拧在一起的线；hurt 时中间断开、变红
-    ctx.save(); ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.fillStyle = '#FBE3CF'; ell(x, y, 92, 76); ctx.strokeStyle = SKIN_DK; ctx.lineWidth = 5; ctx.beginPath(); ctx.ellipse(x, y, 92, 76, 0, 0, 7); ctx.stroke();
+    ctx.fillStyle = mix('#E8B49A', BURN, hot * 0.6); ell(x, y, 44, 38);
+    ctx.save(); ctx.lineWidth = 5.5; ctx.lineCap = 'round';
     for (const ph of [0, Math.PI]) { ctx.strokeStyle = mix('#5A3A8A', BURN, hurt); ctx.beginPath();
-      for (let i = 0; i <= 20; i++) { const xx = x - 28 + i * 2.8, kink = hurt * (i > 8 && i < 12 ? 10 : 0), yy = y + Math.sin(i * 0.62 + ph) * 13 + kink * (ph ? 1 : -1); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
+      for (let i = 0; i <= 20; i++) { const xx = x - 30 + i * 3, kink = hurt * (i > 8 && i < 12 ? 11 : 0), yy = y + Math.sin(i * 0.62 + ph) * 14 + kink * (ph ? 1 : -1); i ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.stroke(); }
     ctx.restore();
   }
-  // 一串定时飞下来的紫外线：从 tA 到 tB，每 every 秒一束，飞 fl 秒到 target(k)；落地后 hit(k, 0..1)
+  // 一串定时飞下来的紫外线：从 tA 到 tB，每 every 秒一束，飞 fl 秒到 target(k)；落地后 hit(k, 0..1, g)
   function stream(t, tA, tB, every, fl, target, hit) {
     const k0 = Math.max(0, Math.floor((t - tA - fl - 0.8) / every)), k1 = Math.floor((Math.min(t, tB) - tA) / every);
     for (let k = k0; k <= k1; k++) { const tk = tA + k * every; if (tk > tB) break; const age = t - tk; if (age < 0) continue; const g = target(k);
       if (age < fl) photon(g.x0, g.y0, g.x, g.y, E.sm(age / fl), 1, 9, 140); else if (age < fl + 0.8) hit(k, (age - fl) / 0.8, g); }
   }
+  // 剖面底图：天、太阳、皮肤、细胞、左边那层（厚 lh）、分界线
+  function section(o) {
+    const g = ctx.createLinearGradient(0, 240, 0, SURF); g.addColorStop(0, SKY1); g.addColorStop(1, SKY2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, SURF);
+    sun(SUNP.x, SUNP.y, 86);
+    skin(o.burnL, o.burnR);
+    CELLS.forEach((x, i) => cell(x, CY, i === 2 ? o.hurt : i === 1 ? o.hurtL || 0 : 0, x > MIDX ? o.burnR * 0.6 : o.burnL * 0.6));
+    if (o.lh > 1) {
+      ctx.save(); ctx.globalAlpha *= 0.88; ctx.fillStyle = CREAM; ctx.fillRect(0, SURF - o.lh, MIDX, o.lh); ctx.restore();
+      ctx.strokeStyle = '#C9D8E6'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, SURF - o.lh); ctx.lineTo(MIDX, SURF - o.lh); ctx.stroke();
+    }
+    line(MIDX, 560, MIDX, 1320, COL.ink, 5, 0.55, [16, 12]);
+  }
+  const molY = (m, lh) => SURF - lh * (m.r ? 0.28 : 0.68);
+  const molR = lh => Math.min(34, lh * 0.3);
+  // 一层里的分子：vis(i) 是它的显隐 0..1，exOf(i) 是它亮不亮
+  function grid(lh, vis, exOf) { GRID.forEach((m, i) => { const v = vis(i, m); if (v > 0.01) mol(m.x, molY(m, lh), molR(lh) * pop(v), exOf ? exOf(i) : 0, 1, m.rot); }); }
+
+  // ======================================================================================= eat：放大这条分界线
+  // （开头一秒：手背那一刻被推近到分界线上，再淡成剖面）
+  // 0 左边抹了 / 右边没抹 两个标签  1 右边：紫外线钻进去，打到基因，闪红、晒红（停一拍）  2 左边：一束扑向有脸的分子，被一口吞下（停一拍）
+  // 3 冒一小团热、它发晕冒汗，缓过来笑了，又一束飞来又被吞下  4 一排分子挨个亮一下：这就是防晒剂
+  const LH = 150;
   HERO.eat = S => {
     T = S.t; const t = S.t;
-    const layK = E.out(S.B(2, 0.9)), burn = clamp(S.B(1, 1.6)) * (1 - S.B(2, 1.0, 0.4));
-    const hurt = S.W(1, '基因', 0.4) * (1 - S.B(2, 0.8, 0.6));
+    const burnR = clamp(S.B(1, 2.5)) * 0.9, hurt = S.W(1, '基因', 0.4);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1340); ctx.clip();
-    const g = ctx.createLinearGradient(0, 240, 0, SURF); g.addColorStop(0, SKY1); g.addColorStop(1, SKY2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, SURF);
-    sun(SUNP.x, SUNP.y, 90);
-    skin(burn);
-    CELLS.forEach((x, i) => cell(x, CY, i === 2 ? hurt : 0, i === 2 ? hurt : burn * 0.5));
-    // 防晒霜那一层
-    if (layK > 0.01) {
-      ctx.save(); ctx.globalAlpha *= 0.85 * layK; ctx.fillStyle = CREAM; ctx.fillRect(0, SURF - LAY * layK, W, LAY * layK); ctx.restore();
-      ctx.strokeStyle = '#C9D8E6'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(0, SURF - LAY * layK); ctx.lineTo(W, SURF - LAY * layK); ctx.stroke();
-      MOLS.forEach((m, i) => { const a = E.out(S.F(2, 0.25 + i * 0.06, 0.4)); mol(m.x, m.y, m.r * pop(a), 0, a > 0.01 ? 1 : 0, m.rot); });
-    }
-    // 没抹之前：紫外线钻进细胞
-    stream(t, S.beat(0) + 0.5, S.beat(2) - 0.3, 0.6, 0.9, k => { const x = CELLS[(k * 2 + 2) % 5]; return { x0: SUNP.x + 80, y0: SUNP.y + 80, x, y: CY - 14 }; },
-      (k, f, gg) => flash(gg.x, gg.y + 14, f, BURN, 50));
-    // 抹上以后：落在别的分子上，分子一亮、冒热
-    stream(t, S.beat(2) + 1.2, S.t1, 0.75, 0.85, k => { const m = MOLS[(k * 3 + 1) % MOLS.length]; return { x0: SUNP.x + 80, y0: SUNP.y + 80, x: m.x, y: m.y - m.r * 0.9 }; },
-      (k, f, gg) => { const m = MOLS[(k * 3 + 1) % MOLS.length]; mol(m.x, m.y, m.r, (1 - f) * 0.9, 1, m.rot); heat(m.x, m.y - 30, f, 0.6); });
+    section({ burnL: 0, burnR, hurt, lh: LH });
+    const wave = i => Math.sin(Math.PI * clamp((S.F(4, 0.15, 1.6) - (GRID[i].x / 540) * 0.6) / 0.4));
+    // 左边：落在别的分子上，分子一亮、冒热
+    const hitL = new Array(GRID.length).fill(0);
+    stream(t, S.t0 + 1.2, S.t1, 0.7, 0.85, k => { const i = (k * 3 + 1) % GRID.length, m = GRID[i]; return { i, x0: SUNP.x - 60, y0: SUNP.y + 80, x: m.x, y: molY(m, LH) - 26 }; },
+      (k, f, gg) => { hitL[gg.i] = Math.max(hitL[gg.i], 1 - f); heat(gg.x, gg.y - 6, f, 0.6); });
+    grid(LH, () => 1, i => Math.max(hitL[i] * 0.9, wave(i)));
+    // 右边：一路钻到细胞
+    stream(t, S.t0 + 1.0, S.t1, 0.62, 0.95, k => { const x = CELLS[2 + (k % 2)] + (h1(k) - 0.5) * 40; return { x0: SUNP.x + 60, y0: SUNP.y + 80, x, y: CY - 16 }; },
+      (k, f, gg) => flash(gg.x, gg.y + 16, f, BURN, 52));
     // 主角分子
-    const hA = E.out(S.F(2, 0.55, 0.5));
-    const fly1 = clamp(S.B(3, 1.1, 0.1)), eat1 = S.W(3, '吞', 0.35);
-    const hot = S.W(4, '热', 0.5), calm = S.W(4, '缓过来', 0.5);
-    const fly2 = S.W(4, '接下一束', 0.7);
-    let ex = eat1 * (1 - hot * 0.7 - calm * 0.3); if (fly2 >= 1) ex = Math.max(ex, 0.8);
-    if (hA > 0.01) {
-      mol(HM.x, HM.y, 70 * pop(hA), ex, 1, 0);
-      let mood = 'neutral', talk = 0;
-      if (fly1 > 0.6 && eat1 < 0.05) { mood = 'surprised'; talk = 0.9; }
-      if (eat1 > 0.05) mood = 'surprised';
-      if (hot > 0.1) mood = 'dizzy';
-      if (calm > 0.3) mood = 'happy';
-      if (fly2 > 0.7) { mood = 'surprised'; talk = 0.8; }
-      face(HM.x, HM.y + 4, 54 * pop(hA), mood, { look: fly1 < 1 || (fly2 > 0 && fly2 < 1) ? [-0.7, -0.6] : [0, 0], talk, alpha: clamp(hA * 2) });
-      if (!S.cover) {
-        emote('bang', HM.x + 70, HM.y - 90, E.out(eat1) * (1 - hot), { size: 60 });
-        emote('sweat', HM.x + 74, HM.y - 70, hot * (1 - calm), { size: 60 });
-      }
-      for (let j = 0; j < 3; j++) heat(HM.x - 40 + j * 40, HM.y - 70, clamp(hot * 1.4 - j * 0.15), 1);
+    const hy = SURF - LH / 2, fly1 = clamp(S.F(2, 0.08, 1.3)), eat1 = S.W(2, '吞', 0.35);
+    const hot = S.W(3, '热', 0.5), calm = S.W(3, '缓过来', 0.5), fly2 = S.W(3, '接下一束', 0.7);
+    let ex = eat1 * (1 - hot * 0.7 - calm * 0.3); if (fly2 >= 1) ex = Math.max(ex, 0.8); ex = Math.max(ex, wave(2) * 0.8);
+    mol(HM.x, hy, 66, ex, 1, 0);
+    let mood = 'neutral', talk = 0;
+    if (fly1 > 0.6 && eat1 < 0.05) { mood = 'surprised'; talk = 0.9; }
+    if (eat1 > 0.05) mood = 'surprised';
+    if (hot > 0.1) mood = 'dizzy';
+    if (calm > 0.3) mood = 'happy';
+    if (fly2 > 0.7 && fly2 < 1) { mood = 'surprised'; talk = 0.8; }
+    face(HM.x, hy + 4, 56, mood, { look: (fly1 > 0 && fly1 < 1) || (fly2 > 0 && fly2 < 1) ? [0.6, -0.7] : [0, 0], talk });
+    if (!S.cover) {
+      emote('bang', HM.x + 74, hy - 96, E.out(eat1) * (1 - hot), { size: 62 });
+      emote('sweat', HM.x + 78, hy - 76, hot * (1 - calm), { size: 62 });
     }
-    if (fly1 > 0 && eat1 < 1) photon(SUNP.x + 90, SUNP.y + 90, HM.x - 10, HM.y - 40, E.io(fly1), 1 - eat1, 12, 180);
-    if (fly2 > 0) photon(SUNP.x + 90, SUNP.y + 90, HM.x - 10, HM.y - 40, E.io(fly2), 1 - clamp((fly2 - 0.95) * 20), 12, 180);
+    for (let j = 0; j < 3; j++) heat(HM.x - 40 + j * 40, hy - 74, clamp(hot * 1.4 - j * 0.15), 1);
+    if (fly1 > 0 && eat1 < 1) photon(SUNP.x - 70, SUNP.y + 90, HM.x + 20, hy - 46, E.io(fly1), 1 - eat1, 13, 190);
+    if (fly2 > 0) photon(SUNP.x - 70, SUNP.y + 90, HM.x + 20, hy - 46, E.io(fly2), 1 - clamp((fly2 - 0.95) * 20), 13, 190);
+    // 右边那一束：打到基因上
+    const fr = clamp(S.F(1, 0.15, 1.2));
+    if (fr > 0 && hurt < 0.98) photon(SUNP.x + 70, SUNP.y + 90, CELLS[2], CY - 18, E.io(fr), 1, 13, 190);
+    flash(CELLS[2], CY, hurt, BURN, 80);
     ctx.restore();
     // 标签
-    popAt(560, 470, S.W(0, '紫外线', 0.35) * (1 - S.B(2, 0.4)), () => chip('紫外线 · 看不见', 600, 470, UV, 1, 36, '#FFFFFF'));
-    popAt(870, 300, S.B(0, 0.4) * (1 - S.B(2, 0.4)), () => chip('手背 · 放大', 860, 300, COL.panel, 1, 30, COL.ink));
-    popAt(780, SURF - 50, S.B(0, 0.4, 0.2) * (1 - S.B(2, 0.4)), () => chip('还没抹防晒', 800, SURF - 50, COL.panel, 1, 40, COL.ink));
-    popAt(540, CY + 140, S.W(1, '基因', 0.35) * (1 - S.B(2, 0.4)), () => chip('伤到基因', 540, CY + 150, BURN, 1, 42, '#FFFFFF'));
-    popAt(800, SURF + 330, S.W(1, '晒红', 0.35) * (1 - S.B(2, 0.4)), () => chip('晒红 · 晒伤', 800, SURF + 330, COL.panel, 1, 42, BURN));
-    popAt(250, SURF - LAY - 50, S.W(2, '薄薄一层', 0.35), () => chip('防晒霜 · 薄薄一层', 300, SURF - LAY - 54, COL.panel, 1, 32, COL.ink));
-    popAt(820, 560, S.W(3, '吞', 0.35) * (1 - S.B(4, 0.3)), () => chip('一口吞下', 830, 560, UV, 1, 38, '#FFFFFF'));
-    popAt(830, 560, S.W(4, '热', 0.35), () => chip('→ 一丁点热', 830, 560, HEAT, 1, 38, '#FFFFFF'));
+    popAt(270, 600, S.W(0, '左边抹了', 0.35), () => chip('抹了', 270, 600, COL.panel, 1, 44, COL.ink));
+    popAt(810, 600, S.W(0, '右边没抹', 0.35), () => chip('没抹', 810, 600, BURN, 1, 44, '#FFFFFF'));
+    popAt(810, CY + 170, S.W(1, '基因', 0.35), () => chip('伤到基因', 810, CY + 170, BURN, 1, 42, '#FFFFFF'));
+    popAt(810, CY + 270, S.W(1, '晒红', 0.35), () => chip('晒红 · 晒伤', 810, CY + 270, COL.panel, 1, 40, BURN));
+    popAt(300, 520, S.W(2, '小分子', 0.35) * (1 - S.B(3, 0.3)), () => chip('防晒霜里的一个分子', 290, 520, COL.panel, 1, 34, COL.ink));
+    popAt(300, 430, S.W(2, '吞', 0.35) * (1 - S.B(3, 0.3)), () => chip('一口吞下', 300, 430, UV, 1, 42, '#FFFFFF'));
+    popAt(300, 470, S.W(3, '热', 0.35) * (1 - S.B(4, 0.3)), () => chip('→ 一丁点热', 300, 470, HEAT, 1, 42, '#FFFFFF'));
+    popAt(300, 470, S.W(4, '防晒剂', 0.35), () => chip('防晒剂', 300, 470, UV, 1, 48, '#FFFFFF'));
+    // 开头一秒：手背那一刻推近到分界线，再淡掉
+    const zk = 1 - E.io(clamp((S.u - 0.35) / 0.75));
+    if (zk > 0.01) fade(zk, () => {
+      const z = lerp(1, 3.4, E.io(clamp(S.u / 1.0))), c = toS(50, 80);
+      ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1340); ctx.clip();
+      ctx.translate(MIDX, 700); ctx.scale(z, z); ctx.translate(-c.x, -c.y);
+      handScene(S.t - S.t0 + 6, false);
+      ctx.restore();
+    });
   };
 
-  // ======================================================================================= mirror：氧化锌是镜子吗
-  // 0 上：氧化锌粉的实拍；下：常听说的样子——一面镜子把紫外线弹回去（打问号）（停一拍）
-  // 1 上：一条 100 份的条，弹回去的只占 5% 左右；下：镜子换成一层氧化锌颗粒，二十束里只有一束被弹回去，其余被吞掉（停一拍）
-  // 2 上：抹太薄 / 抹够厚 两格对比，太薄的那格有几束漏到皮肤上，那个分子吓坏了；下：标着 SPF50 的一格电量，只剩四成
-  function grain(x, y, r, ex = 0, seed = 0) {
-    ctx.save(); ctx.translate(x, y); ctx.rotate(h1(seed) * 3);
-    if (ex > 0.05) { ctx.save(); ctx.globalAlpha *= ex * 0.5; ctx.fillStyle = UV2; ell(0, 0, r * 1.5, r * 1.4); ctx.restore(); }
-    ctx.fillStyle = mix(ZNO, UV2, ex * 0.8); ctx.beginPath();
-    for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI * 2, rr_ = r * (0.85 + 0.2 * h1(seed * 13 + i)); ctx.lineTo(Math.cos(a) * rr_, Math.sin(a) * rr_ * 0.8); } ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = '#9AA8B6'; ctx.lineWidth = 5; ctx.stroke(); ctx.restore();
-  }
-  HERO.mirror = S => {
+  // ======================================================================================= thin：抹薄了会怎样
+  // 0 左边那层变薄，一半的分子不见了，剩下的稀稀拉拉  1 紫外线从缝里漏下去，打到左边的细胞，闪红；那个分子吓坏了（停一拍）
+  // 2 下面一格：标着 SPF50 的电量条，退到四成
+  HERO.thin = S => {
     T = S.t; const t = S.t;
-    const photoA = 1 - E.io(S.B(1, 0.6)), barA = E.out(S.B(1, 0.6)) * (1 - E.io(S.B(2, 0.5))), cmpA = E.out(S.B(2, 0.6));
-    const mirA = 1 - E.io(S.B(1, 0.6)), zA = E.out(S.B(1, 0.6)) * (1 - E.io(S.B(2, 0.5)));
-    // ---------- 上：实拍 ----------
-    fade(photoA, () => {
-      const r = { x: 110, y: 280, w: 860, h: 560 };
-      card({ x: r.x - 10, y: r.y - 10, w: r.w + 20, h: r.h + 20 }, { bg: COL.panel });
-      img('zno', r, { fit: 'cover', rad: 18, zoom: 1.05 + 0.05 * S.B(0, 4) });
-      chip('氧化锌粉 · 实拍', r.x + 200, r.y + r.h - 50, COL.panel, 1, 34, COL.ink);
-      credit('zno', r.x + r.w - 10, r.y + r.h + 30);
-    });
-    // ---------- 下：常听说的镜子 ----------
-    const LY = 1150;
-    fade(mirA, () => {
-      ctx.fillStyle = SKIN_EP; ctx.fillRect(110, LY + 40, 860, 130);
-      ctx.fillStyle = '#C9D6E2'; rr({ x: 160, y: LY - 10, w: 760, h: 50 }, 12); ctx.fill();
-      ctx.fillStyle = '#FFFFFF'; ctx.globalAlpha *= 0.8; rr({ x: 200, y: LY - 2, w: 180, h: 14 }, 7); ctx.fill(); ctx.globalAlpha /= 0.8;
-      for (let k = 0; k < 3; k++) { const f = ((S.u * 0.55 + k / 3) % 1), x = 330 + k * 210;
-        if (f < 0.5) photon(x - 160, 920, x, LY - 14, f / 0.5, 0.9, 8, 110); else photon(x, LY - 14, x + 160, 920, (f - 0.5) / 0.5, 0.9, 8, 110); }
-      popAt(540, 950, S.W(0, '像镜子', 0.35), () => chip('常听说：像镜子？', 540, 950, COL.panel, 1, 38, COL.ink));
-    });
-    // ---------- 1 上：100 份紫外线的去向 ----------
-    fade(barA, () => {
-      const r = { x: 110, y: 440, w: 860, h: 120 }, rp = 0.05, grow = E.io(S.B(1, 1.2, 0.3));
-      txt('撞上来的紫外线', r.x, r.y - 60, { size: 40, weight: 800, color: COL.ink, base: 'middle' });
-      fillR(r, '#E7E2F7', 20);
-      fillR({ x: r.x, y: r.y, w: r.w * (1 - rp) * grow, h: r.h }, UV, 20);
-      fillR({ x: r.x + r.w * (1 - rp), y: r.y, w: r.w * rp, h: r.h }, BURN, 8, grow);
-      popAt(r.x + r.w * 0.45, r.y + r.h / 2, S.W(1, '大部分', 0.4), () => txt('大部分 · 吞掉', r.x + r.w * 0.45, r.y + r.h / 2, { size: 48, weight: 900, color: '#FFFFFF', align: 'center', base: 'middle' }));
-      popAt(r.x + r.w - 40, r.y + r.h + 90, S.W(1, '百分之五', 0.35), () => { txt('≈5%', r.x + r.w - 10, r.y + r.h + 96, { size: 96, weight: 900, fam: F.disp, color: BURN, align: 'right', base: 'middle' });
-        txt('弹回去', r.x + r.w - 260, r.y + r.h + 100, { size: 38, weight: 800, color: BURN, align: 'right', base: 'middle' }); });
-      // 被划掉的小镜子
-      popAt(220, 300, S.B(1, 0.4, 0.1), () => { ctx.fillStyle = '#C9D6E2'; rr({ x: 150, y: 270, w: 140, h: 60 }, 10); ctx.fill(); line(140, 260, 300, 340, BURN, 12, 1); line(300, 260, 140, 340, BURN, 12, 1); txt('不是镜子', 330, 300, { size: 40, weight: 900, color: BURN, base: 'middle' }); });
-    });
-    // ---------- 1 下：一层氧化锌颗粒，二十束里一束被弹回去 ----------
-    fade(zA, () => {
-      ctx.fillStyle = SKIN_EP; ctx.fillRect(110, LY + 40, 860, 130);
-      const gs = []; for (let i = 0; i < 9; i++) gs.push({ x: 160 + i * 95, y: LY + (i % 2 ? 6 : -18), r: 44 });
-      const tA = S.beat(1) + 0.3, every = 0.22, fl = 0.55;
-      const glow = new Array(gs.length).fill(0);
-      for (let k = 0; k < 40; k++) { const tk = tA + k * every, age = t - tk; if (age < 0 || tk > S.beat(2)) break; const gi = (k * 4) % gs.length, gg = gs[gi], bounce = k % 20 === 7;
-        const x0 = gg.x - 120, y0 = 900;
-        if (age < fl) photon(x0, y0, gg.x, gg.y - 40, age / fl, 1, 8, 100);
-        else if (bounce) { if (age < fl * 2.2) photon(gg.x, gg.y - 40, gg.x + 160, 880, (age - fl) / (fl * 1.2), 1, 8, 100); }
-        else if (age < fl + 0.6) { glow[gi] = Math.max(glow[gi], 1 - (age - fl) / 0.6); heat(gg.x, gg.y - 40, (age - fl) / 0.6, 0.5); } }
-      gs.forEach((gg, i) => grain(gg.x, gg.y, gg.r, glow[i], i + 3));
-      popAt(540, 900, S.W(1, '实验测过', 0.35), () => chip('氧化锌颗粒', 540, 890, COL.panel, 1, 34, COL.ink));
-    });
-    // ---------- 2 上：太薄 vs 够厚 ----------
-    fade(cmpA, () => {
-      const P = [{ x: 90, thin: true, lab: '抹太薄' }, { x: 560, thin: false, lab: '抹够厚' }], pw = 430, py = 300, ph = 560;
-      P.forEach((p, pi) => {
-        card({ x: p.x, y: py, w: pw, h: ph }, { bg: COL.panel });
-        ctx.save(); rr({ x: p.x, y: py, w: pw, h: ph }, 22); ctx.clip();
-        const g = ctx.createLinearGradient(0, py, 0, py + ph); g.addColorStop(0, SKY2); g.addColorStop(1, '#FFFFFF'); ctx.fillStyle = g; ctx.fillRect(p.x, py, pw, ph);
-        const sy = py + ph - 120, th = p.thin ? 40 : 130;
-        ctx.fillStyle = SKIN_EP; ctx.fillRect(p.x, sy, pw, 120);
-        ctx.globalAlpha *= 0.9; ctx.fillStyle = CREAM; ctx.fillRect(p.x, sy - th, pw, th); ctx.globalAlpha /= 0.9;
-        const ms = []; const n = p.thin ? 3 : 10;
-        for (let i = 0; i < n; i++) ms.push({ x: p.x + 60 + (i % (p.thin ? 3 : 5)) * (p.thin ? 150 : 78), y: sy - (p.thin ? 20 : 30 + Math.floor(i / 5) * 62), r: p.thin ? 18 : 26 });
-        const tA = S.beat(2) + 0.5, every = 0.35, fl = 0.7, burnHit = [];
-        for (let k = 0; k < 40; k++) { const tk = tA + k * every, age = t - tk; if (age < 0) break; if (age > fl + 0.7) continue;
-          const x = p.x + 50 + h1(k * 7 + pi) * (pw - 100), leak = p.thin && (k % 3 !== 0);
-          const yEnd = leak ? sy + 40 : sy - th + 10;
-          if (age < fl) photon(x - 60, py + 40, x, yEnd, age / fl, 1, 7, 90);
-          else if (leak) flash(x, sy + 50, (age - fl) / 0.7, BURN, 34); else heat(x, yEnd - 10, (age - fl) / 0.7, 0.5); }
-        ms.forEach((m, i) => { if (!(p.thin && i === 1)) mol(m.x, m.y, m.r, 0, 1, i); });
-        ctx.restore();
-        txt(p.lab, p.x + pw / 2 + 40, py + 50, { size: 44, weight: 900, color: p.thin ? BURN : COL.ink, align: 'center', base: 'middle' });
-        if (p.thin) { const m = ms[1]; mol(m.x, m.y - 40, 56, 0.4, 1, 0); face(m.x, m.y - 36, 50, 'scared', { look: [0, -0.8] }); if (!S.cover) emote('sweat', m.x + 66, m.y - 110, cmpA, { size: 54 }); }
-      });
-    });
-    // ---------- 2 下：标着 SPF50，效果最多剩四成 ----------
-    fade(cmpA, () => {
-      const r = { x: 150, y: 1060, w: 780, h: 110 }, k = E.io(S.W(2, '四成', 1.0));
-      txt('标着 SPF50', r.x, r.y - 50, { size: 40, weight: 800, color: COL.ink, base: 'middle' });
-      strokeR(r, COL.ink, 6, 22); fillR({ x: r.x + 6, y: r.y + 6, w: (r.w - 12) * lerp(1, 0.4, k), h: r.h - 12 }, UV, 16);
-      fillR({ x: r.x + r.w, y: r.y + 30, w: 18, h: r.h - 60 }, COL.ink, 4);
-      popAt(r.x + r.w * 0.4 + 30, r.y - 50, k, () => chip('最多剩四成', r.x + r.w * 0.62, r.y - 50, BURN, 1, 36, '#FFFFFF'));
-      txt('平常抹的量', r.x + r.w, r.y + r.h + 46, { size: 30, color: COL.dim, align: 'right', base: 'middle' });
+    const th = E.io(S.W(0, '抹薄了', 1.0)), lh = lerp(LH, 62, th), sparse = E.io(S.W(0, '稀了', 0.6));
+    const leak = S.B(1, 0.3), burnL = clamp(S.B(1, 3)) * 0.55;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 1340); ctx.clip();
+    section({ burnL, burnR: 0.9, hurt: 1, hurtL: S.F(1, 0.5, 0.6), lh });
+    const keep = i => (i % 2 === 0);
+    const hitL = new Array(GRID.length).fill(0);
+    // 左边：抹薄以前全被接住；之后落在空了的位置上的那几束穿过缝，打到左边的细胞
+    stream(t, S.t0 + 0.4, S.t1, 0.42, 0.85, k => { const i = (k * 3 + 1) % GRID.length, m = GRID[i], gap = leak > 0.5 && !keep(i);
+        return { i, gap, x0: SUNP.x - 60, y0: SUNP.y + 80, x: m.x, y: gap ? CY - 16 : molY(m, lh) - 20 }; },
+      (k, f, gg) => { if (gg.gap) flash(gg.x, gg.y + 16, f, BURN, 50); else { hitL[gg.i] = Math.max(hitL[gg.i], 1 - f); heat(gg.x, gg.y - 6, f, 0.55); } });
+    grid(lh, (i) => keep(i) ? 1 : 1 - sparse, i => hitL[i] * 0.9);
+    // 右边照旧
+    stream(t, S.t0 + 0.2, S.t1, 0.62, 0.95, k => { const x = CELLS[2 + (k % 2)] + (h1(k) - 0.5) * 40; return { x0: SUNP.x + 60, y0: SUNP.y + 80, x, y: CY - 16 }; },
+      (k, f, gg) => flash(gg.x, gg.y + 16, f, BURN, 52));
+    // 主角分子：层变薄，它也被压低；漏的时候吓坏了
+    const hy = SURF - lh / 2 - 6 * th;
+    mol(HM.x, hy, lerp(66, 54, th), 0.2 * leak, 1, 0);
+    face(HM.x, hy + 4, lerp(56, 50, th), leak > 0.3 ? 'scared' : th > 0.5 ? 'surprised' : 'happy', { look: leak > 0.3 ? [0.4, 0.8] : [0.6, -0.7] });
+    if (!S.cover) emote('sweat', HM.x + 70, hy - 70, leak, { size: 60 });
+    ctx.restore();
+    popAt(270, 600, 1, () => chip('抹了', 270, 600, COL.panel, 1, 44, COL.ink));
+    popAt(810, 600, 1, () => chip('没抹', 810, 600, BURN, 1, 44, '#FFFFFF'));
+    popAt(250, 470, S.W(0, '抹薄了', 0.35) * (1 - S.B(1, 0.3)), () => chip('抹薄了', 250, 470, COL.panel, 1, 44, COL.ink));
+    popAt(290, 470, S.W(1, '漏下去', 0.35), () => chip('从缝里漏下去', 290, 470, BURN, 1, 42, '#FFFFFF'));
+    // 下面一格：标着 SPF50，最多剩四成
+    const gA = E.out(S.B(2, 0.5)), k = E.io(S.W(2, '四成', 1.0));
+    fade(gA, () => {
+      const R = { x: 100, y: 1080, w: 880, h: 220 };
+      card(R, { bg: COL.panel });
+      txt('标着 SPF50', R.x + 40, R.y + 50, { size: 42, weight: 900, color: COL.ink, base: 'middle' });
+      txt('平常抹的量', R.x + R.w - 40, R.y + 50, { size: 32, color: COL.dim, align: 'right', base: 'middle' });
+      const b = { x: R.x + 40, y: R.y + 100, w: R.w - 110, h: 84 };
+      strokeR(b, COL.ink, 6, 18); fillR({ x: b.x + 6, y: b.y + 6, w: (b.w - 12) * lerp(1, 0.4, k), h: b.h - 12 }, UV, 12);
+      fillR({ x: b.x + b.w, y: b.y + 22, w: 16, h: b.h - 44 }, COL.ink, 4);
+      popAt(b.x + b.w * 0.4 + 170, b.y + b.h / 2, k, () => txt('最多剩四成', b.x + b.w * 0.4 + 30, b.y + b.h / 2, { size: 46, weight: 900, color: BURN, base: 'middle' }));
     });
   };
 
   // ======================================================================================= cover：封面海报
-  // 一样东西：手背上一坨防晒霜（有一张吃惊的脸），三道紫外线正扑向它。
+  // 一样东西：开场那只手背，左半边抹了、右半边没抹；紫外线砸下来，左边停在表面冒热，右边扎进去、晒红了。
+  function creamBlob(x, y, m, sheen, rx = 150, ry = 110) {
+    if (sheen > 0.01) { ctx.save(); ctx.globalAlpha *= sheen; ctx.fillStyle = CREAM; ell(x, y, rx, ry); ctx.restore(); }
+    if (m > 0.01) { ctx.save(); ctx.fillStyle = CREAM; ctx.translate(x, y); ctx.scale(1 + (1 - m) * 0.8, m);
+      ctx.beginPath(); ctx.moveTo(-70, 30); ctx.bezierCurveTo(-80, -30, -30, -60, 0, -86); ctx.bezierCurveTo(10, -60, 70, -40, 72, 26); ctx.bezierCurveTo(60, 56, -60, 56, -70, 30); ctx.fill();
+      ctx.strokeStyle = '#D6E2EC'; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = '#E6EEF5'; ell(26, 20, 26, 14); ctx.restore(); }
+  }
   HERO.cover = S => {
     T = 0.4;
     const b = S.box, cx = b.x + b.w / 2, cy = b.y + b.h / 2, k = Math.min(b.w / 960, b.h / 820);
     posterBg('#FFD25A', '#F07F1A', { x: cx, y: cy });
     ctx.save(); ctx.translate(cx, cy); ctx.scale(k, k); if (S.layout) { ctx.scale(1.3, 1.3); ctx.translate(0, -90); }
     if (!S.layout) sun(-330, -300, 80);
-    backHand(0, 250, 5.4, 0.22);
-    creamBlob(10, 210, 0, 0.6, 190, 130);
-    ctx.save(); ctx.translate(10, 180); ctx.scale(2.2, 2.2); creamBlob(0, 0, 1, 0); ctx.restore();
-    face(10, 175, 95, 'surprised', { look: [-0.6, -0.7], talk: 0.7, blink: false });
-    photon(-420, -400, -110, 40, 1, 1, 16, 260);
-    photon(-200, -460, -20, 0, 1, 1, 16, 260);
-    photon(60, -470, 120, 10, 1, 1, 16, 240);
+    const HC = { cx: -20, cy: 150, s: 5.0, rot: 0.2 };
+    hand(HC, 1, 0, 0, 0.85);
+    // 左边（抹了）的紫外线停在表面、冒热；右边（没抹）的扎进去、闪红
+    [[34, 84, 0], [66, 84, 1]].forEach(([ax, ay, r], i) => { const p = toS(ax, ay, HC);
+      photon(p.x - 200 + i * 120, p.y - 380, p.x, p.y, 1, 1, 18, 260);
+      if (r) flash(p.x, p.y + 8, 0.25, BURN, 70); else heat(p.x, p.y - 20, 0.5, 1.2); });
     ctx.restore();
   };
 })();
