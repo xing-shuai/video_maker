@@ -1,0 +1,124 @@
+{
+  "format": "portrait",
+  "date": "2026-11-03",
+  "title": "蛋黄越红，*越有营养*吗？",
+  "publishTitle": "你挑鸡蛋盯着的那抹红，饲料里加点万寿菊就能调出来",
+  "tag": "挑鸡蛋",
+  "structure": "line",
+  "cover": {
+    "title": "蛋黄越红\n*越补*?",
+    "style": "block",
+    "badge": "红心蛋",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "用户排的题（requests.md：大家以为蛋黄越黄越好）。鸡蛋天天吃，超市、菜市场里“红心蛋”“土鸡蛋”常按蛋黄颜色卖得更贵，很多人挑蛋时就看蛋黄红不红；科普中国查证过：颜色主要由鸡吃进去的色素决定，蛋白质、脂肪、维生素这些主要营养和颜色关系很小。领域按“买鸡蛋怎么挑”归到消费：上一期是材料（防晒霜），再上一期是厨房（剩菜），不撞；和 2026-10-09 水煮蛋的气室、2026-10-05 螃蟹变红（虾青素和蛋白质结合）都不是同一个原理。",
+  "field": "消费",
+  "principle": "蛋黄的黄色来自类胡萝卜素里的叶黄素、玉米黄素等色素，鸡自己不能合成，只能从饲料里吃进去再沉积到蛋黄里：以小麦、大麦为主的饲料色素少，蛋黄浅（罗氏比色扇约 3 级），以玉米为主的约 6 级；养殖场还常在饲料里加万寿菊、辣椒提取的色素把蛋黄调得更橙。颜色深浅主要说明色素多少，鸡蛋的蛋白质、脂肪、维生素和矿物质受颜色影响很小；叶黄素对眼睛有一定好处，但深绿色蔬菜是多得多的来源。散养、吃得杂的鸡蛋可能营养稍好，那是因为饲料和饲养，而不是颜色本身",
+  "keywords": ["蛋黄颜色", "红心蛋", "叶黄素", "饲料色素", "万寿菊", "鸡蛋营养"],
+  "next": "土鸡蛋，到底比普通鸡蛋好在哪？",
+  "moment": "早上做早饭，你往平底锅里磕了两颗鸡蛋：一颗蛋黄浅浅的黄，一颗红得发橙",
+  "look": "collage",
+  "art": "cutout",
+  "theme": "sunset",
+  "mood": "lofi",
+  "music": { "groove": "bossa" },
+  "voice": "breeze-casual-m",
+  "transition": "mix",
+  "signoff": false,
+  "fun": {
+    "character": "锅里那颗橘红的蛋黄：觉得自己颜色最深、肯定最补，一比营养愣住了，看到一盘青菜更没话说"
+  },
+  "nudges": [
+    { "at": [2, 1, 0.5], "kind": "share", "text": "专挑红心蛋的家里人" }
+  ],
+  "sources": [
+    { "title": "科普中国（新华网转载）2024-08-15：蛋黄颜色越深越有营养？（颜色受饲料色素等影响；罗氏比色扇共 15 级，以玉米为主约 6 级、以小麦大麦为主约 3 级；叶黄素、玉米黄素不能转化为维生素 A，营养主要看蛋白质、脂肪、维生素、矿物质，受颜色影响很小；深色蔬菜是类胡萝卜素更便捷的来源）", "url": "https://www.xinhuanet.com/science/20240815/13882040a5734fdfb1331bfb1d08e9cf/c.html" },
+    { "title": "Scientific American：Are Darker Egg Yolks Really Healthier?（蛋黄颜色来自饲料里的类胡萝卜素；小麦大麦饲料缺这类色素；可在饲料里加万寿菊花瓣、辣椒粉加深颜色；颜色深并不能可靠说明更有营养；叶黄素与眼睛黄斑有关，证据不一；散养鸡饮食更杂）", "url": "https://www.scientificamerican.com/article/are-darker-egg-yolks-really-healthier/" },
+    { "title": "Modern Farmer：Do Darker Egg Yolks Mean Healthier Eggs?（颜色深不保证明显更健康；一杯羽衣甘蓝的叶黄素是两个鸡蛋的约 79 倍；没有刻意着色时，颜色亮可能说明鸡吃得好）", "url": "https://modernfarmer.com/?p=10570" },
+    { "title": "EW Nutrition：Appetizing eggs through natural pigmentation（玉米、苜蓿提供叶黄素和玉米黄素等黄色素，金橙色来自辣椒里的红色素）", "url": "https://ew-nutrition.com/appetizing-eggs-natural-pigmentation/" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "蛋黄越红，*越有营养*吗？" },
+      "cues": [
+        { "say": "红成这样的蛋黄，不一定比浅黄的更有营养。" },
+        { "say": "早上你往锅里磕的这两颗鸡蛋，颜色到底差在哪？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "feed",
+        "chapter": "鸡吃了什么",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "蛋黄的颜色从哪来",
+            "nodes": [
+              { "id": "feed", "icon": "🌽", "label": "饲料里的色素", "x": 500, "y": 120 },
+              { "id": "hen", "icon": "🐔", "label": "鸡吃进去", "x": 500, "y": 480 },
+              { "id": "yolk", "icon": "🍳", "label": "沉进蛋黄", "x": 500, "y": 840 }
+            ],
+            "links": [
+              { "from": "feed", "to": "hen", "label": "自己造不出", "at": 0 },
+              { "from": "hen", "to": "yolk", "label": "越多越黄", "at": 2 }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "先说颜色：蛋黄里的黄，鸡自己造不出来，全是从吃的里来的。" },
+        { "say": "吃小麦、大麦长大的鸡，饲料里这种色素少，蛋黄就浅。" },
+        { "say": "换成吃玉米，色素多了，同样的鸡，蛋黄一下黄了好几个色号。", "gap": 0.7 },
+        { "say": "还想更红？养鸡场会往饲料里加万寿菊、辣椒里提出来的色素。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "nutri",
+        "chapter": "营养差多少",
+        "fallback": {
+          "type": "chart",
+          "props": {
+            "heading": "浅黄 vs 橘红",
+            "kind": "bars",
+            "labels": ["蛋白质", "脂肪", "维生素", "色素"],
+            "series": [
+              { "name": "浅黄", "data": [1, 1, 1, 1], "color": "accent2" },
+              { "name": "橘红", "data": [1, 1, 1, 3], "color": "accent" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "那营养呢？蛋白质、脂肪、维生素这些大头，跟颜色关系很小。", "gap": 0.8 },
+        { "say": "颜色深，多出来的主要是这点色素，叫叶黄素，对眼睛有点好处。" },
+        { "say": "可真想多吃点它，一盘深绿色的菜，比几个蛋管用多了。" },
+        { "say": "当然，散养的鸡吃得杂，蛋可能真好一点，但那是吃得好，不是颜色好。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": { "text": "那抹红\n饲料里*调得出来*", "moment": "moment" },
+      "cues": [
+        { "say": "下次你挑鸡蛋，别光盯着蛋黄红不红，那抹红，饲料里就调得出来。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 0, "at": 0.55, "type": "sparkle", "dur": 0.8, "n": 8, "amp": 0.4 },
+    { "scene": 1, "cue": 1, "at": 0.75, "type": "drop", "amp": 0.45 },
+    { "scene": 1, "cue": 2, "at": 0.55, "type": "up", "amp": 0.5 },
+    { "scene": 1, "cue": 3, "at": 0.35, "type": "shutter", "amp": 0.5 },
+    { "scene": 1, "cue": 3, "at": 0.85, "type": "bloom", "amp": 0.5 },
+    { "scene": 2, "cue": 0, "at": 0.6, "type": "stamp", "amp": 0.6 },
+    { "scene": 2, "cue": 1, "at": 0.45, "type": "ding", "amp": 0.5 },
+    { "scene": 2, "cue": 2, "at": 0.35, "type": "thud", "amp": 0.6 },
+    { "scene": 2, "cue": 3, "at": 0.7, "type": "chime", "amp": 0.45 }
+  ]
+}
