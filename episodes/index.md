@@ -6,6 +6,7 @@
 
 | 日期 | 题目 | 领域 · 核心原理 | 选题理由 | theme / mood | 模板 | 主场景 |
 |---|---|---|---|---|---|---|
+| 2026-10-20 | 面包冷藏，为什么反而更容易变硬？ | 厨房 · 支链淀粉侧链重新组织形成有序结构并伴随水分重新分布，即淀粉回生；冷藏往往加快，冷冻不同 | 日常早餐密封吐司变硬，与上一期物理热应力不同 | forest / bright · clave | 竖屏；memo / doodle；breeze-wan；title(cold, moment) → hero starch → hero storage → statement(moment)；line，无额外互动；封面comic海报outline「明明保鲜 / 反而硬了」紫底黄框；无3D；Pexels面包实拍1张 | 两主场景成功，无兜底；62.27秒 |
 | 2026-10-03 | 没有事故，为什么也会堵车？ | 交通 · 轻微减速被后车逐级放大成停车波 | 国庆返程高峰 | sunset / curious | title(draw), hero×2, bullets(cards+draw), statement, outro | jam（跟车仿真 + 时空图）、track（2008 年环形跑道实验）成功 |
 | 2026-10-03 | 土星冲日，到底是谁冲了谁？ | 天文历法 · 地球每约 378 天追到太阳与土星之间，三者连成一线 | 10 月 4 日土星冲日 | violet / calm | title, hero, compare, statement, outro | opposition（日地土轨道追及动画）成功 |
 | 2026-10-03 | 23 个人里，为什么就有一半可能撞生日？ | 数学 · 比的是所有两两配对，23 人有 253 对，小概率叠加过半 | 自由选题（假期聚会可当场验证的反直觉概率） | ocean / bright | title(draw), hero×2, chart(line), statement(draw), outro(draw) | pairs（23 人连线 + 概率曲线）、rooms（日历随机投生日 + 100 个房间仿真）成功 |

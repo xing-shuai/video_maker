@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-20",
+  "format": "portrait",
+  "title": "面包冷藏，为什么反而更容易变硬？",
+  "publishTitle": "密封的吐司进了冷藏室，柔软却没被留住",
+  "tag": "早餐吐司",
+  "origin": "日常",
+  "why": "普通人早上取吐司时会遇到的反差；无未完成点题。选题助手筛过百度与抖音当日榜单，吃蟹、陶瓷、足球弧线、双11价格、新显微镜、零重力座椅；陶瓷和足球与上一期物理相近，价格尾数的效应有边界，技术热点离日常较远。四候选：冷藏面包变硬（日常，查证完整且对比清楚，选）；螃蟹横走（日常+吃蟹热点，第二来源不足）；9尾价格（日常+双11，暂缓有争议的反转）；秋叶脱落（日常+秋季，来源不足且自然领域邻近）。沿用原任务2026-10-20的计划日期，第一期玻璃杯作为上一期，秋天天蓝为上上期。",
+  "field": "厨房",
+  "principle": "普通面包储藏时支链淀粉的侧链重新组织，形成更有序的结构并伴随水分重新分布，使面包芯更坚实，这属于淀粉回生；冷藏温度往往加快这一老化过程，密封减少失水却不能阻止回生。冷冻与冷藏不同。",
+  "keywords": ["面包变硬", "冷藏吐司", "淀粉回生", "支链淀粉", "水分重新分布"],
+  "moment": "早上你打开冰箱，在厨房台面拆开密封的普通吐司，手指一按，发现冷藏过的面包不如原来柔软。",
+  "look": "memo",
+  "art": "doodle",
+  "theme": "forest",
+  "mood": "bright",
+  "music": {"groove": "clave"},
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "cover": {"title": "明明保鲜\n*反而硬了*", "layout": "comic", "style": "outline", "draw": "cover", "say": "嗯？", "punct": "?!", "badge": "冷藏吐司", "colors": ["#81319D", "#FFD043"], "hi": "#FFD043"},
+  "sources": [
+    {"title": "Alpers et al. Foods 2021：Impact of Storing Condition on Staling and Microbial Spoilage Behavior of Bread，§1、§3.4；2026-10-20读取正文", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7824337/"},
+    {"title": "NDSU Extension，Julie Garden-Robinson，2015-01-22：Save Some Bread With These Tips；冷藏促进老化、密封仍可老化、冷冻与霉变；2026-10-20读取正文", "url": "https://www.ag.ndsu.edu/news/columns/prairie-fare/prairie-fare-save-some-bread-with-these-tips"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "title": "冷藏怎么更硬？"}, "cues": [
+      {"say": "冷藏反而更容易硬。早上你拆开密封吐司，一按，怎么不如原来软了？", "sub": "冷藏反而更容易硬。早上拆开密封吐司，怎么不如原来软？", "gap": 0.7}
+    ]},
+    {"type": "hero", "transition": "iris", "props": {"name": "starch", "chapter": "钻进面包芯", "fallback": {"type": "flow", "props": {"heading": "面包为什么变硬", "nodes": [{"id": "a", "label": "淀粉链重排", "x": 500, "y": 170}, {"id": "b", "label": "结构更有序", "x": 500, "y": 500}, {"id": "c", "label": "面包芯更硬", "x": 500, "y": 830}], "links": [{"from": "a", "to": "b"}, {"from": "b", "to": "c"}]}}}, "cues": [
+      {"say": "答案先看面包芯。储藏时，里面的淀粉链会逐渐重新排列。"},
+      {"say": "尤其是支链淀粉的侧链，会重新靠拢，形成更有序的结构。", "gap": 0.8},
+      {"say": "这叫淀粉回生。它还伴随水分重新分布，让面包芯更坚实。"},
+      {"say": "所以你吃到的变硬，不只是水跑掉了。密封能减少失水，却挡不住全部老化。", "sub": "变硬不只是失水。密封能减少失水，却挡不住全部老化。"}
+    ]},
+    {"type": "hero", "props": {"name": "storage", "chapter": "冷藏加快回生", "fallback": {"type": "flow", "props": {"heading": "冷藏不等于保软", "nodes": [{"id": "a", "label": "冷藏温度", "x": 500, "y": 200}, {"id": "b", "label": "回生往往更快", "x": 500, "y": 520}, {"id": "c", "label": "口感更硬", "x": 500, "y": 840}], "links": [{"from": "a", "to": "b"}, {"from": "b", "to": "c"}]}}}, "cues": [
+      {"say": "先记住，发霉的面包要丢掉，不能靠加热挽救。变硬和变质不是一回事。"},
+      {"say": "冷藏温度往往加快回生，所以同样密封，冷藏的面包也可能更快变硬。", "gap": 0.8},
+      {"say": "但不是越冷越硬。冷冻反而能延缓老化，不能和冷藏混在一起说。"},
+      {"say": "这里讲普通无易腐馅料的面包；带馅的产品，按包装储藏要求来。"}
+    ]},
+    {"type": "statement", "props": {"text": "保鲜\n不等于*保软*", "moment": "moment"}, "cues": [
+      {"say": "下次你拿出冷藏吐司，别只怪袋子漏气。淀粉回生，也会让柔软慢慢退场。", "sub": "下次拿出冷藏吐司，别只怪袋子漏气。淀粉回生也会让它变硬。"}
+    ]}
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "at": 0, "dt": 1.0, "type": "click", "amp": 0.35},
+    {"scene": 0, "cue": 0, "at": 0, "dt": 1.6, "type": "tap", "amp": 0.3},
+    {"scene": 1, "cue": 0, "at": 0.1, "type": "sweep", "amp": 0.07},
+    {"scene": 1, "cue": 1, "at": 0.5, "type": "tick", "dur": 1.4, "amp": 0.12},
+    {"scene": 1, "cue": 2, "at": 0.12, "type": "ding", "amp": 0.3},
+    {"scene": 1, "cue": 3, "at": 0.5, "type": "click", "amp": 0.25},
+    {"scene": 2, "cue": 0, "at": 0.2, "type": "stamp", "amp": 0.25},
+    {"scene": 2, "cue": 1, "at": 0.45, "type": "up", "amp": 0.25},
+    {"scene": 2, "cue": 2, "at": 0.4, "type": "chime", "amp": 0.22},
+    {"scene": 2, "cue": 3, "at": 0.5, "type": "pop", "amp": 0.22}
+  ]
+}
