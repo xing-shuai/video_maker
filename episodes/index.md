@@ -2,6 +2,8 @@
 
 每日流程在这里追加一行，方便人看。查重以 `node tools/topics.mjs` 的输出为准。
 
+续作验收：2026-10-20「玻璃杯越厚，越耐烫吗？」· 物理／不均匀热膨胀与热应力；日常降温倒热水；ice / mystery · clock；竖屏 notebook / pen，breeze-casual-m，title(cold) → hero stress → hero compare → statement(moment)，line，无额外互动；封面 bigtype 海报 band「这么厚 / 也会裂」，无3D，玻璃杯实拍1张；两个主场景成功，63.9秒。
+
 | 日期 | 题目 | 领域 · 核心原理 | 选题理由 | theme / mood | 模板 | 主场景 |
 |---|---|---|---|---|---|---|
 | 2026-10-03 | 没有事故，为什么也会堵车？ | 交通 · 轻微减速被后车逐级放大成停车波 | 国庆返程高峰 | sunset / curious | title(draw), hero×2, bullets(cards+draw), statement, outro | jam（跟车仿真 + 时空图）、track（2008 年环形跑道实验）成功 |

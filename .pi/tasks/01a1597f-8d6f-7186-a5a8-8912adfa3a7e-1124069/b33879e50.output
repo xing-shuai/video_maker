@@ -1,0 +1,22 @@
+film file: 天凉倒热水，玻璃杯厚一点反而更保险吗？.mp4
+interact: 
+visual budget: hero 69%  visual 85%  text-only 0%
+format portrait 1080x1920
+total 63.63s  0:title@0.0  1:hero@9.8  2:hero@38.4  3:statement@53.9
+WARNINGS:
+  scene 1 (hero) cue 3 subtitle: "这叫热应力，就是温度变化引起的膨胀受到约束而产生的应力。应力过大，裂纹就可能从缺陷处扩展。" is 45 chars (max 32 before it shrinks)
+  scene 2 (hero) cue 0 subtitle: "其他条件相近时，厚壁里外更难迅速变成同样的温度，所以更厚，不代表更耐骤冷骤热。" is 39 chars (max 32 before it shrinks)
+  scene 2 (hero) cue 1 subtitle: "薄也不保证安全，还要看材质、形状和损伤；有裂纹就停用，认准能装热饮的说明。" is 37 chars (max 32 before it shrinks)
+  scene 3 (statement) cue 0 subtitle: "下次你倒热水，别把厚当成耐热。关键是温差造成的热应力，不能只凭手感判断。" is 36 chars (max 32 before it shrinks)
+  same voice as the previous episode (2026-10-20-autumn-blue-sky): rotate to another one
+  structure "judge": the opening card is two people taking sides — guess.style "side" with guess.sides (who says which)
+  listen-back: s0c1 may have been misheard — list them in the report under what the user should listen to
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-glass-thermal-stress/build/check/sheet-1.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-glass-thermal-stress/build/check/sheet-2.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-glass-thermal-stress/build/check/sheet-3.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-glass-thermal-stress/build/check/cover-wall.png
+on-screen characters per shot: 0 0 0 13 27 38 36 36 24 35 9 9
+CHECK: no runtime errors; now look at the sheets
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-glass-thermal-stress/build/stills/t0000.50.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-glass-thermal-stress/build/stills/t0001.50.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-glass-thermal-stress/build/stills/t0002.50.png

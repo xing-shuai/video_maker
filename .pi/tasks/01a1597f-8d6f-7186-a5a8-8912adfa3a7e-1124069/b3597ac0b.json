@@ -1,0 +1,25 @@
+{
+  "id": "b3597ac0b",
+  "name": "玻璃杯轮换音色复检",
+  "command": "cd /home/xingshuai/Code/python/video_maker && .venv/bin/python tools/tts.py episodes/2026-10-20-glass-thermal-stress && .venv/bin/python tools/listen.py episodes/2026-10-20-glass-thermal-stress && node tools/timeline.mjs episodes/2026-10-20-glass-thermal-stress && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --check && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --stills 0.5,1.5,2.5,11.5 && python3 tools/blind.py episodes/2026-10-20-glass-thermal-stress",
+  "status": "running",
+  "outputPath": ".pi/tasks/01a1597f-8d6f-7186-a5a8-8912adfa3a7e-1124069/b3597ac0b.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792503390827,
+  "pid": 1136146,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": false,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1200,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "bed9606ba",
+  "name": "玻璃杯配音与预检",
+  "command": "cd /home/xingshuai/Code/python/video_maker && .venv/bin/python tools/tts.py episodes/2026-10-20-glass-thermal-stress && .venv/bin/python tools/listen.py episodes/2026-10-20-glass-thermal-stress && node tools/timeline.mjs episodes/2026-10-20-glass-thermal-stress && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --check && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --stills 0.5,1.5,2.5",
+  "status": "failed",
+  "outputPath": ".pi/tasks/01a1597f-8d6f-7186-a5a8-8912adfa3a7e-1124069/bed9606ba.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792503184277,
+  "endTime": 1792503267283,
+  "exitCode": 1,
+  "signal": null,
+  "pid": 1130763,
+  "bytesWritten": 627,
+  "isAgent": false,
+  "surviveReload": false,
+  "error": "Exited with code 1",
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1200,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

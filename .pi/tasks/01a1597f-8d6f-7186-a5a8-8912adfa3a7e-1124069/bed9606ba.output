@@ -1,0 +1,8 @@
+engine=breeze  voice=wan  10 cues  311 chars  speech 57.2s  film ≈ 64.1s (target 70s)
+  s0c1  maybe    稿: 厚玻璃看着结实，为什么不一定更耐烫？别拿家里的杯子试裂。
+               听: 后玻璃看着揭实为什么不一定更耐烫,别拿家里的杯子试炼。
+               差: “裂”→“炼”
+LISTEN: 0 line(s) differ, 1 maybe, of 10 (10 clip(s) in 25s, model small) — what to do: docs/ROUTINE.md step 5 "回听"
+film file: 天凉倒热水，玻璃杯厚一点反而更保险吗？.mp4
+EPISODE ERRORS:
+  structure "misread": use one of line, guess, judge, which, self, try, rewind

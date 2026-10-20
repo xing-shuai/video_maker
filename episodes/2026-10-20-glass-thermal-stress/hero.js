@@ -1,50 +1,35 @@
 'use strict';
 (() => {
- const HOT='#FF704F', COOL='#58C9FF', WHITE='#F3FBFF';
- function stroke(points,c,w=8){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();}
- function glass(x,y,k,crack=0,faceMood='worried',level=.64){ctx.save();ctx.translate(x,y);ctx.scale(k,k);
- ctx.fillStyle='rgba(118,221,255,.22)';ctx.beginPath();ctx.moveTo(-205,-270);ctx.lineTo(-175,260);ctx.quadraticCurveTo(0,310,175,260);ctx.lineTo(205,-270);ctx.closePath();ctx.fill();
- ctx.fillStyle='rgba(61,189,248,.65)';ctx.beginPath();ctx.moveTo(-190,220-450*level);ctx.lineTo(190,220-450*level);ctx.lineTo(172,254);ctx.quadraticCurveTo(0,290,-172,254);ctx.closePath();ctx.fill();
- stroke([[-205,-270],[-175,260],[0,285],[175,260],[205,-270]],WHITE,13);ctx.strokeStyle=WHITE;ctx.lineWidth=11;ctx.beginPath();ctx.ellipse(0,-270,205,42,0,0,Math.PI*2);ctx.stroke();
- stroke([[-165,-210],[-146,170]],'rgba(255,255,255,.65)',7);
- face(0,30,65,faceMood,{color:WHITE});
- if(crack>0){ctx.save();ctx.beginPath();ctx.rect(-70,-230,260,450*crack);ctx.clip();stroke([[130,-220],[75,-130],[136,-60],[65,35],[110,105],[54,205]],HOT,16);stroke([[136,-60],[170,-32]],HOT,10);ctx.restore();}
- ctx.restore();}
- function room(S,end=false){ctx.fillStyle='#006F7A';ctx.fillRect(0,210,W,1130);ctx.fillStyle='#07505E';ctx.fillRect(0,1090,W,250);
- // 冷开场一秒内开始倒水，1–2 秒裂纹已明显展开。
- const p=end?0:clamp((S.t-.75)/1.25);glass(555,785,1.55,p,end?'happy':'surprised',end?.5:.36+.23*clamp(S.t/2));
- if(!end){ctx.save();ctx.translate(145,360);ctx.rotate(-.28);ctx.fillStyle='#FFBB64';rr({x:-150,y:-40,w:260,h:150},28);ctx.fill();stroke([[90,20],[150,50],[175,120]],'#FFBB64',38);ctx.restore();
- stroke([[310,505],[405+12*Math.sin(S.t*8),680]],'#FFCE83',25);
- for(let i=0;i<3;i++){let v=(S.t*.65+i*.32)%1;stroke([[480+i*75,405-v*105],[490+i*75,360-v*105]],'rgba(255,242,213,.65)',7);}
- pill('动画示意 · 请勿试裂',540,1235,{bg:'#123D4B',size:29});
- }else{pill('热饮适用说明 ✓',540,1220,{bg:COL.mint,size:34});}}
+ function line(ps,c,w=8){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ps.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.stroke();}
+ function cup(x,y,k,crack=0,mood='worried',level=.5){ctx.save();ctx.translate(x,y);ctx.scale(k,k);
+ ctx.globalAlpha*=.35;ctx.fillStyle=COL.blue;ctx.beginPath();ctx.moveTo(-190,190-420*level);ctx.lineTo(190,190-420*level);ctx.lineTo(168,250);ctx.quadraticCurveTo(0,285,-168,250);ctx.closePath();ctx.fill();ctx.globalAlpha/=.35;
+ line([[-205,-270],[-175,260],[0,285],[175,260],[205,-270]],COL.ink,13);ctx.strokeStyle=COL.ink;ctx.lineWidth=11;ctx.beginPath();ctx.ellipse(0,-270,205,42,0,0,Math.PI*2);ctx.stroke();
+ line([[-170,-210],[-150,170]],COL.blue,7);face(0,40,65,mood,{color:COL.ink});
+ if(crack>0){ctx.save();ctx.beginPath();ctx.rect(20,-240,180,480*crack);ctx.clip();line([[130,-220],[75,-130],[136,-60],[65,35],[110,105],[54,205]],COL.hot,16);ctx.restore();}ctx.restore();}
+ function room(S,end=false){ctx.fillStyle=COL.mint;ctx.globalAlpha=.28;ctx.fillRect(0,250,W,1080);ctx.globalAlpha=1;ctx.fillStyle=COL.sun;ctx.globalAlpha=.45;ctx.fillRect(0,1110,W,220);ctx.globalAlpha=1;
+ const p=end?1:clamp((S.t-.65)/1.15);cup(560,795,1.55,p,end?'worried':p>.1?'surprised':'happy',.35+.23*clamp(S.t/2));
+ if(!end){ctx.save();ctx.translate(135,355);ctx.rotate(-.2);ctx.fillStyle=COL.sun;rr({x:-140,y:-40,w:260,h:150},28);ctx.fill();line([[90,20],[160,70],[180,145]],COL.sun,38);ctx.restore();line([[305,490],[407+8*Math.sin(S.t*8),650]],COL.blue,24);
+ for(let i=0;i<3;i++){const v=(S.t*.65+i*.32)%1;line([[460+i*80,420-v*80],[475+i*80,370-v*80]],COL.dim,6);}pill('示意动画 · 请勿试裂',540,1260,{bg:COL.panel,size:31});
+ }else{pill('有裂纹就停用',540,1220,{bg:COL.hot,size:37});}}
  HERO.moment=S=>room(S,S.type==='statement');
- HERO.cover=S=>{const b=S.box,k=Math.min(b.w/740,b.h/760);posterBg('#00A7A2','#005866',{x:b.x+b.w/2,y:b.y+b.h/2});ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h/2+5);ctx.scale(k,k);glass(0,0,1.28,1,'surprised');stroke([[-270,-330],[-220,-340]],'#FFDA55',18);stroke([[240,-260],[290,-290]],'#FFDA55',18);ctx.restore();};
+ HERO.cover=S=>{const b=S.box,k=Math.min(b.w/650,b.h/690);posterBg('#009E93','#00545F',{x:b.x+b.w/2,y:b.y+b.h/2});ctx.save();ctx.translate(b.x+b.w/2,b.y+b.h/2);ctx.scale(k,k);cup(0,0,1.25,1,'surprised');line([[-270,-300],[-220,-340]],COL.sun,18);line([[240,-260],[290,-290]],COL.sun,18);ctx.restore();};
  const cueI=S=>Math.max(0,S.cues.findIndex(c=>S.t>=c.t0&&S.t<c.t1));
  HERO.stress=S=>{const i=cueI(S);
- if(i===0 && S.cues[0] && S.t<S.cues[0].t0+S.cues[0].dur*.63){media('glass',{x:210,y:355,w:660,h:770},S,{zoom:[1,1.04]});pill('玻璃杯 · 实拍',540,1190,{bg:COL.blue,size:36});credit('glass',970,1280);return;}
- txt('杯壁局部放大',540,350,{size:44,align:'center',color:COL.ink});
- // 一整面连续杯壁，红色内侧想伸长，蓝色外侧暂未跟上。
- const grow=.1*Math.sin(S.t*3)+.9;
- ctx.fillStyle='rgba(88,201,255,.16)';ctx.fillRect(285,480,510,525);
- for(let r=0;r<6;r++){
-  const yy=525+r*78;ctx.fillStyle=HOT;ell(350,yy,23,23);ctx.fillStyle=COOL;ell(730,yy,23,23);
-  stroke([[374,yy],[705,yy+(i>0?Math.sin(r)*12:0)]],'rgba(230,247,255,.58)',7);
- }
- pill('内侧先热',330,1100,{bg:HOT,size:35});pill('外侧还凉',750,1100,{bg:COOL,size:35});
- arrow(350,655,350,490-60*grow,HOT,12);arrow(350,860,350,990+35*grow,HOT,12);
- if(i>0){stroke([[780,535],[810,535],[810,965],[780,965]],COOL,11);}
- if(i>=2){const k=clamp(S.B(2,.8));stroke([[530,500],[490,600],[550,675],[488,785],[545,870],[500,990]].slice(0,Math.max(2,Math.ceil(6*k))),HOT,13);emote('sweat',770,580,1,{size:50});}
- face(540,1225,60,i>=2?'surprised':'worried',{color:WHITE});
- if(i===4){pill('发现裂纹 → 停用',540,390,{bg:HOT,size:39});}
- };
- HERO.compare=S=>{const p=cueI(S)===0?clamp(S.B(0,1.2)):1;
- txt('同材质 · 同形状的示意',540,370,{size:39,align:'center',color:COL.ink});
- glass(310,725,.88,p,'surprised');glass(780,725,.88,0,'worried');
- // 厚薄以紧贴杯子的剖条表达，不把开裂画成普遍结局。
- ctx.fillStyle=HOT;ctx.fillRect(140,1010,165,58);ctx.fillStyle=COOL;ctx.fillRect(305,1010,165,58);
- ctx.fillStyle=HOT;ctx.fillRect(650,1010,55,58);ctx.fillStyle=COOL;ctx.fillRect(705,1010,55,58);
- pill('厚壁：均温慢',310,1140,{bg:COL.blue,size:31});pill('薄：也非保险',780,1140,{bg:COL.blue,size:31});
- if(cueI(S)>=1){pill('看适用说明，不猜厚薄',540,1260,{bg:COL.mint,size:36});}
- };
+ if(i===0 && S.t<S.cues[0].t0+3.5){media('glass',{x:220,y:365,w:640,h:665},S,{zoom:[1,1.04]});pill('玻璃杯 · 实拍',540,1100,{bg:COL.panel,size:36});pill('看杯壁内外受热',540,1210,{bg:COL.blue,size:35});credit('glass',970,1290);return;}
+ cup(170,760,.43,i>=3?.65:0,i>=3?'surprised':'worried');ctx.setLineDash([10,12]);line([[250,740],[350,500]],COL.dim,5);line([[250,820],[350,1020]],COL.dim,5);ctx.setLineDash([]);
+ txt('同一面杯壁的局部',620,370,{size:43,align:'center',color:COL.ink});
+ // 连续玻璃剖面，颜色只表示温度；伸长差异是夸张示意。
+ ctx.save();ctx.beginPath();ctx.rect(375,520,440,490);ctx.clip();ctx.globalAlpha=.4;ctx.fillStyle=COL.blue;ctx.fillRect(375,520,440,490);ctx.fillStyle=COL.hot;const depth=i===0?110+35*Math.sin(S.t):195;ctx.fillRect(375,520,depth,490);ctx.restore();
+ line([[375,520],[815,520],[815,1010],[375,1010],[375,520]],COL.ink,8);
+ pill('内侧先热',420,448,{bg:COL.hot,size:33});pill('外侧还凉',800,448,{bg:COL.blue,size:33});
+ if(i>=1){arrow(425,650,425,545,COL.hot,10);arrow(425,865,425,980,COL.hot,10);arrow(765,650,765,620,COL.blue,10);arrow(765,865,765,900,COL.blue,10);}
+ if(i>=2){line([[360,540],[332,540],[332,990],[360,990]],COL.dim,8);pill(i>=3?'受约束的膨胀 → 热应力':'里外连着，不能各自伸长',590,1100,{bg:COL.panel,size:32});}
+ if(i>=3){const k=clamp(S.W(3,'裂纹',.8));ctx.save();ctx.beginPath();ctx.rect(570,520,200,500*k);ctx.clip();line([[690,535],[635,630],[700,710],[622,810],[680,905],[628,990]],COL.hot,13);ctx.restore();}
+ pill(i>=3?'应力过大 → 缺陷处起裂':'温度差异 · 形变夸张示意',540,1240,{bg:i>=3?COL.hot:COL.panel,size:33});};
+  HERO.compare=S=>{const i=cueI(S);txt('其他条件相近时',540,370,{size:41,align:'center',color:COL.ink});cup(290,690,.84,0,'worried');cup(790,690,.84,0,'worried');
+  // 同样外轮廓，厚杯内壁明显内缩；薄杯内壁贴近外壁。
+  for(const [x,inset] of [[290,36],[790,10]]){line([[x-172+inset,485],[x-147+inset,890],[x,907],[x+147-inset,890],[x+172-inset,485]],COL.ink,6);}
+ txt('厚壁',290,1000,{size:38,align:'center'});txt('薄壁',790,1000,{size:38,align:'center'});
+ ctx.globalAlpha=.5;ctx.fillStyle=COL.hot;ctx.fillRect(150,1045,140,90);ctx.fillStyle=COL.blue;ctx.fillRect(290,1045,140,90);ctx.fillStyle=COL.hot;ctx.fillRect(730,1045,50,90);ctx.fillStyle=COL.blue;ctx.fillRect(780,1045,50,90);ctx.globalAlpha=1;
+ pill('里外均温较慢',290,1190,{bg:COL.panel,size:31});pill('不等于绝对安全',790,1190,{bg:COL.panel,size:31});if(i>=1)pill('材质 · 形状 · 损伤也有关',540,1280,{bg:COL.mint,size:33});};
 })();

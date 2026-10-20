@@ -1,0 +1,28 @@
+{
+  "id": "b33879e50",
+  "name": "玻璃杯画面预检",
+  "command": "cd /home/xingshuai/Code/python/video_maker && node tools/timeline.mjs episodes/2026-10-20-glass-thermal-stress && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --check && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --stills 0.5,1.5,2.5",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a1597f-8d6f-7186-a5a8-8912adfa3a7e-1124069/b33879e50.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792503320616,
+  "endTime": 1792503325804,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 1133821,
+  "bytesWritten": 2189,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 900,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}
