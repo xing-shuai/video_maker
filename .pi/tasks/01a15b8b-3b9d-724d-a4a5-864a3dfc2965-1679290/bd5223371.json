@@ -1,0 +1,25 @@
+{
+  "id": "bd5223371",
+  "name": "第一期延长配音预检",
+  "command": "cd /home/xingshuai/Code/python/video_maker && .venv/bin/python tools/tts.py episodes/2026-10-21-zipper-teeth && .venv/bin/python tools/listen.py episodes/2026-10-21-zipper-teeth && node tools/timeline.mjs episodes/2026-10-21-zipper-teeth && node tools/render.mjs episodes/2026-10-21-zipper-teeth --check && node tools/render.mjs episodes/2026-10-21-zipper-teeth --stills 0.5,1.5,2.5",
+  "status": "running",
+  "outputPath": ".pi/tasks/01a15b8b-3b9d-724d-a4a5-864a3dfc2965-1679290/bd5223371.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792537620759,
+  "pid": 1693479,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": false,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1200,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

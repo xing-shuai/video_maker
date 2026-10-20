@@ -1,0 +1,8 @@
+engine=breeze  voice=casual-m  10 cues  260 chars  speech 45.1s  film ≈ 50.1s (target 60s)
+LISTEN OK: all 10 lines sound like their text (10 clip(s) in 19s, model small)
+film file: 拉头都走远了，拉链怎么还咬得这么牢.mp4
+EPISODE ERRORS:
+  cover.draw "cover": hero.js does not define HERO.cover
+  a hero scene is used but hero.js does not exist
+  scene 0 (title): moment "moment": hero.js does not define HERO.moment
+  scene 3 (statement): moment "moment": hero.js does not define HERO.moment

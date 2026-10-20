@@ -1,0 +1,29 @@
+{
+  "id": "b8d03bb06",
+  "name": "第一期配音与回听",
+  "command": "cd /home/xingshuai/Code/python/video_maker && .venv/bin/python tools/tts.py episodes/2026-10-21-zipper-teeth && .venv/bin/python tools/listen.py episodes/2026-10-21-zipper-teeth && node tools/timeline.mjs episodes/2026-10-21-zipper-teeth",
+  "status": "failed",
+  "outputPath": ".pi/tasks/01a15b8b-3b9d-724d-a4a5-864a3dfc2965-1679290/b8d03bb06.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792537473021,
+  "endTime": 1792537531419,
+  "exitCode": 1,
+  "signal": null,
+  "pid": 1689007,
+  "bytesWritten": 510,
+  "isAgent": false,
+  "surviveReload": false,
+  "error": "Exited with code 1",
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1200,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}
