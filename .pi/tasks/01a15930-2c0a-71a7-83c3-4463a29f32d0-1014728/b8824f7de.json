@@ -1,0 +1,25 @@
+{
+  "id": "b8824f7de",
+  "name": "同步本期删除记录",
+  "command": "tools/snapshot.sh \"remove episode 2026-10-20-sweater-pilling at user request\" && test ! -e episodes/2026-10-20-sweater-pilling && git status --short",
+  "status": "running",
+  "outputPath": ".pi/tasks/01a15930-2c0a-71a7-83c3-4463a29f32d0-1014728/b8824f7de.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792497757022,
+  "pid": 1016697,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": false,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 90,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}
