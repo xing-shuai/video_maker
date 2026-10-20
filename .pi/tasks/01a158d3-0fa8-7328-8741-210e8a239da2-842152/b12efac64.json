@@ -1,0 +1,26 @@
+{
+  "id": "b12efac64",
+  "name": "渲染霜打菜竖屏成片",
+  "command": "cd /home/xingshuai/Code/python/video_maker && WORKERS=3 tools/build.sh episodes/2026-10-23-frost-sweet-vegetables --video 2>&1",
+  "description": "复用 18:16 的 timeline.json 与 mix.wav，重渲染 3 段画面、拼接并重出封面",
+  "status": "running",
+  "outputPath": ".pi/tasks/01a158d3-0fa8-7328-8741-210e8a239da2-842152/b12efac64.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792491606981,
+  "pid": 843267,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": false,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 2400,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

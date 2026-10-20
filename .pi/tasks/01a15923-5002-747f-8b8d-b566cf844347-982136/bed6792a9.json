@@ -1,0 +1,28 @@
+{
+  "id": "bed6792a9",
+  "name": "渲染毛衣起球一期",
+  "command": "cd /home/xingshuai/Code/python/video_maker && tools/build.sh episodes/2026-10-20-sweater-pilling 2>&1 | tail -40",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a15923-5002-747f-8b8d-b566cf844347-982136/bed6792a9.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792497023207,
+  "endTime": 1792497127645,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 987944,
+  "bytesWritten": 1555,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1800,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

@@ -1,0 +1,24 @@
+seg0.mp4 0/630 frames, 0s
+seg1.mp4 0/660 frames, 0s
+seg2.mp4 0/639 frames, 0s
+seg2.mp4 150/639 frames, 20s
+seg1.mp4 150/660 frames, 21s
+seg0.mp4 150/630 frames, 22s
+seg2.mp4 300/639 frames, 39s
+seg1.mp4 300/660 frames, 41s
+seg0.mp4 300/630 frames, 42s
+seg2.mp4 450/639 frames, 60s
+seg1.mp4 450/660 frames, 61s
+seg0.mp4 450/630 frames, 63s
+seg2.mp4 600/639 frames, 80s
+seg1.mp4 600/660 frames, 81s
+seg0.mp4 600/630 frames, 83s
+done seg2.mp4 639 frames in 85s
+done seg0.mp4 630 frames in 87s
+done seg1.mp4 660 frames in 88s
+COVER /home/xingshuai/Code/python/video_maker/episodes/2026-10-23-frost-sweet-vegetables/out/封面-横版.png
+COVER /home/xingshuai/Code/python/video_maker/episodes/2026-10-23-frost-sweet-vegetables/out/封面.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-23-frost-sweet-vegetables/build/check/cover-wall.png
+duration=64.300000
+size=8162757
+BUILD OK episodes/2026-10-23-frost-sweet-vegetables/out/霜打菜的那口甜，是它自己在冷里攒的糖.mp4

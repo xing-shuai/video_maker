@@ -1,0 +1,4 @@
+seg0.mp4 0/630 frames, 1s
+seg1.mp4 0/660 frames, 1s
+seg2.mp4 0/639 frames, 1s
+[out#0/mp4 @ 0x5eb763af0640] Nothing was written into output file, because at least one of its streams received no packets.

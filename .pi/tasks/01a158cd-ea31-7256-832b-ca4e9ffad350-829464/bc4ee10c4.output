@@ -1,0 +1,13 @@
+engine=breeze  voice=casual-f  12 cues  316 chars  speech 59.1s  film ≈ 64.8s (target 60s)
+film file: 霜打菜的那口甜，是它自己在冷里攒的糖.mp4
+interact: save 40.2s  +1 56.5s
+visual budget: hero 71%  visual 87%  text-only 0%
+format portrait 1080x1920
+total 64.30s  0:title@0.0  1:hero@9.8  2:hero@30.3  3:statement@55.7
+WARNINGS:
+  listen-back: s2c1 may have been misheard — list them in the report under what the user should listen to
+mix.wav 64.3s  voice -16.0 dB vs backing -29.8 dB while speaking
+score: mood=bright groove=straight bpm=103 key=-2 lead=pluck pad=warm arp=bounce
+seg0.mp4 0/630 frames, 0s
+seg1.mp4 0/660 frames, 1s
+seg2.mp4 0/639 frames, 0s

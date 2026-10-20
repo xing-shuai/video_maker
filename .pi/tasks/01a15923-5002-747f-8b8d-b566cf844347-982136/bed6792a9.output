@@ -1,0 +1,32 @@
+engine=breeze  voice=casual-f  16 cues  296 chars  speech 54.9s  film ≈ 61.2s (target 60s)
+film file: 袖口先起球，是摩擦把毛衣的短纤维一根根拽了出来.mp4
+interact: try 29.1s  +1 53.1s
+visual budget: hero 74%  visual 86%  text-only 0%
+format portrait 1080x1920
+total 60.67s  0:title@0.0  1:hero@7.2  2:hero@26.2  3:hero@44.2  4:statement@52.3
+WARNINGS:
+  listen-back: s2c1, s2c3 may have been misheard — list them in the report under what the user should listen to
+mix.wav 60.7s  voice -16.0 dB vs backing -30.1 dB while speaking
+score: mood=bright groove=clave bpm=104 key=+2 lead=pluck pad=glass arp=slow
+seg0.mp4 0/600 frames, 1s
+seg1.mp4 0/600 frames, 1s
+seg2.mp4 0/620 frames, 1s
+seg2.mp4 150/620 frames, 23s
+seg1.mp4 150/600 frames, 24s
+seg0.mp4 150/600 frames, 25s
+seg2.mp4 300/620 frames, 44s
+seg1.mp4 300/600 frames, 46s
+seg0.mp4 300/600 frames, 48s
+seg2.mp4 450/620 frames, 67s
+seg1.mp4 450/600 frames, 67s
+seg0.mp4 450/600 frames, 69s
+done seg1.mp4 600 frames in 88s
+seg2.mp4 600/620 frames, 90s
+done seg0.mp4 600 frames in 91s
+done seg2.mp4 620 frames in 92s
+COVER /home/xingshuai/Code/python/video_maker/episodes/2026-10-20-sweater-pilling/out/封面-横版.png
+COVER /home/xingshuai/Code/python/video_maker/episodes/2026-10-20-sweater-pilling/out/封面.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-20-sweater-pilling/build/check/cover-wall.png
+duration=60.666667
+size=8962926
+BUILD OK episodes/2026-10-20-sweater-pilling/out/袖口先起球，是摩擦把毛衣的短纤维一根根拽了出来.mp4

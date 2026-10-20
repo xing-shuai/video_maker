@@ -1,0 +1,351 @@
+{
+  "format": "portrait",
+  "date": "2026-10-20",
+  "title": "毛衣为什么会起球？",
+  "publishTitle": "袖口先起球，是摩擦把毛衣的短纤维一根根拽了出来",
+  "tag": "毛衣",
+  "structure": "rewind",
+  "cover": {
+    "layout": "comic",
+    "title": "才穿几天\n就一身*球*",
+    "say": "别揪我！",
+    "colors": [
+      "#0E4F5C",
+      "#FFE100"
+    ],
+    "style": "outline",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "用户指定。十月下旬翻出毛衣，起球是每家衣柜里的老问题，而且几乎人人都听过同一个解释——“便宜货才起球，贵的不起”。查证下来，起球是短纤维被摩擦拽出、缠成球，和价格没有直接关系，羊绒这种贵料反而更爱起球。上两期是消费、厨房，这一期是材料；和 2026-10-28 晒被子都讲织物，但那期讲紫外线和气味，这期讲纤维和摩擦，原理不同。",
+  "field": "材料",
+  "principle": "毛衣的纱线是许多短纤维捻成的：穿着、洗涤时的摩擦把纤维端头拽到表面，翘起的绒毛互相勾住、越缠越紧结成球，球根仍扎在织物里；纤维越短、捻得越松、磨得越多越容易起球。羊绒细软比羊毛更甚，化纤强度高、球磨不断，看起来更糟——起球多少和价格没有直接关系。",
+  "keywords": [
+    "毛衣起球",
+    "短纤维",
+    "摩擦",
+    "绒毛",
+    "捻度",
+    "羊绒"
+  ],
+  "next": "洗衣机洗过的毛衣，为什么球更多？",
+  "moment": "晚上窝在沙发上，你一抬胳膊，袖口内侧那层小球蹭到了手腕，伸手去揪",
+  "look": "kraft",
+  "art": "pen",
+  "theme": "festive",
+  "mood": "bright",
+  "music": {
+    "groove": "clave"
+  },
+  "voice": "breeze-casual-f",
+  "transition": "mix",
+  "fun": {
+    "character": "一根被磨出来的纤维头：想抓住旁边的同伴，抱成一团，从探头、伸手、抱紧到得意",
+    "analogy": "毛衣的线像一小捆没扎紧的短头发，越搓越往外冒",
+    "twist": "越贵、越软的那件，反而更容易起球"
+  },
+  "nudges": [
+    {
+      "at": [
+        2,
+        0,
+        0.35
+      ],
+      "kind": "try",
+      "text": "搓两下你的袖口"
+    }
+  ],
+  "signoff": {
+    "label": "转给",
+    "text": "总说贵的不起球的人",
+    "key": "价签"
+  },
+  "sources": [
+    {
+      "title": "衣服起球就是质量差？别错怪了衣服 · 北京市市场监督管理局",
+      "url": "https://scjgj.beijing.gov.cn/zwxx/scjgdt/202606/t20260606_4689244.html"
+    },
+    {
+      "title": "羊绒织物为什么会起球？ · 中国纺织品网",
+      "url": "https://www.tex.org.cn/school/fangzhijishu/1/2108.html"
+    },
+    {
+      "title": "衣服为什么起球 · 中国棉纺织行业协会",
+      "url": "http://ccta.org.cn/fszz/fzzsxx/qt/201907/t20190716_3901878.html"
+    },
+    {
+      "title": "What is pilling? · Woolmark",
+      "url": "https://www.woolmark.com/care/pilling/"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "kicker": "每日一问",
+        "title": "新毛衣，为什么先*起球*？"
+      },
+      "cues": [
+        {
+          "say": "新毛衣穿三天，腋下先起了一层小球。"
+        },
+        {
+          "say": "你是不是也听过：起球，就是买便宜了。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "fiber",
+        "chapter": "倒回去看",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "球是这样长出来的",
+            "variant": "list",
+            "items": [
+              {
+                "icon": "🧶",
+                "title": "起毛",
+                "desc": "摩擦把纤维头拽出来"
+              },
+              {
+                "icon": "🌀",
+                "title": "缠球",
+                "desc": "绒毛互相勾住、收紧"
+              },
+              {
+                "icon": "🔴",
+                "title": "长大",
+                "desc": "球越滚越大，根还扎着"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "停一下。倒回去，先看贵的那件。"
+        },
+        {
+          "say": "袖口、腋下，一样起球。"
+        },
+        {
+          "say": "毛衣不是一整块布，是短纤维捻成的线。"
+        },
+        {
+          "say": "一摩擦，线里的纤维头被拽出来，翘成一层绒毛。"
+        },
+        {
+          "say": "绒毛互相勾住，越缠越紧，结成一个*小球*。"
+        },
+        {
+          "say": "球越滚越大，根还扎在衣服里。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "why",
+        "chapter": "为什么是它",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "贵的也起球",
+            "left": {
+              "label": "羊毛",
+              "icon": "🧶",
+              "title": "端头少、捻得紧",
+              "points": [
+                "摩擦少才起球"
+              ],
+              "tone": "good"
+            },
+            "right": {
+              "label": "羊绒",
+              "icon": "🐐",
+              "title": "细、软、捻得松",
+              "points": [
+                "更容易起球"
+              ],
+              "tone": "bad"
+            },
+            "verdict": "起球看纤维和摩擦，不看价签"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "搓两下你的袖口：起球多少，看三样。"
+        },
+        {
+          "say": "纤维越短、线捻得越松，端头越容易被拽出来。"
+        },
+        {
+          "say": "羊绒又细又软，比羊毛还爱起球。"
+        },
+        {
+          "say": "化纤太结实，球磨不断，越积越多。"
+        },
+        {
+          "say": "所以起球不是价签的错，是纤维和摩擦的事。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "care",
+        "chapter": "能做点什么",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "少起球的两件事",
+            "steps": [
+              {
+                "icon": "🔄",
+                "label": "翻过来洗",
+                "desc": "少磨表面，也少烘干"
+              },
+              {
+                "icon": "✂️",
+                "label": "剪，不要揪",
+                "desc": "揪会把好纤维也带出来"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "翻过来洗、少烘干，磨得少，球就少。"
+        },
+        {
+          "say": "起了球，用去球器剪；用手揪，会把好纤维也拽出来。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "是摩擦在拆你的线\n不是*价签*在说话",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次你摸到袖口那层小毛球，就知道是摩擦在拆你的线，不是价签。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.15,
+      "type": "sweep",
+      "dur": 0.7,
+      "amp": 0.18
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.5,
+      "type": "pop",
+      "amp": 0.35
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.55,
+      "type": "blip",
+      "amp": 0.3
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.35,
+      "type": "wind",
+      "dur": 1.4,
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.55,
+      "type": "bubble",
+      "n": 5,
+      "amp": 0.3
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.25,
+      "type": "thud",
+      "amp": 0.4
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.4,
+      "type": "pop",
+      "amp": 0.3
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.55,
+      "type": "tick",
+      "dur": 0.9,
+      "amp": 0.2
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.45,
+      "type": "up",
+      "amp": 0.35
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.45,
+      "type": "thud",
+      "amp": 0.35
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.5,
+      "type": "stamp",
+      "amp": 0.45
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.4,
+      "type": "whoosh",
+      "amp": 0.25
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.45,
+      "type": "tick",
+      "dur": 1.2,
+      "amp": 0.22
+    },
+    {
+      "scene": 4,
+      "cue": 0,
+      "at": 0.8,
+      "type": "ding",
+      "amp": 0.35
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+engine=breeze  voice=casual-f  12 cues  314 chars  speech 59.1s  film ≈ 64.8s (target 60s)
+film file: 霜打菜的那口甜，是它自己在冷里攒的糖.mp4
+interact: save 39.7s  +1 56.4s
+visual budget: hero 71%  visual 87%  text-only 0%
+format portrait 1080x1920
+total 64.27s  0:title@0.0  1:hero@9.8  2:hero@30.3  3:statement@55.7
+WARNINGS:
+  listen-back: s2c0 did not sound like the text — rewrite or respell that line, or name it in the report (docs/ROUTINE.md step 5 "回听")
+  listen-back: s2c1 may have been misheard — list them in the report under what the user should listen to
+mix.wav 64.3s  voice -16.0 dB vs backing -29.7 dB while speaking
+score: mood=bright groove=straight bpm=103 key=-2 lead=pluck pad=warm arp=bounce
+seg0.mp4 0/630 frames, 0s
+seg1.mp4 0/660 frames, 0s
+seg2.mp4 0/638 frames, 0s
+seg2.mp4 150/638 frames, 20s
+seg1.mp4 150/660 frames, 20s
+seg0.mp4 150/630 frames, 21s
+seg2.mp4 300/638 frames, 39s
+seg0.mp4 300/630 frames, 40s
+seg1.mp4 300/660 frames, 40s
+seg2.mp4 450/638 frames, 57s
+seg0.mp4 450/630 frames, 59s
+seg1.mp4 450/660 frames, 59s
+seg2.mp4 600/638 frames, 76s
+seg1.mp4 600/660 frames, 77s
+seg0.mp4 600/630 frames, 78s
+done seg2.mp4 638 frames in 80s
+done seg0.mp4 630 frames in 81s
+done seg1.mp4 660 frames in 85s
+COVER /home/xingshuai/Code/python/video_maker/episodes/2026-10-23-frost-sweet-vegetables/out/封面-横版.png
+COVER /home/xingshuai/Code/python/video_maker/episodes/2026-10-23-frost-sweet-vegetables/out/封面.png
+/home/xingshuai/Code/python/video_maker/episodes/2026-10-23-frost-sweet-vegetables/build/check/cover-wall.png
+duration=64.266667
+size=7815456
+BUILD OK episodes/2026-10-23-frost-sweet-vegetables/out/霜打菜的那口甜，是它自己在冷里攒的糖.mp4

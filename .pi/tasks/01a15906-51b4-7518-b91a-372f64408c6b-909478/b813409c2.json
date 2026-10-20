@@ -1,0 +1,28 @@
+{
+  "id": "b813409c2",
+  "name": "正常字形版成片渲染",
+  "command": "cd /home/xingshuai/Code/python/video_maker && WORKERS=3 tools/build.sh episodes/2026-10-23-frost-sweet-vegetables --video 2>&1 | tail -40",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a15906-51b4-7518-b91a-372f64408c6b-909478/b813409c2.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792495158599,
+  "endTime": 1792495250683,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 916921,
+  "bytesWritten": 994,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 2400,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

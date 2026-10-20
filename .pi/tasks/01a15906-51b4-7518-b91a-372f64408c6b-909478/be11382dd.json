@@ -1,0 +1,28 @@
+{
+  "id": "be11382dd",
+  "name": "检查帧渲染（正常字形版）",
+  "command": "cd /home/xingshuai/Code/python/video_maker && node tools/render.mjs episodes/2026-10-23-frost-sweet-vegetables --check 2>&1 | tail -30",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a15906-51b4-7518-b91a-372f64408c6b-909478/be11382dd.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792495105639,
+  "endTime": 1792495111526,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 915848,
+  "bytesWritten": 659,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1200,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

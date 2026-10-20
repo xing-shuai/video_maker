@@ -1,0 +1,26 @@
+{
+  "id": "ba1282496",
+  "name": "Frost episode final render",
+  "command": "cd /home/xingshuai/Code/python/video_maker && tools/build.sh episodes/2026-10-23-frost-sweet-vegetables --video 2>&1",
+  "description": "Re-render 3 video segments and concatenate with the existing mix.wav for the frost-sweet-vegetables episode.",
+  "status": "running",
+  "outputPath": ".pi/tasks/01a158d1-e5f1-71d7-9eb6-418a24121138-838114/ba1282496.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792491534492,
+  "pid": 839231,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": false,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1200,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "bceb64f8b",
+  "name": "Render frost episode",
+  "command": "cd /home/xingshuai/Code/python/video_maker && tools/build.sh episodes/2026-10-23-frost-sweet-vegetables 2>&1 | tee /tmp/build_frost.log",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a158b0-b7b5-76d4-a975-eb4116e01dfd-785319/bceb64f8b.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792490812986,
+  "endTime": 1792490909122,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 819187,
+  "bytesWritten": 1738,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 2400,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}
