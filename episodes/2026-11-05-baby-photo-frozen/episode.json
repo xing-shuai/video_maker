@@ -1,0 +1,97 @@
+{
+  "format": "portrait",
+  "date": "2026-11-05",
+  "title": "宝宝眼前可爱，为什么*拍出来变丑*？",
+  "publishTitle": "宝宝拍照显丑，多半是照片把一个过渡表情定住了",
+  "tag": "宝宝拍照",
+  "structure": "line",
+  "cover": {
+    "layout": "magazine",
+    "title": "眼前超可爱\n*拍出来丑*?",
+    "badge": "不怪镜头",
+    "lines": ["1 秒视频 30 张脸", "九成单张不如视频"],
+    "close": true,
+    "colors": ["#FFD9C7", "#E0405A"],
+    "style": "block",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "用户指定。几乎每个家长都拍过宝宝、也都嘀咕过“现实里那么可爱，手机里怎么不好看”；用户特别说了自己离得并不近，所以这期不讲镜头变形，讲定格脸效应：照片把连续表情里的一个过渡瞬间定住了。母婴方向连更（流量好）。上两期是物理、消费，这期是心理，不撞领域。",
+  "field": "心理",
+  "principle": "人看一张动着的脸时，大脑把连续的动作合在一起理解，记住的是表情到位的那一下；照片只取其中一帧，而一秒视频里大多数帧是眨眼、嘴型变到一半之类的过渡表情。实验（Post 等 2012，定格脸效应）把人脸视频拆成单帧，平均 91% 的单帧被评得不如原视频好看，把帧的顺序打乱后视频的优势消失，说明靠的是连贯自然的动作。实验用的是成年人说话的视频，宝宝没有专门测过。所以拍宝宝要连拍或录视频再挑帧；室内光暗时手机降噪还会把皮肤抹糊，靠近窗边光亮处更好",
+  "keywords": ["宝宝拍照", "定格脸效应", "照片显丑", "连拍", "过渡表情"],
+  "moment": "晚上你在床边给咯咯笑的宝宝录了一段，回头一按暂停，屏幕上那一帧怎么看都不像他",
+  "look": "cream",
+  "art": "flat",
+  "theme": "festive",
+  "mood": "warm",
+  "music": { "groove": "sixeight" },
+  "voice": "breeze-casual-f",
+  "transition": "mix",
+  "signoff": false,
+  "sources": [
+    { "title": "Post R, Haberman J, Iwaki L, Whitney D. The Frozen Face Effect: Why Static Photographs May Not Do You Justice. Frontiers in Psychology 2012;3:22（视频拆成单帧，平均 91% 的单帧被评得不如原视频；打乱帧序后优势消失；倒置不影响）", "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2012.00022/full" },
+    { "title": "BPS Research Digest：Faces are considered more attractive when they're moving（对同一研究的转述）", "url": "https://bps.org.uk/research-digest/faces-are-considered-more-attractive-when-theyre-moving" },
+    { "title": "Liba O 等. Handheld Mobile Photography in Very Low Light（Google Night Sight，SIGGRAPH Asia 2019：弱光下要在噪点、细节纹理和运动模糊之间取舍）", "url": "https://arxiv.org/pdf/1910.11336.pdf" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "宝宝眼前可爱，为什么*拍出来变丑*？" },
+      "cues": [
+        { "say": "一按暂停，宝宝就没那么可爱了。" },
+        { "say": "你肯定也纳闷过：明明眼前那么可爱，手机里怎么就变丑了？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "frames",
+        "chapter": "一秒拆开看",
+        "fallback": { "type": "dots", "props": { "heading": "同一段视频拆出来的单张", "total": 100, "unit": "每个点 = 1% 的单帧", "groups": [ { "count": 91, "label": "被评得不如原视频", "color": "hot" }, { "count": 9, "label": "不比视频差", "color": "dim" } ] } }
+      },
+      "cues": [
+        { "say": "把这一秒拆开看，里面有三十张画面。", "sub": "把这一秒拆开看，里面有 30 张画面。" },
+        { "say": "有半睁的眼、嘴型变到一半的、皱着脸的，全是表情之间的过渡。", "gap": 0.6 },
+        { "say": "播放的时候，大脑不是一张张看，它把连着的动作合起来，你记住的是那个笑。", "sub": "播放时大脑不是一张张看，它把连着的动作合起来，你记住的是那个笑。" },
+        { "say": "照片只能钉住其中一张，钉住的往往就是某个过渡瞬间。", "gap": 0.6 },
+        { "say": "有实验专门比过：同一段视频拆出来的单张，九成被评得不如原视频好看。", "sub": "有实验比过：同一段视频拆出的单张，91% 被评得不如原视频好看。" },
+        { "say": "研究者把这叫定格脸效应：把画面顺序打乱再放，这个优势就没了。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "pick",
+        "chapter": "那就多拍几张",
+        "fallback": { "type": "compare", "props": { "heading": "怎么拍", "left": { "label": "只按一下", "icon": "📷", "title": "常常是过渡脸", "points": ["半睁眼", "嘴型一半"], "tone": "bad" }, "right": { "label": "连拍 / 录视频", "icon": "🎞️", "title": "挑最到位的一帧", "points": ["靠窗边亮处", "皮肤不被抹糊"], "tone": "good" }, "verdict": "不是宝宝变丑，是那一帧没选对" } }
+      },
+      "cues": [
+        { "say": "实验拍的是大人，宝宝还没专门测过。" },
+        { "say": "所以拍宝宝别只按一下：开连拍，或者录一段视频，再挑表情最到位的那一帧。", "sub": "所以拍宝宝别只按一下：开连拍或录视频，再挑表情最到位的那一帧。" },
+        { "say": "屋里光暗时，手机要降噪，皮肤容易被抹糊，抱到窗边亮的地方会好很多。", "sub": "屋里光暗，手机要降噪，皮肤容易被抹糊，抱到窗边亮处会好很多。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": { "text": "不是宝宝变丑了\n是*那一帧*没选对", "moment": "moment" },
+      "cues": [
+        { "say": "下次你再觉得宝宝拍丑了，别怪他，是那一帧没选对。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.3, "type": "click", "amp": 0.7 },
+    { "scene": 1, "cue": 0, "at": 0.4, "type": "shutter", "amp": 0.5 },
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "tap", "amp": 0.4 },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "bloom", "amp": 0.45 },
+    { "scene": 1, "cue": 3, "at": 0.35, "type": "stamp", "amp": 0.55 },
+    { "scene": 1, "cue": 4, "at": 0.6, "type": "count", "n": 6, "dur": 1.0, "amp": 0.35 },
+    { "scene": 1, "cue": 5, "at": 0.6, "type": "drop", "amp": 0.4 },
+    { "scene": 2, "cue": 1, "at": 0.3, "type": "tick", "dur": 0.8, "every": 0.1, "amp": 0.3 },
+    { "scene": 2, "cue": 1, "at": 0.85, "type": "ding", "amp": 0.5 },
+    { "scene": 2, "cue": 2, "at": 0.7, "type": "whoosh", "amp": 0.4 }
+  ]
+}
