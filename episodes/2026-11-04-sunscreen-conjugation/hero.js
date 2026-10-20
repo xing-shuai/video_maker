@@ -1,5 +1,5 @@
 'use strict';
-// 防晒分子为什么吸收得了紫外线 —— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 chalk + 画风 sketch。
+// 防晒分子为什么吸收得了紫外线 —— 竖屏 1080×1920，内容画在 SAFE：x 70..1010，y 240..1320。风格 blueprint + 画风 flat。
 // 续集（上一期 2026-11-02-sunscreen-absorb 演了“紫外线被分子吸收、变成一点热”），这期只答：为什么偏偏是它吸收得了。
 // 全片围着一组对比：同一束紫外线，水分子放它过去，防晒分子把它吸收。
 // 开场：手背上一团防晒霜，放大镜里一个水分子、一个防晒分子；一束紫外线穿过水分子，下一束撞上防晒分子，一闪就没了，冒出一点热。
@@ -87,7 +87,7 @@
   // 防晒分子（示意，像阿伏苯宗：两个苯环中间一段共轭链），中心 (cx, cy)，宽约 420*s。ex：被激发（发紫光晕）；hl：骨架点亮；cloud：电子云沿整段铺开 0..1
   function filterMol(cx, cy, s = 1, o = {}) {
     const r = 46 * s, L = 62 * s, n = 3, chainW = n * L * 0.87, x0 = cx - chainW / 2, y0 = cy + L * 0.25;
-    if ((o.ex || 0) > 0.02) { ctx.save(); ctx.globalAlpha *= o.ex * 0.35; ctx.fillStyle = UV; ctx.beginPath(); ctx.ellipse(cx, cy, 300 * s, 120 * s, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    if ((o.ex || 0) > 0.02) { ctx.save(); ctx.globalAlpha *= o.ex * 0.35; ctx.fillStyle = UV; ctx.beginPath(); ctx.ellipse(cx, cy, 230 * s, 110 * s, 0, 0, 7); ctx.fill(); ctx.restore(); }
     if ((o.cloud || 0) > 0.02) { ctx.save(); ctx.globalAlpha *= 0.28 * o.cloud; ctx.fillStyle = COL.sun;
       const w = lerp(40, 290, E.io(o.cloud)) * s; ctx.beginPath(); ctx.ellipse(cx + (o.cloudX || 0) * s, cy + 6 * s, w, 70 * s, 0, 0, 7); ctx.fill(); ctx.restore(); }
     const col = o.col || COL.ink, sk = o.broken || 0;
@@ -168,12 +168,12 @@
     ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + Math.cos(ang) * 120, hy + Math.sin(ang) * 120); ctx.stroke(); ctx.restore();
     ctx.save(); ctx.beginPath(); ctx.arc(LENS.x, LENS.y, LENS.r, 0, 7); ctx.clip();
     ctx.fillStyle = COL.bg; ctx.fillRect(LENS.x - LENS.r, LENS.y - LENS.r, LENS.r * 2, LENS.r * 2);
-    const WX = LENS.x - 215, WY = LENS.y + 40, FX = LENS.x + 125, FY = LENS.y + 60;
+    const WX = LENS.x - 175, WY = LENS.y + 40, FX = LENS.x + 140, FY = LENS.y + 60;
     if (!close) {
       // 每 2.2 秒一轮：先一束穿过水分子（不停），再一束撞上防晒分子（一闪就没、冒热）
       const per = 3.3, k = Math.floor(u / per), v = u - k * per;
       const pa = clamp(v / 1.1), pb = clamp((v - 0.7) / 0.7), hit = clamp((v - 1.4) / 1.0);
-      water(WX, WY, 1.75);
+      water(WX, WY, 1.55);
       filterMol(FX, FY, 0.98, { ex: hit > 0 ? 1 - hit : 0, hl: hit > 0 ? (1 - hit) : 0 });
       photon(WX - 40, LENS.y - LENS.r - 40, WX + 40, LENS.y + LENS.r + 60, pa, 1, 9, 150);   // 穿过水分子，不停
       if (pb > 0 && pb < 1) photon(FX - 30, LENS.y - LENS.r - 40, FX, FY - 20, E.sm(pb), 1, 9, 150);
@@ -326,7 +326,8 @@
       filterMol(ax, ay, sc, { broken, ex: v < 0.4 && broken < 0.5 ? (0.4 - v) * 2 : 0 });
       if (broken < 0.5) photon(ax + 260, 430, ax + 20, ay - 50, E.sm(clamp(v / 0.6)), v < 0.62 ? 1 : 0, 9, 140);
       txt('阿伏苯宗', ax, ay - 230, { size: 52, weight: 900, color: COL.ink, align: 'center', base: 'middle' });
-      if (broken > 0.05) { flash(ax, ay, clamp(brk * 1.2), COL.hot, 120); popAt(ax, ay + 220, broken, () => chip('分解了', ax, ay + 220, COL.hot, 1, 44, '#2A0E08')); }
+      if (broken > 0.05) flash(ax, ay, clamp(brk * 1.2), COL.hot, 120);
+      if (broken > 0.6) { popAt(ax, ay + 220, broken, () => chip('分解了', ax, ay + 220, COL.hot, 1, 44, '#2A0E08')); }
       if (fix > 0.01) fade(fix, () => {
         const ox = 800, oy = 870;
         ring(ox - 50, oy, 52, COL.mint, 0, 8); skeleton(ox + 2, oy + 12, 3, 62, COL.mint, { lw: 8 });
