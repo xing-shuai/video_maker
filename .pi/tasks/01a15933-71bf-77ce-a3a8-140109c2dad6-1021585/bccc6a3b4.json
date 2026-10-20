@@ -1,0 +1,25 @@
+{
+  "id": "bccc6a3b4",
+  "name": "第一期配音与预检",
+  "command": "cd /home/xingshuai/Code/python/video_maker && .venv/bin/python tools/tts.py episodes/2026-10-20-glass-thermal-stress && .venv/bin/python tools/listen.py episodes/2026-10-20-glass-thermal-stress && node tools/timeline.mjs episodes/2026-10-20-glass-thermal-stress && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --check && node tools/render.mjs episodes/2026-10-20-glass-thermal-stress --stills 0.5,1.5,2.5",
+  "status": "running",
+  "outputPath": ".pi/tasks/01a15933-71bf-77ce-a3a8-140109c2dad6-1021585/bccc6a3b4.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792498266273,
+  "pid": 1030264,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": false,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1200,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

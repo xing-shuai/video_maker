@@ -353,7 +353,7 @@ HERO.cover = S => {
 `breeze-casual-m`（口语化男声）、`breeze-casual-f`（口语化女声）。用 Breeze 前先读 `docs/more/breeze.md`（共用的服务、按场景合成、许可）。
 Qwen 原版的 `wan`、`fengyue`、`ruorou` 还在 `series.json` 里，但用户说先屏蔽，不要选。池外的音色不要用；往期的 `episode.json` 里还写着池外的键，重配往期的旁白前先把它的 `voice` 换成池里的一个。
 每个音色在 `series.json` 里自带引擎、模型和语速（`speed`），不要在一期里另改。
-不同音色语速不同，**旁白字数按该音色的建议范围写**（`topics.mjs` 会列出），`tts.py` 会打印成片预计时长，落在 55–65 秒才算合适（建议范围是按 60 秒标定的；`targetSeconds` 另写时按比例放大）。
+不同音色语速不同，**旁白字数按该音色的建议范围写**（`topics.mjs` 会列出），`tts.py` 会打印成片预计时长，落在 55–65 秒才算合适（建议范围是按 60 秒标定的；`targetSeconds` 另写时按比例放大，比如原理要多讲几句时写 70）。
 
 **动画插槽 `draw`**：下面这些位置可以填一个 `VIS` 里的名字（在 hero.js 里注册的小动画，见后文），用动画代替图标或文字：
 `title.draw`（标题背后的背景动画）、`bullets.items[].draw`（卡片里的图 / 列表右侧的大图）、`compare.left.draw` / `right.draw`（代替要点列表）、

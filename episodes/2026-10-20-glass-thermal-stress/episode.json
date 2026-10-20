@@ -1,0 +1,278 @@
+{
+  "format": "portrait",
+  "date": "2026-10-20",
+  "title": "玻璃杯越厚，越*耐烫*吗？",
+  "publishTitle": "天凉倒热水，玻璃杯厚一点反而更保险吗？",
+  "tag": "热水杯",
+  "structure": "guess",
+  "cover": {
+    "layout": "comic",
+    "title": "明明更厚\n怎么*先裂*",
+    "say": "咔！",
+    "punct": "?!",
+    "colors": [
+      "#007E87",
+      "#FFDB46"
+    ],
+    "style": "band",
+    "badge": "倒热水",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "秋凉晚间倒热水的日常场景，霜降前3天；热点检索看微博和百度榜，小天才社交可引出联网但偏产品争议；咖啡喷嚏骨折属伤亡医疗过滤；AI生物安全离日常远；乒乓活动可引出旋转球但不如热饮应季；新手机话题来源不够稳。候选：厚杯耐热（日常+季节，最易做贯穿对比，选）；录音陌生（日常，留不同领域）；饭盒番茄染色（日常但厨房紧邻近期）；霜形成（节点但和秋天天蓝同属近期自然），未选。无待做点题。与保温杯热量散失不同，本片只讲约束热膨胀导致热应力。",
+  "field": "物理",
+  "principle": "热水使杯壁内侧先热膨胀，外侧较冷而膨胀较慢，连续玻璃中的不均匀膨胀产生热应力，表面缺陷可起裂。其他条件相当时厚壁更难迅速均温；耐热冲击还取决于材质、形状和损伤，厚薄不能单独判定安全。",
+  "keywords": [
+    "玻璃杯",
+    "热应力",
+    "热冲击",
+    "不均匀膨胀",
+    "厚杯壁"
+  ],
+  "next": "为什么有的玻璃更能扛住温差？",
+  "moment": "秋凉的晚上，你在厨房台面往玻璃杯倒热水，眼前厚杯壁突然裂开。",
+  "look": "blueprint",
+  "art": "line",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": {
+    "groove": "breakbeat"
+  },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "signoff": false,
+  "sources": [
+    {
+      "title": "OpenStax University Physics 2 §1.3：约束热膨胀、热应力及玻璃热水例子",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-3-thermal-expansion"
+    },
+    {
+      "title": "OpenStax Ch1 Conceptual Questions：薄厚玻璃热水和均匀受热",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-conceptual-questions"
+    },
+    {
+      "title": "Museum of Glass：Borosilicate Glass vs Soft Glass，热膨胀差别及热冲击",
+      "url": "https://www.museumofglass.org/as-the-pipe-turns/2025/3/27/borosilicate-glass-vs-soft-glass-whats-the-difference"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "title": "厚杯就更耐烫？"
+      },
+      "cues": [
+        {
+          "say": "厚杯也会先裂。晚上你倒热水，杯壁突然一道纹。"
+        },
+        {
+          "say": "都是玻璃，厚的就更耐烫吗？先别拿家里的杯子试。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "stress",
+        "chapter": "里外没同步",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "杯壁发生了什么",
+            "nodes": [
+              {
+                "id": "a",
+                "label": "里面先热",
+                "x": 500,
+                "y": 170
+              },
+              {
+                "id": "b",
+                "label": "外面还凉",
+                "x": 500,
+                "y": 500
+              },
+              {
+                "id": "c",
+                "label": "热应力起裂",
+                "x": 500,
+                "y": 830
+              }
+            ],
+            "links": [
+              {
+                "from": "a",
+                "to": "b"
+              },
+              {
+                "from": "b",
+                "to": "c"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "热水贴上杯壁，里面先热起来，想往外长一点。"
+        },
+        {
+          "say": "外面还凉着，没跟上；同一面杯壁，两边脚步没对齐。",
+          "gap": 0.7
+        },
+        {
+          "say": "玻璃又不能随便伸懒腰，这一拉一顶，小伤口就可能被撑开。"
+        },
+        {
+          "say": "看，裂纹不是水把它冲坏了，是里外一时没法一起变大。就像绑在一起的搭档，一个迈步，一个还站着。"
+        },
+        {
+          "say": "所以你遇到冷杯装热水，先停一下；已有裂纹的杯子别再用。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "compare",
+        "chapter": "厚不等于稳",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "厚不等于耐温差",
+            "left": {
+              "title": "厚壁",
+              "text": "里外均温较慢"
+            },
+            "right": {
+              "title": "薄壁",
+              "text": "仍要看说明"
+            }
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "同样材质和形状，杯壁越厚，里外温度越不容易追平，厚不等于耐骤冷骤热。",
+          "gap": 0.7
+        },
+        {
+          "say": "薄也不保证安全，还得看材质、形状和有没有磕伤，认准能装热饮的说明。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "厚不厚\n不等于*耐温差*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次你天凉倒热水，别只看厚不厚，要看这只杯子能不能跟得上温差。你家常用厚杯还是薄杯？"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0,
+      "dt": 1.15,
+      "type": "click",
+      "amp": 0.6
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0,
+      "dt": 0.5,
+      "type": "pour",
+      "dur": 1.2,
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.4,
+      "type": "up",
+      "amp": 0.4
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.5,
+      "type": "tap",
+      "amp": 0.4
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.7,
+      "type": "click",
+      "amp": 0.5
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.5,
+      "type": "stamp",
+      "amp": 0.3
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.4,
+      "type": "sweep",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.75,
+      "type": "ding",
+      "amp": 0.4
+    }
+  ],
+  "guess": {
+    "q": "厚杯更耐烫吗？",
+    "options": [
+      "厚的更稳",
+      "不只看厚薄"
+    ],
+    "answer": 1,
+    "common": 0,
+    "show": [
+      0,
+      1,
+      0
+    ],
+    "reveal": [
+      1,
+      3,
+      0.05
+    ]
+  },
+  "fun": {
+    "character": "同一只玻璃杯，倒水时惊讶、里外互相拉扯时冒汗、结尾认清说明才安心",
+    "analogy": "杯壁里外像绑在一起却脚步没对齐的搭档",
+    "twist": "厚的看起来结实，里外均温反而更慢"
+  },
+  "nudges": [
+    {
+      "at": [
+        2,
+        0,
+        0.5
+      ],
+      "kind": "recall",
+      "text": "你家用厚杯还是薄杯？"
+    }
+  ]
+}
