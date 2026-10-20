@@ -1,0 +1,297 @@
+{
+  "format": "portrait",
+  "date": "2026-11-04",
+  "title": "防晒分子为什么*吸收得了*紫外线？",
+  "publishTitle": "防晒霜和胡萝卜，用的是同一招：共轭结构",
+  "tag": "续集",
+  "allowRepeat": true,
+  "targetSeconds": 70,
+  "structure": "line",
+  "cover": {
+    "layout": "comic",
+    "title": "防晒霜跟胡萝卜\n*同一招*",
+    "say": "一家人?",
+    "punct": "?!",
+    "colors": [
+      "#5B2BD0",
+      "#FFE23D"
+    ],
+    "style": "band",
+    "badge": "续集",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "用户指定。2026-11-02 防晒霜那期只演了“紫外线被防晒剂分子吸收、变成一点热”，有观众评论问：为什么偏偏那个分子吸收得了紫外线？这期是续集，专讲这一问：分子吸收光靠电子跃迁，光子能量要和能级差对得上；防晒剂的共轭结构让能级差落在紫外线的范围；共轭链再长就吸收可见光（胡萝卜素是橙色）。上一期讲“紫外线去哪了”，这一期讲“为什么是它”，上一期的结论只在开场一句带过。十一月初秋游、爬山的人多，晴天出门前抹防晒是观众正在做的事。领域写物理（分子吸收光的原理），避开最近两期的材料、消费。",
+  "field": "物理",
+  "principle": "分子吸收光靠的是电子跃迁：一个光子的能量要和分子里两个能级之间的差对得上，电子才能接住它、跳到更高的能级。水的电子束缚得紧，能级差大，地面上的紫外线能量不够，只能穿过去；防晒剂分子里单键和双键交替相连（共轭结构），电子能在整段结构上移动，能级差变小，正好落在紫外线的范围；吸收后电子在极短时间里回到原态，能量变成热。共轭越长能级差越小，吸收移向可见光：β-胡萝卜素有 11 个共轭双键，吸收约 450 nm 的蓝光，所以是橙色；防晒剂的共轭长度让它只吸收紫外线、本身几乎无色",
+  "keywords": [
+    "共轭结构",
+    "能级差",
+    "电子跃迁",
+    "胡萝卜素",
+    "防晒剂",
+    "阿伏苯宗"
+  ],
+  "next": "氧化锌、二氧化钛这种“物理防晒”，真的像镜子一样把光反射回去吗？",
+  "moment": "十一月初周末出门秋游前，你在手背上挤了一点防晒霜，正要抹开",
+  "look": "chalk",
+  "art": "sketch",
+  "theme": "mint",
+  "mood": "curious",
+  "music": {
+    "groove": "breakbeat"
+  },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "signoff": false,
+  "sources": [
+    {
+      "title": "OpenStax《Organic Chemistry》14.9 Conjugation, Color, and the Chemistry of Vision（共轭越长 HOMO–LUMO 能级差越小、吸收移向长波；β-胡萝卜素 11 个共轭双键，λmax 455 nm，吸收蓝光，呈橙色）",
+      "url": "https://openstax.org/books/organic-chemistry/pages/14-9-conjugation-color-and-the-chemistry-of-vision"
+    },
+    {
+      "title": "Baker LA 等. Broadband ultrafast photoprotection by oxybenzone across the UVB and UVC spectral regions. Photochem Photobiol Sci 2015;14:1814（氧苯酮受激后先烯醇→酮互变，再非辐射回到基态，超快弛豫）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26295590/"
+    },
+    {
+      "title": "Baker LA 等. Probing the ultrafast energy dissipation mechanism of the sunscreen oxybenzone after UVA irradiation. J Phys Chem Lett 2015;6:1363（飞秒瞬态吸收：激发后内转换、振动弛豫回到原来的烯醇形式）",
+      "url": "https://research-information.bris.ac.uk/en/publications/probing-the-ultrafast-energy-dissipation-mechanism-of-the-sunscre/"
+    },
+    {
+      "title": "Bruice《Organic Chemistry》UV/Vis 章节补充：共轭体系越长，HOMO 越高、LUMO 越低，能级差越小",
+      "url": "https://glaserr.missouri.edu/vitpub/papers/bruice3e/chapter12-UV/news_12.html"
+    },
+    {
+      "title": "Safian MT 等. The dual challenge of FDA-evaluated non-GRASE UV filters: Photostability and systemic absorption. Int J Pharm 2025（阿伏苯宗等多种有机防晒剂见光会分解）",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40451593/"
+    },
+    {
+      "title": "Cosmetics & Toiletries：In Light of Exposure — Understanding Avobenzone（阿伏苯宗激发后可能分解，奥克立林接走它的三重态能量、使其稳定）",
+      "url": "https://www.cosmeticsandtoiletries.com/formulating/category/suncare/In-Light-of-Exposure-Understanding-Avobenzone-Part-II-Application-473608913.html"
+    },
+    {
+      "title": "Quickenden & Irvin 1980 纯水紫外吸收（250–350 nm 几乎不吸收；强吸收在 200 nm 以下）",
+      "url": "https://omlc.org/spectra/water/abs/quickenden80.html"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问 · 续集",
+        "title": "防晒分子为什么*吸收得了*紫外线？"
+      },
+      "cues": [
+        {
+          "say": "同一束紫外线，水分子让它直接穿过，这个分子却一口吞了。"
+        },
+        {
+          "say": "它们都在你刚挤的防晒霜里，为什么只有它吸收得了？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "level",
+        "chapter": "能级差",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "能级差对不对得上",
+            "left": {
+              "label": "水",
+              "icon": "💧",
+              "title": "能级差太大",
+              "points": [
+                "紫外线够不着",
+                "直接穿过"
+              ],
+              "tone": "neutral"
+            },
+            "right": {
+              "label": "防晒剂",
+              "icon": "⬡",
+              "title": "共轭结构",
+              "points": [
+                "能级差变小",
+                "正好吸收紫外线"
+              ],
+              "tone": "good"
+            },
+            "verdict": "光子能量要和能级差对得上"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "分子吸收光，靠的是电子：电子接住一个光子，跳到更高的能级。"
+        },
+        {
+          "say": "前提是，光子的能量要和两个能级之间的差对得上。",
+          "gap": 0.6
+        },
+        {
+          "say": "水的电子被束缚得很紧，能级差太大，紫外线的能量不够，只能穿过去。",
+          "gap": 0.6
+        },
+        {
+          "say": "防晒分子里，单键和双键交替相连，这叫共轭结构。"
+        },
+        {
+          "say": "电子能在整段结构上移动，能级差就变小，正好落在紫外线的范围。",
+          "gap": 0.6
+        },
+        {
+          "say": "电子一瞬间就落回原位，能量变成热散掉，分子又空出手来，吸收下一个。",
+          "sub": "电子一瞬间就落回原位，能量变成热散掉，分子又空出手来吸收下一个。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "chain",
+        "chapter": "共轭链的长度",
+        "fallback": {
+          "type": "stat",
+          "props": {
+            "heading": "β-胡萝卜素",
+            "value": 11,
+            "unit": "个共轭双键",
+            "caption": "吸收蓝光，看起来是橙色",
+            "note": "共轭越长，吸收的光波长越长"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "共轭链越长，能级差越小，吸收的光就从紫外线挪到了可见光。"
+        },
+        {
+          "say": "胡萝卜素有十一个共轭双键，吸收的是蓝光，所以看起来是橙色。",
+          "sub": "胡萝卜素有 11 个共轭双键，吸收的是蓝光，所以看起来是橙色。"
+        },
+        {
+          "say": "防晒剂的共轭长度，正好只吸收紫外线、放过可见光，所以本身几乎无色。",
+          "sub": "防晒剂的共轭长度正好只吸收紫外线、放过可见光，所以本身几乎无色。"
+        },
+        {
+          "say": "也有不稳定的：阿伏苯宗吸收多了会分解，常要配奥克立林稳住它。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "同一个原理\n*共轭链*长短不同",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次你看到胡萝卜的橙色，想想防晒霜：同一个原理，只是链更长。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.03,
+      "type": "whoosh",
+      "amp": 0.45
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.23,
+      "type": "pop",
+      "amp": 0.65
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.865,
+      "type": "pop",
+      "amp": 0.55
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.75,
+      "type": "up",
+      "amp": 0.5
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.85,
+      "type": "sweep",
+      "amp": 0.35
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.5,
+      "type": "sparkle",
+      "amp": 0.4
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.85,
+      "type": "ding",
+      "amp": 0.5
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.15,
+      "type": "drop",
+      "amp": 0.45
+    },
+    {
+      "scene": 1,
+      "cue": 5,
+      "at": 0.4,
+      "type": "bubble",
+      "n": 3,
+      "amp": 0.4
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.6,
+      "type": "rise",
+      "dur": 1.2,
+      "amp": 0.3
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.2,
+      "type": "shutter",
+      "amp": 0.4
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.45,
+      "type": "thud",
+      "amp": 0.5
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.85,
+      "type": "click",
+      "amp": 0.5
+    }
+  ]
+}

@@ -350,16 +350,18 @@ function wax(c, kind) {
 }
 const ART_STYLE = {
   flat: {},
-  // hand-drawn: every line wavers a little; the waver is fixed (it does not change from frame to frame)
+  // hand-drawn: every line wavers a little; the waver is fixed (it does not change from frame to frame); type stays sharp
   sketch: {
+    pre() { G.later = []; },
     post() {
-      const boil = 0, amp = 3.2, per = 46, band = 6;
+      const boil = 0, amp = 3.2, per = 46, band = 6, list = G.later || []; G.later = null;
       ctx.save(); exceptMedia();                                   // photographs stay still: the wobble is for drawings
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let y = 0; y < H; y += band) ctx.drawImage(SCRATCH, 0, y, W, band, (smooth(y / per, boil) + 0.5 * smooth(y / 17, boil + 3)) * amp, y, W, band);
       SG.clearRect(0, 0, W, H); SG.drawImage(cv, 0, 0);
       for (let x = 0; x < W; x += band) ctx.drawImage(SCRATCH, x, 0, band, H, x, (smooth(x / per, boil + 9) + 0.5 * smooth(x / 17, boil + 5)) * amp, band, H);
       ctx.restore();
+      for (const [s, x, y, o, m, al] of list) { ctx.save(); ctx.setTransform(m); ctx.globalAlpha = al; txt(s, x, y, o); ctx.restore(); }
     },
   },
   // pen: the reference hand-drawn manner — marker fill that sits a little off its outline, a pen line gone over twice round every

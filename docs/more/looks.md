@@ -25,7 +25,7 @@
 | art | 效果 | 相配的 look |
 |---|---|---|
 | `flat` | 平涂：色块干净，没有额外处理 | 全部 |
-| `sketch` | 手绘：整幅画面的线条轻微歪扭，像手画的，固定不动、不逐帧抖（渲染慢约七成） | paper、chalk、kraft、ink、cream、sky |
+| `sketch` | 手绘：整幅画面的线条轻微歪扭，像手画的，固定不动、不逐帧抖，文字保持清晰（渲染慢约七成） | paper、chalk、kraft、ink、cream、sky |
 | `comic` | 漫画描边：每个实心形状外加一圈粗黑边 | pop、cream、paper、kraft、white、sky |
 | `cutout` | 剪纸叠层：每个实心形状带投影，像一层层纸叠着。和 `collage` 是一套 | cream、kraft、paper、pop、dusk、sky、white、collage |
 | `line` | 线稿：实心形状只画轮廓，里面是它自己颜色的淡底 | blueprint、chalk、paper、ink、crt、white、sky |
