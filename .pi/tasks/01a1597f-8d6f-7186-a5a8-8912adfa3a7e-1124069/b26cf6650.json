@@ -1,0 +1,25 @@
+{
+  "id": "b26cf6650",
+  "name": "制作前存档",
+  "command": "cd /home/xingshuai/Code/python/video_maker && tools/snapshot.sh 'resume: reload latest episode rules before completing two episodes'",
+  "status": "running",
+  "outputPath": ".pi/tasks/01a1597f-8d6f-7186-a5a8-8912adfa3a7e-1124069/b26cf6650.output",
+  "cwd": "/home/xingshuai/Code/python/video_maker",
+  "startTime": 1792503051575,
+  "pid": 1128525,
+  "bytesWritten": 0,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": false,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 120,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}
