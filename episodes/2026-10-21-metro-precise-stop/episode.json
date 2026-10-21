@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-21",
+  "title": "地铁怎么停得正好对上屏蔽门？",
+  "publishTitle": "地铁门停得刚刚好，背后不是只凭司机眼力",
+  "tag": "精准停车", "origin": "日常",
+  "why": "用户指定的第二期，安排10月21日；候车时车门总对准站台门，用定位、测速和反馈制动解释，不与第一期地下手机通信的机制重复。",
+  "field": "工程",
+  "principle": "车载测速测距和固定应答器参考点提供位置速度估计，自动运行系统按剩余距离规划目标速度并通过反馈持续调整制动，在允许误差内停车，形成闭环控制。",
+  "keywords": ["精准停车", "应答器", "测速测距", "闭环控制", "自动运行"],
+  "look": "lineart", "art": "lineart", "theme": "ocean", "mood": "calm",
+  "music": {"groove": "drift"}, "voice": "breeze-ruorou", "transition": "mix", "format": "portrait",
+  "structure": "line", "signoff": false,
+  "moment": "下班在站台安全线后等地铁，眼前列车减速停稳，车门刚好对上屏蔽门。",
+  "cover": {"title": "这么长\n却停得*这么准*", "style": "band", "draw": "cover", "badge": "地铁进站", "hi": "#FFE05A"},
+  "sources": [
+    {"title":"中国通号：FZL300型CBTC系统，测速测距、应答器校正及ATO控制功能", "url":"https://www.crsc.cn/tabid/3952/productid/378/Default.aspx"},
+    {"title":"中国通号：应答器系统车载设备BTM，地铁位置参考点", "url":"https://www.crsc.cn/tabid/3952/productid/106/Default.aspx"},
+    {"title":"Kim等：Precise Stop Control and Experimental Validation for Metro Train Overcoming Delays and Nonlinearities，IEEE TVT 2022", "url":"https://scholar.dgist.ac.kr/handle/20.500.11750/17290"},
+    {"title":"工信部：国产轨道交通自动化系统为我国列车运行保驾护航，ATO功能解释", "url":"https://www.miit.gov.cn/jgsj/zbes/zdjszb/art/2020/art_ee76e30f0be84625add1eb28de2a954c.html"}
+  ],
+  "scenes": [
+    {"type":"title", "props":{"style":"cold","moment":"moment","showTitle":false,"title":"地铁怎么停得这么准","kicker":"每日一问","motif":"lines"}, "cues":[
+      {"say":"又对齐了，你下班等地铁，两层门停下正好重合。"},
+      {"say":"这么长的列车，靠司机眼力吗？"}
+    ]},
+    {"type":"hero", "props":{"name":"locate","chapter":"先知道在哪","transition":"iris","fallback":{"type":"flow","props":{"heading":"位置和速度","nodes":[{"id":"a","label":"测速测距","x":240,"y":150},{"id":"b","label":"应答器","x":750,"y":150},{"id":"c","label":"车载系统","x":500,"y":700}],"links":[{"from":"a","to":"c","at":1},{"from":"b","to":"c","at":2}]}}}, "cues":[
+      {"say":"不少时候，是车载系统边测边调，让车门对准站台门。"},
+      {"say":"测速测距设备持续估算车速和走过的距离，算出列车的位置。"},
+      {"say":"经过轨道上的应答器，还能用这个固定位置参照，校正累计的位置误差。"},
+      {"say":"再按离停车点的距离，安排合适的目标速度，逐渐减速。"}
+    ]},
+    {"type":"hero", "props":{"name":"feedback","chapter":"不断修正刹车","fallback":{"type":"flow","props":{"heading":"闭环控制","nodes":[{"id":"a","label":"测速度","x":300,"y":100},{"id":"b","label":"比目标","x":750,"y":450},{"id":"c","label":"调制动","x":300,"y":800}],"links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":0},{"from":"c","to":"a","at":1}]}}}, "cues":[
+      {"say":"实际速度和目标一比较，有偏差就调整制动，再测、再比、再调整。", "gap":0.8},
+      {"say":"这叫闭环控制：把测量结果反馈回来，不断修正动作。"},
+      {"say":"精准停车，是列车自动运行系统，也就是自动驾驶系统的重要功能。", "sub":"精准停车是列车自动运行系统\nATO 的重要功能"},
+      {"say":"不过，设备和驾驶模式因线路而异，手动停车也需要训练。"}
+    ]},
+    {"type":"statement", "props":{"text":"门刚好对上\n靠一路*测量和修正*","moment":"moment","motif":"lines"}, "cues":[
+      {"say":"下次你等车看到门对齐，背后不只是一脚刹车，而是一路测量和修正。"}
+    ]}
+  ],
+  "sfx":[
+    {"scene":0,"cue":0,"at":0,"dt":1.3,"type":"brake","amp":0.07},
+    {"scene":1,"cue":1,"at":0.12,"type":"tick","dur":1.4,"every":0.25,"amp":0.06},
+    {"scene":1,"cue":2,"at":0.3,"type":"click","amp":0.08},
+    {"scene":1,"cue":3,"at":0.65,"type":"drop","amp":0.06},
+    {"scene":2,"cue":0,"at":0.4,"type":"tap","amp":0.08},
+    {"scene":2,"cue":1,"at":0.4,"type":"sweep","amp":0.05}
+  ]
+}
