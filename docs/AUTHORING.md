@@ -395,7 +395,7 @@ Qwen 原版的 `wan`、`fengyue`、`ruorou` 还在 `series.json` 里，但用户
 
 | 用在什么时候 | `type` |
 |---|---|
-| 东西出现、被点亮、被标出来 | `blip`（跟着和弦走的提示音，可加 `note` MIDI 音高）、`pop`、`ding`（一声钟）、`chime`（三连钟）、`bloom`（一声泛音）、`sparkle`（一串细碎的高音，`dur`、`n`） |
+| 东西出现、被点亮、被标出来 | `blip`（跟着和弦走的提示音，可加 `note` MIDI 音高）、`pop`、`ding`（一声柔和的钟）、`chime`（三连钟）、`bloom`（一声泛音）、`sparkle`（一串细碎的亮音，`dur`、`n`）；这三种亮音的 `amp` 上限 0.14，写多了也按 0.14 |
 | 落下、撞上、盖章、关上 | `thud`（重击）、`stamp`（盖章）、`tap`（轻敲）、`click`（咔哒）、`shutter`（快门） |
 | 移动、扫过、抽走 | `whoosh`（由低到高再回落）、`sweep`（由高到低）、`rise`（上扬，`dur`）、`swell`（倒放的镲，在 `t` 处收尾，`dur`）、`wind`（一阵风，`dur`） |
 | 数值变化 | `up`（音高上滑）、`drop`（音高下滑：下降、变凉、失败）、`count`（`n` 声音高递增的滴答，`dur`）、`tick`（连续打字 / 齿轮声，`dur`、`every`） |

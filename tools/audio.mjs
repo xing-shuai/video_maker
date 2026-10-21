@@ -352,6 +352,9 @@ function mixdown(TL, ep, { narration = true } = {}) {
 
   // ---- sound design. Tonal effects follow the chord under them, so they never clash with the score.
   const top = t => chordAt(t)[1];
+  // the bright, pitched effects: an octave below the music's bell, soft harmonics only, and capped in level (a ding at 0.5 used to pierce)
+  const bright = (a, def) => Math.min(a ?? def, 0.14);
+  const soft = (t, m, a, p) => { if (m > 84) m -= 12; for (const [r, g, dc] of [[1, 1, 0.8], [2, 0.25, 0.4], [3, 0.06, 0.2]]) tone(wet, t, 1.4, hz(m) * r, a * 0.8 * g, p, { attack: 0.008, decay: dc, release: 0.4 }); };
   const FX = {
     blip: (t, o) => lead(t, o.note ?? top(t)[(o.step || 0) % 4] + 12 + 12 * Math.floor((o.step || 0) / 4), (o.amp ?? 0.09) * 1.1, o.pan ?? 0),
     pop: (t, o) => tone(sfx, t, 0.08, hz(o.note ?? 79), o.amp ?? 0.16, o.pan ?? 0, { attack: 0.002, decay: 0.035, release: 0.05, glide: 0.5 }),
@@ -362,9 +365,9 @@ function mixdown(TL, ep, { narration = true } = {}) {
     swell: (t, o) => noiseBurst(sfx, t - (o.dur ?? 0.8), o.dur ?? 0.8, o.amp ?? 0.22, o.pan ?? 0, { f0: 2500, f1: 7500, qv: 0.9, shape: 'ramp', grow: true }),      // a reversed cymbal that ends at t
     shutter: (t, o) => noiseBurst(sfx, t, 0.09, o.amp ?? 0.2, 0, { f0: 5000, f1: 5000, qv: 1, decay: 0.02 }),
     bloom: (t, o) => tone(sfx, t, 1.6, hz(o.note ?? top(t)[3] + 12), o.amp ?? 0.1, 0, { harm: [1, 0.5, 0.25], attack: 0.01, decay: 0.7, release: 0.5 }),
-    ding: (t, o) => LEAD.bell(t, o.note ?? top(t)[3] + 24, o.amp ?? 0.12, o.pan ?? 0),
-    chime: (t, o) => [0, 2, 3].forEach((ix, i) => LEAD.bell(t + i * 0.09, (o.note ?? top(t)[ix] + 24) + (o.note ? [0, 4, 7][i] : 0), (o.amp ?? 0.1) * (0.8 + i * 0.1), (i - 1) * 0.4)),
-    sparkle: (t, o) => { for (let i = 0; i < (o.n ?? 7); i++) tone(sfx, t + i * (o.dur ?? 0.6) / (o.n ?? 7) * (0.8 + 0.4 * rnd()), 0.05, hz(top(t)[Math.floor(rnd() * 4)] + 36), (o.amp ?? 0.07) * (0.6 + 0.4 * rnd()), rnd() * 1.6 - 0.8, { attack: 0.002, decay: 0.06, release: 0.08 }); },
+    ding: (t, o) => soft(t, o.note ?? top(t)[3] + 12, bright(o.amp, 0.12), o.pan ?? 0),
+    chime: (t, o) => [0, 2, 3].forEach((ix, i) => soft(t + i * 0.09, (o.note ?? top(t)[ix] + 12) + (o.note ? [0, 4, 7][i] : 0), bright(o.amp, 0.1) * (0.8 + i * 0.1), (i - 1) * 0.4)),
+    sparkle: (t, o) => { for (let i = 0; i < (o.n ?? 7); i++) tone(sfx, t + i * (o.dur ?? 0.6) / (o.n ?? 7) * (0.8 + 0.4 * rnd()), 0.05, hz(top(t)[Math.floor(rnd() * 4)] + 24), bright(o.amp, 0.07) * (0.6 + 0.4 * rnd()), rnd() * 1.6 - 0.8, { attack: 0.006, decay: 0.06, release: 0.08 }); },
     tick: (t, o) => { for (let x = t; x < t + (o.dur ?? 1); x += (o.every ?? 0.07) * (0.7 + rnd() * 0.6)) noiseBurst(sfx, x, 0.02, o.amp ?? 0.07, rnd() - 0.5, { f0: 3200, f1: 3200, qv: 2.5, decay: 0.005 }); },
     count: (t, o) => { const n = o.n ?? 5; for (let i = 0; i < n; i++) tone(sfx, t + i * (o.dur ?? 0.8) / n, 0.04, hz((o.note ?? 72) + i * 2), o.amp ?? 0.1, i / (n - 1 || 1) - 0.5, { harm: [1, 0.3], attack: 0.002, decay: 0.03, release: 0.04 }); },      // n ticks climbing in pitch
     click: (t, o) => noiseBurst(sfx, t, 0.015, o.amp ?? 0.14, o.pan ?? 0, { f0: 4200, f1: 4200, qv: 3, decay: 0.004 }),
