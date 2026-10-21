@@ -8,7 +8,7 @@
 // within the family the episode's id decides the groove, key, tempo, chord progression, lead instrument, pad, arpeggio and
 // melody — so two episodes with the same mood still sound different. The groove is what gives a score its feel: each one
 // (GROOVES) is a drum pattern on its own kit, a bass line, a way of comping the chords, a metre and a swing.
-// episode.music can pin any of it: { groove, lead, pad, arp, bpm, key, melody, seed }.
+// episode.music can pin any of it: { groove, lead, pad, arp, comp, bpm, key, melody, seed }.
 // The arrangement gets fuller or sparser with each scene's type.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -97,19 +97,19 @@ export const GROOVES = {
 export const MOODS = {
   curious: { note: '好奇，小调，轻快：大多数“为什么”类题目', tonic: 2, scale: MIN, melody: 0.6, pace: 0.5,
     progs: [[[2, 'm9'], [10, 'maj9'], [5, 'maj9'], [0, '69']], [[2, 'm9'], [7, 'm7'], [10, 'maj7'], [9, '7sus']], [[2, 'm9'], [5, 'maj7'], [0, 'add9'], [7, 'm7']]],
-    lead: ['pluck', 'marimba', 'epiano'], pad: ['warm', 'glass'], grooves: ['straight', 'bossa', 'breakbeat', 'tresillo', 'sixeight', 'reggae', 'shuffle'], arp: ['weave', 'updown'] },
+    lead: ['pluck', 'marimba', 'epiano', 'guitar', 'piano'], pad: ['warm', 'glass'], grooves: ['straight', 'bossa', 'breakbeat', 'tresillo', 'sixeight', 'reggae', 'shuffle'], arp: ['weave', 'updown'] },
   bright: { note: '明快，大调：生活小窍门、轻松的题目', tonic: 0, scale: MAJ, melody: 0.7, pace: 0.7,
     progs: [[[0, 'maj7'], [9, 'm7'], [5, 'maj7'], [7, '6']], [[0, 'add9'], [7, 'M'], [9, 'm7'], [5, 'maj7']], [[5, 'maj7'], [7, '6'], [4, 'm7'], [9, 'm7']]],
-    lead: ['pluck', 'marimba', 'bell'], pad: ['warm', 'glass'], grooves: ['four', 'disco', 'straight', 'tresillo', 'clave', 'shuffle', 'dembow'], arp: ['weave', 'updown', 'bounce'] },
+    lead: ['pluck', 'marimba', 'bell', 'guitar', 'piano'], pad: ['warm', 'glass'], grooves: ['four', 'disco', 'straight', 'tresillo', 'clave', 'shuffle', 'dembow'], arp: ['weave', 'updown', 'bounce'] },
   calm: { note: '安静，慢：自然、人体、夜晚', tonic: 9, scale: MIN, melody: 0.5, pace: 0.2,
     progs: [[[9, 'm9'], [5, 'maj7'], [0, 'maj7'], [4, 'm7']], [[9, 'm9'], [4, 'm7'], [5, 'maj7'], [0, 'add9']], [[5, 'maj9'], [0, 'add9'], [9, 'm7'], [4, 'm7']]],
-    lead: ['epiano', 'bell', 'pluck'], pad: ['warm', 'glass', 'strings'], grooves: ['ambient', 'sixeight', 'bossa', 'waltz', 'halftime', 'swing'], arp: ['slow', 'weave'] },
+    lead: ['epiano', 'bell', 'pluck', 'piano'], pad: ['warm', 'glass', 'strings'], grooves: ['ambient', 'sixeight', 'bossa', 'waltz', 'halftime', 'swing'], arp: ['slow', 'weave'] },
   warm: { note: '温暖：节日、家里的事、吃的', tonic: 7, scale: MAJ, melody: 0.7, pace: 0.5,
     progs: [[[7, 'M'], [4, 'm7'], [0, 'maj7'], [2, 'M']], [[7, 'add9'], [2, 'M'], [4, 'm7'], [0, 'maj7']], [[0, 'maj7'], [7, 'M'], [2, 'sus4'], [4, 'm7']]],
-    lead: ['pluck', 'marimba', 'epiano'], pad: ['warm', 'strings'], grooves: ['shuffle', 'bossa', 'straight', 'waltz', 'reggae', 'clave', 'sixeight'], arp: ['weave', 'updown'] },
+    lead: ['pluck', 'marimba', 'epiano', 'guitar', 'piano'], pad: ['warm', 'strings'], grooves: ['shuffle', 'bossa', 'straight', 'waltz', 'reggae', 'clave', 'sixeight'], arp: ['weave', 'updown'] },
   playful: { note: '俏皮：反常识的小实验、动物、好玩的题目', tonic: 5, scale: MAJ, melody: 0.8, pace: 0.7,
     progs: [[[5, '6'], [2, 'm7'], [10, 'maj7'], [0, '7']], [[5, 'add9'], [0, 'M'], [2, 'm7'], [10, '6']]],
-    lead: ['marimba', 'pluck'], pad: ['glass', 'warm'], grooves: ['shuffle', 'swing', 'tresillo', 'dembow', 'disco', 'clave', 'reggae'], arp: ['bounce', 'updown'] },
+    lead: ['marimba', 'pluck', 'guitar'], pad: ['glass', 'warm'], grooves: ['shuffle', 'swing', 'tresillo', 'dembow', 'disco', 'clave', 'reggae'], arp: ['bounce', 'updown'] },
   tech: { note: '科技感：数码、网络、AI、工程', tonic: 4, scale: MIN, melody: 0.35, pace: 0.6,
     progs: [[[4, 'm9'], [0, 'maj7'], [7, 'M'], [2, 'sus4']], [[4, 'm7'], [9, 'm7'], [0, 'maj7'], [11, 'm7']], [[0, 'maj9'], [2, '6'], [4, 'm7'], [4, 'm9']]],
     lead: ['square', 'pluck'], pad: ['glass', 'strings'], grooves: ['four', 'twostep', 'trap', 'breakbeat', 'halftime', 'disco'], arp: ['sixteen', 'weave'] },
@@ -121,12 +121,12 @@ export const MOODS = {
     lead: ['bell', 'pluck'], pad: ['strings', 'warm'], grooves: ['clock', 'trap', 'halftime', 'swing', 'tresillo', 'cinema'], arp: ['slow', 'weave'] },
   lofi: { note: '松弛，电钢：消费、心理、慢慢聊的题目', tonic: 3, scale: MAJ, melody: 0.5, pace: 0.4,
     progs: [[[3, 'maj9'], [0, 'm7'], [5, 'm9'], [10, '7']], [[8, 'maj7'], [7, 'm7'], [0, 'm9'], [10, '69']]],
-    lead: ['epiano', 'pluck'], pad: ['warm'], grooves: ['boombap', 'reggae', 'halftime', 'swing', 'bossa', 'shuffle'], arp: ['slow', 'bounce'] },
+    lead: ['epiano', 'pluck', 'piano', 'guitar'], pad: ['warm'], grooves: ['boombap', 'reggae', 'halftime', 'swing', 'bossa', 'shuffle'], arp: ['slow', 'bounce'] },
 };
 export const SFX_TYPES = ['blip', 'pop', 'thud', 'whoosh', 'sweep', 'rise', 'swell', 'shutter', 'bloom', 'ding', 'chime', 'sparkle', 'tick', 'count', 'click', 'tap',
   'brake', 'drop', 'up', 'zap', 'bubble', 'pour', 'wind', 'heartbeat', 'stamp', 'success', 'fail'];
-const LEADS = ['pluck', 'marimba', 'bell', 'epiano', 'square'], PADS = ['warm', 'glass', 'strings'], ARPS = ['weave', 'updown', 'bounce', 'slow', 'sixteen', 'off'];
-export const MUSIC_OPTIONS = { groove: Object.keys(GROOVES), lead: LEADS, pad: PADS, arp: ARPS };
+const LEADS = ['pluck', 'marimba', 'bell', 'epiano', 'square', 'guitar', 'piano'], COMPS = ['stab', 'skank', 'guitar', 'organ', 'nylon', 'pluck'], PADS = ['warm', 'glass', 'strings'], ARPS = ['weave', 'updown', 'bounce', 'slow', 'sixteen', 'off'];
+export const MUSIC_OPTIONS = { groove: Object.keys(GROOVES), lead: LEADS, pad: PADS, arp: ARPS, comp: COMPS };
 
 const DRUM_GAIN = 1, LEAD_CAP = 3;
 // ---- per-scene levels (pad, arp, drums, bass), crossfaded at scene boundaries
@@ -136,7 +136,7 @@ const LEVELS = {
   hero: [1, 0.85, 0.8, 1], bullets: [0.95, 0.8, 0.7, 1], steps: [0.95, 0.85, 0.75, 1], compare: [0.95, 0.7, 0.6, 1], stat: [1, 0.6, 0.5, 1],
 };
 
-function mixdown(TL, ep, { narration = true } = {}) {
+export function mixdown(TL, ep, { narration = true } = {}) {
   const N = Math.ceil(TL.total * SR);
   const bus = () => [new Float32Array(N), new Float32Array(N)];
   // music: bass · pads: sustained chords · drum: the kit · keys: chord comping · echo: plucked leads (ping-pong delay) · wet: bells, e-piano, melody (reverb) · sfx
@@ -157,7 +157,7 @@ function mixdown(TL, ep, { narration = true } = {}) {
   const R = {
     mood: moodName, groove: gName, bpm: clamp(U.bpm || Math.round(G.bpm[0] + (G.bpm[1] - G.bpm[0]) * clamp(0.5 * d[0] + 0.5 * M.pace)), 56, 150),
     key: Number.isFinite(U.key) ? clamp(U.key, -6, 6) : Math.floor(d[1] * 5) - 2, progA: Math.floor(d[2] * M.progs.length), progB: 0,
-    lead: ok(U.lead, LEADS) || of(M.lead, d[3]), pad: ok(U.pad, PADS) || of(M.pad, d[4]), arp: ok(U.arp, ARPS) || of(G.arp || M.arp, d[7]), melody: U.melody ?? M.melody, weave: Math.floor(d[8] * 3),
+    lead: ok(U.lead, LEADS) || of(M.lead, d[3]), pad: ok(U.pad, PADS) || of(M.pad, d[4]), arp: ok(U.arp, ARPS) || of(G.arp || M.arp, d[7]), comp: ok(U.comp, COMPS) || G.comp?.voice, melody: U.melody ?? M.melody, weave: Math.floor(d[8] * 3),
   };
   if (R.arp === 'sixteen' && G.steps !== 16) R.arp = 'weave';
   R.progB = (R.progA + 1 + Math.floor(d[9] * (M.progs.length - 1))) % M.progs.length;
@@ -218,15 +218,46 @@ function mixdown(TL, ep, { narration = true } = {}) {
     }
   }
 
+  // a plucked string (Karplus–Strong): a burst of filtered noise circulating in a delay line one period long, an all-pass for the
+  // fraction of a sample so it stays in tune. ring: seconds to fade by 60 dB · bright: 0 (thumb, felt) … 1 (pick) · pos: where it is plucked
+  function string(out, t0, freq, amp, pan, { ring = 1.2, bright = 0.5, pos = 0.18, dur = 2, release = 0.08 } = {}) {
+    const a = Math.max(0, Math.floor(t0 * SR)), b = Math.min(N, Math.floor((t0 + dur + release) * SR));
+    const gl = Math.cos(pan * Math.PI / 4 + Math.PI / 4), gr = Math.sin(pan * Math.PI / 4 + Math.PI / 4);
+    const P = SR / freq, L = Math.max(2, Math.floor(P - 0.6)), d = P - 0.5 - L, C = (1 - d) / (1 + d), rho = Math.pow(0.001, 1 / (freq * ring));
+    const buf = new Float32Array(L), k = Math.max(1, Math.round(L * pos)), lpK = 0.08 + 0.9 * bright;
+    let lp = 0, lp2 = 0; for (let i = 0; i < 2 * L; i++) { lp += ((rnd() * 2 - 1) - lp) * lpK; lp2 += (lp - lp2) * lpK; buf[i % L] = lp2; }      // two poles: no hiss on the attack
+    for (let i = L - 1; i >= k; i--) buf[i] -= buf[i - k];                          // plucking away from the end takes out some harmonics
+    let mean = 0; for (let i = 0; i < L; i++) mean += buf[i]; mean /= L; for (let i = 0; i < L; i++) buf[i] -= mean;
+    let i = 0, prev = 0, ax = 0, ay = 0;
+    for (let n = a; n < b; n++) {
+      const x = buf[i], avg = 0.5 * (x + prev); prev = x;
+      const y = C * avg + ax - C * ay; ax = avg; ay = y;
+      buf[i] = y * rho; if (++i === L) i = 0;
+      const u = (n - a) / SR, env = Math.min(1, u / 0.0015) * (u > dur ? Math.max(0, 1 - (u - dur) / release) : 1), v = x * env * amp * 1.6;
+      out[0][n] += v * gl; out[1][n] += v * gr;
+    }
+  }
+  // a soft (felt) piano: slightly stretched partials that die away faster the higher they are, two strings a hair apart, a dull hammer knock
+  function piano(out, t, m, a, p, len = 1.2) {
+    const f = hz(m), dur = Math.min(Math.max(len, 0.5), 2.4), top = m > 84 ? 3 : 6;
+    for (let n = 1; n <= top; n++) {
+      const fn = f * n * Math.sqrt(1 + 0.0004 * n * n), g = Math.pow(n, -1.5) * (n === 2 ? 1.3 : 1);
+      for (const det of [-0.0007, 0.0007]) tone(out, t, dur, fn * (1 + det), a * 0.55 * g, p + det * 300, { attack: 0.003, decay: 1.6 / (0.7 + 0.5 * n) * (m < 60 ? 1.5 : 1), release: 0.35 });
+    }
+    noiseBurst(out, t, 0.03, a * 0.12, p, { f0: 900, f1: 900, qv: 0.7, decay: 0.008 });
+  }
+
   // ---- instruments
   const LEAD = {
+    guitar: (t, m, a, p) => string(echo, t, hz(m), a * 1.1, p, { ring: 2.2, bright: 0.35, pos: 0.2, dur: 1.8 }),
+    piano: (t, m, a, p, len) => piano(wet, t, m, a * 1.1, p, len),
     pluck: (t, m, a, p) => tone(echo, t, 0.5, hz(m), a, p, { harm: [1, 0.4, 0.14], attack: 0.004, decay: 0.2, release: 0.3 }),
     marimba: (t, m, a, p) => { tone(echo, t, 0.4, hz(m), a * 1.15, p, { harm: [1, 0, 0, 0.3], attack: 0.002, decay: 0.14, release: 0.2 }); tone(echo, t, 0.04, hz(m) * 9, a * 0.12, p, { attack: 0.001, decay: 0.008, release: 0.02 }); },
     square: (t, m, a, p) => tone(echo, t, 0.22, hz(m), a * 0.7, p, { harm: [1, 0, 0.33, 0, 0.2, 0, 0.14], attack: 0.003, decay: 0.12, release: 0.08 }),
     bell: (t, m, a, p) => { for (const [r, g, dc] of [[1, 1, 0.9], [2.01, 0.45, 0.6], [2.76, 0.3, 0.4], [5.4, 0.14, 0.2]]) tone(wet, t, 1.6, hz(m) * r, a * 0.8 * g, p, { attack: 0.002, decay: dc, release: 0.4 }); },
     epiano: (t, m, a, p) => { tone(wet, t, 0.9, hz(m), a * 1.1, p, { harm: [1, 0.45, 0.08, 0.04], attack: 0.004, decay: 0.55, release: 0.4 }); tone(wet, t, 0.06, hz(m) * 7, a * 0.1, p, { attack: 0.001, decay: 0.02, release: 0.03 }); },
   };
-  const lead = LEAD[R.lead], other = LEAD[['bell', 'epiano'].includes(R.lead) ? 'pluck' : R.lead === 'square' ? 'bell' : 'epiano'];       // the melody takes a contrasting voice
+  const lead = LEAD[R.lead], other = LEAD[{ bell: 'pluck', epiano: 'pluck', square: 'bell', guitar: 'piano', piano: 'guitar' }[R.lead] || 'epiano'];       // the melody takes a contrasting voice
   const PAD = {
     warm: (t0, m, i, lvl) => { for (const det of [-0.06, 0.06]) tone(pads, t0 - 0.4, CH + 0.2, hz(m + det), 0.05, (i - 1.5) * 0.5 + det * 6, { harm: [1, 0.32, 0.16, 0.06], attack: 1.4, release: 2.2, lvl }); },
     glass: (t0, m, i, lvl) => { tone(pads, t0 - 0.3, CH + 0.1, hz(m), 0.055, (i - 1.5) * 0.55, { harm: [1, 0, 0.22, 0, 0.07], attack: 0.9, release: 2.4, lvl }); tone(pads, t0 - 0.3, CH + 0.1, hz(m + 12.05), 0.018, (1.5 - i) * 0.55, { attack: 1.2, release: 2.4, lvl }); },
@@ -337,7 +368,7 @@ function mixdown(TL, ep, { narration = true } = {}) {
           if (G.bass.voice === 'sub') tone(music, t, n * STEP * 0.94, hz(note[bc]), 0.19, 0, { harm: [1, 0.4, 0.18, 0.07], attack: 0.03, release: 0.25, lvl: x => bassLvl(x) * fadeOut(x) });
           else BASS[G.bass.voice](t, note[bc], (bc === 'R' ? 0.24 : st === 0 ? 0.21 : 0.17) * bl, n * STEP);
         }
-        if (G.comp) { const v = VEL[cell(G.comp.pat, bar, st)], cl = compLvl(t); if (v && cl >= 0.1) COMP[G.comp.voice](t + (rnd() - 0.5) * 0.004, pad, 0.05 * v * cl); }
+        if (G.comp) { const v = VEL[cell(G.comp.pat, bar, st)], cl = compLvl(t); if (v && cl >= 0.1) COMP[R.comp](t + (rnd() - 0.5) * 0.004, pad, 0.05 * v * cl, st); }
       }
       // every fourth bar ends on a fill and the next one opens with a cymbal; the cinema kit swells into it instead
       const end = (bar + 1) * BAR, lvE = drumOn(end - 0.05);
@@ -364,7 +395,7 @@ function mixdown(TL, ep, { narration = true } = {}) {
     rise: (t, o) => noiseBurst(sfx, t, o.dur ?? 1.2, o.amp ?? 0.14, 0, { f0: 500, f1: 4500, qv: 2, shape: 'ramp' }),
     swell: (t, o) => noiseBurst(sfx, t - (o.dur ?? 0.8), o.dur ?? 0.8, o.amp ?? 0.22, o.pan ?? 0, { f0: 2500, f1: 7500, qv: 0.9, shape: 'ramp', grow: true }),      // a reversed cymbal that ends at t
     shutter: (t, o) => noiseBurst(sfx, t, 0.09, o.amp ?? 0.2, 0, { f0: 5000, f1: 5000, qv: 1, decay: 0.02 }),
-    bloom: (t, o) => tone(sfx, t, 1.6, hz(o.note ?? top(t)[3] + 12), o.amp ?? 0.1, 0, { harm: [1, 0.5, 0.25], attack: 0.01, decay: 0.7, release: 0.5 }),
+    bloom: (t, o) => [0, 1, 2].forEach(i => { let m = (o.note ?? top(t)[0] + 12) + (o.note ? [0, 4, 7][i] : top(t)[i] - top(t)[0]); if (m > 84) m -= 12; tone(wet, t - 0.15 + i * 0.07, 2.4, hz(m), bright(o.amp, 0.1) * 0.5, (i - 1) * 0.35, { harm: [1, 0.12], attack: 0.4, release: 1.2 }); }),      // a chord that breathes in: no attack, so it never clicks (a struck one sounded like a "da")
     ding: (t, o) => soft(t, o.note ?? top(t)[3] + 12, bright(o.amp, 0.12), o.pan ?? 0),
     chime: (t, o) => [0, 2, 3].forEach((ix, i) => soft(t + i * 0.09, (o.note ?? top(t)[ix] + 12) + (o.note ? [0, 4, 7][i] : 0), bright(o.amp, 0.1) * (0.8 + i * 0.1), (i - 1) * 0.4)),
     sparkle: (t, o) => { for (let i = 0; i < (o.n ?? 7); i++) tone(sfx, t + i * (o.dur ?? 0.6) / (o.n ?? 7) * (0.8 + 0.4 * rnd()), 0.05, hz(top(t)[Math.floor(rnd() * 4)] + 24), bright(o.amp, 0.07) * (0.6 + 0.4 * rnd()), rnd() * 1.6 - 0.8, { attack: 0.006, decay: 0.06, release: 0.08 }); },
@@ -479,7 +510,7 @@ function mixdown(TL, ep, { narration = true } = {}) {
       out[n * 2 + ch] = Math.round(Math.tanh((vo + back) * 1.05) * 32000 * 0.97);
     }
   }
-  const recipe = `mood=${R.mood} groove=${R.groove} bpm=${R.bpm} key=${R.key >= 0 ? '+' : ''}${R.key} lead=${R.lead} pad=${R.pad} arp=${R.arp}`;
+  const recipe = `mood=${R.mood} groove=${R.groove} bpm=${R.bpm} key=${R.key >= 0 ? '+' : ''}${R.key} lead=${R.lead} pad=${R.pad} arp=${R.arp}${R.comp ? ` comp=${R.comp}` : ''}`;
   const probe = `gM=${gM.toFixed(2)} gE=${gE.toFixed(2)} drums ${(20 * Math.log10(rms(drum) * gD / (rms(music) * gM))).toFixed(1)} dB vs bass+pads`;
   return { out, N, recipe, probe, levels: sN ? `voice ${db(vSq / sN).toFixed(1)} dB vs backing ${db(bSq / sN).toFixed(1)} dB while speaking` : '' };
 }

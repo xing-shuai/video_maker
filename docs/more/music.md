@@ -37,7 +37,8 @@
 | `ambient` | 几乎没有鼓：只有一下很轻的脉搏 | 66–84 |
 | `clock` | 钟摆：滴答声打拍子，偶尔一下闷鼓 | 76–90 |
 
-`music` 里还可以指定（都可省略）：`lead`（主奏：`pluck` 拨弦 | `marimba` 马林巴 | `bell` 钟 | `epiano` 电钢 | `square` 芯片音）、
+`music` 里还可以指定（都可省略）：`lead`（主奏：`pluck` 拨弦 | `marimba` 马林巴 | `bell` 钟 | `epiano` 电钢 | `square` 芯片音 | `guitar` 木吉他 | `piano` 钢琴）、
+`comp`（伴奏的和弦乐器，只在本来有伴奏的律动里起作用：`stab` | `skank` | `guitar` | `organ` | `nylon` | `pluck`）、
 `pad`（铺底：`warm` | `glass` | `strings`）、`arp`（琶音：`weave` | `updown` | `bounce` | `slow` | `sixteen` | `off`）、
 `bpm`、`key`（移调的半音数，-6…6）、`melody`（旋律音量 0–1，0 是不要旋律）、`seed`（换一个数字 = 重新摇一次其余的搭配）。
 用户说某一期的音乐不好听时：先换 `groove`，再不行换 `mood` 或改 `seed`，然后 `tools/build.sh episodes/<id> --audio`（只换声音，不重渲画面，几十秒）。
