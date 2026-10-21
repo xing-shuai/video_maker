@@ -1,0 +1,40 @@
+{
+  "date":"2026-10-22",
+  "title":"蜂蜜为什么会结出白色颗粒？",
+  "publishTitle":"蜂蜜放着放着变成沙，罐里发生了什么",
+  "tag":"厨房里的变化",
+  "origin":"日常",
+  "why":"秋凉时早上打开储存的蜂蜜发现颗粒，是具体的厨房经历。已查看两类热榜聚合、天气与科技赛事检索；时政与明星话题过滤，赛事与本题无直接机制关联，不硬贴热点。霜降临近但不把结晶说成低温越低越快。无待做点题。",
+  "field":"厨房",
+  "principle":"蜂蜜是过饱和糖溶液，葡萄糖从液相析出并形成晶体，晶体增多改变质地；结晶速度取决于糖比例、温度和晶核，不能凭结晶判断真假。",
+  "keywords":["蜂蜜结晶","葡萄糖析出","过饱和溶液","晶核"],
+  "format":"portrait","look":"kraft","art":"sketch","theme":"forest","mood":"bright","music":{"groove":"ambient"},"voice":"breeze-ruorou","transition":"mix","structure":"line","signoff":false,
+  "moment":"秋凉的早晨，你在厨房打开蜂蜜罐，拿勺子一挖，原先流动的蜜变成了浅色颗粒。",
+  "cover":{"title":"蜂蜜\n*变沙了*？","layout":"bigtype","style":"outline","draw":"cover","badge":"蜂蜜结晶","colors":["#153C39","#FFD35C"],"hi":"#FFD35C"},
+  "sources":[
+    {"title":"FAO：Value-added products from beekeeping，2.2 Crystallization","url":"https://www.fao.org/4/w0076e/w0076e04.htm"},
+    {"title":"University of Arkansas Extension：Honey production in Arkansas","url":"https://www.uaex.uada.edu/farm-ranch/special-programs/beekeeping/honey.aspx"},
+    {"title":"European Commission：Methods for verifying honey authenticity","url":"https://knowledge-for-policy.ec.europa.eu/methods-verifying-honey-authenticity_en"},
+    {"title":"CDC：Foods and drinks to avoid or limit","url":"https://www.cdc.gov/infant-toddler-nutrition/foods-and-drinks/foods-and-drinks-to-avoid-or-limit.html"}
+  ],
+  "scenes":[
+    {"type":"title","props":{"style":"cold","moment":"moment","showTitle":false,"title":"蜂蜜怎么*变成沙*？","motif":"bokeh"},"cues":[
+      {"say":"同一罐蜜，能变成沙——早上你在厨房一挖，勺子里全是颗粒。"},
+      {"say":"蜂蜜没加东西，为什么自己变硬了？"}
+    ]},
+    {"type":"hero","transition":"iris","props":{"name":"crystals","chapter":"糖从蜜里析出","fallback":{"type":"flow","props":{"nodes":[{"id":"a","label":"糖溶在蜜里","x":500,"y":100},{"id":"b","label":"葡萄糖析出","x":500,"y":500},{"id":"c","label":"结晶增多","x":500,"y":900}],"links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":1}]}}},"cues":[
+      {"say":"先看罐里：蜂蜜含糖多、水少，是一种过饱和的糖溶液。"},
+      {"say":"其中一部分葡萄糖会从液体里析出，排列成小晶体，这就叫结晶。"},
+      {"say":"晶体越来越多，原来流动的蜜就变稠、变硬，所以你挖到了沙粒感。","gap":0.7},
+      {"say":"结晶本身不等于变质。不过，一岁以内的宝宝不能吃蜂蜜。","gap":1.3}
+    ]},
+    {"type":"hero","transition":"push","props":{"name":"conditions","chapter":"不只看冷热","fallback":{"type":"statement","props":{"text":"糖比例、温度和晶核\n都会影响结晶"}}},"cues":[
+      {"say":"结晶快慢不同，葡萄糖比例、温度和花粉这类微粒，都会影响它。"},
+      {"say":"微粒能提供结晶起点。但不是越冷越快，更不能靠结不结晶判断真假。","gap":0.6}
+    ]},
+    {"type":"statement","props":{"moment":"moment","text":"从液体里*结晶*\n不是凭空加了糖","motif":"bokeh"},"cues":[
+      {"say":"下次你早上挖到颗粒，先想起葡萄糖结晶，别只凭这一勺给蜂蜜判真假。"}
+    ]}
+  ],
+  "sfx":[{"scene":0,"cue":0,"at":0,"dt":1.0,"type":"tap","amp":0.1},{"scene":1,"cue":0,"at":0.2,"type":"whoosh","amp":0.07},{"scene":1,"cue":1,"at":0.5,"type":"click","amp":0.09},{"scene":1,"cue":2,"at":0.35,"type":"count","n":4,"dur":1.0,"amp":0.07},{"scene":1,"cue":3,"at":0.5,"type":"ding","amp":0.07},{"scene":2,"cue":1,"at":0.1,"type":"pop","amp":0.08}]
+}
