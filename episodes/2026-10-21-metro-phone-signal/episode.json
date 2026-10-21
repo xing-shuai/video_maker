@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-21",
+  "title": "地铁在地下，手机为什么有信号？",
+  "publishTitle": "地铁里能刷手机，信号不是从头顶硬穿下来的",
+  "tag": "地铁通信",
+  "origin": "日常",
+  "why": "用户指定；每天通勤进隧道仍能刷手机，用沿线分布的无线覆盖解释地下信号。两期按用户顺序制作，均安排10月21日。",
+  "field": "网络通信",
+  "principle": "地下通信设备将运营商信号接入隧道，漏泄电缆的外导体开孔使射频信号沿线辐射和耦合接收，形成分布式天线覆盖，而非依赖地面电波穿透厚土层。",
+  "keywords": ["地铁通信", "漏泄电缆", "分布式天线", "隧道覆盖"],
+  "look": "night", "art": "neon", "theme": "ice", "mood": "tech",
+  "music": {"groove": "twostep"}, "voice": "breeze-casual-m", "transition": "mix", "format": "portrait",
+  "structure": "line", "signoff": false,
+  "moment": "通勤坐在地铁车厢里，窗外进入漆黑的隧道，手里手机的视频仍在播放。",
+  "cover": {"title": "地下很深\n信号*还在*？", "style": "outline", "layout": "lens", "badge": "地铁里", "draw": "cover", "colors": ["#063E52", "#FFE362"], "hi": "#FFE362"},
+  "sources": [
+    {"title": "科技日报：5G开进地铁，信号会不会断断续续（网信办转载）", "url": "https://www.cac.gov.cn/2019-07/01/c_1124692229.htm"},
+    {"title": "北京市政府：关于加强地铁列车网络信号的建议，地铁运营公司答复", "url": "https://www.beijing.gov.cn/hudong/jianyi/dxjy/detail/detail_9527.html"},
+    {"title": "CDC/NIOSH：Advanced Wireless Communication and Tracking Tutorial，2.2 Leaky Feeder", "url": "https://archive.cdc.gov/www_cdc_gov/niosh/mining/content/emergencymanagementandresponse/commtracking/advcommtrackingtutorial2.html"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "title": "地下信号从哪来", "kicker": "每日一问", "motif": "wave"}, "cues": [
+      {"say": "窗外全黑，你在地铁里刷的视频却没断。"},
+      {"say": "手机信号，怎么送进地下？"}
+    ]},
+    {"type": "hero", "props": {"name": "coverage", "chapter": "沿线送信号", "transition": "iris", "fallback": {"type": "flow", "props": {"heading": "专门的地下覆盖", "nodes": [{"id":"a","label":"通信设备","x":300,"y":100},{"id":"b","label":"漏缆","x":300,"y":450},{"id":"c","label":"手机","x":700,"y":800}],"links":[{"from":"a","to":"b","at":1},{"from":"b","to":"c","at":3}]}}}, "cues": [
+      {"say": "地面电波穿过土层和钢筋混凝土会变弱，地下另有专门覆盖。"},
+      {"say": "运营商先通过传输线路，把通信信号送到地下的无线设备，再接到沿线的覆盖系统。", "sub": "信号经传输线路送到地下设备\n再接入沿线覆盖系统"},
+      {"say": "隧道里常沿墙铺一种长电缆，叫漏泄电缆，简称漏缆。"},
+      {"say": "它的金属外导体留有特意设计的缝隙，电波能沿途向外辐射。", "gap": 0.7},
+      {"say": "手机就在附近收发信号，不必隔着厚土层找地面基站。"}
+    ]},
+    {"type": "hero", "props": {"name": "twoWay", "chapter": "收发都能用", "fallback": {"type": "flow", "props": {"heading": "收发双向", "nodes": [{"id":"a","label":"漏缆","x":300,"y":250},{"id":"b","label":"手机","x":650,"y":650}],"links":[{"from":"a","to":"b","at":0},{"from":"b","to":"a","at":1}]}}}, "cues": [
+      {"say": "这属于分布式天线覆盖：同一条漏缆既向外辐射，也把手机发回的电波接收进去，交给通信设备。", "sub": "分布式天线覆盖\n漏缆既能辐射，也能接收电波"},
+      {"say": "所以你坐车往前走，通信能沿隧道延续，不只靠洞口那一点信号。"},
+      {"say": "并非所有线路都用漏缆，也有专门天线；体验还看覆盖和客流。"}
+    ]},
+    {"type": "statement", "props": {"text": "不是硬穿地面\n是网络*铺到身旁*", "moment": "moment", "motif": "wave"}, "cues": [
+      {"say": "下次你在地下刷手机，别只看头顶，网络早就铺到了身旁。"}
+    ]}
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0,"dt":1.0,"type":"tap","amp":0.09},
+    {"scene":1,"cue":0,"at":0.55,"type":"drop","amp":0.06},
+    {"scene":1,"cue":1,"at":0.6,"type":"click","amp":0.07},
+    {"scene":1,"cue":3,"at":0.7,"type":"sweep","amp":0.06},
+    {"scene":2,"cue":0,"at":0.6,"type":"blip","amp":0.07},
+    {"scene":2,"cue":1,"at":0.35,"type":"wind","amp":0.05,"dur":1.1}
+  ]
+}
