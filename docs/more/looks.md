@@ -25,13 +25,13 @@
 | art | 效果 | 相配的 look |
 |---|---|---|
 | `flat` | 平涂：色块干净，没有额外处理 | 全部 |
-| `sketch` | 手绘：整幅画面的线条轻微歪扭，像手画的，固定不动、不逐帧抖，文字保持清晰（渲染慢约七成） | paper、chalk、kraft、ink、cream、sky |
+| `sketch` | 手绘底纹：保留所选风格的纸面或粉笔纹理，不位移、不扭曲线条与文字 | paper、chalk、kraft、ink、cream、sky |
 | `comic` | 漫画描边：每个实心形状外加一圈粗黑边 | pop、cream、paper、kraft、white、sky |
 | `cutout` | 剪纸叠层：每个实心形状带投影，像一层层纸叠着。和 `collage` 是一套 | cream、kraft、paper、pop、dusk、sky、white、collage |
 | `line` | 线稿：实心形状只画轮廓，里面是它自己颜色的淡底 | blueprint、chalk、paper、ink、crt、white、sky |
-| `pen` | 钢笔手绘：每个实心形状自动得到马克笔填色（和描边略微错位）和两遍钢笔描边，每条线描两遍，线条略带手画的歪扭（固定不动，不逐帧抖），文字和照片 / 视频素材保持不动（渲染慢约七成）。和 `notebook` 是一套 | notebook、paper、kraft、ink、cream、sky、white |
-| `crayon` | 蜡笔：每个实心形状像用蜡笔涂出来的——看得见斜着涂的笔触，纸从蜡里透出一粒粒白——外面一圈深紫的蜡笔线，线也是蜡笔线；线条略带手画的歪扭（固定不动，不逐帧抖），文字和照片 / 视频素材保持不动（渲染慢约七成）。和 `storybook` 是一套 | storybook、cream、paper、kraft、sky、white |
-| `lineart` | 黑白线稿：每个实心形状变成一张纸——淡淡一层它自己的颜色（橙色深一点，黑色的改成斜线排线）、两遍黑色钢笔描边、右下一道斜线阴影；橙色的线带一圈荧光笔晕；线条略带歪扭（不逐帧抖），压在色块上的浅色字改用黑色，文字和照片 / 视频素材保持不动；半透明的条（图片署名、遮罩）不变（渲染慢约七成）。和 `lineart` 风格是一套 | lineart、white、paper、notebook |
-| `doodle` | 简笔线条：每个实心形状只剩黑色轮廓，颜色变成里面的斜线，原本压在色块上的字改用黑色；线条略带歪扭（不逐帧抖），文字和照片 / 视频素材保持不动（渲染慢约七成）。和 `memo` 是一套 | memo、notebook、paper、white |
+| `pen` | 钢笔手绘：每个实心形状自动得到马克笔填色（和描边略微错位）和两遍钢笔描边，每条线描两遍；几何比例不变，文字和照片 / 视频素材保持清晰。和 `notebook` 是一套 | notebook、paper、kraft、ink、cream、sky、white |
+| `crayon` | 蜡笔：每个实心形状像用蜡笔涂出来的——看得见斜着涂的笔触，纸从蜡里透出一粒粒白——外面一圈深紫的蜡笔线，线也是蜡笔线；几何比例不变，文字和照片 / 视频素材保持清晰。和 `storybook` 是一套 | storybook、cream、paper、kraft、sky、white |
+| `lineart` | 黑白线稿：每个实心形状变成一张纸——淡淡一层它自己的颜色（橙色深一点，黑色的改成斜线排线）、两遍黑色钢笔描边、右下一道斜线阴影；橙色的线带一圈荧光笔晕；几何比例不变，压在色块上的浅色字改用黑色，文字和照片 / 视频素材保持清晰；半透明的条（图片署名、遮罩）不变。和 `lineart` 风格是一套 | lineart、white、paper、notebook |
+| `doodle` | 简笔线条：每个实心形状只剩黑色轮廓，颜色变成里面的斜线，原本压在色块上的字改用黑色；几何比例不变，文字和照片 / 视频素材保持清晰。和 `memo` 是一套 | memo、notebook、paper、white |
 | `neon` | 霓虹光管：每条线带自己颜色的辉光 | night、dusk、crt、blueprint、chalk |
 | `pixel` | 像素：画面变成大像素块，文字在上面保持清晰 | crt、night、dusk |
