@@ -1,0 +1,48 @@
+{
+  "date":"2026-10-22",
+  "title":"听自己的录音，为什么觉得陌生？",
+  "publishTitle":"你嫌陌生的那段录音，少了一条传声的路",
+  "tag":"声音的两条路",
+  "origin":"日常",
+  "why":"晚上重听自己刚发的手机语音，是人人熟悉的经历；骨传导与空气传声的路径差异可以连续画出来。今日点题与用户排题均无待做；霜降、冷空气相关的凝结、低温手机和衣物保温与往期机制重复，猎户座流星雨优先级低于日常。第二期避开第一期厨房及最近工程领域，不硬贴未经核实的热榜新闻。",
+  "field":"声音",
+  "principle":"说话时自声由空气传声和经头部骨骼组织的骨传导共同感知，骨传导使低频成分相对突出；普通麦克风主要拾取空气声，回放缺少说话时的骨传导成分而显陌生，设备也会影响音色。",
+  "keywords":["录音陌生","自声感知","骨传导","空气传声","低频音色"],
+  "format":"portrait","look":"paper","art":"pen","theme":"violet","mood":"mystery","music":{"groove":"swing"},"voice":"breeze-casual-f","transition":"mix","structure":"line","signoff":false,
+  "moment":"晚上你坐在家里的桌前，点开刚发出去的手机语音，听见自己的录音却觉得像别人。",
+  "cover":{"title":"我的录音\n*像别人*","layout":"comic","style":"block","draw":"cover","say":"这谁？","punct":"？","colors":["#67399B","#FFE17D"],"hi":"#FFF075"},
+  "sources":[
+    {"title":"Scientific American：Why does my voice sound so different when it is recorded and played back?（华盛顿大学医学院耳鼻喉学者Timothy E. Hullar解答）","url":"https://www.scientificamerican.com/article/why-does-my-voice-sound-different/"},
+    {"title":"Orepic et al. (2023)：Bone conduction facilitates self-other voice discrimination，Royal Society Open Science","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9929504/"},
+    {"title":"University of Tokyo：Why do recordings of one's own voice sound so strange?（搜索交叉核对，直连页面未取到）","url":"https://www.u-tokyo.ac.jp/focus/en/features/z1304_00237.html"}
+  ],
+  "scenes":[
+    {"type":"title","props":{"style":"cold","moment":"moment","showTitle":false,"title":"录音里怎么*不像自己*？","motif":"rings"},"cues":[
+      {"say":"录音里的你，像换了个人——晚上你坐在桌前，点开刚发的语音。"},
+      {"say":"手机没开变声，为什么不像你平时听到的自己？"}
+    ]},
+    {"type":"hero","transition":"curtain","props":{"name":"routes","chapter":"你听到两条路","fallback":{"type":"flow","props":{"nodes":[{"id":"a","label":"说话","x":500,"y":100},{"id":"b","label":"空气传声","x":200,"y":500},{"id":"c","label":"骨传导","x":800,"y":500},{"id":"d","label":"内耳","x":500,"y":900}],"links":[{"from":"a","to":"b","at":0},{"from":"b","to":"d","at":0},{"from":"a","to":"c","at":1},{"from":"c","to":"d","at":1}]}}},"cues":[
+      {"say":"你开口时，声音先在空气里传播，经过外耳、鼓膜和中耳，传进内耳。"},
+      {"say":"还有一路振动，通过头部的骨骼和组织传到内耳，这叫骨传导。"},
+      {"say":"头部的传声特性，让低频成分更突出，所以你听着往往更低沉、厚实。"},
+      {"say":"你熟悉的自己，是空气传声和骨传导叠在一起的声音。","gap":1.2}
+    ]},
+    {"type":"hero","transition":"wipe","props":{"name":"playback","chapter":"录音少了哪条","fallback":{"type":"flow","props":{"nodes":[{"id":"a","label":"空气声音","x":500,"y":100},{"id":"b","label":"麦克风记录","x":500,"y":500},{"id":"c","label":"播放到耳朵","x":500,"y":900}],"links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":1}]}}},"cues":[
+      {"say":"手机的麦克风主要记录空气里的声音，没把头里面那条路也录进去。"},
+      {"say":"回放时，少了你说话时那部分骨传导，听起来就可能更单薄、更陌生。","gap":1.2},
+      {"say":"当然，手机和播放设备也会改变音色，录音不是别人听到的绝对原样。"}
+    ]},
+    {"type":"statement","props":{"moment":"moment","text":"不是换了人\n是少了*一条传声路*","motif":"rings"},"cues":[
+      {"say":"下次你夜里重听语音，别急着怪手机：你熟悉的声音，本来就多一条传来的路。","sub":"下次重听语音，别急着怪手机：熟悉的声音，本来就多一条传声路。"}
+    ]}
+  ],
+  "sfx":[
+    {"scene":0,"cue":0,"at":0,"dt":1.1,"type":"tap","amp":0.1},
+    {"scene":1,"cue":0,"at":0.3,"type":"sweep","amp":0.06},
+    {"scene":1,"cue":1,"at":0.3,"type":"thud","amp":0.05},
+    {"scene":1,"cue":2,"at":0.3,"type":"bloom","amp":0.07},
+    {"scene":1,"cue":3,"at":0.5,"type":"chime","amp":0.07},
+    {"scene":2,"cue":0,"at":0.2,"type":"click","amp":0.07},
+    {"scene":2,"cue":1,"at":0.1,"type":"drop","amp":0.06}
+  ]
+}
