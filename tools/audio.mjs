@@ -82,6 +82,12 @@ export const GROOVES = {
   clave: { note: '非洲—古巴：木鱼打 3-2 克拉维，康加鼓对话', bpm: [98, 110], steps: 16, step: 0.25, chordBars: 2, kit: 'perc', fill: 'conga', pad: 0.5, arp: ['off', 'bounce', 'slow'],
     drums: { kick: 'X.....x...X.....', clave: 'x..x..x...x.x...', shaker: 'xxoxxxoxxxoxxxox', congaH: '....x..x....x.x.', congaL: '..x.......x.....' },
     bass: { voice: 'round', pat: 'r.....r..5.r....' }, comp: { voice: 'pluck', pat: '.x..x...x..x....' } },
+  drift: { note: '轻摆：只有很轻的底鼓和沙锤，尼龙弦吉他伴奏，没有军鼓', bpm: [84, 98], steps: 16, step: 0.25, chordBars: 2, kit: 'lofi', fill: null, pad: 0.8, arp: ['weave', 'slow'],
+    drums: { kick: 'o.......o.......', shaker: '..o...o...o...o.' },
+    bass: { voice: 'upright', pat: 'r.......5.......|r.......5...a...' }, comp: { voice: 'nylon', pat: 'x.....x...x.....' } },
+  cradle: { note: '摇篮 6/8：只有很轻的底鼓和沙锤，没有军鼓', bpm: [96, 116], steps: 6, step: 0.5, chordBars: 2, kit: 'lofi', fill: null, pad: 0.9, arp: ['updown', 'weave'],
+    drums: { kick: 'o.....', shaker: '.o..o.' },
+    bass: { voice: 'round', pat: 'r.....|r....a' } },
   cinema: { note: '电影感：低沉的大鼓和镲的渐强，没有军鼓', bpm: [70, 84], steps: 16, step: 0.25, chordBars: 2, kit: 'cinema', fill: 'toms', pad: 1, arp: ['slow', 'updown'],
     drums: { tomL: 'X.....x...x.....|X.....x...x.xx..', tomH: '................|............x...' },
     bass: { voice: 'sub', pat: 'r...............' } },
@@ -97,16 +103,16 @@ export const GROOVES = {
 export const MOODS = {
   curious: { note: '好奇，小调，轻快：大多数“为什么”类题目', tonic: 2, scale: MIN, melody: 0.6, pace: 0.5,
     progs: [[[2, 'm9'], [10, 'maj9'], [5, 'maj9'], [0, '69']], [[2, 'm9'], [7, 'm7'], [10, 'maj7'], [9, '7sus']], [[2, 'm9'], [5, 'maj7'], [0, 'add9'], [7, 'm7']]],
-    lead: ['pluck', 'marimba', 'epiano', 'guitar', 'piano'], pad: ['warm', 'glass'], grooves: ['straight', 'bossa', 'breakbeat', 'tresillo', 'sixeight', 'reggae', 'shuffle'], arp: ['weave', 'updown'] },
+    lead: ['pluck', 'marimba', 'epiano', 'guitar', 'piano'], pad: ['warm', 'glass'], grooves: ['straight', 'bossa', 'breakbeat', 'tresillo', 'sixeight', 'reggae', 'shuffle', 'drift'], arp: ['weave', 'updown'] },
   bright: { note: '明快，大调：生活小窍门、轻松的题目', tonic: 0, scale: MAJ, melody: 0.7, pace: 0.7,
     progs: [[[0, 'maj7'], [9, 'm7'], [5, 'maj7'], [7, '6']], [[0, 'add9'], [7, 'M'], [9, 'm7'], [5, 'maj7']], [[5, 'maj7'], [7, '6'], [4, 'm7'], [9, 'm7']]],
-    lead: ['pluck', 'marimba', 'bell', 'guitar', 'piano'], pad: ['warm', 'glass'], grooves: ['four', 'disco', 'straight', 'tresillo', 'clave', 'shuffle', 'dembow'], arp: ['weave', 'updown', 'bounce'] },
+    lead: ['pluck', 'marimba', 'bell', 'guitar', 'piano'], pad: ['warm', 'glass'], grooves: ['four', 'disco', 'straight', 'tresillo', 'clave', 'shuffle', 'dembow', 'drift'], arp: ['weave', 'updown', 'bounce'] },
   calm: { note: '安静，慢：自然、人体、夜晚', tonic: 9, scale: MIN, melody: 0.5, pace: 0.2,
     progs: [[[9, 'm9'], [5, 'maj7'], [0, 'maj7'], [4, 'm7']], [[9, 'm9'], [4, 'm7'], [5, 'maj7'], [0, 'add9']], [[5, 'maj9'], [0, 'add9'], [9, 'm7'], [4, 'm7']]],
-    lead: ['epiano', 'bell', 'pluck', 'piano'], pad: ['warm', 'glass', 'strings'], grooves: ['ambient', 'sixeight', 'bossa', 'waltz', 'halftime', 'swing'], arp: ['slow', 'weave'] },
+    lead: ['epiano', 'bell', 'pluck', 'piano'], pad: ['warm', 'glass', 'strings'], grooves: ['ambient', 'sixeight', 'bossa', 'waltz', 'halftime', 'swing', 'drift', 'cradle'], arp: ['slow', 'weave'] },
   warm: { note: '温暖：节日、家里的事、吃的', tonic: 7, scale: MAJ, melody: 0.7, pace: 0.5,
     progs: [[[7, 'M'], [4, 'm7'], [0, 'maj7'], [2, 'M']], [[7, 'add9'], [2, 'M'], [4, 'm7'], [0, 'maj7']], [[0, 'maj7'], [7, 'M'], [2, 'sus4'], [4, 'm7']]],
-    lead: ['pluck', 'marimba', 'epiano', 'guitar', 'piano'], pad: ['warm', 'strings'], grooves: ['shuffle', 'bossa', 'straight', 'waltz', 'reggae', 'clave', 'sixeight'], arp: ['weave', 'updown'] },
+    lead: ['pluck', 'marimba', 'epiano', 'guitar', 'piano'], pad: ['warm', 'strings'], grooves: ['shuffle', 'bossa', 'straight', 'waltz', 'reggae', 'clave', 'sixeight', 'drift', 'cradle'], arp: ['weave', 'updown'] },
   playful: { note: '俏皮：反常识的小实验、动物、好玩的题目', tonic: 5, scale: MAJ, melody: 0.8, pace: 0.7,
     progs: [[[5, '6'], [2, 'm7'], [10, 'maj7'], [0, '7']], [[5, 'add9'], [0, 'M'], [2, 'm7'], [10, '6']]],
     lead: ['marimba', 'pluck', 'guitar'], pad: ['glass', 'warm'], grooves: ['shuffle', 'swing', 'tresillo', 'dembow', 'disco', 'clave', 'reggae'], arp: ['bounce', 'updown'] },
@@ -121,7 +127,7 @@ export const MOODS = {
     lead: ['bell', 'pluck'], pad: ['strings', 'warm'], grooves: ['clock', 'trap', 'halftime', 'swing', 'tresillo', 'cinema'], arp: ['slow', 'weave'] },
   lofi: { note: '松弛，电钢：消费、心理、慢慢聊的题目', tonic: 3, scale: MAJ, melody: 0.5, pace: 0.4,
     progs: [[[3, 'maj9'], [0, 'm7'], [5, 'm9'], [10, '7']], [[8, 'maj7'], [7, 'm7'], [0, 'm9'], [10, '69']]],
-    lead: ['epiano', 'pluck', 'piano', 'guitar'], pad: ['warm'], grooves: ['boombap', 'reggae', 'halftime', 'swing', 'bossa', 'shuffle'], arp: ['slow', 'bounce'] },
+    lead: ['epiano', 'pluck', 'piano', 'guitar'], pad: ['warm'], grooves: ['boombap', 'reggae', 'halftime', 'swing', 'bossa', 'shuffle', 'drift', 'ambient'], arp: ['slow', 'bounce'] },
 };
 export const SFX_TYPES = ['blip', 'pop', 'thud', 'whoosh', 'sweep', 'rise', 'swell', 'shutter', 'bloom', 'ding', 'chime', 'sparkle', 'tick', 'count', 'click', 'tap',
   'brake', 'drop', 'up', 'zap', 'bubble', 'pour', 'wind', 'heartbeat', 'stamp', 'success', 'fail'];
@@ -415,29 +421,17 @@ export function mixdown(TL, ep, { narration = true } = {}) {
     success: (t, o) => { LEAD.pluck(t, o.note ?? top(t)[1] + 24, o.amp ?? 0.1, -0.2); LEAD.pluck(t + 0.11, (o.note ?? top(t)[1] + 24) + 5, (o.amp ?? 0.1) * 1.1, 0.2); },
     fail: (t, o) => { for (const [dt, m] of [[0, 51], [0.16, 50]]) tone(sfx, t + dt, 0.14, hz(o.note ?? m), o.amp ?? 0.12, 0, { harm: [1, 0, 0.4, 0, 0.2], attack: 0.006, release: 0.06 }); },
   };
-  // the sound of each transition (engine/styles.js), centred on the cut; each has two takes, dealt out so cuts do not all sound alike
-  const CUT = {
-    none: [() => {}],
-    wipe: [t => FX.whoosh(t, {}), t => FX.sweep(t, {})],
-    push: [t => FX.whoosh(t, { amp: 0.26 }), t => { FX.sweep(t, { amp: 0.2 }); FX.tap(t + 0.12, { amp: 0.16 }); }],
-    curtain: [t => { FX.whoosh(t, { amp: 0.34 }); FX.thud(t + 0.02, { amp: 0.14 }); }, t => { FX.swell(t, { dur: 0.5 }); FX.thud(t + 0.02, { amp: 0.16 }); }],
-    iris: [t => { FX.rise(t - 0.42, { dur: 0.42, amp: 0.12 }); FX.pop(t + 0.02, { note: 72 }); }, t => { FX.swell(t, { dur: 0.45, amp: 0.16 }); FX.ding(t + 0.02, { amp: 0.09 }); }],
-    blinds: [t => FX.tick(t - 0.4, { dur: 0.8, every: 0.06, amp: 0.09 }), t => FX.count(t - 0.4, { dur: 0.7, n: 7, amp: 0.07 })],
-    dots: [t => { for (let i = 0; i < 4; i++) FX.blip(t - 0.3 + i * 0.12, { step: i, pan: i / 3 - 0.5, amp: 0.07 }); }, t => FX.sparkle(t - 0.3, { dur: 0.6 })],
-    shutter: [t => { FX.whoosh(t - 0.1, { amp: 0.16 }); FX.thud(t, { amp: 0.2 }); }, t => FX.stamp(t, { amp: 0.26 })],
-    flash: [t => { FX.shutter(t - 0.03, {}); FX.bloom(t, { amp: 0.08 }); }, t => { FX.swell(t, { dur: 0.3, amp: 0.16 }); FX.chime(t, { amp: 0.08 }); }],
-    zoom: [t => { FX.rise(t - 0.3, { dur: 0.3, amp: 0.16 }); FX.whoosh(t + 0.05, { amp: 0.2 }); }, t => { FX.up(t - 0.3, { dur: 0.3, amp: 0.08 }); FX.thud(t + 0.02, { amp: 0.16 }); }],
-  };
-  if (TL.meta.cover) { const hold = TL.meta.coverHold || 0.4; FX.sweep(hold + 0.16, { amp: 0.07 }); }                                            // quiet: the narration is already talking                 // the cover lifts off
+  // every scene change gets the same soft rush of air, whatever the picture does (the user wanted one plain transition sound, not a set)
+  const cut = (t, a = 0.2) => noiseBurst(sfx, t - 0.3, 0.6, a, 0, { f0: 400, f1: 2600, qv: 1.1 });
+  if (TL.meta.cover) { const hold = TL.meta.coverHold || 0.4; cut(hold + 0.16, 0.07); }                                            // quiet: the narration is already talking                 // the cover lifts off
   for (const s of TL.scenes) {
     const cues = s.cues.map(id => TL.cues[id]);
-    if (s.idx > 0) { const takes = CUT[s.transition] || CUT.wipe; takes[(seed0 + s.idx) % takes.length](s.t0); }
-    if ((s.type === 'title' && !['search', 'kinetic', 'cold'].includes(s.props.style)) || s.type === 'statement') FX.bloom(s.t0 + 0.45, {});
+    if (s.idx > 0 && s.transition !== 'none') cut(s.t0);
     if (s.type === 'title' && s.props.style === 'search') { const dd = Math.min(2.8, Math.max(1.2, (cues[0] ? cues[0].dur : 3) * 0.55)); FX.tick(s.t0 + 0.55, { dur: dd, every: 0.09 }); FX.pop(s.t0 + 0.6 + dd, { note: 84 }); }
     if (s.type === 'title' && s.props.style === 'kinetic') String(s.props.title || '').split('\n').flatMap(l => l.split('*').filter(Boolean)).forEach((_, i) => FX.thud(s.t0 + 0.3 + i * 0.3, { amp: 0.22 }));
     if (s.type === 'title' && s.props.style === 'cold') {      // the title lands on the preview (same moment as coldHold in engine/styles.js)
       const dd = s.t1 - s.t0, hold = Math.min(Math.max(s.props.hold ?? Math.min(dd * 0.42, 3.2), 1.4), Math.max(1.4, dd - 2.6));
-      FX.rise(s.t0 + hold - 0.5, { dur: 0.5, amp: 0.12 }); FX.thud(s.t0 + hold + 0.08, { amp: 0.3 }); FX.bloom(s.t0 + hold + 0.12, {});
+      FX.rise(s.t0 + hold - 0.5, { dur: 0.5, amp: 0.12 }); FX.thud(s.t0 + hold + 0.08, { amp: 0.3 });
     }
     if (s.type === 'outro' && s.props.style === 'quiz') { const q0 = s.props.takeaway && cues.length > 1 ? cues[cues.length - 1].t0 : s.t0; (s.props.options || []).forEach((_, i) => FX.pop(q0 + 1.0 + i * 0.35, { note: 76 + i * 3 })); }
     if (s.type === 'outro' && s.props.style === 'qa') FX.chime(s.t0 + 1.05, { amp: 0.08 });

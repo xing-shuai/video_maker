@@ -4,15 +4,15 @@
 
 | mood | 气质和适合的题目 | 常用的律动 |
 |---|---|---|
-| `curious` | 好奇，小调，轻快：大多数“为什么”类题目 | `straight`、`bossa`、`breakbeat`、`tresillo`、`sixeight`、`reggae`、`shuffle` |
-| `bright` | 明快，大调：生活小窍门、轻松的题目 | `four`、`disco`、`straight`、`tresillo`、`clave`、`shuffle`、`dembow` |
-| `calm` | 安静，慢：自然、人体、夜晚 | `ambient`、`sixeight`、`bossa`、`waltz`、`halftime`、`swing` |
-| `warm` | 温暖：节日、家里的事、吃的 | `shuffle`、`bossa`、`straight`、`waltz`、`reggae`、`clave`、`sixeight` |
+| `curious` | 好奇，小调，轻快：大多数“为什么”类题目 | `straight`、`bossa`、`breakbeat`、`tresillo`、`sixeight`、`reggae`、`shuffle`、`drift` |
+| `bright` | 明快，大调：生活小窍门、轻松的题目 | `four`、`disco`、`straight`、`tresillo`、`clave`、`shuffle`、`dembow`、`drift` |
+| `calm` | 安静，慢：自然、人体、夜晚 | `ambient`、`sixeight`、`bossa`、`waltz`、`halftime`、`swing`、`drift`、`cradle` |
+| `warm` | 温暖：节日、家里的事、吃的 | `shuffle`、`bossa`、`straight`、`waltz`、`reggae`、`clave`、`sixeight`、`drift`、`cradle` |
 | `playful` | 俏皮：反常识的小实验、动物、好玩的题目 | `shuffle`、`swing`、`tresillo`、`dembow`、`disco`、`clave`、`reggae` |
 | `tech` | 科技感：数码、网络、AI、工程 | `four`、`twostep`、`trap`、`breakbeat`、`halftime`、`disco` |
 | `wonder` | 辽阔，钟声：天文、地理、很大或很久的东西 | `cinema`、`sixeight`、`halftime`、`ambient`、`waltz` |
 | `mystery` | 悬疑，稀疏：谜题、错觉、“其实不是你想的那样” | `clock`、`trap`、`halftime`、`swing`、`tresillo`、`cinema` |
-| `lofi` | 松弛，电钢：消费、心理、慢慢聊的题目 | `boombap`、`reggae`、`halftime`、`swing`、`bossa`、`shuffle` |
+| `lofi` | 松弛，电钢：消费、心理、慢慢聊的题目 | `boombap`、`reggae`、`halftime`、`swing`、`bossa`、`shuffle`、`drift`、`ambient` |
 
 | groove | 感觉 | 速度（每分钟拍数） |
 |---|---|---|
@@ -35,6 +35,8 @@
 | `clave` | 非洲—古巴：木鱼打 3-2 克拉维，康加鼓对话 | 98–110 |
 | `cinema` | 电影感：低沉的大鼓和镲的渐强，没有军鼓 | 70–84 |
 | `ambient` | 几乎没有鼓：只有一下很轻的脉搏 | 66–84 |
+| `drift` | 轻摆：只有很轻的底鼓和沙锤，尼龙弦吉他伴奏，没有军鼓 | 84–98 |
+| `cradle` | 摇篮 6/8：只有很轻的底鼓和沙锤，没有军鼓 | 96–116 |
 | `clock` | 钟摆：滴答声打拍子，偶尔一下闷鼓 | 76–90 |
 
 `music` 里还可以指定（都可省略）：`lead`（主奏：`pluck` 拨弦 | `marimba` 马林巴 | `bell` 钟 | `epiano` 电钢 | `square` 芯片音 | `guitar` 木吉他 | `piano` 钢琴）、
