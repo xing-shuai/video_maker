@@ -1,0 +1,371 @@
+{
+  "format": "portrait",
+  "date": "2026-11-06",
+  "title": "一岁内的宝宝，为什么不能吃蜂蜜？",
+  "publishTitle": "同一勺蜂蜜，进了你的肚子没事，进了宝宝的肚子会发芽",
+  "tag": "蜂蜜和宝宝",
+  "origin": "日常",
+  "why": "用户指定（母婴方向连更）。日常：宝宝两天没拉，家里老人常说冲点蜂蜜水通通便；“一岁内别吃蜂蜜”很多家长听过，却说不出为什么，大人天天吃都没事。背后有一个看不见、画得出的过程：蜂蜜里休眠的肉毒杆菌芽孢，在大人肠道里被成熟的菌群挤着发不了芽，在宝宝还没长成的肠道里却能发芽产毒。和 10-22「蜂蜜为什么会结出白色颗粒」不重复：那期讲结晶，这期讲芽孢和婴儿肠道。",
+  "field": "人体",
+  "principle": "蜂蜜里可能混有肉毒杆菌的芽孢（细菌休眠的形态，带一层耐热的壳，开水煮几个小时都可能杀不死），蜂蜜本身不含毒素。大人和大孩子吞下芽孢后，成熟的肠道菌群占满了地方，芽孢发不了芽、随大便排出；不满一岁的婴儿肠道菌群还没长成，芽孢能在大肠里发芽、繁殖并当场产生肉毒毒素。毒素阻止神经末梢释放乙酰胆碱，肌肉收不到收缩的信号，出现便秘、吃奶无力、哭声变弱、全身发软（婴儿肉毒中毒）。早发现早治疗多数能完全恢复；满一岁后肠道菌群基本成熟，就可以吃蜂蜜",
+  "keywords": [
+    "婴儿肉毒中毒",
+    "蜂蜜水",
+    "肉毒杆菌芽孢",
+    "肠道菌群",
+    "一岁以内",
+    "乙酰胆碱"
+  ],
+  "next": "宝宝两天没拉，除了蜂蜜水，能做什么？",
+  "targetSeconds": 70,
+  "look": "storybook",
+  "art": "crayon",
+  "theme": "forest",
+  "mood": "calm",
+  "music": {
+    "groove": "cradle"
+  },
+  "voice": "breeze-ruorou",
+  "transition": "mix",
+  "structure": "line",
+  "moment": "宝宝两天没拉，你听老人的，拿勺子挖了一勺蜂蜜，正要往温水奶瓶里冲",
+  "fun": {
+    "character": "蜂蜜里一粒睡着的芽孢：在你肚子里被挤得没处落脚、只好跟着出去；到了宝宝肚子里一看全是空地，醒过来了",
+    "twist": "很多人冲蜂蜜水给宝宝通便，可便秘偏偏常是婴儿肉毒中毒最早的样子"
+  },
+  "cover": {
+    "layout": "chat",
+    "chat": [
+      "一勺蜂蜜咋不行",
+      "我们小时候都这么喝",
+      "医生说一岁前别碰…"
+    ],
+    "people": [
+      "granny",
+      "mom"
+    ],
+    "moods": [
+      "surprised",
+      "scared"
+    ],
+    "say": "等他一岁",
+    "time": "晚上 8:26",
+    "colors": [
+      "#0F4D3A",
+      "#FFB81F"
+    ],
+    "title": "一勺蜂蜜\n*咋就不行?*",
+    "style": "outline",
+    "badge": "一岁前",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "signoff": false,
+  "nudges": [
+    {
+      "at": [
+        3,
+        0,
+        0.75
+      ],
+      "kind": "save",
+      "text": "这几样要马上就医"
+    }
+  ],
+  "sources": [
+    {
+      "title": "CDC：Clinical Overview of Infant Botulism（吞下的芽孢暂时定植在婴儿大肠里并产生肉毒神经毒素；毒素阻止乙酰胆碱释放，造成对称的、自上而下的弛缓性麻痹；便秘是早期常见的表现，此外有吃奶差、哭声弱或改变、眼睑下垂、表情平淡、吸吮无力、肌张力低、呼吸困难）",
+      "url": "https://www.cdc.gov/botulism/hcp/clinical-overview/infant-botulism.html"
+    },
+    {
+      "title": "WHO：Botulism fact sheet（芽孢耐热，煮沸甚至几个小时后仍可能存活，商业罐头那样的高温处理才能杀死；婴儿吞下芽孢后在肠道里萌发、定植并释放毒素，多见于 6 个月以下；被芽孢污染的蜂蜜和一些病例有关，建议不给 1 岁以下婴儿吃蜂蜜）",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/botulism"
+    },
+    {
+      "title": "NHS：Foods to avoid giving babies and young children（蜂蜜偶尔含有能在婴儿肠道里产生毒素的细菌，可导致婴儿肉毒中毒；孩子满 1 岁前不要给蜂蜜）",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/foods-to-avoid-giving-babies-and-young-children/"
+    },
+    {
+      "title": "中国新闻网 2026-04-02：蜂蜜水可致婴儿中毒 医生提醒1岁内严禁食用（石家庄市妇幼保健院薛晋玲：芽孢耐高温，普通冲调和加热杀不死；1 岁内肠道菌群尚未成熟；早期排便减少、哭声微弱，进而吸吮无力、抬头困难、肌肉松软；误食后即使没有症状也应就医评估）",
+      "url": "https://www.chinanews.com.cn/jk/2026/04-02/10597564.shtml"
+    },
+    {
+      "title": "University of Florida IFAS：Honey and Infant Botulism（CDC、美国儿科学会、美国蜂蜜委员会都建议不给 12 个月以下婴儿吃蜂蜜；蜂蜜里的芽孢处于休眠状态，蜂蜜中未发现毒素；母乳不会传播肉毒中毒）",
+      "url": "https://edis.ifas.ufl.edu/publication/AA142"
+    },
+    {
+      "title": "MedlinePlus：Infant botulism（早发现早治疗，孩子多数能完全恢复；严重时可能需要呼吸机）",
+      "url": "https://medlineplus.gov/ency/article/001384.htm"
+    },
+    {
+      "title": "Bamumin 等 2023，BMC Pediatrics 综述部分（文献报告中蜂蜜与 15%–35% 的婴儿肉毒中毒病例有关；婴儿肠道菌群不成熟是易感原因）",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10653683"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "kicker": "每日一问",
+        "title": "一岁内的宝宝\n为什么不能吃*蜂蜜*？"
+      },
+      "cues": [
+        {
+          "say": "同一勺蜂蜜，你喝了没事，一岁内的宝宝喝了，却可能浑身发软。",
+          "sub": "同一勺蜂蜜，你喝了没事，一岁内的宝宝喝了，却可能浑身发软"
+        },
+        {
+          "say": "开水冲的也一样。凭什么只有宝宝不行？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "spore",
+        "chapter": "勺里有什么",
+        "fallback": {
+          "type": "photo",
+          "props": {
+            "src": "botmicro",
+            "layout": "framed",
+            "heading": "蜂蜜里可能有它",
+            "caption": "显微镜下的肉毒杆菌和芽孢"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "把这一勺放大，里面可能藏着肉毒杆菌的芽孢。"
+        },
+        {
+          "say": "芽孢是细菌在休眠，裹着一层硬壳，在蜂蜜里醒不过来。"
+        },
+        {
+          "say": "这层壳很耐热，开水煮几个小时都可能杀不死。",
+          "gap": 0.5
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "gut",
+        "chapter": "两个肚子",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "同一粒芽孢，两个肚子",
+            "left": {
+              "label": "你",
+              "icon": "🧑",
+              "title": "菌群满员",
+              "points": [
+                "芽孢发不了芽",
+                "跟着大便排走"
+              ],
+              "tone": "good"
+            },
+            "right": {
+              "label": "一岁内的宝宝",
+              "icon": "👶",
+              "title": "菌群还没长成",
+              "points": [
+                "芽孢发芽繁殖",
+                "肠子里产生毒素"
+              ],
+              "tone": "bad"
+            },
+            "verdict": "差别在肠道菌群"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "进了你的肚子，菌群早把肠道占满，芽孢没处落脚，跟着大便排走。"
+        },
+        {
+          "say": "可宝宝不满一岁，肠道菌群还没长成，到处是空地。",
+          "gap": 0.8
+        },
+        {
+          "say": "芽孢就在这儿发芽、繁殖，当场造出肉毒毒素。"
+        },
+        {
+          "say": "毒素挡住神经释放乙酰胆碱，肌肉收不到信号，使不上劲，这叫婴儿肉毒中毒。",
+          "sub": "毒素挡住神经释放乙酰胆碱，肌肉收不到信号，使不上劲：婴儿肉毒中毒"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "signs",
+        "chapter": "先看这几样",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "这几样要马上就医",
+            "steps": [
+              {
+                "icon": "💩",
+                "label": "便秘",
+                "desc": "常常最早出现"
+              },
+              {
+                "icon": "🍼",
+                "label": "吃奶没劲",
+                "desc": "吸吮变弱"
+              },
+              {
+                "icon": "😶",
+                "label": "哭声变小",
+                "desc": "表情变少"
+              },
+              {
+                "icon": "🏥",
+                "label": "马上就医",
+                "desc": "告诉医生吃过蜂蜜"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "最早常是便秘，接着吃奶没劲、哭声变小、头撑不住。这时马上去医院，说清吃过蜂蜜。",
+          "sub": "便秘常最早，接着吃奶没劲、哭声变小、头撑不住，马上就医说吃过蜂蜜"
+        },
+        {
+          "say": "可偏偏，很多人冲蜂蜜水，就是为了给宝宝通便。",
+          "gap": 0.5
+        },
+        {
+          "say": "这病少见，早治多数能完全恢复。满一岁菌群长成，就能吃了。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "一岁生日前\n*蜂蜜先收着*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次再有人说冲点蜂蜜水，这一勺先留着，等他过完一岁生日。",
+          "sub": "下次再有人说冲点蜂蜜水，这一勺先留着，等他过完一岁生日"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.05,
+      "dt": 0.7,
+      "type": "bubble",
+      "n": 2,
+      "amp": 0.12
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.3,
+      "dt": 0.6,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.15,
+      "type": "swell",
+      "dur": 0.8,
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.7,
+      "type": "shutter"
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.3,
+      "type": "tap"
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.25,
+      "type": "pour",
+      "dur": 1.4,
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.15,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.75,
+      "type": "sweep",
+      "amp": 0.07
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.25,
+      "type": "click"
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.45,
+      "type": "count",
+      "n": 4,
+      "dur": 1.6,
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.62,
+      "type": "drop",
+      "amp": 0.1
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.75,
+      "type": "heartbeat",
+      "amp": 0.1
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.55,
+      "type": "brake"
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.7,
+      "type": "rise",
+      "dur": 1,
+      "amp": 0.06
+    }
+  ]
+}
