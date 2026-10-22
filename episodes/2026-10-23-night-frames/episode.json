@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-23",
+  "title": "夜景模式为什么要你拿稳？",
+  "publishTitle": "夜里按下快门，手机还没拍完",
+  "tag": "手机夜景",
+  "origin": "日常",
+  "why": "秋季晚间在小区举起手机拍花坛，是直接可代入的日常场景。已看微博、百度第三方榜单并检索天气、赛事、新品与天象；热点只作选题线索，不采用未证实的事件事实。霜降菜甜、露霜、低温关机等与往期重复；夜景多帧合成未做过。没有待做观众点题或用户排题。",
+  "field": "数码",
+  "principle": "常见手机夜景模式连续采集多帧，对齐静态结构后合并信息，利用场景信号一致而随机噪声不一致的特点改善信噪比；运动会增加对齐难度。",
+  "keywords": ["手机夜景", "多帧降噪", "帧对齐", "随机噪声"],
+  "format": "portrait",
+  "look": "lineart",
+  "art": "lineart",
+  "theme": "ocean",
+  "mood": "tech",
+  "music": {"groove": "twostep"},
+  "voice": "breeze-casual-m",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "moment": "晚上你站在小区花坛前，举起手机按下夜景快门，发现拍摄进度还没结束。",
+  "cover": {"title": "快门按完\n*还没拍完*", "style": "outline", "draw": "cover", "badge": "夜景模式", "hi": "#FFE45C"},
+  "sources": [
+    {"title": "Google Research：Night Sight: Seeing in the Dark on Pixel Phones", "url": "https://research.google/blog/night-sight-seeing-in-the-dark-on-pixel-phones/"},
+    {"title": "Samsung：Master Low-light Photography with Galaxy（multi-frame processing）", "url": "https://www.samsung.com/us/explore/photography/master-low-light-photography-with-galaxy/"},
+    {"title": "Apple Support：Use Night mode on your iPhone（保持稳定直到采集完成）", "url": "https://support.apple.com/en-us/102519"}
+  ],
+  "scenes": [
+    {"type":"title","props":{"style":"cold","moment":"moment","showTitle":false,"title":"夜景为什么要你拿稳？","kicker":"每日一问","motif":"grid"},"cues":[
+      {"say":"按一下，却不只拍一张——你晚上站在小区，举起手机拍花坛。","sub":"按一下，却不只拍一张——你晚上站在小区，举起手机拍花坛。"},
+      {"say":"夜景为什么要等你拿稳，因为手机还在连续采集画面。"}
+    ]},
+    {"type":"hero","transition":"curtain","props":{"name":"merge","chapter":"多张合成一张","fallback":{"type":"flow","props":{"heading":"多帧降噪","nodes":[{"id":"a","label":"连续采集","x":500,"y":100},{"id":"b","label":"对齐","x":500,"y":450},{"id":"c","label":"合并降噪","x":500,"y":800}],"links":[{"from":"a","to":"b","at":1},{"from":"b","to":"c","at":3}]}}},"cues":[
+      {"say":"光线一暗，每张图里的随机亮暗变化，就更容易盖住花瓣细节。"},
+      {"say":"手机先连拍，再寻找相同的边缘，把手抖造成的错位对齐。"},
+      {"say":"同一处花瓣在多张图里反复出现，随机噪点却不总出现在同一处。","gap":1.2},
+      {"say":"合并这些信息，就能压低噪声、留下细节，这叫多帧降噪。"}
+    ]},
+    {"type":"hero","transition":"wipe","props":{"name":"motion","chapter":"动了更难对齐","fallback":{"type":"flow","props":{"heading":"运动让对齐更难","nodes":[{"id":"a","label":"花瓣移动","x":500,"y":120},{"id":"b","label":"各帧不一致","x":500,"y":500},{"id":"c","label":"仍可能模糊","x":500,"y":850}],"links":[{"from":"a","to":"b","at":1},{"from":"b","to":"c","at":2}]}}},"cues":[
+      {"say":"所以你看见照片越来越干净，不只是把一张暗图硬拉亮。","gap":1.1},
+      {"say":"但花被风吹动时，各帧的花瓣位置不同，对齐就更难了。"},
+      {"say":"算法会尽量处理运动，快速移动的东西仍可能模糊；机型不同，处理也不同。","sub":"算法尽量处理运动，快速移动仍可能糊；机型不同，处理也不同。"}
+    ]},
+    {"type":"statement","transition":"shutter","props":{"text":"等*拍摄完成*\n再放下手机","moment":"moment"},"cues":[
+      {"say":"下次你夜里拍花，等拍摄提示结束再放下手机：那段等待，是在多收集画面的信息。","sub":"下次你夜里拍花，等拍摄完成再放下手机：它还在收集信息。"}
+    ]}
+  ],
+  "sfx":[
+    {"scene":0,"cue":0,"at":0,"dt":1.15,"type":"shutter","amp":0.12},
+    {"scene":0,"cue":1,"at":0.4,"type":"tick","dur":1.3,"amp":0.06},
+    {"scene":1,"cue":0,"at":0.35,"type":"blip","amp":0.07},
+    {"scene":1,"cue":1,"at":0.73,"type":"click","amp":0.1},
+    {"scene":1,"cue":3,"at":0.05,"type":"sweep","amp":0.07},
+    {"scene":2,"cue":1,"at":0.1,"type":"wind","dur":1.4,"amp":0.05}
+  ]
+}
