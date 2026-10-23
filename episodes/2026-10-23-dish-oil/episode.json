@@ -1,0 +1,72 @@
+{
+  "date": "2026-10-23",
+  "title": "洗洁精洗掉的油，到底去哪了？",
+  "publishTitle": "盘子干净了，那层油却没消失",
+  "tag": "晚饭后洗碗",
+  "origin": "日常",
+  "why": "用户要看黄金三秒和自然互动的实作。无未做观众点题或用户排题，选择晚饭后洗油盘的日常场景，用同盘清水与洗洁精对比贯穿，不强贴热点。霜形成接近既有露水辐射冷却，低温手机已做，流星雨离日常较远，热榜事件未经进一步核实不入片。",
+  "field": "厨房",
+  "principle": "表面活性剂吸附在油水界面，降低界面张力，使擦洗时油更容易分散为小滴，并帮助维持分散，油滴最终随冲洗水离开餐具。",
+  "keywords": ["洗洁精去油", "表面活性剂", "亲水疏水", "油水界面", "乳化"],
+  "format": "portrait",
+  "look": "kraft",
+  "art": "sketch",
+  "theme": "ice",
+  "mood": "bright",
+  "music": {"groove": "clave"},
+  "voice": "breeze-casual-f",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": {"label": "你的经历", "text": "油碗难洗，还是饭盒？", "key": "饭盒"},
+  "nudges": [{"at": [1, 0, 0.78], "kind": "look", "text": "盯住同一滴油"}],
+  "moment": "晚饭后你站在厨房水槽前洗油盘，清水冲后仍有油，加洗洁精擦洗再冲，盘子干净了。",
+  "next": "洗洁精泡沫越多，洗得就越干净吗？",
+  "cover": {
+    "title": "盘子净了\n*油去哪了*", 
+    "layout": "bigtype",
+    "style": "outline",
+    "draw": "cover",
+    "badge": "洗完还在？",
+    "colors": ["#083F45", "#FFE06C"],
+    "hi": "#FFE06C"
+  },
+  "sources": [
+    {"title": "Chemistry LibreTexts: Soaps and Detergents（已读全文，亲水头/疏水尾与聚集体）", "url": "https://chem.libretexts.org/Bookshelves/Organic_Chemistry/Supplemental_Modules_%28Organic_Chemistry%29/Lipids/Properties_and_Classification_of_Lipids/Soaps_and_Detergents"},
+    {"title": "Stephen Lower / Simon Fraser University: Liquids and their Interfaces（已读清洁与界面章节）", "url": "https://chem.libretexts.org/Bookshelves/General_Chemistry/Chem1_%28Lower%29/07%3A_Solids_and_Liquids/7.04%3A_Liquids_and_their_Interfaces"},
+    {"title": "American Chemical Society: If Mixing Is Urgent—Try Detergent!（检索核对，PDF全文提取失败）", "url": "https://www.acs.org/content/dam/acsorg/education/outreach/celebrating-chemistry/2002-ncw-celebrating-chemistry-english.pdf"},
+    {"title": "Royal Society of Chemistry: How does washing detergent work?（检索核对，全文提取失败）", "url": "https://edu.rsc.org/everyday-chemistry/how-does-washing-detergent-work/4018846.article"},
+    {"title": "MiraCosta College, Donald L. Robertson: Chemistry 102 Experiment 8, Emulsification of Oils（已读全文）", "url": "https://home.miracosta.edu/dlr/102exp8.htm"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "title": "洗掉的油去哪了？", "kicker": "每日一问", "motif": "bokeh"}, "cues": [
+      {"say": "油还在，盘子却干净了！你晚饭后在水槽前，加点洗洁精就能把油洗掉。"},
+      {"say": "猜一下，洗掉的油去哪了？"}
+    ]},
+    {"type": "hero", "transition": "curtain", "props": {"name": "interface", "chapter": "盯住这一滴油", "fallback": {"type": "flow", "props": {"heading": "油分散到水里", "nodes": [{"id":"o","label":"大油滴","x":500,"y":100},{"id":"s","label":"擦洗分散","x":500,"y":450},{"id":"d","label":"小油滴","x":500,"y":850}], "links":[{"from":"o","to":"s","at":0},{"from":"s","to":"d","at":1}]}}}, "cues": [
+      {"say": "盯住同一滴油：擦洗时，它被分成小油滴，散进水里。", "gap": 0.8},
+      {"say": "清水和油不容易混在一起，小油滴碰上又容易聚回来。"},
+      {"say": "洗洁精里的分子不一样：一端亲近水，另一端亲近油。"},
+      {"say": "靠近油滴后，疏水端朝里接触油，亲水端朝外接触水。"},
+      {"say": "它叫表面活性剂，能降低油水界面张力，让油更容易分散。"}
+    ]},
+    {"type": "hero", "transition": "wipe", "props": {"name": "rinse", "chapter": "不是消失是带走", "fallback": {"type": "flow", "props": {"heading": "分散再冲走", "nodes": [{"id":"a","label":"擦洗","x":500,"y":100},{"id":"b","label":"乳化分散","x":500,"y":450},{"id":"c","label":"清水冲走","x":500,"y":850}], "links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":1}]}}}, "cues": [
+      {"say": "擦洗把油分小，表面的分子帮助它保持分散，这个过程叫乳化。", "gap": 0.8},
+      {"say": "所以你洗掉的油仍然存在，只是留在水中，得用清水把它冲走。"},
+      {"say": "这只是主要去油机制的示意，配方还有其他成分，按说明使用。"}
+    ]},
+    {"type": "statement", "transition": "shutter", "props": {"text": "油没有消失\n是被水*带走了*", "moment": "moment"}, "cues": [
+      {"say": "下次你洗油盘，记住是分散再冲走；你觉得油碗难洗，还是饭盒？"}
+    ]}
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0,"dt":1.1,"type":"pour","dur":0.65,"amp":0.07},
+    {"scene":0,"cue":0,"at":0,"dt":1.8,"type":"sweep","amp":0.06},
+    {"scene":1,"cue":0,"at":0.45,"type":"bubble","n":4,"amp":0.06},
+    {"scene":1,"cue":1,"at":0.7,"type":"tap","amp":0.07},
+    {"scene":1,"cue":2,"at":0.35,"type":"pop","amp":0.07},
+    {"scene":1,"cue":3,"at":0.48,"type":"click","amp":0.07},
+    {"scene":1,"cue":4,"at":0.18,"type":"ding","amp":0.09},
+    {"scene":2,"cue":0,"at":0.7,"type":"chime","amp":0.07},
+    {"scene":2,"cue":1,"at":0.65,"type":"pour","dur":1.6,"amp":0.07}
+  ]
+}
