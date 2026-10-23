@@ -50,16 +50,16 @@
   }
   HERO.moment=S=>{
     const close=S.moment==='close',u=S.u;
-    const wipe=close?1:E.io(clamp((u-.75)/1.35)),leftwipe=close?1:E.io(clamp((u-2.6)/1.9));
+    const wipe=close?1:E.io(clamp((u-.25)/1.05)),leftwipe=close?1:E.io(clamp((u-.85)/1.1));
     ctx.save();ctx.beginPath();ctx.rect(0,240,W,1100);ctx.clip();sink();plate(540,850,367);
     // 同一个盘子左半清水仍留油，右半先擦洗再冲走；不是滴下就自动消失。
     ctx.save();ctx.beginPath();ctx.arc(540,850,285,0,Math.PI*2);ctx.clip();
     slick(456,816,205,1-leftwipe);slick(633,853,165,1-wipe);
     fade(1-wipe,()=>{slick(680,744,53);slick(655,1000,46);});
-    fade(wipe,()=>{for(let j=0;j<8;j++){const p=clamp((u-1.35)/1.2);oil(lerp(626,605+(j%3)*67,p),lerp(844,990+Math.floor(j/3)*47,p),16,close?0:Math.sin(Math.PI*p));}});ctx.restore();
+    fade(wipe,()=>{for(let j=0;j<8;j++){const p=clamp((u-.65)/1.7);oil(lerp(626,430+(j%3)*67,p),lerp(844,1000+Math.floor(j/3)*52,p),16,close?0:Math.sin(Math.PI*p));}});ctx.restore();
     bottle(885,365,.8);
     if(!close){
-      const putAway=E.io(clamp((u-4.5)/.8));
+      const putAway=E.io(clamp((u-2.25)/.8));
       stream(450,376,lerp(650,1210,putAway),u,.9);
       // 先擦右半、再擦左半，随后把海绵放到一边，让冲洗接上动作。
       const sx=lerp(lerp(828,643,wipe)-leftwipe*155,822,putAway),sy=lerp(lerp(1100,800,wipe)+30*Math.sin(wipe*Math.PI*2),1150,putAway);
@@ -75,46 +75,57 @@
   }
   function coated(x,y,r,alpha=1,small=false){fade(alpha,()=>{const n=small?8:16,k=small?.47:1.05;for(let j=0;j<n;j++){const a=j*Math.PI*2/n;molecule(x+Math.cos(a)*(r+12*k),y+Math.sin(a)*(r+12*k),a,k);}});}
   const dots=Array.from({length:7},(_,j)=>{const a=j*Math.PI*2/7+.1;return {x:Math.cos(a)*183,y:Math.sin(a)*178,r:43+(j%3)*5};});
+  // 分裂前后保持示意图的总油面积，避免把“分散”画成油凭空变少。
+  const radiusScale=158/Math.sqrt(dots.reduce((sum,d)=>sum+d.r*d.r,0));
+  dots.forEach(d=>{d.r*=radiusScale;});
   function bath(){plate(540,730,342);circle(540,730,268,rgba(COL.blue,.12));text('同一个油盘',540,305,35);}
   HERO.interface=S=>{
-    const split=E.io(S.W(0,'分成',1.35)),merge=E.io(S.W(1,'碰上',.55)),parts=E.out(S.B(2,.65)),orient=E.out(S.W(3,'疏水端',1)),named=S.W(4,'表面活性剂',.4),reduce=S.W(4,'降低',.65);
-    const detail=E.io(S.B(2,.9));bath();
-    if(detail<.99){
-      const sep=split*(1-merge),bigR=147*Math.sqrt(Math.max(0,1-sep));if(bigR>1)oil(540,730,bigR);
-      dots.forEach((d,j)=>{const rr=d.r*Math.sqrt(sep);if(rr>1)oil(540+d.x*sep,730+d.y*sep,rr);});
-      if(merge>.5)pill('又聚回来',540,1155,{align:'center',size:40,h:70,bg:COL.panel,color:COL.ink});
-      if(merge<.5){path([[348,1118],[420+90*Math.sin(S.u*1.8),1118]],COL.accent,12);text('擦洗 → 分散',540,1198,40);text('油滴',540,424,37,OIL_DARK);}
-    }
+    const split=E.io(S.W(0,'擦开',.85)),merge=E.io(S.W(0,'碰到',.85));
+    const detail=E.io(S.B(1,.9)),parts=E.out(S.W(1,'分子',.6)),orient=E.out(S.W(2,'亲油的一头',1));
+    const named=S.W(3,'表面活性剂',.4);
+    bath();
+    fade(1-detail,()=>{
+      const sep=split*(1-merge),bigR=158*Math.sqrt(Math.max(0,1-sep));if(bigR>1)oil(540,730,bigR);
+      dots.forEach(d=>{const rr=d.r*Math.sqrt(sep);if(rr>1)oil(540+d.x*sep,730+d.y*sep,rr);});
+      text('油滴',540,424,37,OIL_DARK);
+      if(merge>.5)pill('清水里又聚回来',540,1155,{align:'center',size:38,h:70,bg:COL.panel,color:COL.ink});
+      else if(split>.01){sponge(lerp(360,700,split),1095,.64,-.15);text('擦开',540,1210,40);}
+    });
     fade(detail,()=>{
       oil(540,730,158);coated(540,730,158,orient);
+      // 先看一根放大的符号，再把同样的符号排到油水交界处；不用陌生术语解释陌生术语。
       fade(parts*(1-orient),()=>molecule(540,1100,0,2.2));
       if(orient<.7){
-        text('亲油的一端',339,1215,36,COL.hot);text('亲水的一端',747,1215,36,COL.blue);
-        path([[385,1180],[460,1132]],COL.hot,4);path([[705,1180],[605,1132]],COL.blue,4);
+        text('亲近油',339,1215,39,COL.hot);text('亲近水',747,1215,39,COL.blue);
+        path([[385,1180],[480,1132]],COL.hot,4);path([[705,1180],[590,1132]],COL.blue,4);
       }else{
         text('油',540,730,68,OIL_DARK);text('水',827,708,48,COL.blue);
-        text('疏水端朝里',304,1120,35,COL.hot);text('亲水端朝外',761,1120,35,COL.blue);
-        path([[338,1083],[420,907]],COL.hot,4);path([[763,1083],[684,936]],COL.blue,4);
+        text('接触油',304,1120,39,COL.hot);text('留在水里',761,1120,39,COL.blue);
+        path([[338,1083],[420,858]],COL.hot,4);path([[763,1083],[684,936]],COL.blue,4);
       }
       fade(named,()=>pill('表面活性剂',540,374,{align:'center',size:42,h:73,bg:COL.accent,color:COL.on}));
-      fade(reduce,()=>{pill('降低油水界面张力',540,1230,{align:'center',size:36,h:65,bg:COL.panel,color:COL.ink});
-        // 一个短弧沿油水接触边缘扫过，标的是界面，不暗示化学键断裂。
-        ctx.strokeStyle=COL.accent;ctx.lineWidth=9;ctx.beginPath();const a=-Math.PI/2+S.u*.65;ctx.arc(540,730,160,a,a+Math.PI*.7);ctx.stroke();});
+      fade(S.W(3,'分散',.4),()=>text('帮油分散',540,1230,40));
     });
   };
   HERO.rinse=S=>{
-    const emulsify=S.W(0,'乳化',.4),rinse=E.io(S.W(1,'清水',1.4)),limit=S.B(2,.65);
-    bath();fade(emulsify,()=>pill('乳化',540,374,{align:'center',size:48,h:76,bg:COL.accent,color:COL.on}));
-    // 上方与下方是同一盘子到水槽排水口的连续路径，小滴随水迁移。
-    fade(rinse,()=>{stream(540,415,1230,S.u,1);ring(540,1264,40,COL.dim,8);for(let i=-2;i<=2;i++)path([[515,1264+i*9],[565,1264+i*9]],COL.dim,3);});
+    const split=E.io(S.W(0,'打散',1.1)),keep=S.W(0,'保持分散',.4),notice=S.B(1,.4);
+    const water=S.W(2,'清水',.5),rinse=E.io(S.W(2,'随着水流',2.1)),limit=S.B(3,.65);
+    bath();
+    fade(water,()=>{stream(540,415,1230,S.u,1);ring(540,1264,40,COL.dim,8);for(let i=-2;i<=2;i++)path([[515,1264+i*9],[565,1264+i*9]],COL.dim,3);});
+    // 接住上一场同一颗大油滴，擦洗后才分小；保持分散时留一拍，不立刻冲走。
+    const bigR=158*Math.sqrt(Math.max(0,1-split));if(bigR>1){oil(540,730,bigR);coated(540,730,bigR,1-split);}
     dots.forEach((d,j)=>{
-      const drift=12*Math.sin(S.u*.75+j),startX=540+d.x+drift,startY=730+d.y;
-      const q=clamp(rinse*(1.18-j*.025));const x=lerp(startX,540,q),y=lerp(startY,1263,q),k=1-.65*q;
-      fade(1-clamp((q-.91)/.09),()=>{oil(x,y,d.r*k);coated(x,y,d.r*k,1,true);});
+      const drift=10*Math.sin(S.u*.75+j),startX=540+(d.x+drift)*split,startY=730+d.y*split;
+      // 先沿水流下移，离开盘沿后才汇向排水口；不把小滴同时挤成一大团。
+      const y=startY+rinse*950,funnel=clamp((y-1050)/210),x=lerp(startX,540,funnel),r=d.r*Math.sqrt(split);
+      fade(1-clamp((y-1220)/50),()=>{if(r>1){oil(x,y,r);coated(x,y,r,split,true);}});
     });
-    if(rinse<.05)text('油仍在水中',540,1175,44);else text('随冲洗水离开盘子',540,1107,39);
+    fade(1-notice,()=>{sponge(lerp(350,710,split),1110,.64,-.15);if(split<.98)text('擦洗',540,1220,40);});
+    fade(keep*(1-notice),()=>text('保持分散',540,1175,44));
+    fade(notice*(1-water),()=>text('油还在水里',540,1175,44));
+    fade(water,()=>pill('随水离开盘子',540,374,{align:'center',size:40,h:70,bg:COL.panel,color:COL.ink}));
     if(limit>.05){
-      fade(limit,()=>{img('washing',{x:100,y:425,w:278,h:186},{fit:'cover',rad:13});pill('洗盘子 · 实拍',239,655,{align:'center',size:28,h:50,bg:COL.panel,color:COL.ink});credit('washing',965,1305,{size:24});});
+      fade(limit,()=>{img('washing',{x:100,y:425,w:370,h:247},{fit:'cover',rad:13});pill('洗盘子 · 实拍',285,717,{align:'center',size:32,h:54,bg:COL.panel,color:COL.ink});credit('washing',965,1305,{size:24});});
     }
   };
   HERO.cover=S=>{

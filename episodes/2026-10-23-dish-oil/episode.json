@@ -18,7 +18,7 @@
   "transition": "mix",
   "structure": "line",
   "signoff": {"label": "你的经历", "text": "油碗难洗，还是饭盒？", "key": "饭盒"},
-  "nudges": [{"at": [1, 0, 0.78], "kind": "look", "text": "盯住同一滴油"}],
+  "nudges": [{"at": [2, 1, 0.08], "kind": "look", "text": "黄色油滴还在"}],
   "moment": "晚饭后你站在厨房水槽前洗油盘，清水冲后仍有油，加洗洁精擦洗再冲，盘子干净了。",
   "next": "洗洁精泡沫越多，洗得就越干净吗？",
   "cover": {
@@ -39,34 +39,34 @@
   ],
   "scenes": [
     {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "title": "洗掉的油去哪了？", "kicker": "每日一问", "motif": "bokeh"}, "cues": [
-      {"say": "油还在，盘子却干净了！你晚饭后在水槽前，加点洗洁精就能把油洗掉。"},
-      {"say": "猜一下，洗掉的油去哪了？"}
+      {"say": "油还在，盘子却干净了！"},
+      {"say": "你在水槽洗油盘，加点洗洁精就洗净了，那层油去了哪？"}
     ]},
     {"type": "hero", "transition": "curtain", "props": {"name": "interface", "chapter": "盯住这一滴油", "fallback": {"type": "flow", "props": {"heading": "油分散到水里", "nodes": [{"id":"o","label":"大油滴","x":500,"y":100},{"id":"s","label":"擦洗分散","x":500,"y":450},{"id":"d","label":"小油滴","x":500,"y":850}], "links":[{"from":"o","to":"s","at":0},{"from":"s","to":"d","at":1}]}}}, "cues": [
-      {"say": "盯住同一滴油：擦洗时，它被分成小油滴，散进水里。", "gap": 0.8},
-      {"say": "清水和油不容易混在一起，小油滴碰上又容易聚回来。"},
-      {"say": "洗洁精里的分子不一样：一端亲近水，另一端亲近油。"},
-      {"say": "靠近油滴后，疏水端朝里接触油，亲水端朝外接触水。"},
-      {"say": "它叫表面活性剂，能降低油水界面张力，让油更容易分散。"}
+      {"say": "先看清水里这滴油：擦开以后，小油滴碰到一起，又容易聚回来。", "gap": 0.8},
+      {"say": "洗洁精里有种分子，一头亲近油，一头亲近水。", "gap": 0.4},
+      {"say": "看这里：亲油的一头接触油，亲水的一头留在水里。", "gap": 0.8},
+      {"say": "这种分子叫表面活性剂，能让油更容易被分散成小滴。"}
     ]},
-    {"type": "hero", "transition": "wipe", "props": {"name": "rinse", "chapter": "不是消失是带走", "fallback": {"type": "flow", "props": {"heading": "分散再冲走", "nodes": [{"id":"a","label":"擦洗","x":500,"y":100},{"id":"b","label":"乳化分散","x":500,"y":450},{"id":"c","label":"清水冲走","x":500,"y":850}], "links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":1}]}}}, "cues": [
-      {"say": "擦洗把油分小，表面的分子帮助它保持分散，这个过程叫乳化。", "gap": 0.8},
-      {"say": "所以你洗掉的油仍然存在，只是留在水中，得用清水把它冲走。"},
-      {"say": "这只是主要去油机制的示意，配方还有其他成分，按说明使用。"}
+    {"type": "hero", "transition": "wipe", "props": {"name": "rinse", "chapter": "不是消失是带走", "fallback": {"type": "flow", "props": {"heading": "分散再冲走", "nodes": [{"id":"a","label":"擦洗","x":500,"y":100},{"id":"b","label":"保持分散","x":500,"y":450},{"id":"c","label":"清水冲走","x":500,"y":850}], "links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":1}]}}}, "cues": [
+      {"say": "你用海绵擦洗，把油打散；这些分子围在油滴表面，帮助它们保持分散。", "gap": 0.8},
+      {"say": "注意看，黄色的小油滴还在，只是散进水里，油本身并没有消失。", "gap": 0.8},
+      {"say": "再用清水冲洗，小油滴就随着水流离开盘子。", "gap": 0.8},
+      {"say": "画的是主要去油过程；真实配方还有其他成分，请按说明用。"}
     ]},
     {"type": "statement", "transition": "shutter", "props": {"text": "油没有消失\n是被水*带走了*", "moment": "moment"}, "cues": [
-      {"say": "下次你洗油盘，记住是分散再冲走；你觉得油碗难洗，还是饭盒？"}
+      {"say": "下次你洗油盘，记住：分散，再冲走。你觉得油碗难洗，还是饭盒？"}
     ]}
   ],
   "sfx": [
     {"scene":0,"cue":0,"at":0,"dt":1.1,"type":"pour","dur":0.65,"amp":0.07},
     {"scene":0,"cue":0,"at":0,"dt":1.8,"type":"sweep","amp":0.06},
-    {"scene":1,"cue":0,"at":0.45,"type":"bubble","n":4,"amp":0.06},
-    {"scene":1,"cue":1,"at":0.7,"type":"tap","amp":0.07},
-    {"scene":1,"cue":2,"at":0.35,"type":"pop","amp":0.07},
-    {"scene":1,"cue":3,"at":0.48,"type":"click","amp":0.07},
-    {"scene":1,"cue":4,"at":0.18,"type":"ding","amp":0.09},
-    {"scene":2,"cue":0,"at":0.7,"type":"chime","amp":0.07},
-    {"scene":2,"cue":1,"at":0.65,"type":"pour","dur":1.6,"amp":0.07}
+    {"scene":1,"cue":0,"at":0.36,"type":"bubble","n":4,"amp":0.06},
+    {"scene":1,"cue":0,"at":0.76,"type":"tap","amp":0.07},
+    {"scene":1,"cue":1,"at":0.4,"type":"pop","amp":0.07},
+    {"scene":1,"cue":2,"at":0.25,"type":"click","amp":0.07},
+    {"scene":1,"cue":3,"at":0.22,"type":"ding","amp":0.09},
+    {"scene":2,"cue":0,"at":0.28,"type":"bubble","n":4,"amp":0.06},
+    {"scene":2,"cue":2,"at":0.11,"type":"pour","dur":1.8,"amp":0.07}
   ]
 }
