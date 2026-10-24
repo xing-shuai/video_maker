@@ -1,0 +1,106 @@
+{
+  "format": "portrait",
+  "date": "2026-11-09",
+  "title": "二维码脏了一块，为什么*有时还能扫*？",
+  "publishTitle": "同样大一块油渍，落在二维码中间能扫，落在角上常常就不行",
+  "tag": "扫码点餐",
+  "structure": "line",
+  "targetSeconds": 70,
+  "cover": {
+    "layout": "lens",
+    "title": "二维码脏了一块\n*为啥还能扫*？",
+    "badge": "沾了红油",
+    "style": "block",
+    "draw": "cover"
+  },
+  "origin": "日常",
+  "why": "用户指定。天冷了吃火锅、扫码点餐的人多，桌上的码溅了油、贴纸磨花了，扫不扫得出全凭运气；这期讲清楚它为什么能扛住一块污渍、又为什么有时扛不住。上两期是工程、交通，这期是数码。",
+  "field": "数码",
+  "principle": "二维码的格子按八格一组存成一个个字节，其中只有一部分装着内容，其余是用里德-所罗门纠错码从内容算出来的校验字节；没坏的字节够多，坏掉的就能解方程算回来（本片演示的 2 版 H 级码共 44 个字节，16 个装内容、28 个是纠错码，最多能纠 14 个错字节）。能纠多少由生成时选的纠错等级决定，约 7%、15%、25%、30% 四档。但三个角上的“回”字定位图案不在纠错范围里：它们被盖住，手机找不到码的位置、方向和格子大小，字节再全也读不出来",
+  "keywords": ["二维码", "纠错码", "里德-所罗门码", "定位图案", "扫码", "纠错等级"],
+  "moment": "火锅店里，桌上的两张点餐码各溅上一滴红油，你举着手机去扫，一张一扫就出，另一张怎么都扫不出",
+  "look": "white",
+  "art": "flat",
+  "theme": "violet",
+  "mood": "mystery",
+  "music": { "groove": "tresillo" },
+  "voice": "breeze-casual-m",
+  "transition": "mix",
+  "signoff": false,
+  "next": "二维码为什么非得是三个角上有方块，右下角却没有？",
+  "sources": [
+    { "title": "DENSO WAVE（二维码发明方）QRcode.com：Error correction feature（四档纠错等级约 7%/15%/25%/30%，按码字计算；用 Reed-Solomon 码；脏污环境选 Q 或 H）", "url": "https://www.qrcode.com/en/about/error_correction.html" },
+    { "title": "Wikipedia：QR code（三个角的定位图案用来定向；定位图案被毁时普通扫码器无法定向，即使总损坏在纠错范围内；中间的 logo 按损坏区域处理、占用纠错余量）", "url": "https://en.wikipedia.org/wiki/QR_code" },
+    { "title": "Wikipedia：Reed–Solomon error correction（把数据看成多项式在若干点上的取值，多存的点用来恢复丢失或出错的值；n−k 个校验符号最多纠正 (n−k)/2 个错误）", "url": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction" },
+    { "title": "ISO/IEC 18004:2015 QR Code bar code symbology specification（2 版 H 级：共 44 个码字，其中 28 个纠错码字）", "url": "https://www.iso.org/standard/62021.html" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "二维码脏了，为什么*有时还能扫*？" },
+      "cues": [
+        { "say": "一样大的油点，左边一扫就出，右边怎么都扫不出。" },
+        { "say": "你在火锅店肯定也碰到过：二维码脏了一块，为什么有时还能扫？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "bytes",
+        "chapter": "格子里存了啥",
+        "fallback": { "type": "dots", "props": { "heading": "这个码的 44 个字节", "total": 44, "unit": "每个点 = 1 个字节", "groups": [ { "count": 16, "label": "装内容", "color": "accent" }, { "count": 28, "label": "纠错码：算出来的", "color": "accent2" } ] } }
+      },
+      "cues": [
+        { "say": "把左边的码放大：一个小方格是一位，八格凑成一个字节。" },
+        { "say": "这个码有四十四个字节，真正装内容的，只有十六个。", "sub": "这个码有 44 个字节，真正装内容的只有 16 个。" },
+        { "say": "剩下二十八个，是用这十六个算出来的，叫纠错码。", "sub": "剩下 28 个，是用这 16 个算出来的，叫纠错码。" },
+        { "say": "就像两点定一条直线：我在线上多存两个点，随便挡住两个，剩下的照样能把线画回来。", "sub": "两点定一条直线：线上多存两个点，挡住两个照样画得回来", "gap": 0.8 },
+        { "say": "纠错码用的曲线更复杂，道理一样：没坏的够多，坏的就能算回来。" },
+        { "say": "左边那滴油沾到了七个字节，没超过能补的十四个，所以你一扫就出。", "sub": "左边那滴油沾到 7 个字节，没超过能补的 14 个，一扫就出。", "gap": 0.6 }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "corner",
+        "chapter": "坏在角上",
+        "fallback": { "type": "compare", "props": { "heading": "一样大的油点", "left": { "label": "落在中间", "icon": "✅", "title": "沾到 7 个字节", "points": ["没超过能补的 14 个"], "tone": "good" }, "right": { "label": "落在角上", "icon": "❌", "title": "盖住定位方块", "points": ["找不到码在哪、朝哪"], "tone": "bad" }, "verdict": "角上的三个方块不归纠错码管" } }
+      },
+      "cues": [
+        { "say": "右边那滴油，一个字节都没碰到，可它压住了角上的大方块。" },
+        { "say": "这三个“回”字方块是定位用的：手机先找到它们，才知道码朝哪、格子多大。", "sub": "三个“回”字方块是定位用的：先找到它们，才知道码朝哪、格子多大。" },
+        { "say": "盖住一个，很多手机就对不上格子，字节再全也读不出来。", "gap": 0.6 },
+        { "say": "反过来，污渍再大，沾到的超过十四个，也补不回来。", "sub": "反过来，污渍再大，沾到的超过 14 个，也补不回来。" },
+        { "say": "能补多少，生成时就定了：最少约百分之七，最多约百分之三十。", "sub": "能补多少，生成时就定了：最少约 7%，最多约 30%。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": { "text": "扫不出来\n先擦*三个角*", "moment": "moment" },
+      "cues": [
+        { "say": "下次你扫不出来，先擦擦三个角上的方块。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.0, "dt": 0.25, "type": "tap", "amp": 0.45, "pan": -0.3 },
+    { "scene": 0, "cue": 0, "at": 0.0, "dt": 0.45, "type": "tap", "amp": 0.45, "pan": 0.3 },
+    { "scene": 0, "cue": 0, "at": 0.0, "dt": 0.75, "type": "sweep", "amp": 0.07 },
+    { "scene": 0, "cue": 0, "at": 0.0, "dt": 1.55, "type": "bloom", "amp": 0.4, "pan": -0.3 },
+    { "scene": 0, "cue": 0, "at": 0.0, "dt": 1.75, "type": "drop", "amp": 0.35, "pan": 0.3 },
+    { "scene": 1, "cue": 0, "at": 0.75, "type": "click", "amp": 0.4 },
+    { "scene": 1, "cue": 1, "at": 0.7, "type": "count", "n": 5, "dur": 0.8, "amp": 0.3 },
+    { "scene": 1, "cue": 2, "at": 0.4, "type": "whoosh", "amp": 0.3 },
+    { "scene": 1, "cue": 3, "at": 0.62, "type": "tap", "amp": 0.4 },
+    { "scene": 1, "cue": 3, "at": 0.85, "type": "up", "amp": 0.3 },
+    { "scene": 1, "cue": 5, "at": 0.35, "type": "tick", "dur": 0.7, "every": 0.1, "amp": 0.25 },
+    { "scene": 1, "cue": 5, "at": 0.9, "type": "bloom", "amp": 0.4 },
+    { "scene": 2, "cue": 1, "at": 0.45, "type": "click", "amp": 0.35 },
+    { "scene": 2, "cue": 2, "at": 0.4, "type": "drop", "amp": 0.35 },
+    { "scene": 2, "cue": 3, "at": 0.3, "type": "rise", "dur": 1.2, "amp": 0.2 },
+    { "scene": 2, "cue": 4, "at": 0.4, "type": "whoosh", "amp": 0.25 },
+    { "scene": 3, "cue": 0, "at": 0.55, "type": "wind", "dur": 0.6, "amp": 0.06 }
+  ]
+}
