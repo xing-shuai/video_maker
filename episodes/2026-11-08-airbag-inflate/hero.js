@@ -136,22 +136,35 @@
   HERO.moment = S => {
     const close = S.moment === 'close', u = S.u, w = MO.o.w;
     // 第 0.35 秒撞上，0.45–1.05 秒鼓满（慢放）；第二句开头倒放缩回去
-    const k = close ? 0 : clamp((u - 0.75) / 0.8) * (1 - E.io(S.B(1, 1.1)));
-    poseBag(w, 0.82 * E.out(k));
+    const k = close ? 0 : clamp((u - 0.7) / 1.1) * (1 - E.io(S.B(1, 1.1)));
+    poseBag(w, 0.62 * E.out(k));
     const hit = close ? 0 : Math.exp(-Math.max(0, u - 0.65) * 6) * (u > 0.65 ? 1 : 0);
     ctx.save(); ctx.beginPath(); ctx.rect(0, 240, W, 1100); ctx.clip();
     ctx.translate(Math.sin(u * 60) * 14 * hit, Math.cos(u * 47) * 10 * hit);
     windshield(S);
-    G3.orbit(MO, close ? 0 : lerp(0, 24, E.io(clamp((u - 0.7) / 1.0))), 20, close ? 1.3 : lerp(1.3, 1.45, E.io(clamp((u - 0.7) / 1.0))), [0, 0.06, -0.06]);
+    G3.orbit(MO, close ? 0 : lerp(14, 42, E.io(clamp((u - 0.4) / 1.6))), close ? 20 : 17, close ? 1.3 : 1.25, [0, 0.04, 0.0]);
     G3.draw(MO, { x: -40, y: 240, w: W + 80, h: 1100 });
+    // 展开时喷出的一阵白粉（叠袋时撒的粉）
+    const puff = clamp((u - 0.75) / 1.4);
+    if (!close && puff > 0 && puff < 1) {
+      const hub = G3.project(MO, w.tilt.localToWorld(G3.v(0, 0, 0.05)));
+      for (let i = 0; i < 26; i++) { const a = h1(i * 3.1) * Math.PI * 2, r = 120 + 420 * puff * (0.5 + h1(i + 7)), x = hub.x + Math.cos(a) * r, y = hub.y + Math.sin(a) * r * 0.7;
+        ctx.fillStyle = `rgba(255,255,255,${0.35 * (1 - puff)})`; ctx.beginPath(); ctx.arc(x, y, 18 + 50 * puff * h1(i + 2), 0, Math.PI * 2); ctx.fill(); }
+    }
     ctx.restore();
-    if (close) { beltStrap(1); return; }
+    if (close) {
+      beltStrap(1);
+      const hub = G3.project(MO, w.tilt.localToWorld(G3.v(0, 0, 0.03)));
+      ctx.save(); ctx.strokeStyle = COL.accent2; ctx.lineWidth = 8; ctx.setLineDash([18, 12]); ctx.lineDashOffset = -S.t * 40;
+      ctx.beginPath(); ctx.ellipse(hub.x, hub.y, 190, 130, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+      return;
+    }
     // 右上：一只眼睛正在眨，才眨到一半，气袋已经鼓满
     const blink = clamp((u - 0.75) / 3.2);                                    // 慢放成同样的倍数：眨一次 ≈ 气袋的两三倍长
     const kb = E.out(clamp((u - 0.25) / 0.3)) * (1 - E.out(S.B(1, 0.6)));
     eye(880, 330, 62, Math.sin(Math.PI * blink) * 0.95, kb);
-    popAt(880, 420, kb * clamp((u - 1.55) * 4), () => chip('才眨到一半', 880, 420, COL.ink, 1, 30, COL.bg));
-    popAt(540, 1260, E.out(clamp((u - 1.55) * 4)) * (1 - E.out(S.B(1, 0.6))), () => chip('慢放 · 实际不到 0.1 秒', 540, 1260, COL.panel, 1, 30));
+    popAt(880, 420, kb * clamp((u - 1.8) * 4), () => chip('才眨到一半', 860, 425, COL.ink, 1, 38, COL.bg));
+    popAt(540, 1260, E.out(clamp((u - 1.8) * 4)) * (1 - E.out(S.B(1, 0.6))), () => chip('慢放 · 实际不到 0.1 秒', 540, 1260, COL.panel, 1, 30));
     // 第二句：缩回去以后，指出它平时藏在哪
     const kh = E.out(S.F(1, 0.25, 0.4));
     if (kh > 0.01) {
@@ -170,9 +183,9 @@
   const IN = G3.stage(({ scene }) => {
     const w = buildWheel(); w.g.position.set(0, 0.35, 0);
     const d = buildDummy(); d.g.position.set(0, 0.52, 0.62);
-    const ecu = rbox(0.14, 0.04, 0.1, 0.01, '#3C4250', { metal: 0.4 }); ecu.position.set(0.0, -0.32, -0.15);
-    const led = G3.sphere(0.008, COL.hot, { glow: true }); led.position.set(0.05, -0.298, -0.12);
-    const wire = G3.tube([[0, -0.3, -0.15], [0, -0.2, -0.2], [0, 0.05, -0.32], [0, 0.3, -0.18], [0, 0.35, -0.06]], 0.006, COL.hot, { seg: 120 });
+    const ecu = rbox(0.14, 0.04, 0.1, 0.01, '#3C4250', { metal: 0.4 }); ecu.position.set(0.0, -0.1, -0.15);
+    const led = G3.sphere(0.008, COL.hot, { glow: true }); led.position.set(0.05, -0.078, -0.12);
+    const wire = G3.tube([[0, -0.08, -0.15], [0, -0.02, -0.26], [0, 0.12, -0.34], [0, 0.3, -0.18], [0, 0.35, -0.06]], 0.006, COL.hot, { seg: 120 });
     // 放大剖开的气体发生器：开口的罐、中间的点火器、两圈药片、出气孔
     const big = new THREE.Group();
     const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.026, 48, 1, true, 0, Math.PI * 1.45), G3.mat(STEEL, { metal: 0.85, rough: 0.25, side: 'double' }));
@@ -182,7 +195,7 @@
     [[0.016, 9], [0.026, 14]].forEach(([r, n], ring) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + ring * 0.2, p = G3.cyl(0.0042, 0.0042, 0.003, PELLET, { rough: 0.7 }); p.position.set(r * Math.cos(a), -0.008 + ring * 0.004, r * Math.sin(a)); big.add(p); pellets.push({ m: p, r, a }); } });
     const ports = []; for (let i = 0; i < PORTS; i++) { const a = i / PORTS * Math.PI * 2, h = G3.cyl(0.0035, 0.0035, 0.005, '#14161B'); h.rotation.z = Math.PI / 2; h.rotation.y = -a; h.position.set(0.0352 * Math.cos(a), 0.004, 0.0352 * Math.sin(a)); big.add(h); ports.push(a); }
     big.add(shell, floor, igniter); big.rotation.x = 0.55; big.visible = false;
-    const gas = G3.points(Array.from({ length: NP }, () => [0, 0, 0]), GAS, 0.055, { opacity: 0.9 });
+    const gas = G3.points(Array.from({ length: NP }, () => [0, 0, 0]), GAS, 0.055, { opacity: 0.9 }); gas.frustumCulled = false;   // 点是逐帧挪的，别按建模时的包围球剔掉
     const ground = G3.ground(6, -0.4, 0.25);
     scene.add(w.g, d.g, ecu, led, wire, big, gas, ground);
     return { w, d, ecu, led, wire, big, pellets, ports, gas, igniter };
@@ -210,9 +223,9 @@
       const kb = E.out(S.W(4, '眨', 0.5));
       if (kb > 0.01) {
         const by = y + 80, bw = (x1 + 60 - x0) * kb;
-        ctx.save(); ctx.beginPath(); ctx.rect(x0, by - 20, x1 - x0 + 30, 40); ctx.clip();
-        fillR({ x: x0, y: by - 14, w: bw, h: 28 }, COL.hot, 14, 0.55); ctx.restore();
-        txt('眨一次眼 0.1–0.4 秒 →', x0 + 10, by + 9, { size: 24, weight: 800, color: COL.ink });
+        ctx.save(); ctx.beginPath(); ctx.rect(x0, by - 24, x1 - x0 + 30, 48); ctx.clip();
+        fillR({ x: x0, y: by - 18, w: bw, h: 36 }, COL.hot, 18, 0.55); ctx.restore();
+        txt('眨一次眼 0.1–0.4 秒 →', x0 + 12, by + 11, { size: 30, weight: 900, color: COL.ink });
       }
     });
   }
@@ -249,7 +262,7 @@
     });
     o.gas.material.opacity = 0.85;
     // 假人：第 6 句往前冲进气袋
-    o.d.g.position.z = lerp(0.72, 0.44, press); o.d.hg.rotation.x = -0.25 * press; o.d.g.visible = S.t > S.beat(5) - 0.3 || S.t < S.beat(1);
+    o.d.g.position.z = lerp(0.72, 0.44, press); o.d.hg.rotation.x = -0.25 * press; o.d.g.visible = zoom < 0.5;
     o.d.g.position.y = 0.52 - 0.04 * press;
     // 传感器的灯和通向方向盘的电线
     o.led.material.color = new THREE.Color(Math.floor(S.t * 6) % 2 && S.t > S.beat(0) + S.cues[0].dur * 0.3 ? '#FFFFFF' : COL.hot);
@@ -265,7 +278,7 @@
     // ----- 2D 标签 -----
     const L = (p, s, c, a, size = 34, dx = 0, dy = 0) => { if (a <= 0.01) return; const q = G3.project(IN, p); popAt(q.x + dx, q.y + dy, a, () => chip(s, q.x + dx, q.y + dy, c, 1, size)); };
     const k0 = E.out(S.W(0, '传感器', 0.4)) * (1 - E.out(S.B(1, 0.4)));
-    L(o.ecu, '传感器 · 电脑', COL.hot, k0, 32, 0, 60);
+    L(o.ecu, '传感器 · 电脑', COL.hot, k0, 32, -230, 0);
     const kd = E.back(S.W(0, '骤降', 0.4)) * (1 - E.out(S.B(1, 0.4)));
     popAt(250, 330, kd, () => { chip('车速骤降', 250, 330, COL.panel, 1, 34); });
     L(o.wire.userData.curve.getPointAt(0.55), '点火电流', COL.hot, E.out(S.W(0, '点火', 0.4)) * (1 - E.out(S.B(1, 0.5))), 30, 90, 0);
@@ -361,8 +374,8 @@
   HERO.cover = S => {
     const b = S.box, w = MO.o.w;
     posterBg('#5B8BFF', '#22145A', { x: b.x + b.w / 2, y: b.y + b.h / 2 });
-    poseBag(w, 0.5); MO.o.cab.forEach(m => (m.visible = false));
-    G3.orbit(MO, 32, 12, S.wide ? 1.05 : 0.8, [0, 0.0, 0.08]);
+    poseBag(w, 0.9); MO.o.cab.forEach(m => (m.visible = false));
+    G3.orbit(MO, 68, 10, S.wide ? 1.25 : 1.0, [0, -0.02, 0.0]);
     G3.draw(MO, b);
     poseBag(w, 0); MO.o.cab.forEach(m => (m.visible = true));
   };
