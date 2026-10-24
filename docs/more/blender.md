@@ -12,7 +12,7 @@ Blender 镜头不在浏览器里实时画：每期一个 `episodes/<id>/blender.
 ```bash
 node tools/timeline.mjs episodes/<id>                         # 先有时间线：镜头按每句话的时间来摆
 python3 tools/blender.py episodes/<id> --draft --stills 12,20  # 只出这几个时刻的半尺寸帧，先看模型和镜头（几十秒）
-python3 tools/blender.py episodes/<id>                         # 全部渲完（每帧约 0.3–1 秒；没改过的镜头自动跳过）
+python3 tools/blender.py episodes/<id>                         # 全部渲完（一个镜头一次动画渲染，每帧约 0.5–0.8 秒；没改过的镜头自动跳过）
 node tools/timeline.mjs episodes/<id> && node tools/render.mjs episodes/<id> --check
 ```
 
@@ -46,10 +46,13 @@ vm.run()
   `vm.bevel_gear`（锥齿轮，锥顶在原点：两只轴互相垂直、齿数 t1、t2 的锥齿轮，节锥半角取 atan(t1/t2) 和 atan(t2/t1) 才咬得上）、`vm.spur_ring`。
   复杂的外形用截面放样（`from_pydata` 一圈圈截面连起来，再加细分），开口、轮拱用布尔；**建完不再变形的东西用 `vm.apply_modifiers` 烘焙掉**，不然每帧都要重算。
 - **剖开**：要“切开看里面”时，给壳体加 `SOLIDIFY`（做成空心的）再加一个布尔，切割体用 `vm.helper()` 标成辅助物体、按时间移动它；不要用半透明代替剖切。
+  辅助物体不能用 `hide_render` 藏：动画渲染只在开头建一次场景，藏起来的切割体不在里面，它的移动就带不动布尔（`--stills` 单帧看是对的，整段渲出来却没切开）。`vm.helper()` 让它留在渲染里、只是对相机和阴影都不可见。
 - **材质**：`vm.mat(名字, 颜色, metal, rough, emission, alpha, coat)`；颜色写 `#RRGGBB` 时和 2D 的 `COL` 用同一个值（内侧蓝就是 `COL.blue` 那个蓝）。
   淡出用 `vm.set_alpha(材质, a)`；整组显示 / 隐藏用 `vm.show(物体, 是否)`。
 - **灯和背景**：`vm.studio()` 是一盏主光、一盏补光、冷暖两道轮廓光和一层很弱的环境光；背景是透明的，风格的底色从后面透出来。
   渲染器是 Eevee：**没有阴影接收面（shadow catcher）**，`vm.shadow_catcher` 在 Eevee 里会渲成一块白板，不要用；需要地面就建一个真的地面（比如路面），放在开场画面里。
+  默认 32 采样、不开光线追踪（开了每帧慢一倍以上，大片反光的地面更慢）；玻璃、抛光金属的反射确实要紧的那期在 `blender.py` 里写 `vm.raytrace(True)`。会随时间变的布尔（剖开的切割体）用 `FAST` 求解，不变的用 `vm.apply_modifiers` 烘焙掉。
+- **每个 pose 把自己要的东西都设一遍**：所有镜头在同一个场景里一个接一个渲，上一个镜头最后一帧藏起来的零件、改过的透明度，到下一个镜头还是那样（差速器那期的封面就因此丢了前轮）。写一个 `world(mode)` 之类的函数，在每个 pose 开头把显示 / 隐藏、透明度、位置都设回这个镜头要的样子。
 - **锚点** `anchors={名字: 物体或 lambda T: 世界坐标}`：每帧记下它在画面上的位置。`hero.js` 里 `anchor('axle', 'ring', S)` 返回 `{x, y, behind}`。
 
 ## hero.js 里怎么用

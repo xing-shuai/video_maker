@@ -91,6 +91,9 @@ def main():
     print(f"BLIND PACK {out}")
     for f in sorted(out.iterdir()):
         print(f"  {f.name}")
+    # the reviewer may not be able to list a folder: hand it the paths themselves
+    print("put this in place of <目录> in docs/BLIND_REVIEW.md:")
+    print(str(out) + "\n（里面的图：" + "、".join(f.name for f in sorted(out.iterdir())) + "）")
     print("next: give this folder and the prompt in docs/BLIND_REVIEW.md to a reviewer with a fresh context (docs/ROUTINE.md step 5)")
 
 

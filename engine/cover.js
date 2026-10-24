@@ -389,14 +389,16 @@ window.coverWide = async (WH = 1080) => {      // WH 1080 = 16:9; 1440 = 4:3 (a 
 function coverFrame(t) {
   if (!COVER || t >= COVER_HOLD + COVER_OUT) return;
   const k = E.in(prog(t, COVER_HOLD, COVER_HOLD + COVER_OUT)), y = -(H + 60) * k, depth = G.depth;
-  if (coverLayout(COVER) && !coverFrame.kept) {              // stickerize cannot work under the clip below: draw the cover whole, keep it, put the film's frame back
-    const film = new OffscreenCanvas(W, H); film.getContext('2d').drawImage(cv, 0, 0);
+  let shot = coverFrame.kept;
+  if (coverLayout(COVER) && !shot) {                         // stickerize cannot work under the clip below: draw the cover whole, keep it, put the film's frame back
+    const film = new OffscreenCanvas(W, H), pend = MEDIA.pending.length; film.getContext('2d').drawImage(cv, 0, 0);
     try { drawCover(); } catch (e) { G.errors.cover = String(e && e.stack || e).slice(0, 400); while (G.depth > depth) ctx.restore(); }
-    coverFrame.kept = new OffscreenCanvas(W, H); coverFrame.kept.getContext('2d').drawImage(cv, 0, 0);
+    shot = new OffscreenCanvas(W, H); shot.getContext('2d').drawImage(cv, 0, 0);
+    if (MEDIA.pending.length === pend) coverFrame.kept = shot;   // keep it only once every picture in it has loaded (a Blender still loads on the next pass)
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.clearRect(0, 0, W, H); ctx.drawImage(film, 0, 0);
   }
   ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H + y); ctx.clip();
-  if (coverFrame.kept) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(coverFrame.kept, 0, 0); }
+  if (shot) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(shot, 0, 0); }
   else try { drawCover(); } catch (e) { G.errors.cover = String(e && e.stack || e).slice(0, 400); while (G.depth > depth + 1) ctx.restore(); }
   ctx.restore();
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;

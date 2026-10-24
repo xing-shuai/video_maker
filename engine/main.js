@@ -135,10 +135,14 @@ function renderAt(t) {
 window.renderAt = renderAt;
 // what the renderer calls: waits for photos, and for any video-clip frames this moment needs, then draws
 const FONTS = typeof document !== 'undefined' && document.fonts ? document.fonts.load('40px "Hand"').catch(() => {}) : Promise.resolve();
+// a newer call wins: an older one still waiting for pictures (the page's own first render, say) must not draw over it afterwards
+let renderGen = 0;
 window.renderFrame = async t => {
+  const gen = ++renderGen;
   await MEDIA.ready; await FONTS;
+  if (gen !== renderGen) return;
   renderAt(t);
-  for (let pass = 0; MEDIA.pending.length && pass < 3; pass++) { await MEDIA.flush(); renderAt(t); }
+  for (let pass = 0; MEDIA.pending.length && pass < 3; pass++) { await MEDIA.flush(); if (gen !== renderGen) return; renderAt(t); }
 };
 window.filmGL = () => { try { return typeof G3 !== 'undefined' ? G3.info() : ''; } catch (e) { return 'ERROR ' + e.message; } };
 window.filmErrors = () => G.errors;

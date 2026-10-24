@@ -36,7 +36,7 @@ SHOTS, STILLS = [], []
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.render.engine = 'BLENDER_EEVEE_NEXT'
-scene.eevee.taa_render_samples = 12 if DRAFT else 48
+scene.eevee.taa_render_samples = 12 if DRAFT else 32
 scene.render.film_transparent = True
 scene.render.image_settings.file_format = 'PNG'
 scene.render.image_settings.color_mode = 'RGBA'
@@ -45,9 +45,15 @@ scene.view_settings.view_transform = 'AgX'
 scene.view_settings.look = 'AgX - Medium High Contrast'
 scene.render.fps = FPS
 try:
-    scene.eevee.use_shadows = True; scene.eevee.use_raytracing = True
+    scene.eevee.use_shadows = True; scene.eevee.use_raytracing = False
 except AttributeError:
     pass
+
+
+def raytrace(on=True):
+    """Screen-space ray tracing (sharper reflections on glass and polished metal). Off by default: it roughly doubles the
+    time per frame, more on big reflective floors."""
+    scene.eevee.use_raytracing = on
 bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
 
 
@@ -280,7 +286,13 @@ def show(o, visible):
 
 def helper(o):
     """Mark an object as a helper (a boolean cutter, a guide): never rendered, and show() leaves it alone."""
-    o['helper'] = True; o.hide_render = True; o.hide_viewport = False
+    o['helper'] = True; o.hide_viewport = False
+    # not hide_render: an animation render builds its scene once without the hidden objects, so a cutter that moves would
+    # stop driving its boolean. It stays in the render, invisible to the camera, shadows and reflections instead.
+    o.hide_render = False
+    for k in ('visible_camera', 'visible_shadow', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter'):
+        if hasattr(o, k): setattr(o, k, False)
+    o.display_type = 'WIRE'
     return o
 
 
@@ -381,14 +393,33 @@ def run():
         if ARGS.get('stills'): frames = sorted({int(clamp(round((tt - t0) * FPS), 0, n - 1)) for tt in ARGS['stills'] if t0 <= tt <= t1})
         anchors = {k: [None] * n for k in s['anchors']}
         t_start = time.time(); done = 0
-        for i in frames:
-            if i % s['step'] and i != n - 1 and not ARGS.get('stills'): continue
-            t = t0 + i / FPS; T = Clock(sc, t)
-            s['pose'](T); bpy.context.view_layer.update()
-            for k, a in s['anchors'].items(): anchors[k][i] = _project(a, T)
-            scene.render.filepath = str(d / f'f{i + 1:04d}.png')
-            bpy.ops.render.render(write_still=True); done += 1
-            if done % 60 == 0: print(f'SHOT {s["name"]}: {done} frames, {time.time() - t_start:.0f}s', flush=True)
+        if ARGS.get('stills'):                                  # a handful of frames: pose and render each one
+            for i in frames:
+                T = Clock(sc, t0 + i / FPS); s['pose'](T); bpy.context.view_layer.update()
+                for k, a in s['anchors'].items(): anchors[k][i] = _project(a, T)
+                scene.render.filepath = str(d / f'f{i + 1:04d}.png'); bpy.ops.render.render(write_still=True); done += 1
+        else:                                                   # the whole shot as one animation render: the scene stays on the GPU between frames
+            clock = {}
+            def pre(scn, *_):                                     # pose, then read the anchors off the posed (original) objects right away
+                i = scn.frame_current - 1; T = Clock(sc, t0 + i / FPS); s['pose'](T)
+                bpy.context.view_layer.update()
+                for k, a in s['anchors'].items(): anchors[k][i] = _project(a, T)
+                clock['i'] = i
+            def post(scn, *_):
+                i = clock['i']
+                if (i + 1) % 150 == 0: print(f'SHOT {s["name"]}: {i + 1}/{n} frames, {time.time() - t_start:.0f}s', flush=True)
+            bpy.app.handlers.frame_change_pre.append(pre); bpy.app.handlers.frame_change_post.append(post)
+            scene.frame_start, scene.frame_end, scene.frame_step = 1, n, s['step']
+            scene.render.filepath = str(d / 'f')
+            try:
+                assert bpy.ops.render.render(animation=True) == {'FINISHED'}
+            finally:
+                bpy.app.handlers.frame_change_pre.remove(pre); bpy.app.handlers.frame_change_post.remove(post)
+            if (n - 1) % s['step']:                             # a draft still ends on the last frame
+                T = Clock(sc, t0 + (n - 1) / FPS); s['pose'](T); bpy.context.view_layer.update()
+                for k, a in s['anchors'].items(): anchors[k][n - 1] = _project(a, T)
+                scene.render.filepath = str(d / f'f{n:04d}.png'); bpy.ops.render.render(write_still=True)
+            done = len(list(d.glob('f*.png')))
         # frames skipped by `step` (drafts) reuse the previous rendered one
         have = sorted(int(p.stem[1:]) - 1 for p in d.glob('f*.png'))
         for k in anchors:

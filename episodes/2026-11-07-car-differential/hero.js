@@ -63,7 +63,7 @@
     // 第 0、1 句：整轴、两轮一样快 → 内侧打滑
     if (zk < 0.6) {
       const m = A('axle_mid');
-      popAt(m.x, m.y - 40, E.out(S.F(0, 0.45, 0.4)) * (1 - zk * 2), () => chip('一根整轴', m.x, m.y - 40, COL.accent2, 1, 36));
+      popAt(m.x, m.y - 40, E.out(S.F(0, 0.45, 0.4)) * (1 - zk * 2) * (1 - S.W(1, '搓着走', 0.4)), () => chip('一根整轴', m.x, m.y - 40, COL.accent2, 1, 36));
       const ma = E.out(S.W(0, '一样快', 0.5)) * (1 - E.out(S.B(2, 0.5)));
       meter(170, 1230, 1, INNER, '左轮', ma); meter(910, 1230, 1, OUTER, '右轮', ma);
       fade(ma, () => txt('一样快', 540, 1150, { size: 40, weight: 900, color: COL.ink, align: 'center' }));
