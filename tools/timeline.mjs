@@ -22,7 +22,7 @@ const len = s => Array.from(String(s || '').replace(/\*/g, '')).length;
 const TYPES = ['title', 'bullets', 'compare', 'steps', 'stat', 'statement', 'outro', 'hero', 'chart', 'dots', 'flow', 'photo'];
 const TRANSITIONS = ['wipe', 'curtain', 'iris', 'blinds', 'dots', 'shutter', 'flash', 'zoom', 'push', 'none'];
 const TITLE_STYLES = ['center', 'search', 'kinetic', 'split', 'cold'], OUTRO_STYLES = ['list', 'recap', 'quiz', 'qa'];
-const COVER_LAYOUTS = ['bigtype', 'chat', 'lens', 'card', 'comic', 'minimal', 'number', 'magazine'];      // engine/cover.js COVER_LAYOUT; no layout = the poster with a title block
+const COVER_LAYOUTS = ['bigtype', 'chat', 'lens', 'card', 'comic', 'minimal', 'number', 'magazine', 'vs', 'alert', 'exam', 'newspaper', 'polaroid', 'movie'];      // engine/cover.js COVER_LAYOUT; no layout = the poster with a title block
 const COVER_STYLES = ['block', 'outline', 'band'], COVER_POS = { portrait: ['top', 'bottom', 'center'], landscape: ['left', 'bottom', 'center'] };
 const assetsFile = path.join(ep, 'assets/assets.json'), assets = fs.existsSync(assetsFile) ? JSON.parse(fs.readFileSync(assetsFile, 'utf8')) : {};
 const needAsset = (where, key) => { if (key && !assets[key]) errors.push(`${where}: asset "${key}" is not in assets/assets.json (fetch it with: node tools/assets.mjs add <ep> ${key} <id>)`); };
@@ -117,6 +117,8 @@ else {
     if (lay === 'number' && !cover.number) errors.push('cover.layout "number" needs cover.number (the huge number, e.g. "48") and cover.unit (the strip under it)');
     if (lay === 'number' && len(cover.number) > 6) warns.push(`cover.number "${cover.number}" is ${len(cover.number)} characters: it shrinks to fit, keep it within 6`);
     if (lay === 'card' && !(cover.card && cover.card.big)) errors.push('cover.layout "card" needs cover.card: { big: "50", unit: "元", note: "满 300 可用", head: "优 惠 券" }');
+    if (lay === 'vs' && !(Array.isArray(cover.sides) && cover.sides.length === 2)) errors.push('cover.layout "vs" needs cover.sides: [left label, right label] (and HERO.<draw> drawing each side by S.side 0 / 1)');
+    if (lay === 'exam' && !(Array.isArray(cover.options) && cover.options.length >= 2)) warns.push('cover.layout "exam" reads best with cover.options: 2–3 choices under the question (each one must be checked like any other cover text)');
     if (lay === 'chat' && !(Array.isArray(cover.chat) && cover.chat.length >= 2)) errors.push('cover.layout "chat" needs cover.chat: [the headline message, a second one, the reply]');
     if (lay === 'chat') {
       const P = ['granny', 'grandpa', 'mom', 'dad', 'auntie', 'friend'];            // engine/cover.js CV_PEOPLE
@@ -125,7 +127,7 @@ else {
       else { const lc = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999') && e.cover && e.cover.layout === 'chat').pop(); if (lc && String(lc.cover.people || ['granny', 'mom']) === String(cover.people)) warns.push(`cover.people ${JSON.stringify(cover.people)} are the same two as on the last chat cover (${lc.id}): change at least one`); }
     }
     if (lay === 'chat' && Array.isArray(cover.chat) && len(cover.chat[0]) > 7) warns.push(`cover.chat[0] "${cover.chat[0]}" is ${len(cover.chat[0])} characters: the first message is the headline, keep it within 7`);
-    if (['bigtype', 'lens', 'comic', 'minimal', 'magazine'].includes(lay) && cl.length < 2) warns.push(`cover.layout "${lay}" sets the title's two lines apart: write cover.title as two lines`);
+    if (['bigtype', 'lens', 'comic', 'minimal', 'magazine', 'vs', 'alert', 'polaroid', 'movie'].includes(lay) && cl.length < 2) warns.push(`cover.layout "${lay}" sets the title's two lines apart: write cover.title as two lines`);
     if (lay === 'bigtype' && cl2.some(l => len(l) > 4)) warns.push('cover.layout "bigtype": the lines are set huge, 2–4 characters each reads best');
   }
   const before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')), prev = before[before.length - 1], layOf = c => (c && c.layout) || 'poster';

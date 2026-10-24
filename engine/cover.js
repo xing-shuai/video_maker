@@ -317,14 +317,137 @@ const COVER_LAYOUT = {
     if (c.badge) { const w = cvW(c.badge, 70) + 60; cvR(1020 - w / 2, 1410, w, 100, K[1], 10); cvT(c.badge, 1020 - w / 2, 1440, 70, {}); }
     (c.lines || []).slice(0, 2).forEach((s, i) => cvT(s, 1020, 1560 + i * 70, 46, { align: 'right', fill: CV_INK, weight: 800, max: 420 }));
   },
+  // vs — two of the same thing side by side, one way and the other, with a VS between them.  title (2 lines, over the top), sides: [left label, right label],
+  // marks: ['ok' | 'no' | '?', …] (a round mark on each panel; leave out for none). The cover drawing is called once per side, S.side = 0 | 1
+  vs(c, sub) {
+    const [a, b] = cvLines(c), K = c.colors || ['#FFD84A', '#5AB4FF'], sides = c.sides || [], marks = c.marks || [];
+    cvFull(CV_INK);
+    ctx.fillStyle = K[0]; ctx.beginPath(); ctx.moveTo(0, 680); ctx.lineTo(600, 680); ctx.lineTo(480, 1920); ctx.lineTo(0, 1920); ctx.fill();
+    ctx.fillStyle = K[1]; ctx.beginPath(); ctx.moveTo(600, 680); ctx.lineTo(W, 680); ctx.lineTo(W, 1920); ctx.lineTo(480, 1920); ctx.fill();
+    ctx.strokeStyle = CV_INK; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(600, 680); ctx.lineTo(480, 1920); ctx.stroke();
+    cvT(a, 540, 440, 120, { fill: '#FFFFFF', max: 960 });
+    cvT(b || '', 540, 610, 150, { fill: CV_YEL, max: 980 });
+    [0, 1].forEach(i => sub({ x: i ? 545 : -5, y: 720, w: 540, h: 700 }, { w: 14 }, { side: i }));
+    sides.slice(0, 2).forEach((s, i) => cvTag(s, i ? 790 : 270, 1530, 80, CV_INK, i ? K[1] : K[0], i ? 0.04 : -0.04, 20));
+    marks.slice(0, 2).forEach((m, i) => {
+      if (!m) return; const x = i ? 960 : 120, y = 800, R = 70, col = m === 'ok' ? '#07C160' : m === 'no' ? CV_RED : CV_INK;
+      ctx.fillStyle = 'rgba(0,0,0,0.35)'; ell(x + 6, y + 8, R, R); ctx.fillStyle = col; ell(x, y, R, R); ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath();
+      if (m === 'ok') { ctx.moveTo(x - 30, y + 2); ctx.lineTo(x - 8, y + 26); ctx.lineTo(x + 32, y - 22); ctx.stroke(); }
+      else if (m === 'no') { ctx.moveTo(x - 26, y - 26); ctx.lineTo(x + 26, y + 26); ctx.moveTo(x + 26, y - 26); ctx.lineTo(x - 26, y + 26); ctx.stroke(); }
+      else cvT(String(m), x, y + 34, 96, {});
+    });
+    ctx.fillStyle = CV_INK; ell(540, 1090, 118, 118); ctx.fillStyle = '#FFFFFF'; ell(540, 1090, 100, 100); ctx.fillStyle = CV_INK; ell(540, 1090, 90, 90);
+    cvT('VS', 540, 1124, 100, { fill: CV_YEL, fam: '"Montserrat"', rot: -0.08 });
+    cvBrand(60, 300, CV_INK, '#FFFFFF');
+  },
+  // alert — a phone's pop-up over a lock screen: the subject is the picture behind it, the title the dialog.  title: line 1 the dialog's title, line 2 its
+  // big message; buttons: [left, right] (default 知道了 / 为什么?); time (the clock, default 21:36); badge (a red bubble on the dialog's corner)
+  alert(c, sub) {
+    const [a, b] = cvLines(c), K = c.colors || ['#2D3E8C', '#0A0F2A'], btn = c.buttons || ['知道了', '为什么？'];
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, K[0]); g.addColorStop(1, K[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#FFFFFF'; ell(220, 520, 380, 380); ell(900, 1500, 460, 460); ctx.restore();
+    cvT(c.time || '21:36', 540, 470, 190, { fill: 'rgba(255,255,255,0.92)', weight: 300, fam: '"Montserrat"' });
+    sub({ x: 170, y: 520, w: 740, h: 600 }, { w: 14 });
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.45)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 20; cvR(540, 1370, 900, 560, 'rgba(250,250,252,0.97)', 48); ctx.restore();
+    ctx.fillStyle = CV_RED; ell(540, 1150, 46, 46); cvT('!', 540, 1176, 70, {});
+    cvT(a, 540, 1272, 72, { fill: CV_INK, max: 800 });
+    cvT(b || '', 540, 1420, 132, { fill: CV_RED, max: 820 });
+    ctx.fillStyle = '#D5D7DE'; ctx.fillRect(90, 1500, 900, 4); ctx.fillRect(538, 1500, 4, 150);
+    cvT(btn[0] || '', 315, 1600, 64, { fill: '#2F6BFF', weight: 500, max: 380 });
+    cvT(btn[1] || '', 765, 1600, 64, { fill: '#2F6BFF', weight: 900, max: 380 });
+    if (c.badge) cvTag(c.badge, 880, 1110, 60, CV_RED, '#FFFFFF', 0.08, 40);
+    cvBrand(60, 300, '#FFFFFF', 'rgba(255,255,255,0.18)');
+  },
+  // exam — a question on a test sheet, options under it, the teacher's red pen asking back.  title (the question, 1–2 lines), options: [≤ 3 choices],
+  // pick (index of the one circled in red; leave out for none), note (the red handwritten word, default 为啥？), score (the circled mark, default ?)
+  exam(c, sub) {
+    const [a, b] = cvLines(c), opts = (c.options || []).slice(0, 3), RED = '#E02424', HAND = '"Hand","Noto Sans CJK SC"';
+    cvFull('#FBF8EF');
+    ctx.fillStyle = 'rgba(70,120,200,0.16)'; for (let y = 300; y < H; y += 76) ctx.fillRect(0, y, W, 3);
+    ctx.fillStyle = 'rgba(224,36,36,0.45)'; ctx.fillRect(118, 0, 4, H);
+    cvT((TL.meta.channel || '') + ' · 随堂小测', 160, 330, 40, { align: 'left', fill: '#6B6E78', weight: 700 });
+    ctx.save(); ctx.translate(900, 360); ctx.rotate(-0.15); ctx.strokeStyle = RED; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(0, 0, 110, 92, 0, 0, 7); ctx.stroke(); ctx.restore();
+    cvT(c.score || '?', 900, 400, 120, { fill: RED, fam: HAND, rot: -0.15 });
+    const qs = b ? [a, b] : [a]; let y = 540;
+    qs.forEach((s, i) => { cvT((i ? '' : '1. ') + s, i ? 226 : 160, y, 104, { align: 'left', fill: CV_INK, max: i ? 800 : 866 }); y += 136; });
+    y += 30;
+    opts.forEach((s, i) => {
+      const L = 'ABC'[i] + '. ';
+      cvT(L + s, 200, y, 74, { align: 'left', fill: '#2B2E38', weight: 700, max: 820 });
+      if (c.pick === i) { ctx.save(); ctx.strokeStyle = RED; ctx.lineWidth = 8; ctx.beginPath(); ctx.ellipse(225, y - 26, 60, 52, -0.2, 0.3, 6.6); ctx.stroke(); ctx.restore(); }
+      y += 108;
+    });
+    sub({ x: 470, y: Math.max(1080, y - 20), w: 580, h: 1660 - Math.max(1080, y - 20) }, { w: 16 });
+    cvT(c.note || '为啥？', 280, 1520, 140, { fill: RED, fam: HAND, rot: -0.1 });
+    ctx.strokeStyle = RED; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(160, 1560); for (let x = 160; x <= 420; x += 20) ctx.lineTo(x, 1560 + (x / 20 % 2 ? 10 : -6)); ctx.stroke();
+  },
+  // newspaper — a special-edition front page: the channel as the masthead, the title as the headline, the subject as the front-page photo.
+  // title (2 lines), stamp (the red seal, default 号外), caption (under the photo; default the badge)
+  newspaper(c, sub) {
+    const [a, b] = cvLines(c), PAPER = '#F1EBDC', SER = CVS, d = String(TL.meta.date || '').split('-');
+    cvFull(PAPER);
+    cvT(TL.meta.channel || TL.meta.series || '', 540, 380, 120, { fill: CV_INK, fam: SER, ls: 4, max: 900 });
+    ctx.fillStyle = CV_INK; ctx.fillRect(60, 410, 960, 8); ctx.fillRect(60, 428, 960, 3); ctx.fillRect(60, 478, 960, 3);
+    cvT((d.length === 3 ? `${+d[0]}年${+d[1]}月${+d[2]}日` : '') + '　·　' + (TL.meta.series || '') + '　·　今日一版', 540, 466, 30, { fill: '#3A3A3A', weight: 700, max: 940 });
+    cvT(a, 540, 620, 130, { fill: CV_INK, fam: SER, max: 960 });
+    cvT(b || '', 540, 800, 190, { fill: CV_INK, fam: SER, max: 980 });
+    const P = { x: 70, y: 860, w: 940, h: 640 };
+    ctx.fillStyle = '#D9D2C0'; ctx.fillRect(P.x, P.y, P.w, P.h);
+    ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#8A7E62'; for (let yy = P.y + 8; yy < P.y + P.h; yy += 16) for (let xx = P.x + ((yy / 16) % 2 ? 8 : 0); xx < P.x + P.w; xx += 16) { ctx.beginPath(); ctx.arc(xx, yy, 3, 0, 7); ctx.fill(); } ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(P.x, P.y, P.w, P.h); ctx.clip(); sub({ x: P.x + 40, y: P.y + 20, w: P.w - 80, h: P.h - 40 }, { w: 0, shadow: 'rgba(60,40,10,0.3)' }); ctx.restore();
+    ctx.strokeStyle = CV_INK; ctx.lineWidth = 4; ctx.strokeRect(P.x, P.y, P.w, P.h);
+    const cap = c.caption || c.badge; if (cap) cvT('▲ ' + cap, P.x, P.y + P.h + 56, 40, { align: 'left', fill: '#3A3A3A', weight: 700, max: 900 });
+    ctx.fillStyle = 'rgba(21,22,26,0.22)'; for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) ctx.fillRect(70 + j * 485, 1610 + i * 30, j ? 455 : 470 - i * 120, 12);
+    ctx.save(); ctx.translate(960, 1440); ctx.rotate(0.14); ctx.scale(0.8, 0.8); ctx.fillStyle = 'rgba(241,235,220,0.9)'; ctx.fillRect(-92, -150, 184, 300); ctx.strokeStyle = CV_RED; ctx.lineWidth = 8; ctx.strokeRect(-92, -150, 184, 300); ctx.lineWidth = 3; ctx.strokeRect(-80, -138, 160, 276);
+    const st = c.stamp || '号外'; [...st].slice(0, 3).forEach((ch, i, arr) => cvT(ch, 0, -138 + (i + 0.5) * 276 / arr.length + 40, 108, { fill: CV_RED, fam: SER })); ctx.restore();
+  },
+  // polaroid — an instant photo pinned on a cork board, a sticky note beside it.  title: line 1 written under the photo, line 2 on the note (the headline)
+  polaroid(c, sub) {
+    const [a, b] = cvLines(c), K = c.colors || ['#7EC8E3', '#FFE45C'], HAND = '"Hand","Noto Sans CJK SC"';
+    cvFull('#B98A55');
+    for (let i = 0; i < 140; i++) { ctx.fillStyle = i % 2 ? 'rgba(90,55,20,0.18)' : 'rgba(255,230,190,0.16)'; ell(h1(i * 3.7) * W, 240 + h1(i * 9.1) * 1500, 4 + h1(i) * 7, 3 + h1(i * 2) * 5); }
+    ctx.save(); ctx.translate(520, 860); ctx.rotate(-0.045);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.4)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; ctx.fillStyle = '#FDFDFB'; ctx.fillRect(-410, -500, 820, 960); ctx.restore();
+    ctx.fillStyle = K[0]; ctx.fillRect(-370, -460, 740, 700);
+    ctx.restore();
+    ctx.save(); ctx.translate(520, 860); ctx.rotate(-0.045); ctx.beginPath(); ctx.rect(-370, -460, 740, 700); ctx.restore(); ctx.save(); ctx.clip();
+    sub({ x: 170, y: 420, w: 700, h: 660 }, { w: 0, shadow: 'rgba(0,0,0,0.25)' }); ctx.restore();
+    cvT(a, 520, 1270, 92, { fill: '#23262F', fam: HAND, rot: -0.045, max: 720 });
+    ctx.fillStyle = 'rgba(0,0,0,0.3)'; ell(528, 388, 26, 18); ctx.fillStyle = '#E23B3B'; ell(520, 372, 30, 30); ctx.fillStyle = '#FF8A8A'; ell(510, 362, 10, 10);
+    ctx.save(); ctx.translate(700, 1480); ctx.rotate(0.07);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.35)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 10; ctx.fillStyle = K[1]; ctx.fillRect(-300, -170, 600, 340); ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.fillRect(-90, -196, 180, 56);
+    cvT(b || '', 0, 46, 130, { fill: '#1B1C22', fam: HAND, max: 540 });
+    ctx.restore();
+    if (c.badge) cvTag(c.badge, 230, 1490, 56, CV_INK, '#FFFFFF', -0.06, 14);
+    cvBrand(60, 300, '#FFFFFF', 'rgba(0,0,0,0.35)');
+  },
+  // movie — a film poster: the subject lit like the star, the title in gold, a credits block.  title (line 1 small over line 2), tagline (the line at the top),
+  // cast (who stars, e.g. 一滴红油), badge (a gold round sticker)
+  movie(c, sub) {
+    const [a, b] = cvLines(c), K = c.colors || ['#3A1216', '#FFB23E'];
+    const g = ctx.createRadialGradient(540, 820, 60, 540, 900, 1250); g.addColorStop(0, K[0]); g.addColorStop(1, '#050507'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#FFF2D0'; ctx.beginPath(); ctx.moveTo(380, 0); ctx.lineTo(700, 0); ctx.lineTo(980, 1300); ctx.lineTo(100, 1300); ctx.fill(); ctx.restore();
+    if (c.tagline) cvT(c.tagline, 540, 420, 44, { fill: 'rgba(255,255,255,0.85)', weight: 500, ls: 10, max: 960 });
+    sub({ x: 110, y: 460, w: 860, h: 780 }, { w: 0, shadow: K[1], blur: 70, dy: 0 });
+    const vg = ctx.createLinearGradient(0, 1100, 0, 1400); vg.addColorStop(0, 'rgba(5,5,7,0)'); vg.addColorStop(1, 'rgba(5,5,7,0.9)'); ctx.fillStyle = vg; ctx.fillRect(0, 1100, W, 400);
+    cvT(a, 540, 1320, 84, { fill: '#FFFFFF', weight: 700, ls: 8, max: 960 });
+    const tg = ctx.createLinearGradient(0, 1380, 0, 1560); tg.addColorStop(0, '#FFF1B8'); tg.addColorStop(0.5, K[1]); tg.addColorStop(1, '#B4610E');
+    ctx.save(); ctx.shadowColor = 'rgba(255,170,60,0.55)'; ctx.shadowBlur = 40; cvT(b || '', 540, 1530, 196, { fill: tg, max: 980 }); ctx.restore();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.fillRect(140, 1585, 800, 2);
+    cvT(['主演　' + (c.cast || ''), '出品　' + (TL.meta.channel || '')].filter(s => !s.endsWith('　')).join('　｜　'), 540, 1640, 36, { fill: 'rgba(255,255,255,0.75)', weight: 500, ls: 2, max: 960 });
+    if (c.badge) { ctx.save(); ctx.translate(900, 560); ctx.rotate(0.15); ctx.fillStyle = K[1]; ell(0, 0, 100, 100); ctx.strokeStyle = '#3A1E05'; ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.arc(0, 0, 86, 0, 7); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+      const B = fitLines(c.badge, 150, [52, 44, 38, 32], 2, { weight: 900, color: '#3A1E05', hi: '#3A1E05' }); ctx.save(); ctx.translate(900, 560); ctx.rotate(0.15); B.lines.forEach((ln, i) => segsA(ln, 0, B.size * 0.36 - (B.lines.length - 1) * B.size * 0.58 + i * B.size * 1.16, { size: B.size, weight: 900, align: 'center' })); ctx.restore(); }
+    cvBrand(60, 300, '#FFFFFF', 'rgba(255,255,255,0.15)');
+  },
 };
 const coverLayout = c => (PORTRAIT && c && c.layout && COVER_LAYOUT[c.layout]) || null;
 // the episode's own cover drawing (HERO[cover.draw]) placed in `box` and cut out like a sticker; o: stickerize's options
-function coverSubject(c, box, o) {
+function coverSubject(c, box, o, extra) {
   if (!c.draw || typeof HERO[c.draw] !== 'function') { if (c.draw) G.errors.cover = `cover.draw: hero.js has no HERO.${c.draw}`; return; }
   const now = G.t, depth = G.depth, sc = TL.scenes.find(s => s.type === 'hero' && !s.props.useFallback && HERO[s.props.name]) || TL.scenes[0], tt = clamp(sc.t0 + (c.at ?? 1e9), sc.t0 + 0.05, sc.t1 - 0.3);
   stickerize(() => {
-    const S = Object.assign(sceneContext(sc, tt), { box, cover: true, wide: false, layout: c.layout });
+    const S = Object.assign(sceneContext(sc, tt), { box, cover: true, wide: false, layout: c.layout }, extra);
     G.t = tt; G.art = true; G.noGround = true;
     try { HERO[c.draw](S); } catch (e) { G.errors.cover = String(e && e.stack || e).slice(0, 400); while (G.depth > depth + 1) ctx.restore(); }
     G.art = false; G.noGround = false; G.t = now;
@@ -334,7 +457,7 @@ function drawCover() {
   const c = COVER, P = { ...(COVER_POS[c.pos] || Object.values(COVER_POS)[0]) }, was = G.counting;
   G.counting = false;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  if (coverLayout(c)) { const art = G.art; G.art = false; coverLayout(c)(c, (box, o) => coverSubject(c, box, o)); G.art = art; ctx.restore(); G.counting = was; return; }
+  if (coverLayout(c)) { const art = G.art; G.art = false; coverLayout(c)(c, (box, o, extra) => coverSubject(c, box, o, extra)); G.art = art; ctx.restore(); G.counting = was; return; }
   const own = coverOwn(c);                                    // its own picture is composed around the title already: not reframed, not dimmed
   coverPicture(c, c.zoom ?? (own ? 1 : P.zoom), c.dx ?? (own ? 0 : P.dx), c.dy ?? (own ? 0 : P.dy), P.box);
   if (P.dim && !own) { ctx.fillStyle = rgba(COL.bg, P.dim); ctx.fillRect(0, 0, W, H); }
