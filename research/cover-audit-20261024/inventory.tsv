@@ -1,0 +1,95 @@
+id	group	image_exists	layout	cover_title	topic
+2026-10-03-birthday-paradox	dated-through-today	False	poster		23 个人里，为什么就有一半可能撞生日？
+2026-10-03-ghost-jam	dated-through-today	False	poster		没有事故，为什么也会堵车？
+2026-10-03-noise-cancelling	dated-through-today	False	poster		降噪耳机是怎么“抵消”声音的？
+2026-10-03-saturn-opposition	dated-through-today	False	poster		土星冲日，到底是谁冲了谁？
+2026-10-04-autumn-leaves	dated-through-today	False	poster		树叶为什么会变黄、变红？
+2026-10-04-charge-slowdown	dated-through-today	False	poster		充电为什么越充越慢？
+2026-10-04-deepseek-harness	dated-through-today	False	poster		DeepSeek Harness 是什么？
+2026-10-04-ear-pressure	dated-through-today	False	poster		飞机一下降，耳朵为什么会胀？
+2026-10-04-gemini-argon	dated-through-today	False	poster		最新的旗舰模型，为什么先不给你用？
+2026-10-04-kling-4	dated-through-today	False	poster		AI 拍视频，一次能拍多长？
+2026-10-04-nav-traffic	dated-through-today	False	poster		导航是怎么知道前面堵了的？
+2026-10-04-openai-dots	dated-through-today	False	poster		不等你开口的 AI，是怎么自己干活的？
+2026-10-05-babies-and-smoke	dated-through-today	False	poster	大人抽烟 / 宝宝买单	二手烟、三手烟，为什么最伤小宝宝？
+2026-10-05-baby-spit-up	dated-through-today	False	poster	宝宝吐奶 / 怪这道门	宝宝为什么总吐奶？
+2026-10-05-coupon-threshold	dated-through-today	False	poster	减了 50 / 多花 9 块	满 300 减 50，为什么反而多花钱？
+2026-10-05-crab-turns-red	dated-through-today	False	poster	它本来 / 就是红的	螃蟹煮熟了，为什么变红？
+2026-10-05-dew-formation	dated-through-today	False	poster	昨晚没下雨 / 水哪来的？	露水是从哪儿来的？
+2026-10-05-lip-licking	dated-through-today	False	poster	越舔 / 越干	嘴唇为什么越舔越干？
+2026-10-05-next-lane	dated-through-today	False	poster	旁边车道 / 总是更快？	堵车时，为什么旁边车道总是更快？
+2026-10-05-thirdhand-smoke	dated-through-today	False	poster	烟散了 / 它还没走	二手烟、三手烟，到底是什么？
+2026-10-05-vacuum-flask	dated-through-today	False	poster	不插电 / 凭什么烫半天？	保温杯是怎么保温的？
+2026-10-06-crowd-no-signal	dated-through-today	False	poster	信号满格 / 就是没网	景区人一多，手机为什么就没网了？
+2026-10-06-etc-toll	dated-through-today	False	poster	不停车 / 钱怎么扣的	ETC 是怎么不停车就扣费的？
+2026-10-06-ev-highway-range	dated-through-today	False	poster	一上高速 / 续航缩水	电车一上高速，续航为什么缩水？
+2026-10-06-sold-out-tickets	dated-through-today	False	poster	明明售罄 / 它却有票	12306 显示售罄，为什么别的平台还“有票”？
+2026-10-07-layers-trap-air	dated-through-today	False	poster	衣服不发热 / 暖你的是空气	衣服自己不发热，为什么穿上就暖？
+2026-10-07-nobel-chirality	dated-through-today	False	poster	左手右手 / 只留一边	生命为什么只用“左手”分子？
+2026-10-07-nobel-icecube	dated-through-today	False	poster	南极冰下 / 五千只眼	南极的冰里，为什么埋着一台望远镜？
+2026-10-07-nobel-optogenetics	dated-through-today	False	poster	一束蓝光 / 开关大脑	一种绿藻，凭什么拿下诺贝尔奖？
+2026-10-07-return-trip-effect	dated-through-today	False	poster	回去的路 / 怎么变短了	回去的路，为什么总感觉比来时短？
+2026-10-07-serpentine-queue	dated-through-today	False	poster	一条长队 / 反而更快	排队时，为什么一条蛇形长队反而更快？
+2026-10-07-spicy-false-alarm	dated-through-today	False	poster	你吃的辣 / 是假火警	吃辣明明是疼，为什么还上瘾？
+2026-10-07-yawn-contagion	dated-through-today	False	poster	看完这条 / 你也想打哈欠	打哈欠为什么会传染？
+2026-10-08-airfare-swing	dated-through-today	True	poster	只隔两天 / 便宜一半多	机票为什么一天一个价？
+2026-10-08-hand-warmer	dated-through-today	True	poster	撕开就热 / 是铁在生锈	暖宝宝撕开，为什么能热大半天？
+2026-10-08-social-jetlag	dated-through-today	False	poster	收假第一天 / 困成这样	收假第一天，为什么这么困？
+2026-10-08-static-shock	dated-through-today	False	poster	摸一下门把手 / 上万伏	一到秋天，为什么老被电？
+2026-10-09-bus-bunching	dated-through-today	False	poster	等了半天 / 一来两辆	等半天的公交，为什么一来就来两辆？
+2026-10-09-egg-air-cell	dated-through-today	True	poster	水煮蛋的大头 / 谁咬了一口	水煮蛋大头那个坑，是哪来的？
+2026-10-09-flash-charging	dated-through-today	False	poster	追上加油枪 / 要过三关	比亚迪的闪充，凭什么这么快？
+2026-10-09-reflux-timeline	dated-through-today	True	poster	越长大 / 越能吐？	宝宝吐奶，哪个月最厉害？
+2026-10-10-baby-cold-hands	dated-through-today	True	poster	小手冰凉 / 后背冒汗	宝宝小手冰凉，是冷了吗？
+2026-10-10-mosquito-winter	dated-through-today	True	poster	天都凉了 / 还在咬我	入秋了，蚊子在忙什么？
+2026-10-10-persimmon-astringent	dated-through-today	True	poster	咬了一口 / 满嘴砂纸	柿子为什么会涩？
+2026-10-11-baby-mouthing	dated-through-today	True	poster	见什么 / 啃什么	宝宝为什么什么都往嘴里放？
+2026-10-11-baby-soft-spot	dated-through-today	True	poster	头顶软软的 / 还会跳	宝宝头顶那块软的，是没长好吗？
+2026-10-11-carry-walk-calm	dated-through-today	True	poster	抱着走不哭 / 一坐下就哭	抱着走就不哭，一坐下就哭？
+2026-10-11-reflux-peak	dated-through-today	True	poster	越喂越多 / 越吐越凶	宝宝吐奶，为什么越大越凶？
+2026-10-12-apple-browning	dated-through-today	True	poster	刚切好 / 转头就黄	切开的苹果，为什么会变黄？
+2026-10-12-ginkgo-stink	dated-through-today	True	comic	银杏金黄 / 一踩就臭	银杏果为什么这么臭？
+2026-10-12-newborn-vision	dated-through-today	True	poster	你冲他笑 / 他看不清	宝宝眼里的你，长什么样？
+2026-10-13-baby-drool	dated-through-today	True	poster	牙还没长 / 口水成河	宝宝为什么总流口水？
+2026-10-13-metal-feels-cold	dated-through-today	True	bigtype	温度一样 / 偏它冰手	金属把手，为什么比木门凉？
+2026-10-13-osmanthus-cool	dated-through-today	True	lens	早就长好了 / 憋到现在	桂花为什么憋到现在才开？
+2026-10-14-baby-green-poop	dated-through-today	True	comic	一打开尿布 / 绿的	宝宝的便便，为什么是绿的？
+2026-10-14-baby-poop-days	dated-through-today	True	chat	两天没拉 / 他不着急	宝宝两天没拉，正常吗？
+2026-10-15-baby-squat-bounce	dated-through-today	True	poster	一蹲就不哭 / 一停就嚎	抱娃做萝卜蹲，为什么管用？
+2026-10-16-baby-hiccups	dated-through-today	True	bigtype	刚喂完 / 嗝不停	宝宝为什么老打嗝？
+2026-10-17-spit-up-curds	dated-through-today	True	lens	喝的是奶 / 吐的是豆腐渣	吐出来的奶，为什么像豆腐渣？
+2026-10-18-baby-farts	dated-through-today	True	chat	这么小的人 / 这么响的屁	宝宝的屁，为什么又多又响？
+2026-10-19-poop-after-feed	dated-through-today	True	comic	刚吃就拉 / 白吃了	宝宝一吃就拉，是白吃了吗？
+2026-10-20-autumn-blue-sky	dated-through-today	True	chat	天咋 / 这么蓝	秋天的天，为什么*特别蓝*？
+2026-10-20-bread-fridge-staling	dated-through-today	True	comic	明明保鲜 / 反而硬了	面包冷藏，为什么反而更容易变硬？
+2026-10-20-cold-runny-nose	dated-through-today	True	magazine	屋里不流 / 一出门就流	天一冷，为什么就*流清鼻涕*？
+2026-10-20-glass-thermal-stress	dated-through-today	True	bigtype	这么厚 / 也会裂	玻璃杯越厚，越*耐烫*吗？
+2026-10-20-which-sleep	dated-through-today	True	bigtype	哄睡着 / 一放就醒	哄睡着了，为什么一放就醒？
+2026-10-21-metro-phone-signal	dated-through-today	True	lens	地下很深 / 信号还在？	地铁在地下，手机为什么有信号？
+2026-10-21-metro-precise-stop	dated-through-today	True	poster	这么长 / 却停得这么准	地铁怎么停得正好对上屏蔽门？
+2026-10-21-newborn-sneeze	dated-through-today	True	minimal	阿嚏！阿嚏！ / 感冒了	宝宝老打喷嚏，是感冒了吗？
+2026-10-22-grasp-reflex	dated-through-today	True	lens	手指一放 / 他就攥住	手指一放，他为什么攥住不放？
+2026-10-22-honey-crystals	dated-through-today	True	bigtype	蜂蜜 / 变沙了？	蜂蜜为什么会结出白色颗粒？
+2026-10-22-recorded-voice	dated-through-today	True	comic	我的录音 / 像别人	听自己的录音，为什么觉得陌生？
+2026-10-23-dish-oil	dated-through-today	True	bigtype	盘子净了 / 油去哪了	洗洁精洗掉的油，到底去哪了？
+2026-10-23-frost-sweet-vegetables	dated-through-today	True	bigtype	霜一打 / 菜更甜?	霜打的菜，为什么更甜？
+2026-10-23-night-frames	dated-through-today	True	poster	快门按完 / 还没拍完	夜景模式为什么要你拿稳？
+2026-10-23-sleep-smile	dated-through-today	True	magazine	睡着睡着 / 他笑了	宝宝睡着了笑，是梦见什么了？
+2026-10-23-sweater-pills	dated-through-today	True	lens	胸前好好的 / 袖子全是球	毛衣袖子为什么更容易起球？
+2026-10-24-chestnut-pop	dated-through-today	True	poster	没人碰它 / 自己炸了	栗子不划一刀，为什么会炸？
+2026-10-24-touch-gloves	dated-through-today	True	comic	戴上手套 / 手机不动了	戴手套为什么划不动手机？
+2026-10-25-cold-phone-off	future-dated	True	number	还有三成电 / 说黑就黑	天一冷，手机还有电怎么就关机？
+2026-10-26-traffic-light-net	future-dated	True	bigtype	红绿灯 / 也上网?	红绿灯是怎么*联网*的？
+2026-10-27-nav-countdown	future-dated	True	lens	红灯还剩几秒 / 导航咋知道	导航怎么知道红灯还剩几秒？
+2026-10-28-sunned-quilt	future-dated	True	chat	晒得喷香 / 螨虫味?	晒过的被子，香的是什么？
+2026-10-29-onion-tears	future-dated	True	comic	没溅进眼里 / 照样哭	切洋葱，为什么会流泪？
+2026-10-30-coriander-bug	future-dated	True	bigtype	香菜= / 臭屁虫?	香菜和臭屁虫，*为啥一个味*？
+2026-10-31-banana-jujube	future-dated	True	poster	香蕉+冬枣 / =鸡屎味?	香蕉配冬枣，为啥有*鸡屎味*？
+2026-11-01-hot-leftovers	future-dated	True	chat	先晾凉 / 再进冰箱?	热菜要*放凉了*才能进冰箱吗？
+2026-11-02-sunscreen-absorb	future-dated	True	lens	抹开就没影 / 凭啥防晒?	防晒霜是怎么*挡住太阳*的？
+2026-11-03-egg-yolk-color	future-dated	True	poster	蛋黄越红 / 越补?	蛋黄越红，*越有营养*吗？
+2026-11-04-sunscreen-conjugation	future-dated	True	comic	防晒霜跟胡萝卜 / 同一招	防晒分子为什么*吸收得了*紫外线？
+2026-11-05-baby-photo-frozen	future-dated	True	magazine	眼前超可爱 / 拍出来丑?	宝宝眼前可爱，为什么*拍出来变丑*？
+2026-11-06-baby-honey	future-dated	True	chat	一勺蜂蜜 / 咋就不行?	一岁内的宝宝，为什么不能吃蜂蜜？
+2026-11-07-car-differential	future-dated	True	number	同一台发动机 / 俩轮不一样快	转弯时两个轮子*怎么一快一慢*？
+2026-11-08-airbag-inflate	future-dated	True	bigtype	比眨眼 / 还快	安全气囊怎么*一眨眼*就鼓满？

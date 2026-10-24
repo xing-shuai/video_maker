@@ -1,0 +1,1866 @@
+[
+  {
+    "id": "2026-10-03-birthday-paradox",
+    "date": "2026-10-03",
+    "topic": "23 个人里，为什么就有一半可能撞生日？",
+    "publishTitle": null,
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-03-ghost-jam",
+    "date": "2026-10-03",
+    "topic": "没有事故，为什么也会堵车？",
+    "publishTitle": null,
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-03-noise-cancelling",
+    "date": "2026-10-03",
+    "topic": "降噪耳机是怎么“抵消”声音的？",
+    "publishTitle": null,
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-03-saturn-opposition",
+    "date": "2026-10-03",
+    "topic": "土星冲日，到底是谁冲了谁？",
+    "publishTitle": null,
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-autumn-leaves",
+    "date": "2026-10-04",
+    "topic": "树叶为什么会变黄、变红？",
+    "publishTitle": null,
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-charge-slowdown",
+    "date": "2026-10-04",
+    "topic": "充电为什么越充越慢？",
+    "publishTitle": "电池越满越难充，像一栋快停满的停车楼",
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-deepseek-harness",
+    "date": "2026-10-04",
+    "topic": "DeepSeek Harness 是什么？",
+    "publishTitle": "双击就能装的 DeepSeek Harness，到底是什么",
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-ear-pressure",
+    "date": "2026-10-04",
+    "topic": "飞机一下降，耳朵为什么会胀？",
+    "publishTitle": "降落时耳朵又闷又疼，差的就是那一口口水",
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-gemini-argon",
+    "date": "2026-10-04",
+    "topic": "最新的旗舰模型，为什么先不给你用？",
+    "publishTitle": "Gemini 4 Argon 发布当天，只有修漏洞的人能用",
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-kling-4",
+    "date": "2026-10-04",
+    "topic": "AI 拍视频，一次能拍多长？",
+    "publishTitle": "可灵 4.0：AI 视频从几秒一段，到一口气 30 秒",
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-nav-traffic",
+    "date": "2026-10-04",
+    "topic": "导航是怎么知道前面堵了的？",
+    "publishTitle": "99 部手机装进小推车，空荡荡的街在地图上堵红了",
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-04-openai-dots",
+    "date": "2026-10-04",
+    "topic": "不等你开口的 AI，是怎么自己干活的？",
+    "publishTitle": "你睡着的时候，OpenAI Dots 在它自己的电脑上加班",
+    "cover": {},
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-babies-and-smoke",
+    "date": "2026-10-05",
+    "topic": "二手烟、三手烟，为什么最伤小宝宝？",
+    "publishTitle": "换个房间抽也没用：烟会跟着衣服回到宝宝身边",
+    "cover": {
+      "title": "大人抽烟\n*宝宝买单*",
+      "style": "band",
+      "badge": "躲不开",
+      "hero": "dose",
+      "at": 4,
+      "pos": "top"
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-baby-spit-up",
+    "date": "2026-10-05",
+    "topic": "宝宝为什么总吐奶？",
+    "publishTitle": "宝宝吐奶，是胃口那道门还关不紧，胃又只有鸡蛋大",
+    "cover": {
+      "title": "宝宝吐奶\n*怪这道门*",
+      "style": "block",
+      "badge": "十有七八",
+      "hero": "valve",
+      "at": 20,
+      "pos": "top",
+      "zoom": 0.9,
+      "dy": 380
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-coupon-threshold",
+    "date": "2026-10-05",
+    "topic": "满 300 减 50，为什么反而多花钱？",
+    "publishTitle": "为了省那 50 块，购物车里多了一件 59 的",
+    "cover": {
+      "title": "减了 50\n*多花 9 块*",
+      "style": "block",
+      "badge": "算笔账",
+      "hero": "gap",
+      "at": 20,
+      "pos": "top",
+      "zoom": 1.15,
+      "dy": 430
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-crab-turns-red",
+    "date": "2026-10-05",
+    "topic": "螃蟹煮熟了，为什么变红？",
+    "publishTitle": "螃蟹的红不是煮出来的，是蛋白质一松手放出来的",
+    "cover": {
+      "title": "它本来\n*就是红的*",
+      "style": "block",
+      "badge": "只是被藏住",
+      "hero": "boil",
+      "at": 20,
+      "pos": "top"
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-dew-formation",
+    "date": "2026-10-05",
+    "topic": "露水是从哪儿来的？",
+    "publishTitle": "露水不是落下来的：草叶夜里比空气还凉，水汽就地现形",
+    "cover": {
+      "title": "昨晚没下雨\n*水哪来的*？",
+      "style": "outline",
+      "badge": "寒露",
+      "hero": "night",
+      "at": 30
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-lip-licking",
+    "date": "2026-10-05",
+    "topic": "嘴唇为什么越舔越干？",
+    "publishTitle": "嘴唇干了别舔：口水一蒸发，它比刚才还干",
+    "cover": {
+      "title": "越舔\n*越干*",
+      "style": "outline",
+      "badge": "别舔",
+      "hero": "loop",
+      "at": 6,
+      "pos": "top",
+      "zoom": 1.5,
+      "dy": 810,
+      "badgeAt": [
+        800,
+        330
+      ]
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-next-lane",
+    "date": "2026-10-05",
+    "topic": "堵车时，为什么旁边车道总是更快？",
+    "publishTitle": "堵车时旁边那条道总是更快？变过去它又不动了",
+    "cover": {
+      "title": "旁边车道\n*总是更快*？",
+      "style": "outline",
+      "badge": "先别变道",
+      "hero": "lanes",
+      "at": 17,
+      "zoom": 1.12,
+      "dx": 230,
+      "dy": 330
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-thirdhand-smoke",
+    "date": "2026-10-05",
+    "topic": "二手烟、三手烟，到底是什么？",
+    "publishTitle": "开窗能散掉烟，散不掉落在沙发和窗帘上的那一层",
+    "cover": {
+      "title": "烟散了\n*它还没走*",
+      "style": "band",
+      "badge": "三手烟",
+      "hero": "room",
+      "at": 24,
+      "pos": "top"
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-05-vacuum-flask",
+    "date": "2026-10-05",
+    "topic": "保温杯是怎么保温的？",
+    "publishTitle": "保温杯里没有任何加热的东西，靠的是一层“什么都没有”",
+    "cover": {
+      "title": "不插电\n凭什么*烫半天*？",
+      "style": "block",
+      "badge": "切开看",
+      "hero": "flask",
+      "at": 25.6,
+      "zoom": 1.08,
+      "dy": 500
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-06-crowd-no-signal",
+    "date": "2026-10-06",
+    "topic": "景区人一多，手机为什么就没网了？",
+    "publishTitle": "信号满格却发不出照片：你看的那几格，说的不是这件事",
+    "cover": {
+      "title": "信号满格\n*就是没网*",
+      "style": "band",
+      "badge": "人太多",
+      "hero": "cell",
+      "at": 30,
+      "pos": "top",
+      "zoom": 0.9,
+      "dy": 330,
+      "badgeAt": [
+        850,
+        700
+      ]
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-06-etc-toll",
+    "date": "2026-10-06",
+    "topic": "ETC 是怎么不停车就扣费的？",
+    "publishTitle": "冲过门架的那不到一秒里，小盒子和天线对了一遍暗号",
+    "cover": {
+      "title": "不停车\n钱*怎么扣*的",
+      "style": "block",
+      "badge": "不到 1 秒",
+      "hero": "gate",
+      "at": 20,
+      "pos": "top",
+      "zoom": 1.0,
+      "dy": 330
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-06-ev-highway-range",
+    "date": "2026-10-06",
+    "topic": "电车一上高速，续航为什么缩水？",
+    "publishTitle": "时速 120 的电车，三分之二的力气在推空气",
+    "cover": {
+      "title": "一上高速\n续航*缩水*",
+      "style": "band",
+      "badge": "不是虚标",
+      "hero": "drag",
+      "at": 24,
+      "pos": "top",
+      "zoom": 1.0,
+      "dx": 40,
+      "dy": 360,
+      "badgeAt": [
+        165,
+        478
+      ]
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-06-sold-out-tickets",
+    "date": "2026-10-06",
+    "topic": "12306 显示售罄，为什么别的平台还“有票”？",
+    "publishTitle": "12306 没票，别的平台却有？它卖你的是另一段路",
+    "cover": {
+      "title": "明明售罄\n*它却有票*",
+      "style": "block",
+      "badge": "拆开座位看",
+      "hero": "seat",
+      "at": 18,
+      "pos": "top",
+      "zoom": 0.98,
+      "dy": -30
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-layers-trap-air",
+    "date": "2026-10-07",
+    "topic": "衣服自己不发热，为什么穿上就暖？",
+    "publishTitle": "薄衣服叠着穿，中间多出一层不花钱的保暖层",
+    "cover": {
+      "title": "衣服不发热\n暖你的*是空气*",
+      "style": "outline",
+      "badge": "洋葱穿法",
+      "hero": "trap",
+      "at": 18,
+      "zoom": 1.1,
+      "dy": 640
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-nobel-chirality",
+    "date": "2026-10-07",
+    "topic": "生命为什么只用“左手”分子？",
+    "publishTitle": "从一半对一半到清一色：让分子自己选边｜2026诺贝尔化学奖",
+    "cover": {
+      "title": "左手右手\n*只留一边*",
+      "style": "band",
+      "badge": "2026诺奖",
+      "hero": "soai",
+      "at": 30,
+      "dy": 390,
+      "wide": {
+        "hero": "mirror",
+        "at": 8,
+        "dx": 100
+      }
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-nobel-icecube",
+    "date": "2026-10-07",
+    "topic": "南极的冰里，为什么埋着一台望远镜？",
+    "publishTitle": "他把一立方千米的南极冰变成了望远镜｜2026诺贝尔物理学奖",
+    "cover": {
+      "title": "南极冰下\n*五千只眼*",
+      "style": "block",
+      "badge": "2026诺奖",
+      "hero": "cube",
+      "at": 40
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-nobel-optogenetics",
+    "date": "2026-10-07",
+    "topic": "一种绿藻，凭什么拿下诺贝尔奖？",
+    "publishTitle": "2026诺贝尔医学奖：池塘里的绿藻，给了大脑一个开关",
+    "cover": {
+      "title": "一束蓝光\n*开关大脑*",
+      "style": "band",
+      "badge": "2026诺奖",
+      "hero": "neuron",
+      "at": 14
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-return-trip-effect",
+    "date": "2026-10-07",
+    "topic": "回去的路，为什么总感觉比来时短？",
+    "publishTitle": "去的路怎么还没到，回的路这就到了？路其实一样长",
+    "cover": {
+      "title": "回去的路\n*怎么变短了*",
+      "style": "outline",
+      "hero": "trip",
+      "at": 34.5,
+      "pos": "top",
+      "zoom": 0.84,
+      "dy": 390
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-serpentine-queue",
+    "date": "2026-10-07",
+    "topic": "排队时，为什么一条蛇形长队反而更快？",
+    "publishTitle": "看着吓人的蛇形长队，其实是在替你躲开最倒霉的那一队",
+    "cover": {
+      "title": "一条长队\n*反而更快*",
+      "style": "block",
+      "badge": "模拟给你看",
+      "hero": "queues",
+      "at": 20,
+      "pos": "top",
+      "zoom": 0.86,
+      "dy": 445,
+      "badgeAt": [
+        850,
+        85
+      ]
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-spicy-false-alarm",
+    "date": "2026-10-07",
+    "topic": "吃辣明明是疼，为什么还上瘾？",
+    "publishTitle": "辣椒长出辣，本来是为了赶你走，鸟却一点也尝不出来",
+    "cover": {
+      "title": "你吃的辣\n是*假火警*",
+      "style": "block",
+      "badge": "鸟不怕辣",
+      "hero": "alarm",
+      "at": 18.5,
+      "dx": -60,
+      "dy": 455
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-07-yawn-contagion",
+    "date": "2026-10-07",
+    "topic": "打哈欠为什么会传染？",
+    "publishTitle": "哈欠会传染，连读到这两个字都可能中招",
+    "cover": {
+      "title": "看完这条\n*你也想打哈欠*",
+      "style": "outline",
+      "badge": "不是缺氧",
+      "hero": "chain",
+      "at": 3.4,
+      "wide": {
+        "dx": 70,
+        "dy": -470
+      }
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-08-airfare-swing",
+    "date": "2026-10-08",
+    "topic": "机票为什么一天一个价？",
+    "publishTitle": "飞机一起飞，空着的座位就一分钱都不值了",
+    "cover": {
+      "title": "只隔两天\n*便宜一半多*",
+      "style": "block",
+      "badge": "同一条航线",
+      "hero": "buckets",
+      "at": 18
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-08-airfare-swing/out/封面.png",
+    "wide": "episodes/2026-10-08-airfare-swing/out/封面-横版.png",
+    "sha256": "bf663a06331e1464ba656235970dc98b74cd6884087f7856f16e8f5bc5405341"
+  },
+  {
+    "id": "2026-10-08-hand-warmer",
+    "date": "2026-10-08",
+    "topic": "暖宝宝撕开，为什么能热大半天？",
+    "publishTitle": "你贴在腰上的那片暖宝宝，其实是一包正在生锈的铁",
+    "cover": {
+      "title": "撕开就热\n*是铁在生锈*",
+      "style": "outline",
+      "badge": "没电没火",
+      "hero": "pouch",
+      "at": 30
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-08-hand-warmer/out/封面.png",
+    "wide": "episodes/2026-10-08-hand-warmer/out/封面-横版.png",
+    "sha256": "6a11f171d47a5f777cc5b9318aa038a8c1b65e2bbdd6f99d975c902fd73228dc"
+  },
+  {
+    "id": "2026-10-08-social-jetlag",
+    "date": "2026-10-08",
+    "topic": "收假第一天，为什么这么困？",
+    "publishTitle": "闹钟七点响，可你身体里那只钟才走到五点半",
+    "cover": {
+      "title": "收假第一天\n*困成这样*",
+      "style": "band",
+      "badge": "不是懒",
+      "hero": "monday",
+      "at": 9,
+      "pos": "top",
+      "zoom": 0.86,
+      "dy": 450,
+      "badgeAt": [
+        850,
+        85
+      ]
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-08-static-shock",
+    "date": "2026-10-08",
+    "topic": "一到秋天，为什么老被电？",
+    "publishTitle": "摸门把手那一下，你身上有上万伏",
+    "cover": {
+      "title": "摸一下门把手\n*上万伏*",
+      "style": "outline",
+      "badge": "只疼不伤",
+      "hero": "spark",
+      "at": 20
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-09-bus-bunching",
+    "date": "2026-10-09",
+    "topic": "等半天的公交，为什么一来就来两辆？",
+    "publishTitle": "公交不是故意扎堆：晚的那辆，会被乘客越拖越晚",
+    "cover": {
+      "title": "等了半天\n*一来两辆*",
+      "style": "block",
+      "badge": "不是偶然",
+      "hero": "loop",
+      "at": 30
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-09-egg-air-cell",
+    "date": "2026-10-09",
+    "topic": "水煮蛋大头那个坑，是哪来的？",
+    "publishTitle": "水煮蛋大头那个坑，是鸡蛋自带的计时器",
+    "cover": {
+      "title": "水煮蛋的大头\n*谁咬了一口*",
+      "style": "outline",
+      "badge": "不是没煮好",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-09-egg-air-cell/out/封面.png",
+    "wide": "episodes/2026-10-09-egg-air-cell/out/封面-横版.png",
+    "sha256": "f0fae766c3cf4954a3058905bcf6818812a7312d3395e8ec87a6d0e479974f49"
+  },
+  {
+    "id": "2026-10-09-flash-charging",
+    "date": "2026-10-09",
+    "topic": "比亚迪的闪充，凭什么这么快？",
+    "publishTitle": "一把加油枪约等于五千千瓦，闪充要追的是它",
+    "cover": {
+      "title": "追上加油枪\n*要过三关*",
+      "style": "outline",
+      "badge": "闪充拆解",
+      "hero": "gun",
+      "at": 24,
+      "pos": "top",
+      "zoom": 1.0,
+      "dx": 0,
+      "dy": 40
+    },
+    "group": "dated-through-today",
+    "image": null,
+    "wide": null,
+    "sha256": null
+  },
+  {
+    "id": "2026-10-09-reflux-timeline",
+    "date": "2026-10-09",
+    "topic": "宝宝吐奶，哪个月最厉害？",
+    "publishTitle": "宝宝两个月最闹、四个月最吐，其实是两件事撞在了一起",
+    "cover": {
+      "title": "越长大\n*越能吐*？",
+      "style": "block",
+      "badge": "到几个月",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-09-reflux-timeline/out/封面.png",
+    "wide": "episodes/2026-10-09-reflux-timeline/out/封面-横版.png",
+    "sha256": "55db451fccab1806a117640b60a837df2c38ee70616090d49f075592d1d5d0dc"
+  },
+  {
+    "id": "2026-10-10-baby-cold-hands",
+    "date": "2026-10-10",
+    "topic": "宝宝小手冰凉，是冷了吗？",
+    "publishTitle": "入秋别急着加衣服：宝宝冷不冷，小手说了不算",
+    "cover": {
+      "title": "小手冰凉\n*后背冒汗*",
+      "style": "block",
+      "badge": "该摸哪儿",
+      "draw": "cover",
+      "hi": "#FFFFFF"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-10-baby-cold-hands/out/封面.png",
+    "wide": "episodes/2026-10-10-baby-cold-hands/out/封面-横版.png",
+    "sha256": "15d36eef28b23913a5e4f22853720c553fed3e1e32012df2e879ebb563ca713a"
+  },
+  {
+    "id": "2026-10-10-mosquito-winter",
+    "date": "2026-10-10",
+    "topic": "入秋了，蚊子在忙什么？",
+    "publishTitle": "准备过冬的蚊子一口血都不吸，它先把自己喝成了小胖子",
+    "cover": {
+      "title": "天都凉了\n*还在咬我*",
+      "style": "band",
+      "badge": "它在忙啥",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-10-mosquito-winter/out/封面.png",
+    "wide": "episodes/2026-10-10-mosquito-winter/out/封面-横版.png",
+    "sha256": "1da6efd6c20a41ebc5c106274788ff3ed202cd61ce15055a8250c9a665501ca9"
+  },
+  {
+    "id": "2026-10-10-persimmon-astringent",
+    "date": "2026-10-10",
+    "topic": "柿子为什么会涩？",
+    "publishTitle": "咬一口生柿子，你嘴里的“润滑油”被它抓走了",
+    "cover": {
+      "title": "咬了一口\n*满嘴砂纸*",
+      "style": "outline",
+      "badge": "不酸不苦",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-10-persimmon-astringent/out/封面.png",
+    "wide": "episodes/2026-10-10-persimmon-astringent/out/封面-横版.png",
+    "sha256": "54e69496f9bcc54ffffcb6461b260c7180ce5a1e4678de2489b0c6162d6e927e"
+  },
+  {
+    "id": "2026-10-11-baby-mouthing",
+    "date": "2026-10-11",
+    "topic": "宝宝为什么什么都往嘴里放？",
+    "publishTitle": "宝宝见什么啃什么，是嘴比他的手指好用",
+    "cover": {
+      "title": "见什么\n*啃什么*",
+      "style": "block",
+      "badge": "不是馋",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-11-baby-mouthing/out/封面.png",
+    "wide": "episodes/2026-10-11-baby-mouthing/out/封面-横版.png",
+    "sha256": "4561ec444e8534790bb1dda880dbc5e1cf54b3efc30e2da54f0b535f9c802d96"
+  },
+  {
+    "id": "2026-10-11-baby-soft-spot",
+    "date": "2026-10-11",
+    "topic": "宝宝头顶那块软的，是没长好吗？",
+    "publishTitle": "头顶软软的还会跳：宝宝的头骨是故意没拼完的",
+    "cover": {
+      "title": "头顶软软的\n*还会跳*",
+      "style": "block",
+      "badge": "能摸吗",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-11-baby-soft-spot/out/封面.png",
+    "wide": "episodes/2026-10-11-baby-soft-spot/out/封面-横版.png",
+    "sha256": "1defabea74e26f89b337321e8aeb700cfb33674787b6cb9fb4f5a8e888ca183b"
+  },
+  {
+    "id": "2026-10-11-carry-walk-calm",
+    "date": "2026-10-11",
+    "topic": "抱着走就不哭，一坐下就哭？",
+    "publishTitle": "宝宝自带搬运模式：抱着走就静音，你一坐下它就响",
+    "cover": {
+      "title": "抱着走不哭\n*一坐下就哭*",
+      "style": "outline",
+      "badge": "半夜两点",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-11-carry-walk-calm/out/封面.png",
+    "wide": "episodes/2026-10-11-carry-walk-calm/out/封面-横版.png",
+    "sha256": "e1bfed922a7f786c50dbe594ed9875c29a3d7f422951609a310030c57b039604"
+  },
+  {
+    "id": "2026-10-11-reflux-peak",
+    "date": "2026-10-11",
+    "topic": "宝宝吐奶，为什么越大越凶？",
+    "publishTitle": "吐奶不是越小越凶：奶量跑得比胃口那道门快",
+    "cover": {
+      "title": "越喂越多\n*越吐越凶*",
+      "style": "band",
+      "badge": "到几个月",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-11-reflux-peak/out/封面.png",
+    "wide": "episodes/2026-10-11-reflux-peak/out/封面-横版.png",
+    "sha256": "ad0ab8f6d19b3d80667bb53ff321c36239a212b6e43f5d8126fe7ca0a14e9c80"
+  },
+  {
+    "id": "2026-10-12-apple-browning",
+    "date": "2026-10-12",
+    "topic": "切开的苹果，为什么会变黄？",
+    "publishTitle": "切开的苹果转头就黄，是你那一刀拆了一堵墙",
+    "cover": {
+      "title": "刚切好\n*转头就黄*",
+      "style": "band",
+      "badge": "谁干的",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-12-apple-browning/out/封面.png",
+    "wide": "episodes/2026-10-12-apple-browning/out/封面-横版.png",
+    "sha256": "4c0b64bd79e3db537912cb3cecfe4e2aa3ec2fb7bbdaf679210a79d67c002f47"
+  },
+  {
+    "id": "2026-10-12-ginkgo-stink",
+    "date": "2026-10-12",
+    "topic": "银杏果为什么这么臭？",
+    "publishTitle": "银杏树下那股味儿，和馊黄油是同一种分子",
+    "cover": {
+      "layout": "comic",
+      "say": "别踩我",
+      "punct": "?!",
+      "title": "银杏金黄\n*一踩就臭*",
+      "style": "band",
+      "badge": "别用手捡",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-12-ginkgo-stink/out/封面.png",
+    "wide": "episodes/2026-10-12-ginkgo-stink/out/封面-横版.png",
+    "sha256": "da5d1b7141aff481876febd3df4fab60d45e6de530f77e949733fa2f5ae2f061"
+  },
+  {
+    "id": "2026-10-12-newborn-vision",
+    "date": "2026-10-12",
+    "topic": "宝宝眼里的你，长什么样？",
+    "publishTitle": "新生儿这台相机，只对得准一把尺子那么远",
+    "cover": {
+      "title": "你冲他笑\n*他看不清*",
+      "style": "outline",
+      "badge": "只隔半米",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-12-newborn-vision/out/封面.png",
+    "wide": "episodes/2026-10-12-newborn-vision/out/封面-横版.png",
+    "sha256": "514689555cadb709c1a5f82b6f58951c748bfbec4cc4a866992ae311499ebc7d"
+  },
+  {
+    "id": "2026-10-13-baby-drool",
+    "date": "2026-10-13",
+    "topic": "宝宝为什么总流口水？",
+    "publishTitle": "口水比牙先到一步：他只是还没学会咽",
+    "cover": {
+      "title": "牙还没长\n*口水成河*",
+      "style": "block",
+      "badge": "正常吗",
+      "draw": "cover",
+      "hi": "#2FA8F0"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-13-baby-drool/out/封面.png",
+    "wide": "episodes/2026-10-13-baby-drool/out/封面-横版.png",
+    "sha256": "9319f11f1dc5e9b26e40b02bf2c222cd08198539ce6a7d6dfe86132b7ab615bc"
+  },
+  {
+    "id": "2026-10-13-metal-feels-cold",
+    "date": "2026-10-13",
+    "topic": "金属把手，为什么比木门凉？",
+    "publishTitle": "门把手没有更冷，是它把你手上的热抽走了",
+    "cover": {
+      "title": "温度一样\n*偏它冰手*",
+      "style": "outline",
+      "layout": "bigtype",
+      "badge": "降温天",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-13-metal-feels-cold/out/封面.png",
+    "wide": "episodes/2026-10-13-metal-feels-cold/out/封面-横版.png",
+    "sha256": "88a4266d53395b327d446376723eea020a28897793208d2a0fe029804f2c9771"
+  },
+  {
+    "id": "2026-10-13-osmanthus-cool",
+    "date": "2026-10-13",
+    "topic": "桂花为什么憋到现在才开？",
+    "publishTitle": "桂花夏天就把花备好了，一直憋到这几个凉夜",
+    "cover": {
+      "layout": "lens",
+      "title": "早就长好了\n*憋到现在*",
+      "style": "band",
+      "badge": "桂花开了",
+      "draw": "cover",
+      "hi": "#FFE23D",
+      "colors": [
+        "#17A673",
+        "#E8352B"
+      ]
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-13-osmanthus-cool/out/封面.png",
+    "wide": "episodes/2026-10-13-osmanthus-cool/out/封面-横版.png",
+    "sha256": "2eecdaf4188c2c7adb31c8b67875ce6dba36e5b0c76a640d7d2f9734a3796e91"
+  },
+  {
+    "id": "2026-10-14-baby-green-poop",
+    "date": "2026-10-14",
+    "topic": "宝宝的便便，为什么是绿的？",
+    "publishTitle": "尿布里那抹绿，是胆汁没来得及换颜色",
+    "cover": {
+      "layout": "comic",
+      "colors": [
+        "#E8457A",
+        "#FFE23D"
+      ],
+      "say": "别慌",
+      "title": "一打开尿布\n*绿的*",
+      "style": "band",
+      "badge": "要紧吗",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-14-baby-green-poop/out/封面.png",
+    "wide": "episodes/2026-10-14-baby-green-poop/out/封面-横版.png",
+    "sha256": "ccd2b265edad1adedfb9b7e8d06c2a2bab8930dc98da1538f8444caebda32d56"
+  },
+  {
+    "id": "2026-10-14-baby-poop-days",
+    "date": "2026-10-14",
+    "topic": "宝宝两天没拉，正常吗？",
+    "publishTitle": "别数他几天没拉了，该看的是拉出来软不软",
+    "cover": {
+      "layout": "chat",
+      "chat": [
+        "两天没拉了",
+        "要不要去医院？",
+        "我……搜一下"
+      ],
+      "say": "不急",
+      "title": "两天没拉\n*他不着急*",
+      "style": "outline",
+      "badge": "要紧吗",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-14-baby-poop-days/out/封面.png",
+    "wide": "episodes/2026-10-14-baby-poop-days/out/封面-横版.png",
+    "sha256": "b250a90d5c8346b78969a5c965d88c73c2940e62faa80600da1b2d90bfae81a2"
+  },
+  {
+    "id": "2026-10-15-baby-squat-bounce",
+    "date": "2026-10-15",
+    "topic": "抱娃做萝卜蹲，为什么管用？",
+    "publishTitle": "你蹲到腿抖他才不哭：萝卜蹲骗过了他的“赶路”开关",
+    "cover": {
+      "title": "一蹲就不哭\n*一停就嚎*",
+      "style": "outline",
+      "badge": "腿快废了",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-15-baby-squat-bounce/out/封面.png",
+    "wide": "episodes/2026-10-15-baby-squat-bounce/out/封面-横版.png",
+    "sha256": "c2315c3f731186ab41919abff296669fccee5e0e9ec9a5e894bbb0b8917a5314"
+  },
+  {
+    "id": "2026-10-16-baby-hiccups",
+    "date": "2026-10-16",
+    "topic": "宝宝为什么老打嗝？",
+    "publishTitle": "他打嗝一抖一抖，急的是你，他自己多半没感觉",
+    "cover": {
+      "layout": "bigtype",
+      "peek": true,
+      "colors": [
+        "#1C2B7A",
+        "#FFE23D"
+      ],
+      "title": "刚喂完\n*嗝不停*",
+      "style": "block",
+      "badge": "他难受吗",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-16-baby-hiccups/out/封面.png",
+    "wide": "episodes/2026-10-16-baby-hiccups/out/封面-横版.png",
+    "sha256": "941e324d3ba7c14c3a9043fedc620603f9b31718cf091cc19f5134a764bb1672"
+  },
+  {
+    "id": "2026-10-17-spit-up-curds",
+    "date": "2026-10-17",
+    "topic": "吐出来的奶，为什么像豆腐渣？",
+    "publishTitle": "那一口“豆腐渣”不是奶坏了，是他的胃在点豆腐",
+    "cover": {
+      "layout": "lens",
+      "title": "喝的是奶\n吐的是*豆腐渣*",
+      "style": "band",
+      "badge": "坏了吗",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-17-spit-up-curds/out/封面.png",
+    "wide": "episodes/2026-10-17-spit-up-curds/out/封面-横版.png",
+    "sha256": "f81b79f4bb84258831897b077c0b4d793a6263101df4e86c945a5ba76d3c883b"
+  },
+  {
+    "id": "2026-10-18-baby-farts",
+    "date": "2026-10-18",
+    "topic": "宝宝的屁，为什么又多又响？",
+    "publishTitle": "这么小的人放这么响的屁，大半是他自己吞进去的空气",
+    "cover": {
+      "layout": "chat",
+      "chat": [
+        "谁放的屁",
+        "这么响？！",
+        "……是娃"
+      ],
+      "say": "是我",
+      "time": "晚上 9:40",
+      "colors": [
+        "#3B1E63",
+        "#FFD84D"
+      ],
+      "title": "这么小的人\n*这么响的屁*",
+      "style": "outline",
+      "badge": "正常吗",
+      "draw": "cover",
+      "hi": "#FFE23D",
+      "people": [
+        "dad",
+        "mom"
+      ]
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-18-baby-farts/out/封面.png",
+    "wide": "episodes/2026-10-18-baby-farts/out/封面-横版.png",
+    "sha256": "0e1c63f161158632e5237cfdecc24f2b4d95fdaae80e84ebd4469b2067f066a7"
+  },
+  {
+    "id": "2026-10-19-poop-after-feed",
+    "date": "2026-10-19",
+    "topic": "宝宝一吃就拉，是白吃了吗？",
+    "publishTitle": "奶奶说他“直肠子”，可尿布里这一泡根本不是刚喝的那顿",
+    "cover": {
+      "layout": "comic",
+      "title": "刚吃就拉\n*白吃了*",
+      "say": "又拉了",
+      "punct": "?!",
+      "colors": [
+        "#F2542D",
+        "#FFE23D"
+      ],
+      "style": "block",
+      "badge": "奶奶说",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-19-poop-after-feed/out/封面.png",
+    "wide": "episodes/2026-10-19-poop-after-feed/out/封面-横版.png",
+    "sha256": "bf31012be43d3746009c0ff3927a99aa23746564c15d164da1263a4b9e9707a8"
+  },
+  {
+    "id": "2026-10-20-autumn-blue-sky",
+    "date": "2026-10-20",
+    "topic": "秋天的天，为什么*特别蓝*？",
+    "publishTitle": "同一个楼顶拍的天，十月比八月蓝出一大截",
+    "cover": {
+      "layout": "chat",
+      "chat": [
+        "天咋这么蓝",
+        "八月可没这么蓝",
+        "同一个楼顶拍的"
+      ],
+      "people": [
+        "auntie",
+        "dad"
+      ],
+      "moods": [
+        "surprised",
+        "happy"
+      ],
+      "time": "上午 10:12",
+      "say": "没修图",
+      "colors": [
+        "#14305E",
+        "#8CE66B"
+      ],
+      "title": "天咋\n*这么蓝*",
+      "style": "outline",
+      "badge": "没修图",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-20-autumn-blue-sky/out/封面.png",
+    "wide": "episodes/2026-10-20-autumn-blue-sky/out/封面-横版.png",
+    "sha256": "843f210ddb6f7729d7df76075f9824083ca63d075a131b4ee7c11f1d559bcdbb"
+  },
+  {
+    "id": "2026-10-20-bread-fridge-staling",
+    "date": "2026-10-20",
+    "topic": "面包冷藏，为什么反而更容易变硬？",
+    "publishTitle": "密封的吐司进了冷藏室，柔软却没被留住",
+    "cover": {
+      "title": "明明保鲜\n*反而硬了*",
+      "layout": "comic",
+      "style": "outline",
+      "draw": "cover",
+      "say": "嗯？",
+      "punct": "?!",
+      "badge": "冷藏吐司",
+      "colors": [
+        "#81319D",
+        "#FFD043"
+      ],
+      "hi": "#FFD043"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-20-bread-fridge-staling/out/封面.png",
+    "wide": "episodes/2026-10-20-bread-fridge-staling/out/封面-横版.png",
+    "sha256": "336883f90c6ed69c2e95becd1d6e31c8c365e5310b46a6e4958791b2a4f2d72d"
+  },
+  {
+    "id": "2026-10-20-cold-runny-nose",
+    "date": "2026-10-20",
+    "topic": "天一冷，为什么就*流清鼻涕*？",
+    "publishTitle": "冷风一吹就挂鼻涕，其实是你的鼻子在给冷风加湿",
+    "cover": {
+      "layout": "magazine",
+      "close": false,
+      "title": "屋里不流\n*一出门就流*",
+      "badge": "没感冒",
+      "lines": [
+        "鼻子在加班",
+        "进屋就停"
+      ],
+      "colors": [
+        "#8FD3F4",
+        "#D5121F"
+      ],
+      "style": "band",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-20-cold-runny-nose/out/封面.png",
+    "wide": "episodes/2026-10-20-cold-runny-nose/out/封面-横版.png",
+    "sha256": "9b1d81a190ed9cc63d2b8d4cccdf0a263edef184d7f13885697fcb4b066ac5fc"
+  },
+  {
+    "id": "2026-10-20-glass-thermal-stress",
+    "date": "2026-10-20",
+    "topic": "玻璃杯越厚，越*耐烫*吗？",
+    "publishTitle": "天凉倒热水，玻璃杯厚一点反而更保险吗？",
+    "cover": {
+      "layout": "bigtype",
+      "title": "这么厚\n也会*裂*",
+      "say": "咔！",
+      "punct": "?!",
+      "colors": [
+        "#007E87",
+        "#FFDB46"
+      ],
+      "style": "band",
+      "badge": "倒热水",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-20-glass-thermal-stress/out/封面.png",
+    "wide": "episodes/2026-10-20-glass-thermal-stress/out/封面-横版.png",
+    "sha256": "e96da01a280a7e045d66ad7bfb99e4307d1d60ae3db6cec7d197efe9c9b69844"
+  },
+  {
+    "id": "2026-10-20-which-sleep",
+    "date": "2026-10-20",
+    "topic": "哄睡着了，为什么一放就醒？",
+    "publishTitle": "抱睡着了先别放：看一眼，他是这三种睡里的哪一种",
+    "cover": {
+      "layout": "bigtype",
+      "title": "哄睡着\n*一放就醒*",
+      "badge": "放早了？",
+      "peek": true,
+      "colors": [
+        "#0E4D45",
+        "#FFC2DD"
+      ],
+      "style": "band",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-20-which-sleep/out/封面.png",
+    "wide": "episodes/2026-10-20-which-sleep/out/封面-横版.png",
+    "sha256": "50bad941d041b68d297f79c42c6d165602342bbfc2228db612e7db0c9f3495ee"
+  },
+  {
+    "id": "2026-10-21-metro-phone-signal",
+    "date": "2026-10-21",
+    "topic": "地铁在地下，手机为什么有信号？",
+    "publishTitle": "地铁里能刷手机，信号不是从头顶硬穿下来的",
+    "cover": {
+      "title": "地下很深\n信号*还在*？",
+      "style": "outline",
+      "layout": "lens",
+      "badge": "地铁里",
+      "draw": "cover",
+      "colors": [
+        "#063E52",
+        "#FFE362"
+      ],
+      "hi": "#FFE362"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-21-metro-phone-signal/out/封面.png",
+    "wide": "episodes/2026-10-21-metro-phone-signal/out/封面-横版.png",
+    "sha256": "b0f56951cad61ef95fcae0c6b9e5d328d39db457ba8deed43ba9fb82765aac2c"
+  },
+  {
+    "id": "2026-10-21-metro-precise-stop",
+    "date": "2026-10-21",
+    "topic": "地铁怎么停得正好对上屏蔽门？",
+    "publishTitle": "地铁门停得刚刚好，背后不是只凭司机眼力",
+    "cover": {
+      "title": "这么长\n却停得*这么准*",
+      "style": "band",
+      "draw": "cover",
+      "badge": "地铁进站",
+      "hi": "#FFE05A"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-21-metro-precise-stop/out/封面.png",
+    "wide": "episodes/2026-10-21-metro-precise-stop/out/封面-横版.png",
+    "sha256": "c5d1c9fddc122d3ef41434181ae59fa74a8221737ffe48748ade63b7827fe68e"
+  },
+  {
+    "id": "2026-10-21-newborn-sneeze",
+    "date": "2026-10-21",
+    "topic": "宝宝老打喷嚏，是感冒了吗？",
+    "publishTitle": "我是一小团绒毛，他那个喷嚏是为了把我轰出去",
+    "cover": {
+      "layout": "minimal",
+      "title": "阿嚏！阿嚏！\n*感冒了*",
+      "mark": "?",
+      "colors": [
+        "#2F8FE8",
+        "#FFE23D"
+      ],
+      "style": "block",
+      "badge": "不一定",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-21-newborn-sneeze/out/封面.png",
+    "wide": "episodes/2026-10-21-newborn-sneeze/out/封面-横版.png",
+    "sha256": "9da192e79675b8237f0f5d78396c8ecb293d7bb65cdc0405f887c9b7794957f4"
+  },
+  {
+    "id": "2026-10-22-grasp-reflex",
+    "date": "2026-10-22",
+    "topic": "手指一放，他为什么攥住不放？",
+    "publishTitle": "把手指放进他手心，再摸摸手背：两步小实验，看懂他这一攥",
+    "cover": {
+      "layout": "lens",
+      "title": "手指一放\n他就*攥住*",
+      "badge": "认得我？",
+      "colors": [
+        "#8FE0C9",
+        "#E5484D"
+      ],
+      "style": "block",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-22-grasp-reflex/out/封面.png",
+    "wide": "episodes/2026-10-22-grasp-reflex/out/封面-横版.png",
+    "sha256": "cf14655ad80f1607e9d066b1f546087d695f532193b87bcc6f86c70c888d8da4"
+  },
+  {
+    "id": "2026-10-22-honey-crystals",
+    "date": "2026-10-22",
+    "topic": "蜂蜜为什么会结出白色颗粒？",
+    "publishTitle": "蜂蜜放着放着变成沙，罐里发生了什么",
+    "cover": {
+      "title": "蜂蜜\n*变沙了*？",
+      "layout": "bigtype",
+      "style": "outline",
+      "draw": "cover",
+      "badge": "蜂蜜结晶",
+      "colors": [
+        "#153C39",
+        "#FFD35C"
+      ],
+      "hi": "#FFD35C"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-22-honey-crystals/out/封面.png",
+    "wide": "episodes/2026-10-22-honey-crystals/out/封面-横版.png",
+    "sha256": "6ea2a8dc31013f4a0547c6b09b048f109a4918756ea9ea4e1a52fbe95a0d3e31"
+  },
+  {
+    "id": "2026-10-22-recorded-voice",
+    "date": "2026-10-22",
+    "topic": "听自己的录音，为什么觉得陌生？",
+    "publishTitle": "你嫌陌生的那段录音，少了一条传声的路",
+    "cover": {
+      "title": "我的录音\n*像别人*",
+      "layout": "comic",
+      "style": "block",
+      "draw": "cover",
+      "say": "这谁？",
+      "punct": "？",
+      "colors": [
+        "#67399B",
+        "#FFE17D"
+      ],
+      "hi": "#FFF075"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-22-recorded-voice/out/封面.png",
+    "wide": "episodes/2026-10-22-recorded-voice/out/封面-横版.png",
+    "sha256": "23d18ae5b6e32f3c118fd2dd56f7caa2c9f891768a33d75335f009119ec2a2d0"
+  },
+  {
+    "id": "2026-10-23-dish-oil",
+    "date": "2026-10-23",
+    "topic": "洗洁精洗掉的油，到底去哪了？",
+    "publishTitle": "盘子干净了，那层油却没消失",
+    "cover": {
+      "title": "盘子净了\n*油去哪了*",
+      "layout": "bigtype",
+      "style": "outline",
+      "draw": "cover",
+      "badge": "洗完还在？",
+      "colors": [
+        "#083F45",
+        "#FFE06C"
+      ],
+      "hi": "#FFE06C"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-23-dish-oil/out/封面.png",
+    "wide": "episodes/2026-10-23-dish-oil/out/封面-横版.png",
+    "sha256": "257ce63f26b42191ba61d6f414eccff97af9d192f341f09a40fee1d1505a603a"
+  },
+  {
+    "id": "2026-10-23-frost-sweet-vegetables",
+    "date": "2026-10-23",
+    "topic": "霜打的菜，为什么更甜？",
+    "publishTitle": "霜打菜的那口甜，是它自己在冷里攒的糖",
+    "cover": {
+      "layout": "bigtype",
+      "colors": [
+        "#0F3345",
+        "#C9E9F2"
+      ],
+      "title": "霜一打\n菜*更甜*?",
+      "badge": "摊主说的",
+      "style": "band",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-23-frost-sweet-vegetables/out/封面.png",
+    "wide": "episodes/2026-10-23-frost-sweet-vegetables/out/封面-横版.png",
+    "sha256": "a9c67ee685fa9e57ca61820098e3f4f5e18d0b9a76ef4964ba86b358b9628fd0"
+  },
+  {
+    "id": "2026-10-23-night-frames",
+    "date": "2026-10-23",
+    "topic": "夜景模式为什么要你拿稳？",
+    "publishTitle": "夜里按下快门，手机还没拍完",
+    "cover": {
+      "title": "快门按完\n*还没拍完*",
+      "style": "outline",
+      "draw": "cover",
+      "badge": "夜景模式",
+      "hi": "#FFE45C"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-23-night-frames/out/封面.png",
+    "wide": "episodes/2026-10-23-night-frames/out/封面-横版.png",
+    "sha256": "2f2dfd3cc877fccbdb61a814ae9fd558951176fd79b84a435dd702bd5dc7bb0b"
+  },
+  {
+    "id": "2026-10-23-sleep-smile",
+    "date": "2026-10-23",
+    "topic": "宝宝睡着了笑，是梦见什么了？",
+    "publishTitle": "奶奶说“梦婆婆在逗他”——停，这一段倒回去再看一遍",
+    "cover": {
+      "layout": "magazine",
+      "title": "睡着睡着\n*他笑了*",
+      "badge": "梦见啥了",
+      "lines": [
+        "梦婆婆在逗他？",
+        "还是做了好梦？"
+      ],
+      "colors": [
+        "#2B3A7A",
+        "#FFD84D"
+      ],
+      "style": "block",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-23-sleep-smile/out/封面.png",
+    "wide": "episodes/2026-10-23-sleep-smile/out/封面-横版.png",
+    "sha256": "df3349c99019204d4f34caee91804c11bd899dbac79a860a37417a0c3bd18132"
+  },
+  {
+    "id": "2026-10-23-sweater-pills",
+    "date": "2026-10-23",
+    "topic": "毛衣袖子为什么更容易起球？",
+    "publishTitle": "袖子上的毛球，是毛衣自己缠出来的",
+    "cover": {
+      "title": "胸前好好的\n*袖子全是球*",
+      "layout": "lens",
+      "style": "band",
+      "draw": "cover",
+      "badge": "同一件毛衣",
+      "colors": [
+        "#5431A0",
+        "#FFE168"
+      ],
+      "hi": "#FFE168"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-23-sweater-pills/out/封面.png",
+    "wide": "episodes/2026-10-23-sweater-pills/out/封面-横版.png",
+    "sha256": "beda09046f13c54b482bff58eecc386e26e17a0d7aeba64a447449139c5f9cd6"
+  },
+  {
+    "id": "2026-10-24-chestnut-pop",
+    "date": "2026-10-24",
+    "topic": "栗子不划一刀，为什么会炸？",
+    "publishTitle": "给栗子划的那一刀，其实是给一口小高压锅开了个阀",
+    "cover": {
+      "title": "没人碰它\n*自己炸了*",
+      "style": "band",
+      "badge": "忘划一刀",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-24-chestnut-pop/out/封面.png",
+    "wide": "episodes/2026-10-24-chestnut-pop/out/封面-横版.png",
+    "sha256": "8d59204f1e6c9e516350ccb0431c25fe396ec37b9a3b9876c4c202bbe9b80b07"
+  },
+  {
+    "id": "2026-10-24-touch-gloves",
+    "date": "2026-10-24",
+    "topic": "戴手套为什么划不动手机？",
+    "publishTitle": "手机没坏，它只是没认出戴手套的你",
+    "cover": {
+      "title": "戴上手套\n*手机不动了*",
+      "layout": "comic",
+      "style": "block",
+      "draw": "cover",
+      "say": "咋回事",
+      "punct": "?",
+      "colors": [
+        "#087A9A",
+        "#FFD25F"
+      ],
+      "hi": "#FFD25F"
+    },
+    "group": "dated-through-today",
+    "image": "episodes/2026-10-24-touch-gloves/out/封面.png",
+    "wide": "episodes/2026-10-24-touch-gloves/out/封面-横版.png",
+    "sha256": "7eaf50db36b5e7c732ffdcfb9243387c7b5d5cfe63772dc1b95b03945862ecb0"
+  },
+  {
+    "id": "2026-10-25-cold-phone-off",
+    "date": "2026-10-25",
+    "topic": "天一冷，手机还有电怎么就关机？",
+    "publishTitle": "手机冻得关了机，那三成电其实还在",
+    "cover": {
+      "layout": "number",
+      "number": "30%",
+      "unit": "说黑就黑",
+      "title": "还有三成电\n*说黑就黑*",
+      "badge": "天一冷",
+      "colors": [
+        "#38C6FF",
+        "#3B23B0"
+      ],
+      "style": "block",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-10-25-cold-phone-off/out/封面.png",
+    "wide": "episodes/2026-10-25-cold-phone-off/out/封面-横版.png",
+    "sha256": "ed3a5a6e5ee7c12c9d3a4da334045b10f7cd2c5a36cef72ec3251a3aa4e88352"
+  },
+  {
+    "id": "2026-10-26-traffic-light-net",
+    "date": "2026-10-26",
+    "topic": "红绿灯是怎么*联网*的？",
+    "publishTitle": "路口那盏红灯不是闹钟，它脚下在数车，身后连着一根光纤",
+    "cover": {
+      "layout": "bigtype",
+      "title": "红绿灯\n*也上网?*",
+      "badge": "不是闹钟",
+      "style": "outline",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-10-26-traffic-light-net/out/封面.png",
+    "wide": "episodes/2026-10-26-traffic-light-net/out/封面-横版.png",
+    "sha256": "07fef24c0719e77972d3eeaf0bb234c6cebf71dd916986da092dc99e234c9c36"
+  },
+  {
+    "id": "2026-10-27-nav-countdown",
+    "date": "2026-10-27",
+    "topic": "导航怎么知道红灯还剩几秒？",
+    "publishTitle": "导航上的红灯读秒，多半是成千上万辆车停停走走算出来的",
+    "cover": {
+      "layout": "lens",
+      "title": "红灯还剩几秒\n*导航咋知道*",
+      "badge": "读秒",
+      "style": "block",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-10-27-nav-countdown/out/封面.png",
+    "wide": "episodes/2026-10-27-nav-countdown/out/封面-横版.png",
+    "sha256": "0561f5f26857f38a7e2c53c76ba861b8082b7860edbf29b4b91f0353d856198e"
+  },
+  {
+    "id": "2026-10-28-sunned-quilt",
+    "date": "2026-10-28",
+    "topic": "晒过的被子，香的是什么？",
+    "publishTitle": "阳光本身没有味道，晒被子那股香是它从布上“剪”下来的",
+    "cover": {
+      "layout": "chat",
+      "chat": [
+        "晒香是螨虫味？",
+        "螨虫晒死了才这么香",
+        "妈，那叫阳光味"
+      ],
+      "people": [
+        "granny",
+        "mom"
+      ],
+      "say": "冤枉啊",
+      "time": "傍晚 6:12",
+      "colors": [
+        "#2A2F6B",
+        "#FFB23D"
+      ],
+      "title": "晒得喷香\n*螨虫味?*",
+      "style": "outline",
+      "badge": "谁对",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-10-28-sunned-quilt/out/封面.png",
+    "wide": "episodes/2026-10-28-sunned-quilt/out/封面-横版.png",
+    "sha256": "adaee55772773dca344b1b8a4692ac9ee397e02760afdafc9101c3cf494cd6df"
+  },
+  {
+    "id": "2026-10-29-onion-tears",
+    "date": "2026-10-29",
+    "topic": "切洋葱，为什么会流泪？",
+    "publishTitle": "我是洋葱的催泪因子，你那一刀落下之前，我还不存在",
+    "cover": {
+      "layout": "comic",
+      "title": "没溅进眼里\n*照样哭*",
+      "say": "怪我咯",
+      "punct": "?!",
+      "style": "band",
+      "badge": "一刀就哭",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-10-29-onion-tears/out/封面.png",
+    "wide": "episodes/2026-10-29-onion-tears/out/封面-横版.png",
+    "sha256": "821fcf8a78f069f6d374ca09afb062eb73f20a01c0ae99f83849dab9132702fb"
+  },
+  {
+    "id": "2026-10-30-coriander-bug",
+    "date": "2026-10-30",
+    "topic": "香菜和臭屁虫，*为啥一个味*？",
+    "publishTitle": "香菜那股冲劲，和臭屁虫喷出来的是同一种分子",
+    "cover": {
+      "layout": "bigtype",
+      "colors": [
+        "#1E5A2C",
+        "#FFE23D"
+      ],
+      "title": "香菜=\n*臭屁虫*?",
+      "badge": "闻过都懂",
+      "style": "block",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-10-30-coriander-bug/out/封面.png",
+    "wide": "episodes/2026-10-30-coriander-bug/out/封面-横版.png",
+    "sha256": "92b2a9960ad3d7cfe8a12fb94b4666a36acbd47170083aa2ad70c9b1ea029a88"
+  },
+  {
+    "id": "2026-10-31-banana-jujube",
+    "date": "2026-10-31",
+    "topic": "香蕉配冬枣，为啥有*鸡屎味*？",
+    "publishTitle": "香蕉配冬枣吃出鸡屎味，可能不怪水果，怪你的鼻子",
+    "cover": {
+      "title": "香蕉+冬枣\n=*鸡屎味*?",
+      "style": "outline",
+      "badge": "嚼两口就来",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-10-31-banana-jujube/out/封面.png",
+    "wide": "episodes/2026-10-31-banana-jujube/out/封面-横版.png",
+    "sha256": "a03f5ba78112831df5205e7e853d5d611b5e0fa65ac74dbcdfcba010a1499797"
+  },
+  {
+    "id": "2026-11-01-hot-leftovers",
+    "date": "2026-11-01",
+    "topic": "热菜要*放凉了*才能进冰箱吗？",
+    "publishTitle": "晾凉再进冰箱的那几个小时，剩汤一直泡在细菌最爱的温度里",
+    "cover": {
+      "layout": "chat",
+      "chat": [
+        "先晾凉再冰？",
+        "热的进去冰箱会坏吧",
+        "汤晾一晚上了…"
+      ],
+      "people": [
+        "grandpa",
+        "mom"
+      ],
+      "moods": [
+        "surprised",
+        "scared"
+      ],
+      "say": "我好慌",
+      "time": "晚上 9:47",
+      "colors": [
+        "#123A4A",
+        "#FF8A3D"
+      ],
+      "title": "先晾凉\n再进*冰箱?*",
+      "style": "band",
+      "badge": "剩菜",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-01-hot-leftovers/out/封面.png",
+    "wide": "episodes/2026-11-01-hot-leftovers/out/封面-横版.png",
+    "sha256": "9c23e3ab291733b8caa9f649f7bbe66cf8e51c4ae5f64035a4711a259d504491"
+  },
+  {
+    "id": "2026-11-02-sunscreen-absorb",
+    "date": "2026-11-02",
+    "topic": "防晒霜是怎么*挡住太阳*的？",
+    "publishTitle": "紫外线砸到防晒霜上，是被一个个小分子吞掉的",
+    "cover": {
+      "layout": "lens",
+      "title": "抹开就没影\n凭啥*防晒*?",
+      "badge": "薄薄一层",
+      "colors": [
+        "#FF9E1B",
+        "#6A2BD9"
+      ],
+      "style": "outline",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-02-sunscreen-absorb/out/封面.png",
+    "wide": "episodes/2026-11-02-sunscreen-absorb/out/封面-横版.png",
+    "sha256": "e3e68ed6ea9c2ffb5fccd04491f89d5d7876917b52a5e74639b78cf158477b08"
+  },
+  {
+    "id": "2026-11-03-egg-yolk-color",
+    "date": "2026-11-03",
+    "topic": "蛋黄越红，*越有营养*吗？",
+    "publishTitle": "你挑鸡蛋盯着的那抹红，饲料里加点万寿菊就能调出来",
+    "cover": {
+      "title": "蛋黄越红\n*越补*?",
+      "style": "block",
+      "badge": "红心蛋",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-03-egg-yolk-color/out/封面.png",
+    "wide": "episodes/2026-11-03-egg-yolk-color/out/封面-横版.png",
+    "sha256": "3c86a601d005d4b088bdbfe5d9fc0c989f467524ecaa8ccf3c5ee9125f501bca"
+  },
+  {
+    "id": "2026-11-04-sunscreen-conjugation",
+    "date": "2026-11-04",
+    "topic": "防晒分子为什么*吸收得了*紫外线？",
+    "publishTitle": "防晒霜和胡萝卜，用的是同一招：共轭结构",
+    "cover": {
+      "layout": "comic",
+      "title": "防晒霜跟胡萝卜\n*同一招*",
+      "say": "一家人?",
+      "punct": "?!",
+      "colors": [
+        "#5B2BD0",
+        "#FFE23D"
+      ],
+      "style": "band",
+      "badge": "续集",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-04-sunscreen-conjugation/out/封面.png",
+    "wide": "episodes/2026-11-04-sunscreen-conjugation/out/封面-横版.png",
+    "sha256": "bdf2adc349639441ec6c4bfffc860a84e55c691888ff086157f3977cf8947ed0"
+  },
+  {
+    "id": "2026-11-05-baby-photo-frozen",
+    "date": "2026-11-05",
+    "topic": "宝宝眼前可爱，为什么*拍出来变丑*？",
+    "publishTitle": "宝宝拍照显丑，多半是照片把一个过渡表情定住了",
+    "cover": {
+      "layout": "magazine",
+      "title": "眼前超可爱\n*拍出来丑*?",
+      "badge": "不怪镜头",
+      "lines": [
+        "1 秒视频 30 张脸",
+        "九成单张不如视频"
+      ],
+      "close": true,
+      "colors": [
+        "#FFD9C7",
+        "#E0405A"
+      ],
+      "style": "block",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-05-baby-photo-frozen/out/封面.png",
+    "wide": "episodes/2026-11-05-baby-photo-frozen/out/封面-横版.png",
+    "sha256": "24da1cb1d186c17d66e6277af2a704c3a4ca407ffaf92b512df18a04d9d8d95d"
+  },
+  {
+    "id": "2026-11-06-baby-honey",
+    "date": "2026-11-06",
+    "topic": "一岁内的宝宝，为什么不能吃蜂蜜？",
+    "publishTitle": "同一勺蜂蜜，进了你的肚子没事，进了宝宝的肚子会发芽",
+    "cover": {
+      "layout": "chat",
+      "chat": [
+        "一勺蜂蜜咋不行",
+        "我们小时候都这么喝",
+        "医生说一岁前别碰…"
+      ],
+      "people": [
+        "granny",
+        "mom"
+      ],
+      "moods": [
+        "surprised",
+        "scared"
+      ],
+      "say": "等他一岁",
+      "time": "晚上 8:26",
+      "colors": [
+        "#0F4D3A",
+        "#FFB81F"
+      ],
+      "title": "一勺蜂蜜\n*咋就不行?*",
+      "style": "outline",
+      "badge": "一岁前",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-06-baby-honey/out/封面.png",
+    "wide": "episodes/2026-11-06-baby-honey/out/封面-横版.png",
+    "sha256": "60fd8770a56f5200db732813b71a368ce151b0f1ae554f4e782359ed8910b26a"
+  },
+  {
+    "id": "2026-11-07-car-differential",
+    "date": "2026-11-07",
+    "topic": "转弯时两个轮子*怎么一快一慢*？",
+    "publishTitle": "掉一个头，外侧后轮要多跑将近 5 米，靠的是车底下两个小齿轮",
+    "cover": {
+      "layout": "number",
+      "number": "4.8米",
+      "unit": "掉个头 外侧轮多跑",
+      "title": "同一台发动机\n*俩轮不一样快*",
+      "badge": "俩轮不一样快",
+      "colors": [
+        "#FFC21A",
+        "#E5482B"
+      ],
+      "style": "outline",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-07-car-differential/out/封面.png",
+    "wide": "episodes/2026-11-07-car-differential/out/封面-横版.png",
+    "sha256": "4e5a0853c5c985244acfd6553457fcabecaf1640fd0c0b50f7b1b41a5f388c49"
+  },
+  {
+    "id": "2026-11-08-airbag-inflate",
+    "date": "2026-11-08",
+    "topic": "安全气囊怎么*一眨眼*就鼓满？",
+    "publishTitle": "方向盘里那个布袋，比你眨一下眼还快就鼓满了",
+    "cover": {
+      "layout": "bigtype",
+      "title": "比眨眼\n*还快*",
+      "badge": "安全气囊",
+      "style": "block",
+      "draw": "cover",
+      "hi": "#FFE23D"
+    },
+    "group": "future-dated",
+    "image": "episodes/2026-11-08-airbag-inflate/out/封面.png",
+    "wide": "episodes/2026-11-08-airbag-inflate/out/封面-横版.png",
+    "sha256": "de6f82ffa33a82eeb38eff7d427c65da148bc691e5de127bde65e44c64510c49"
+  }
+]
