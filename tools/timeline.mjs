@@ -137,6 +137,9 @@ else {
   if (!lay && poster && (poster.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the last poster cover (${poster.id}): pick another`);
 }
 // the score and the sound effects
+// the topic's lane (docs/more/auto-topic.md "怎么选"): one of the four that have reached people, or a new direction
+const LANES = ['辟谣·吃的', '辟谣·家务', '母婴·着急', '城市·看不见的系统', '试新'];
+if (episode.lane && !LANES.includes(episode.lane)) warns.push(`unknown lane "${episode.lane}"; use one of ${LANES.join(', ')} (docs/more/auto-topic.md "怎么选")`);
 if (episode.mood && !MOODS[episode.mood]) errors.push(`unknown mood "${episode.mood}"; use one of ${Object.keys(MOODS).join(', ')}`);
 for (const [k, v] of Object.entries(episode.music || {})) if (MUSIC_OPTIONS[k] && !MUSIC_OPTIONS[k].includes(v)) errors.push(`music.${k} "${v}" is not one of ${MUSIC_OPTIONS[k].join(', ')}`);
 (episode.sfx || []).forEach((e, i) => { if (!SFX_TYPES.includes(e.type)) errors.push(`sfx ${i}: unknown type "${e.type}"; use one of ${SFX_TYPES.join(', ')}`); if (!(episode.scenes || [])[e.scene]) errors.push(`sfx ${i}: scene ${e.scene} does not exist`); });

@@ -78,7 +78,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     if (e.publishTitle) console.log(`    发布标题: ${e.publishTitle}`);
     if (e.cover && e.cover.title) console.log(`    封面: ${String(e.cover.title).replace(/\n/g, ' / ').replace(/\*/g, '')}（${e.cover.layout ? '版式 ' + e.cover.layout : '海报 ' + (e.cover.style || 'block')}）`);
     if (e.fun && (e.fun.character || e.fun.analogy)) console.log(`    趣味: 角色 ${e.fun.character || '?'}   比方 ${e.fun.analogy || '?'}`);
-    console.log(`    类型: ${e.origin || '?'}   领域: ${e.field || '?'}   原理: ${cut(e.principle, 90)}`);
+    console.log(`    类型: ${e.origin || '?'}${e.lane ? '（' + e.lane + '）' : ''}   领域: ${e.field || '?'}   原理: ${cut(e.principle, 90)}`);
     console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   风格/画风: ${e.look || 'night'}/${e.art || 'flat'}   theme/mood: ${e.theme}/${e.mood}   结构: ${e.structure || 'guess'}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
     console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   配乐: ${e.mood || 'curious'}${e.music && e.music.groove ? ' / ' + e.music.groove : ''}   音色: ${e.voice || 'teacher'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'blender.py')) ? 'Blender' : fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? 'G3' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
   }
