@@ -152,7 +152,7 @@ HERO.moment = S => {
 
 ### 封面（`cover`）
 
-成片的第 0 帧就是封面，每期都要有：默认在 `hero.js` 里画一张海报（`HERO.cover`），版式（`layout`）每期换。**写 `cover` 之前先读 `docs/more/cover.md`**（画什么、标题怎么写、字段、版式、横版封面）。
+**写 `cover` 前读 `docs/more/cover.md`**（已读则回查）：文案、画面、字段、版式和横竖版验收都以它为准，不在本文重复。
 
 ### 风格和画风（`look` / `art`）
 
