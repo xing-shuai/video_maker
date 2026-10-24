@@ -344,8 +344,8 @@ function drawCover() {
   ctx.restore();
   G.counting = was;
 }
-// A portrait film also gets a landscape cover (1920×1080) for platforms that show a wide thumbnail: the title on the left,
-// the hero picture's safe area on the right at full size. Not part of the film — tools/render.mjs --cover saves it as
+// Optional landscape cover (1920×1080) for a portrait film: the title on the left,
+// the hero picture's safe area on the right at full size. Not part of the film — tools/render.mjs --cover --wide saves it as
 // out/封面-横版.png. episode.json may reframe it with "cover": { ..., "wide": { "at", "zoom", "dx", "dy", "badgeAt" } }.
 // tools/render.mjs --cover --ratio 4:3 also saves a 1920×1440 one (out/封面-横版-4比3.png).
 window.coverWide = async (WH = 1080) => {      // WH 1080 = 16:9; 1440 = 4:3 (a taller slice of the same picture)

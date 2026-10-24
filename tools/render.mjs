@@ -2,7 +2,9 @@
 //
 //   node tools/render.mjs episodes/<id> --check                 stills of every cue -> <ep>/build/check/sheet-*.png
 //   node tools/render.mjs episodes/<id> --stills 3.5,12,40      -> <ep>/build/stills/t0003.50.png ...
-//   node tools/render.mjs episodes/<id> --cover                 the cover (the film's first frame) -> <ep>/out/封面.png
+//   node tools/render.mjs episodes/<id> --cover                 only the film's first frame -> <ep>/out/封面.png
+//   node tools/render.mjs episodes/<id> --cover --wide          opt in to an extra 1920×1080 cover (portrait films only)
+//                                                               (--ratio 4:3 opts in too, adding a 1920×1440 cover)
 //                                                               (--check and --cover also write build/check/cover-wall.png: the cover at thumbnail size)
 //   node tools/render.mjs episodes/<id> --from 0 --to 30 --out build/seg0.mp4   (video only, used by build.sh)
 import { spawn, spawnSync } from 'node:child_process';
@@ -97,9 +99,14 @@ if (args.cover) {
   const b = await launch('cover'), out = path.join(ep, 'out', '封面.png');
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, await b.frame(0, 'png'));
-  const wide = await b.wideCover(), outW = path.join(ep, 'out', '封面-横版.png');
-  if (wide) { fs.writeFileSync(outW, wide); console.log('COVER ' + outW); } else fs.rmSync(outW, { force: true });
-  if (wide && args.ratio === '4:3') { const o43 = path.join(ep, 'out', '封面-横版-4比3.png'); fs.writeFileSync(o43, await b.wideCover(1440)); console.log('COVER ' + o43); }      // --cover --ratio 4:3: a 1920×1440 one as well
+  // Extra wide covers are opt-in; a normal build neither renders them nor touches older wide-cover files.
+  if (args.wide || args.ratio === '4:3') {
+    const wide = await b.wideCover(), outW = path.join(ep, 'out', '封面-横版.png');
+    if (wide) {
+      fs.writeFileSync(outW, wide); console.log('COVER ' + outW);
+      if (args.ratio === '4:3') { const o43 = path.join(ep, 'out', '封面-横版-4比3.png'); fs.writeFileSync(o43, await b.wideCover(1440)); console.log('COVER ' + o43); }
+    }
+  }
   const bad = report(await b.errors());
   b.close();
   console.log('COVER ' + out);
