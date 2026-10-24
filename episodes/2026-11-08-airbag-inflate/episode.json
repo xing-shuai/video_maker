@@ -1,0 +1,278 @@
+{
+  "format": "portrait",
+  "date": "2026-11-08",
+  "title": "安全气囊怎么*一眨眼*就鼓满？",
+  "publishTitle": "方向盘里那个布袋，比你眨一下眼还快就鼓满了",
+  "tag": "车里的机关",
+  "targetSeconds": 70,
+  "structure": "line",
+  "signoff": false,
+  "cover": {
+    "layout": "bigtype",
+    "title": "比眨眼\n*还快*",
+    "badge": "安全气囊",
+    "style": "block",
+    "draw": "cover",
+    "hi": "#FFE23D"
+  },
+  "origin": "日常",
+  "why": "用户指定（汽车题、要 3D，和前一期差速器一起做）。每个坐车的人面前都有安全气囊，但几乎没人见过它弹出来，也不知道一个折着的布袋怎么能在不到十分之一秒里鼓满；它的内部构造（传感器、气体发生器、折叠气袋、排气孔）是立体的，适合 3D 剖开看。片里顺带讲清安全带、离方向盘的距离和孩子坐后排，是有用的安全提醒。往期没讲过汽车安全装置；前一期是工程（差速器），这期写交通。",
+  "field": "交通",
+  "principle": "撞车时车上的加速度传感器测到车速骤降，控制器通常在撞上后 15–30 毫秒内判定需要展开，给点火器通一小股电流；点火器点着气体发生器里的药片（早年是叠氮化钠，现在多用硝酸胍等），药片快速燃烧，一下子产生大量气体（以氮气为主），从发生器四周的小孔冲进折叠好的尼龙气袋，把方向盘盖板沿预留的撕裂缝顶开；驾驶员气囊一般在撞上后约 60–80 毫秒鼓满，比眨一次眼（约 0.1–0.4 秒）还快。气袋背面有排气孔，人压上来时气体从孔里排出，袋子边泄气边把人的减速拉长，而不是像硬气球一样把人弹回去。气袋冲出来的速度可达每小时约 320 公里，所以要系好安全带、胸口离方向盘至少约 25 厘米，12 岁以下的孩子坐后排",
+  "keywords": [
+    "安全气囊",
+    "气体发生器",
+    "氮气",
+    "排气孔",
+    "撞车",
+    "安全带"
+  ],
+  "next": "气囊弹出来以后，为什么车里会冒一阵“白烟”？",
+  "moment": "十一月周末早上，你坐进驾驶座，系上安全带，双手搭上方向盘准备出门",
+  "look": "dusk",
+  "art": "flat",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": {
+    "groove": "drift"
+  },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "nudges": [
+    {
+      "at": [
+        2,
+        1,
+        0.3
+      ],
+      "kind": "save",
+      "text": "离方向盘至少 25 厘米"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Airbag（正面碰撞通常在 15–30 毫秒内作出展开决定；推进剂约 20–30 毫秒充气，驾驶员和乘客气囊在首次接触后约 60–80 毫秒完全鼓满；MEMS 加速度传感器；早年叠氮化钠、现在硝酸胍等产生氮气；气袋上的排气孔让它立即开始泄气；气囊是安全带的补充；后向儿童座椅不能放在有气囊的前排）",
+      "url": "https://en.wikipedia.org/wiki/Airbag"
+    },
+    {
+      "title": "CNN Money：How airbags work（气囊展开时速度可达每小时 200 英里，约每小时 320 公里）",
+      "url": "https://money.cnn.com/2015/05/20/autos/how-airbags-work/index.html"
+    },
+    {
+      "title": "Harvard BioNumbers #100706：Average duration of a single eye blink（0.1–0.4 秒）",
+      "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=100706"
+    },
+    {
+      "title": "Missouri DOT：Occupant restraints（胸骨和气囊之间至少留 10 英寸，约 25 厘米；12 岁及以下儿童坐后排）",
+      "url": "https://www.modot.org/restraints"
+    },
+    {
+      "title": "Hyundai 车主手册：Air bag – supplemental restraint system（方向盘中心与胸口至少 10 英寸 / 25 厘米）",
+      "url": "https://ownersmanual.hyundai.com/full_webhelp/NE1a/2025/en_US/id5c3f46ee276.html"
+    },
+    {
+      "title": "SWOV leaflet：What you need to know about air bags（12 岁及以下儿童应在后排正确约束；后向婴儿座椅不能放在有气囊的前排）",
+      "url": "https://swov.nl/en/publicatie/leaflet-what-you-need-know-about-air-bags"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "安全气囊怎么*一眨眼*就鼓满？"
+      },
+      "cues": [
+        {
+          "say": "比你眨一下眼还快，它已经整个鼓满了。"
+        },
+        {
+          "say": "平时它就折着，藏在你面前的方向盘里。一个布袋子，凭什么这么快？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "inflate",
+        "chapter": "方向盘里面",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "不到十分之一秒",
+            "steps": [
+              {
+                "icon": "📉",
+                "label": "传感器",
+                "desc": "感觉到车速骤降"
+              },
+              {
+                "icon": "⚡",
+                "label": "点火",
+                "desc": "不到 30 毫秒就判定"
+              },
+              {
+                "icon": "🔥",
+                "label": "药片燃烧",
+                "desc": "放出一大团气体"
+              },
+              {
+                "icon": "🎈",
+                "label": "鼓满",
+                "desc": "背面的孔再把气放掉"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "撞上的一瞬间，传感器感觉到车速骤降，电脑在三十毫秒以内就决定点火。",
+          "sub": "撞上的一瞬间，传感器感觉到车速骤降，电脑在 30 毫秒内就决定点火"
+        },
+        {
+          "say": "电流通向方向盘中间这个金属罐，它叫气体发生器。"
+        },
+        {
+          "say": "罐里的一圈药片被点着，飞快地烧，一下子放出一大团气体。"
+        },
+        {
+          "say": "气体从罐边的小孔冲进折好的气袋，把盖板沿着预留的缝顶开。"
+        },
+        {
+          "say": "从撞上到鼓满，一般不到十分之一秒，比眨一次眼还快。",
+          "gap": 0.8
+        },
+        {
+          "say": "可它不是一个硬邦邦的气球：气袋背面留着排气孔。"
+        },
+        {
+          "say": "你的头一压上来，气就从孔里往外放，袋子边瘪边把你接住。",
+          "gap": 0.8
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "safe",
+        "chapter": "给它留距离",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "给它留距离",
+            "variant": "cards",
+            "items": [
+              {
+                "icon": "🔒",
+                "title": "系好安全带",
+                "desc": "气囊只是补充"
+              },
+              {
+                "icon": "📏",
+                "title": "至少 25 厘米",
+                "desc": "胸口到方向盘"
+              },
+              {
+                "icon": "🧒",
+                "title": "孩子坐后排",
+                "desc": "12 岁以下"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "它冲出来的速度能到每小时三百多公里，人要是贴得太近，反而会被它撞伤。",
+          "sub": "它冲出来能到每小时 300 多公里，人要是贴得太近，反而会被它撞伤"
+        },
+        {
+          "say": "所以一定要系好安全带，胸口离方向盘至少留二十五厘米，差不多一根筷子那么长。",
+          "sub": "所以一定要系好安全带，胸口离方向盘至少 25 厘米，差不多一根筷子长"
+        },
+        {
+          "say": "十二岁以下的孩子，坐后排。",
+          "gap": 0.6
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "系好安全带\n给它留出*接住你*的距离",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次你系好安全带、往后坐一点，就是给这个袋子留出接住你的距离。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.08,
+      "type": "whoosh",
+      "amp": 0.4
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.1,
+      "type": "brake",
+      "amp": 0.35
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.75,
+      "type": "zap",
+      "amp": 0.15
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.3,
+      "type": "rise",
+      "dur": 1.0,
+      "amp": 0.12
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.3,
+      "type": "whoosh",
+      "amp": 0.3
+    },
+    {
+      "scene": 1,
+      "cue": 6,
+      "at": 0.35,
+      "type": "wind",
+      "dur": 1.4,
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.4,
+      "type": "sweep",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.3,
+      "type": "bloom",
+      "amp": 0.12
+    }
+  ]
+}

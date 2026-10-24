@@ -1,7 +1,7 @@
 {
   "format": "portrait",
   "date": "2026-11-07",
-  "title": "转弯时，两个轮子怎么*转得不一样快*？",
+  "title": "转弯时两个轮子*怎么一快一慢*？",
   "publishTitle": "掉一个头，外侧后轮要多跑将近 5 米，靠的是车底下两个小齿轮",
   "tag": "车里的机关",
   "targetSeconds": 70,
@@ -13,7 +13,10 @@
     "unit": "掉个头 外侧轮多跑",
     "title": "同一台发动机\n*俩轮不一样快*",
     "badge": "车底下",
-    "colors": ["#FFC21A", "#E5482B"],
+    "colors": [
+      "#FFC21A",
+      "#E5482B"
+    ],
     "style": "outline",
     "draw": "cover",
     "hi": "#FFE23D"
@@ -22,30 +25,66 @@
   "why": "用户指定（汽车题、要 3D）。路口掉头、进地库拐弯是开车、坐车的人天天经历的事，但很少有人想过两个驱动轮是同一台发动机带着的，转弯时却得一个快一个慢。差速器是一个立体的齿轮机构，平面图很难看懂，正好用 3D 剖开演示。往期交通题讲过堵车、续航、ETC，没讲过车本身的机械结构；最近两期是心理、人体，这期写工程。",
   "field": "工程",
   "principle": "转弯时外侧车轮走的圆弧比内侧长（普通轿车打满方向掉头，外侧后轮约 13.6 米、内侧约 8.8 米），两个驱动轮如果焊在一根整轴上只能一样快，内侧轮只好打滑着走。差速器把轴从中间断开：发动机的动力经传动轴上的小齿轮带动大齿轮（齿圈），齿圈带着差速器壳（齿轮架）转，架子里的行星齿轮（十字轴上的小锥齿轮）左右各咬住一个半轴齿轮，分别连到两边车轮。直行时行星齿轮只随架子公转、不自转，两边一样快；转弯时内侧轮被路面拖慢，行星齿轮被拨得自转，内侧少转的正好加到外侧，两轮转速之和始终等于齿轮架转速的两倍。代价是普通（开放式）差速器两边分到的扭矩一样大：一边轮子在冰上打滑时，另一边也只能分到同样一点点力，车就走不动",
-  "keywords": ["差速器", "行星齿轮", "半轴齿轮", "转弯", "驱动轮", "齿圈"],
+  "keywords": [
+    "差速器",
+    "行星齿轮",
+    "半轴齿轮",
+    "转弯",
+    "驱动轮",
+    "齿圈"
+  ],
   "next": "车陷进雪里，为什么总是一个轮子空转、另一个不动？",
   "moment": "十一月的一个傍晚，你开车在路口打满方向掉头，后轮在路面上划出一大一小两道弧",
   "look": "blueprint",
   "art": "line",
   "theme": "sunset",
   "mood": "tech",
-  "music": { "groove": "twostep" },
+  "music": {
+    "groove": "twostep"
+  },
   "voice": "breeze-casual-m",
   "transition": "mix",
   "sources": [
-    { "title": "Wikipedia: Differential (mechanical device)（三轴齿轮系，一根轴的转速是另两根的平均；直行时行星齿轮不自转，转弯时自转让一侧快一侧慢；开放式差速器会把大部分动力送给附着力小的车轮；1827 年 Pecqueur 的蒸汽车后桥上就有差速器）", "url": "https://en.wikipedia.org/wiki/Differential_(mechanical_device)" },
-    { "title": "Lesics：How does a differential work?（两轮用整轴相连时转弯必须打滑；小齿轮、齿圈、行星齿轮、半轴齿轮；直行时整组像一个整体转，转弯时行星齿轮自转）", "url": "https://lesics.com/how-does-a-differential-work.html" },
-    { "title": "Quadratec Jeep Knowledgebase：How a differential works（直行时行星齿轮不在销轴上转；转弯时行星齿轮自转，内侧慢多少、外侧快多少）", "url": "https://www.quadratec.com/jeep_knowledgebase/article-69.htm" },
-    { "title": "汽车之家：卡罗拉参数（轴距 2700 mm，后轮距约 1526 mm，车长 4635 mm）", "url": "https://www.autohome.com.cn/ask/25708110.html" },
-    { "title": "CarExpert：2020 Toyota Corolla 尺寸（轴距 2700 mm，路缘到路缘转弯直径 10200 mm）；据此估算打满方向掉头半圈：外侧后轮半径约 √(5.1²−2.7²)≈4.33 m，内侧约 2.80 m，各走约 13.6 m、8.8 m", "url": "https://www.carexpert.co.nz/toyota/corolla/2020/sx/exterior-and-dimensions" }
+    {
+      "title": "Wikipedia: Differential (mechanical device)（三轴齿轮系，一根轴的转速是另两根的平均；直行时行星齿轮不自转，转弯时自转让一侧快一侧慢；开放式差速器会把大部分动力送给附着力小的车轮；1827 年 Pecqueur 的蒸汽车后桥上就有差速器）",
+      "url": "https://en.wikipedia.org/wiki/Differential_(mechanical_device)"
+    },
+    {
+      "title": "Lesics：How does a differential work?（两轮用整轴相连时转弯必须打滑；小齿轮、齿圈、行星齿轮、半轴齿轮；直行时整组像一个整体转，转弯时行星齿轮自转）",
+      "url": "https://lesics.com/how-does-a-differential-work.html"
+    },
+    {
+      "title": "Quadratec Jeep Knowledgebase：How a differential works（直行时行星齿轮不在销轴上转；转弯时行星齿轮自转，内侧慢多少、外侧快多少）",
+      "url": "https://www.quadratec.com/jeep_knowledgebase/article-69.htm"
+    },
+    {
+      "title": "汽车之家：卡罗拉参数（轴距 2700 mm，后轮距约 1526 mm，车长 4635 mm）",
+      "url": "https://www.autohome.com.cn/ask/25708110.html"
+    },
+    {
+      "title": "CarExpert：2020 Toyota Corolla 尺寸（轴距 2700 mm，路缘到路缘转弯直径 10200 mm）；据此估算打满方向掉头半圈：外侧后轮半径约 √(5.1²−2.7²)≈4.33 m，内侧约 2.80 m，各走约 13.6 m、8.8 m",
+      "url": "https://www.carexpert.co.nz/toyota/corolla/2020/sx/exterior-and-dimensions"
+    }
   ],
   "scenes": [
     {
       "type": "title",
-      "props": { "style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "转弯时，两个轮子怎么*转得不一样快*？" },
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "转弯时两个轮子*怎么一快一慢*？"
+      },
       "cues": [
-        { "say": "掉一个头，外侧后轮要比内侧多跑快五米。", "sub": "掉一个头，外侧后轮要比内侧多跑快 5 米" },
-        { "say": "可这两个轮子，是你脚下同一台发动机带着转的。它们怎么知道，该各转多快？" }
+        {
+          "say": "掉一个头，外侧后轮要比内侧多跑快五米。",
+          "sub": "掉一个头，外侧后轮要比内侧多跑快 5 米"
+        },
+        {
+          "say": "可这两个轮子，都是你脚下这台发动机带着转的，它们怎么知道该各转多快？",
+          "sub": "可这俩轮子都是你脚下这台发动机带着转的，它们怎么知道该各转多快？"
+        }
       ]
     },
     {
@@ -59,24 +98,61 @@
           "props": {
             "heading": "差速器怎么分快慢",
             "steps": [
-              { "icon": "⚙️", "label": "大齿轮带着架子转", "desc": "发动机的劲先到这里" },
-              { "icon": "🔩", "label": "架子里两个小齿轮", "desc": "左右各咬住一个齿轮，连到车轮" },
-              { "icon": "⬆️", "label": "直行：不自转", "desc": "两边一样快" },
-              { "icon": "↪️", "label": "拐弯：被拨着自转", "desc": "内侧少转的补给外侧" }
+              {
+                "icon": "⚙️",
+                "label": "大齿轮带着架子转",
+                "desc": "发动机的劲先到这里"
+              },
+              {
+                "icon": "🔩",
+                "label": "架子里两个小齿轮",
+                "desc": "左右各咬住一个齿轮，连到车轮"
+              },
+              {
+                "icon": "⬆️",
+                "label": "直行：不自转",
+                "desc": "两边一样快"
+              },
+              {
+                "icon": "↪️",
+                "label": "拐弯：被拨着自转",
+                "desc": "内侧少转的补给外侧"
+              }
             ]
           }
         }
       },
       "cues": [
-        { "say": "要是两个轮子焊死在一根轴上，就只能转得一样快。" },
-        { "say": "一掉头，内侧轮只好在地上搓着走，轮胎磨，车也别着劲。", "gap": 0.6 },
-        { "say": "所以这根轴从中间断开，中间塞进一个齿轮箱。" },
-        { "say": "发动机的劲先转动这个大齿轮，它带着整个齿轮架一起转。" },
-        { "say": "架子里有两个小齿轮，左右各咬住一个齿轮，各连一边的车轮。" },
-        { "say": "直着开，小齿轮不自转，整组像焊在一起，两边一样快。", "gap": 0.8 },
-        { "say": "一拐弯，内侧轮被路面拖慢，小齿轮就被拨得自己转起来，" },
-        { "say": "内侧少转的那部分，正好加到了外侧。", "gap": 0.8 },
-        { "say": "这一组齿轮，就叫差速器。" }
+        {
+          "say": "要是两个轮子焊死在一根轴上，就只能转得一样快。"
+        },
+        {
+          "say": "一掉头，内侧轮只好在地上搓着走，轮胎磨，车也别着劲。",
+          "gap": 0.6
+        },
+        {
+          "say": "所以这根轴从中间断开，中间塞进一个齿轮箱。"
+        },
+        {
+          "say": "发动机的劲先转动这个大齿轮，它带着整个齿轮架一起转。"
+        },
+        {
+          "say": "架子里横着两个小齿轮，左右各咬住一个齿轮，分别连到两边的车轮上。"
+        },
+        {
+          "say": "直着开，小齿轮不自转，整组像焊在一起，两边一样快。",
+          "gap": 0.8
+        },
+        {
+          "say": "一拐弯，内侧轮被路面拖慢，小齿轮就被拨得自己转了起来。"
+        },
+        {
+          "say": "内侧少转的那部分，正好加到了外侧。",
+          "gap": 0.8
+        },
+        {
+          "say": "这一组齿轮，就叫差速器。"
+        }
       ]
     },
     {
@@ -89,26 +165,142 @@
           "type": "compare",
           "props": {
             "heading": "两边加起来不变",
-            "left": { "label": "掉头时", "icon": "↪️", "title": "内侧慢、外侧快", "points": ["内侧约 8.8 米", "外侧约 13.6 米"], "tone": "good" },
-            "right": { "label": "冰上", "icon": "🧊", "title": "一边空转", "points": ["两边的劲一样小", "车走不动"], "tone": "bad" },
+            "left": {
+              "label": "掉头时",
+              "icon": "↪️",
+              "title": "内侧慢、外侧快",
+              "points": [
+                "内侧约 8.8 米",
+                "外侧约 13.6 米"
+              ],
+              "tone": "good"
+            },
+            "right": {
+              "label": "冰上",
+              "icon": "🧊",
+              "title": "一边空转",
+              "points": [
+                "两边的劲一样小",
+                "车走不动"
+              ],
+              "tone": "bad"
+            },
             "verdict": "两边加起来 = 齿轮架的两倍"
           }
         }
       },
       "cues": [
-        { "say": "看刚才掉头的两道弧：内侧少走多少，外侧就多走多少，" },
-        { "say": "两边加起来，总是齿轮架转过的两倍。", "gap": 0.6 },
-        { "say": "也正因为两边是这么连着的，一边轮子踩上冰空转时，" },
-        { "say": "另一边也只分到同样一点点劲，车就走不动了。", "gap": 0.6 }
+        {
+          "say": "看刚才掉头的两道弧：内侧少走了多少，外侧正好多走多少。"
+        },
+        {
+          "say": "两边加起来，总是齿轮架转过的两倍。",
+          "gap": 0.6
+        },
+        {
+          "say": "也正因为两边这么连着，要是一边轮子踩到冰上原地空转，"
+        },
+        {
+          "say": "另一边也只分到同样一点点劲，车就走不动了。",
+          "gap": 0.6
+        }
       ]
     },
     {
       "type": "statement",
-      "props": { "text": "内侧少转的\n都*补给了外侧*", "moment": "moment" },
+      "props": {
+        "text": "内侧少转的\n都*补给了外侧*",
+        "moment": "moment"
+      },
       "cues": [
-        { "say": "下次你在路口掉头，车底下那两个小齿轮，正被拨得飞快地转。" }
+        {
+          "say": "下次你在路口掉头，车底下那两个小齿轮，正悄悄地自己转着呢。"
+        }
       ]
     }
   ],
-  "sfx": []
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.02,
+      "type": "whoosh",
+      "amp": 0.3
+    },
+    {
+      "scene": 0,
+      "cue": 1,
+      "at": 0.35,
+      "type": "rise",
+      "dur": 1.2,
+      "amp": 0.12
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.3,
+      "type": "brake",
+      "amp": 0.35
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.3,
+      "type": "sweep",
+      "amp": 0.12
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.15,
+      "type": "tick",
+      "dur": 2.4,
+      "every": 0.14,
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 6,
+      "at": 0.1,
+      "type": "whoosh",
+      "amp": 0.25
+    },
+    {
+      "scene": 1,
+      "cue": 7,
+      "at": 0.3,
+      "type": "up",
+      "amp": 0.2
+    },
+    {
+      "scene": 1,
+      "cue": 8,
+      "at": 0.3,
+      "type": "bloom",
+      "amp": 0.12
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.1,
+      "type": "sweep",
+      "amp": 0.12
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.4,
+      "type": "tick",
+      "dur": 1.6,
+      "every": 0.08,
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.5,
+      "type": "drop",
+      "amp": 0.2
+    }
+  ]
 }
