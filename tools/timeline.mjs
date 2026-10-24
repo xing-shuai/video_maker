@@ -2,6 +2,7 @@
 //   node tools/timeline.mjs episodes/<id>
 // Reads <ep>/episode.json + <ep>/build/cues.timed.json, writes <ep>/build/timeline.{json,js}.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { pastEpisodes, topicBank, ORIGINS, filmName } from './topics.mjs';
@@ -77,7 +78,7 @@ if (episode.origin === '自由') {
   warns.push(`free-choice topic${free ? ` (${free} of the last 2 episodes were free choices too)` : ''}: everyday-life topics come first, then hot topics and holidays — "why" must say which of those were considered today and why none worked`);
 }
 // the title the film is published under (it also names the output file): one per episode, and not the same shape every day
-if (!episode.publishTitle) warns.push('episode.publishTitle is missing: the title this film is published under, which also names the output file (docs/ROUTINE.md "标题")');
+if (!episode.publishTitle) warns.push('episode.publishTitle is missing: the title this film is published under, which also names the output file (docs/more/publish.md "标题")');
 else {
   const pub = episode.publishTitle, recent = pastEpisodes(ep).slice(-3).map(e => e.publishTitle || e.title).filter(Boolean), q = s => /[?？]\s*$/.test(s);
   if (len(pub) > 30) warns.push(`publishTitle is ${len(pub)} chars: keep it within 30`);
@@ -90,7 +91,7 @@ else {
 }
 // the cover: the film's first frame (the thumbnail on short-video platforms), also saved as out/封面.png
 const cover = episode.cover;
-if (!cover || !cover.title) warns.push('episode.cover is missing: give the film a cover — { title: "两三行的封面标题", style, hero, at } (docs/AUTHORING.md "封面")');
+if (!cover || !cover.title) warns.push('episode.cover is missing: give the film a cover — { title: "两三行的封面标题", style, hero, at } (docs/more/cover.md)');
 else {
   const cl = String(cover.title).split('\n'), heroes = (episode.scenes || []).filter(x => x.type === 'hero' && !(x.props || {}).useFallback).map(x => (x.props || {}).name);
   if (cl.length > 3) errors.push('cover.title has more than 3 lines');
@@ -106,8 +107,8 @@ else {
   if (cover.draw && !new RegExp(`HERO\\s*\\.\\s*${cover.draw}\\s*=|HERO\\[\\s*['"]${cover.draw}['"]\\s*\\]\\s*=`).test(heroJs)) errors.push(`cover.draw "${cover.draw}": hero.js does not define HERO.${cover.draw}`);
   if (cover.draw && heroes.includes(cover.draw)) warns.push(`cover.draw "${cover.draw}" is also a hero scene: a poster is drawn for the cover alone (to use a frame of that scene, write cover.hero instead)`);
   if (cover.image) { needAsset('cover.image', cover.image); if (assets[cover.image] && assets[cover.image].kind !== 'image') errors.push(`cover.image "${cover.image}" is a video clip: a cover needs a photo`); }
-  if (!cover.draw && !cover.image) warns.push('the cover is a frame of the film: a diagram rarely reads as a thumbnail. Draw a poster for it (cover.draw) or use a photo of the thing itself (cover.image) — docs/AUTHORING.md "封面"');
-  // the layout: how the whole cover is set (docs/AUTHORING.md "封面的版式"); every film takes a different one from the two before it
+  if (!cover.draw && !cover.image) warns.push('the cover is a frame of the film: a diagram rarely reads as a thumbnail. Draw a poster for it (cover.draw) or use a photo of the thing itself (cover.image) — docs/more/cover.md');
+  // the layout: how the whole cover is set (docs/more/cover.md "版式"); every film takes a different one from the two before it
   const lay = cover.layout, cl2 = cl.map(l => l.replace(/\*/g, ''));
   if (lay && !COVER_LAYOUTS.includes(lay)) errors.push(`unknown cover.layout "${lay}"; use one of ${COVER_LAYOUTS.join(', ')} (or leave it out for the poster with a title block)`);
   else if (lay) {
@@ -129,7 +130,7 @@ else {
   }
   const before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')), prev = before[before.length - 1], layOf = c => (c && c.layout) || 'poster';
   const same = before.slice(-2).filter(e => e.cover && layOf(e.cover) === layOf(cover)).map(e => e.id);
-  if (same.length) warns.push(`same cover layout "${layOf(cover)}" as ${same.join(', ')}: covers in a row should not look alike, pick another of ${['poster', ...COVER_LAYOUTS].join(', ')} (docs/ROUTINE.md "封面")`);
+  if (same.length) warns.push(`same cover layout "${layOf(cover)}" as ${same.join(', ')}: covers in a row should not look alike, pick another of ${['poster', ...COVER_LAYOUTS].join(', ')} (docs/more/cover.md "版式")`);
   const poster = before.filter(e => e.cover && !e.cover.layout).pop();      // among posters, the title's style still alternates
   if (!lay && poster && (poster.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the last poster cover (${poster.id}): pick another`);
 }
@@ -206,25 +207,25 @@ if ((episode.scenes || []).some(s => s.type === 'hero') && !hasHero) errors.push
     if (all.length > 4 && !all.slice(-4).some(x => /下次|下回|以后|再遇到|再看到|再碰到|这时候|现在你|所以/.test(x))) warns.push('the last lines never send the viewer back to their own life (“下次你……”): close on what they will notice or do next time');
   }
 }
-// ---- fun: a character with a face, one comparison carried through the film, one turn (docs/ROUTINE.md "趣味")
+// ---- fun: a character with a face, one comparison carried through the film, one turn (docs/more/fun.md "趣味")
 if ((episode.scenes || []).some(x => x.type === 'hero')) {
   const fun = episode.fun || {};
   // a character, a comparison and a turn are optional since 2026-10-18 (docs/ROUTINE.md "讲法"): only when they help the viewer follow
-  if (fun.character && !/\bface\s*\(/.test(heroSrc)) warns.push('episode.fun.character is set but hero.js never calls face(): give the character a face and let it react (docs/AUTHORING.md "角色")');
+  if (fun.character && !/\bface\s*\(/.test(heroSrc)) warns.push('episode.fun.character is set but hero.js never calls face(): give the character a face and let it react (docs/more/fun.md "角色")');
   if (last && last.fun && fun.analogy && norm(last.fun.analogy || '') === norm(fun.analogy)) warns.push(`same analogy as the previous episode (${last.id}): find this topic its own comparison`);
 }
-// ---- talking to the viewer: a guess early on, a nudge in the middle, the channel's sign-off on the last line (docs/ROUTINE.md "互动")
+// ---- talking to the viewer: a guess early on, a nudge in the middle, the channel's sign-off on the last line (docs/more/fun.md "互动")
 const guess = episode.guess, nudges = episode.nudges || [], NUDGES = ['try', 'ask', 'share', 'save', 'look'];
-// how the film is built (docs/AUTHORING.md "互动"): the same goal — keep the viewer in, give them something to do — reached another way
+// how the film is built (docs/more/fun.md "字段：互动"): the same goal — keep the viewer in, give them something to do — reached another way
 const STRUCTURES = { line: '一条主线', guess: '先猜后揭晓', judge: '家庭裁判', which: '对号入座', self: '角色自述', try: '跟做实验', rewind: '先讲错的再推翻' };
 const signoff = episode.signoff === false ? null : series.signoff && episode.signoff ? { ...series.signoff, ...episode.signoff } : series.signoff;
-// the way the film is told (docs/ROUTINE.md "结构"): one of six, never the same as either of the two films before it; each asks for its own opening
+// the way the film is told (docs/more/fun.md "结构"): one of six, never the same as either of the two films before it; each asks for its own opening
 const isEpisode = path.resolve(ep).split(path.sep).includes('episodes'), structure = episode.structure || 'guess';
 {
   const before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')), two = before.slice(-2);
   if (episode.structure && !STRUCTURES[episode.structure]) errors.push(`structure "${episode.structure}": use one of ${Object.keys(STRUCTURES).join(', ')}`);
   else if (isEpisode && (episode.scenes || []).some(x => x.type === 'hero')) {
-    if (!episode.structure) warns.push(`"structure" is missing: say how this film is told — one of ${Object.entries(STRUCTURES).map(([k, v]) => `${k}（${v}）`).join(', ')} (docs/ROUTINE.md "结构")`);
+    if (!episode.structure) warns.push(`"structure" is missing: say how this film is told — one of ${Object.entries(STRUCTURES).map(([k, v]) => `${k}（${v}）`).join(', ')} (docs/more/fun.md "结构")`);
     const used = two.map(e => e.structure || 'guess');
     if (structure !== 'line' && used.includes(structure)) warns.push(`structure "${structure}" was used in one of the last two episodes (${used.join(', ')}): tell this one another way — ${Object.keys(STRUCTURES).filter(k => !used.includes(k)).join(', ')}`);
     if (structure === 'judge' && !(guess && guess.style === 'side' && guess.sides)) warns.push('structure "judge": the opening card is two people taking sides — guess.style "side" with guess.sides (who says which)');
@@ -233,7 +234,7 @@ const isEpisode = path.resolve(ep).split(path.sep).includes('episodes'), structu
     if (structure === 'try' && !nudges.some(n => n.kind === 'try')) warns.push('structure "try": the film is a small experiment the viewer follows — the nudge is kind "try"');
     // the ending and the middle change too
     const endOf = e => e.signoff === false ? null : (e.signoff && e.signoff.text) || '+1', mine = endOf(episode);
-    if (mine === null) ; else if (mine === '+1' ? two.some(e => endOf(e) === '+1') : two.some(e => endOf(e) === mine)) warns.push(`the ending (${mine === '+1' ? '“打个加一”' : `signoff "${mine}"`}) is the same as in one of the last two episodes: give this one its own (episode.signoff — docs/ROUTINE.md "互动")`);
+    if (mine === null) ; else if (mine === '+1' ? two.some(e => endOf(e) === '+1') : two.some(e => endOf(e) === mine)) warns.push(`the ending (${mine === '+1' ? '“打个加一”' : `signoff "${mine}"`}) is the same as in one of the last two episodes: give this one its own (episode.signoff — docs/more/fun.md "互动")`);
     const prev = before[before.length - 1], pk = prev && (prev.nudges || []).map(n => n.kind)[0];
     if (pk && nudges[0] && nudges[0].kind === pk) warns.push(`the nudge is "${pk}" again, as in the previous episode (${prev.id}): pick another of ${NUDGES.filter(k => k !== pk).join(', ')}`);
   }
@@ -259,7 +260,7 @@ const isEpisode = path.resolve(ep).split(path.sep).includes('episodes'), structu
     if (!guess.open && (!Number.isInteger(guess.answer) || !opts[guess.answer])) errors.push('guess.answer: the index (from 0) of the right option (or "open": true when the viewer is only asked which one is theirs)');
     if (guess.open && guess.reveal && !guess.revealText) errors.push('guess.open with a reveal needs guess.revealText: there is no right option to show');
     const at = guess.at || [0, 1], ok = cueAt('guess.at', at);
-    if (ok && len(scs[at[0]].cues[at[1] ?? 0].say) > 16) warns.push(`the line under the guess card is ${len(scs[at[0]].cues[at[1] ?? 0].say)} chars: only ask the question in one short line (≤ 16) — the options are on the card, do not read them out (docs/ROUTINE.md "互动")`);
+    if (ok && len(scs[at[0]].cues[at[1] ?? 0].say) > 16) warns.push(`the line under the guess card is ${len(scs[at[0]].cues[at[1] ?? 0].say)} chars: only ask the question in one short line (≤ 16) — the options are on the card, do not read them out (docs/more/fun.md "互动")`);
     if (guess.open || guess.revealText) ; else if (guess.common == null) warns.push('guess.common is missing: the index (from 0) of the wrong option many people believe — the answer strip then says "不少人选 A" instead of leaving the viewer to score themselves');
     else if (!Number.isInteger(guess.common) || !opts[guess.common] || guess.common === guess.answer) errors.push('guess.common: the index (from 0) of a wrong option');
     if (!guess.reveal) { if (!guess.open) errors.push('guess.reveal is missing: [scene, cue] of the line where the film gives the answer'); }
@@ -352,7 +353,7 @@ tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1]
   const mid = strips.filter(n => n.kind !== 'plus' && n.t0 > tl.total * 0.2 && n.t0 < tl.total * 0.85);
   if (nudges.length && !mid.length) warns.push('no nudge falls in the middle of the film (20%–85%): move one there');
   if (tl.interact.guess && tl.interact.guess.t0 > 12) warns.push(`the guess appears at ${tl.interact.guess.t0.toFixed(1)}s: ask it within the first 10 seconds`);
-  if (tl.interact.guess && tl.interact.guess.reveal && tl.interact.guess.reveal.t0 > tl.total * 0.6) warns.push(`the guess is answered at ${tl.interact.guess.reveal.t0.toFixed(1)}s (${(tl.interact.guess.reveal.t0 / tl.total * 100).toFixed(0)}% in): give the answer by 60% of the film, then open a second question for the rest (docs/ROUTINE.md "互动")`);
+  if (tl.interact.guess && tl.interact.guess.reveal && tl.interact.guess.reveal.t0 > tl.total * 0.6) warns.push(`the guess is answered at ${tl.interact.guess.reveal.t0.toFixed(1)}s (${(tl.interact.guess.reveal.t0 / tl.total * 100).toFixed(0)}% in): give the answer by 60% of the film, then open a second question for the rest (docs/more/fun.md "互动")`);
   if (tl.interact.guess && tl.interact.guess.reveal && tl.interact.guess.reveal.t0 - tl.interact.guess.t1 < 8) warns.push('the guess is answered almost at once: let the viewer wait for it (reveal at least 8 seconds later)');
   tl.sfx = [...tl.sfx, ...auto];
   const g = tl.interact.guess;
@@ -361,7 +362,7 @@ tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1]
 
 const target = episode.targetSeconds || series.targetSeconds || 60;   // an episode may set its own length (a 3-minute special)
 if (target <= 75 && (episode.scenes || []).some(x => x.type === 'outro')) warns.push('the film ends on a closing card (outro): viewers leave as soon as they see an ending, and a short film has no room for one — end on the statement, its last line carries the sign-off (docs/ROUTINE.md "骨架")');
-if (target <= 75 && nudges.length > 1) warns.push(`${nudges.length} nudges: a short film asks the viewer for one thing in the middle, not more (docs/ROUTINE.md "互动")`);
+if (target <= 75 && nudges.length > 1) warns.push(`${nudges.length} nudges: a short film asks the viewer for one thing in the middle, not more (docs/more/fun.md "互动")`);
 if (tl.total > target * 1.15) warns.push(`film is ${tl.total.toFixed(1)}s, over the ${target}s target: trim the script`);
 if (tl.total < target * 0.75) warns.push(`film is ${tl.total.toFixed(1)}s, well under the ${target}s target`);
 tl.scenes.forEach(s => { const d = s.t1 - s.t0; if (d < 4) warns.push(`scene ${s.idx} (${s.type}) lasts only ${d.toFixed(1)}s`); if (d > 30) warns.push(`scene ${s.idx} (${s.type}) lasts ${d.toFixed(1)}s: consider splitting it`); });
@@ -385,6 +386,26 @@ if (budget.length && !fellBack && !episode.allowTextHeavy) { console.error('VISU
 if (budget.length) warns.push(...budget.map(b => 'visual budget: ' + b));
 console.log(`visual budget: hero ${(heroShare * 100).toFixed(0)}%  visual ${(visualShare * 100).toFixed(0)}%  text-only ${(textShare * 100).toFixed(0)}%`);
 
+// Blender shots (episodes/<id>/blender.py → tools/blender.py → build/blender/<shot>/): hand their frames' metadata to the
+// engine (render3d / anchor) and say when a shot no longer matches the script or the narration's timing
+tl.renders = {};
+const bdir = path.join(ep, 'build/blender'), bscript = path.join(ep, 'blender.py');
+if (fs.existsSync(bscript)) {
+  const src = crypto.createHash('sha1').update(Buffer.concat([fs.readFileSync(bscript), fs.readFileSync(path.join(ROOT, 'tools/blender_lib.py'))])).digest('hex').slice(0, 12);
+  for (const name of fs.existsSync(bdir) ? fs.readdirSync(bdir) : []) {
+    const mf = path.join(bdir, name, 'meta.json'); if (!fs.existsSync(mf)) continue;
+    const m = JSON.parse(fs.readFileSync(mf, 'utf8')); tl.renders[name] = m;
+    if (m.src !== src) warns.push(`blender shot "${name}" was rendered from an older blender.py / tools/blender_lib.py: run python3 tools/blender.py ${path.relative(ROOT, ep)}`);
+    else if (m.timing) {
+      const sc = tl.scenes[m.scene], now = [sc.t0, sc.t1, sc.cues.map(c => tl.cues[c].t0)];
+      const off = Math.max(Math.abs(now[0] - m.timing[0]), Math.abs(now[1] - m.timing[1]), ...now[2].map((x, i) => Math.abs(x - (m.timing[2][i] ?? -99))));
+      if (off > 0.02) warns.push(`blender shot "${name}" no longer matches the narration's timing (off by ${off.toFixed(2)}s): run python3 tools/blender.py ${path.relative(ROOT, ep)}`);
+    }
+    if (m.draft) warns.push(`blender shot "${name}" is a --draft render: render it full size before building the film`);
+    if (m.partial) warns.push(`blender shot "${name}" only has the --stills frames: render all of it before building the film`);
+  }
+  for (const [, name] of heroSrc.matchAll(/render3d\(\s*['"]([\w-]+)['"]/g)) if (!tl.renders[name]) warns.push(`hero.js draws blender shot "${name}" but build/blender/${name} does not exist: run python3 tools/blender.py ${path.relative(ROOT, ep)}`);
+}
 fs.writeFileSync(path.join(ep, 'build/timeline.json'), JSON.stringify(tl, null, 1));
 fs.writeFileSync(path.join(ep, 'build/timeline.js'), 'window.TIMELINE = ' + JSON.stringify(tl) + ';\n');
 console.log(`format ${format} ${portrait ? '1080x1920' : '1920x1080'}`);

@@ -4,7 +4,7 @@
 //   face(x, y, r, mood, o)      eyes, brows and a mouth on whatever is already drawn there
 //   emote(kind, x, y, k, o)     a comic mark popping up beside it: ! ? sweat anger zzz heart spark puff
 //   bubble(text, x, y, o)       a speech bubble with a tail
-// docs/AUTHORING.md "角色"; when to use them: docs/ROUTINE.md "趣味".
+// docs/more/fun.md "角色"; when to use them: docs/more/fun.md "趣味".
 
 const FACE_MOODS = ['happy', 'joy', 'neutral', 'sad', 'angry', 'surprised', 'scared', 'sleepy', 'smug', 'dizzy'];
 const funOff = fn => { const art = G.art; G.art = false; ctx.save(); try { fn(); } finally { ctx.restore(); G.art = art; } };

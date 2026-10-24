@@ -36,6 +36,13 @@ if [[ "${2:-}" != "--video" ]]; then
   node tools/audio.mjs "$EP"
 fi
 
+# Blender shots (episodes with a blender.py): render whatever changed since last time, then hand the frames to the timeline
+if [[ -f "$EP/blender.py" ]]; then
+  [[ -f "$EP/build/timeline.json" ]] || node tools/timeline.mjs "$EP"
+  python3 tools/blender.py "$EP"
+  node tools/timeline.mjs "$EP" > /dev/null
+fi
+
 TOTAL=$(node -p "require('./$EP/build/timeline.json').total")
 pids=()
 : > "$EP/build/segments.txt"

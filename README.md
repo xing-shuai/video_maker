@@ -71,7 +71,7 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 | `requests.md` | 观众点题：把评论区里的问题贴在这里，出片时优先选；“用户排的题”下面写你自己想做的题，排在观众点题之后 |
 | `docs/ROUTINE.md` | 每日流程（选题优先级、查证、预检、交付、标题和文案的写法） |
 | `docs/AUTHORING.md` | `episode.json` 和主场景 `hero.js` 的写法、模板参数、绘图 API |
-| `docs/more/` | 按需读的部分：指定题目和观众点题、回听没对上怎么办、别的开头样式和结尾卡、风格和画风一览、各画风的画法、配乐一览、3D |
+| `docs/more/` | 按需读的部分（做到那一步、用到了才读）：自动选题、指定题目和观众点题、封面、趣味和互动、素材、盲评、交付和汇报、回听没对上怎么办、别的开头样式和结尾卡、风格和画风一览、各画风的画法、配乐一览、3D（G3 和 Blender） |
 | `docs/WHY.md` | 各条规则的来由（出片时不读） |
 | `docs/TASK_PROMPT.md` | 定时任务提示词的副本 |
 | `.claude/skills/make-episode/` | 给 agent 用的入口技能；`AGENTS.md` 是给不支持技能的 agent 看的同一份指引 |
@@ -105,6 +105,7 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png  +  out/封面-横版.pn
 - 字体：Noto Sans CJK SC、Noto Serif CJK SC、Noto Color Emoji、Montserrat、JetBrains Mono。缺了不会报错，但画面字体会变样
 - 手写白板风格（`memo`）另外需要一个手写体文件 `engine/fonts/hand.ttf`（不入库；现在用的是小赖字体，OFL 许可，许可文本在 `engine/fonts/OFL.txt`）。没有它时 `tools/doctor.sh` 会提示，出片改用手绘笔记
 - 3D 场景会用核显渲染（`--use-angle=gl-egl`），不可用时自动退回软件渲染，只是慢一些
+- 实物的 3D（车、机器、零件）用 Blender 4.5 建模渲染：默认找 `~/video_3d/tools/blender-4.5.3-linux-x64/blender`，别处的用环境变量 `BLENDER` 指定（`docs/more/blender.md`）
 
 ### 2. 取代码
 

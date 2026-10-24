@@ -56,6 +56,36 @@ function clip(key, r, time, o = {}) {
   if (im === undefined) { MEDIA.pending.push([id, `${EP}/assets/${a.dir}/f${String(n + 1).padStart(4, '0')}.jpg`]); fillR(r, COL.panel, o.rad || 0); return mediaBox(a.w, a.h, r, o); }
   return im ? drawMedia(im, a.w, a.h, r, o) : mediaMissing(key, r);
 }
+// A shot rendered in Blender (episodes/<id>/blender.py → tools/blender.py → build/blender/<name>/, docs/more/blender.md):
+// draws the frame that belongs at the film time S.t into rect r (default: the rect the shot was rendered for), transparent
+// where nothing was modelled. A still (vm.still) has one frame. o: as img (fit defaults to contain), plus at (a film time
+// to use instead of S.t). Returns the box the frame occupies, or null.
+const RENDERS = TL.renders || {};
+function renderFrameNo(m, t) {
+  if (m.still) return 0;
+  let n = Math.round(clamp((t - m.t0) * m.fps, 0, m.frames - 1));
+  if (m.have && !m.have.includes(n)) { let best = m.have[0]; for (const h of m.have) if (h <= n) best = h; n = best; }    // drafts render every n-th frame
+  return n;
+}
+function renderRect(m, r) { return r || (m.rect ? { x: m.rect[0], y: m.rect[1], w: m.rect[2], h: m.rect[3] } : { x: 0, y: 0, w: m.w, h: m.h }); }
+function render3d(name, S, r, o = {}) {
+  const m = RENDERS[name];
+  if (!m) { G.errors['render:' + name] = `no Blender shot "${name}" (run python3 tools/blender.py on this episode)`; return null; }
+  const n = renderFrameNo(m, o.at ?? (S ? S.t : 0)), id = 'blender:' + name + '/' + n, im = CLIPF.get(id), box = renderRect(m, r), oo = { fit: 'contain', ...o };
+  if (im === undefined) { MEDIA.pending.push([id, `${EP}/build/blender/${name}/f${String(n + 1).padStart(4, '0')}.png`]); return mediaBox(m.w, m.h, box, oo); }
+  if (!im) return null;
+  const b = drawMedia(im, m.w, m.h, box, oo);
+  if (G.media) G.media.pop();                // a 3D render takes the look's texture like the rest of the drawing, unlike a photo
+  return b;
+}
+// where an anchor of a Blender shot (vm.shot(..., anchors={key: ...})) is on screen at film time S.t: { x, y, behind }, or null
+function anchor(name, key, S, r, o = {}) {
+  const m = RENDERS[name], a = m && m.anchors && m.anchors[key];
+  if (!a) { G.errors['render:' + name + ':' + key] = `no anchor "${key}" in Blender shot "${name}"`; return null; }
+  const p = a[renderFrameNo(m, o.at ?? S.t)]; if (!p) return null;
+  const b = mediaBox(m.w, m.h, renderRect(m, r), { fit: 'contain', ...o });
+  return { x: b.x + p[0] * b.w, y: b.y + p[1] * b.h, behind: !!p[2] };
+}
 // photo or clip, whichever the asset is; k (0..1) drives a slow push-in so a still never sits frozen
 function media(key, r, S, o = {}) {
   const a = ASSETS[key], k = clamp(S.u / Math.max(1, S.dur)), z = o.zoom || [1, 1.1];

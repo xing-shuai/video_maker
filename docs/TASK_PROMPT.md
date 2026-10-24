@@ -19,9 +19,9 @@
 
 项目目录：/home/xingshuai/Code/python/video_maker （所有命令都先 cd 到这里再执行）
 
-如果可用的技能里没有 make-episode，就直接读 /home/xingshuai/Code/python/video_maker/.claude/skills/make-episode/SKILL.md 并照它执行。它会让你先跑 tools/doctor.sh，再完整阅读 docs/ROUTINE.md 和 docs/AUTHORING.md，然后严格按 ROUTINE.md 的第 0–7 步做：存档、选题、查证、分镜、主场景、预检、出片、写封面标题、发布标题和文案、再存档。
+如果可用的技能里没有 make-episode，就直接读 /home/xingshuai/Code/python/video_maker/.claude/skills/make-episode/SKILL.md 并照它执行。它会让你先跑 tools/doctor.sh，读 docs/ROUTINE.md（docs/AUTHORING.md 到写分镜前再读），然后严格按 ROUTINE.md 的第 0–7 步做：存档、选题、查证、分镜、主场景、预检、出片、写封面标题、发布标题和文案、再存档。
 
-一次做两期：先把第一期的第 0–7 步全部做完（出片、写 publish.md、追加 index.md、存档），再从第 1 步开始做第二期。两期的 date 都写今天，目录用不同的 slug；第二期选题时把第一期当成“上一期”来比对（题目、原理、领域、风格、音色、配乐、版式等的轮换规则照常适用，两期不能同一个领域）。第一期构建失败、修不好时，照“边界”停下来汇报，不再做第二期。
+一次做两期，一期一个上下文（省 token）：第一期在这个会话里做完第 0–7 步（出片、写 publish.md、追加 index.md、存档）。然后用 Agent 工具开一个新的子任务（通用类型）做第二期，提示词写：“在 /home/xingshuai/Code/python/video_maker 用 make-episode 技能（没有就读 .claude/skills/make-episode/SKILL.md 照做）做一期「每日一问」，自动选题，date 写今天（<日期>）；上一期是 episodes/<第一期的目录名>，两期不能同一个领域，轮换规则照常。这是无人值守运行，不要提问。做完按 docs/ROUTINE.md 第 7 步的清单汇报，成片路径、发布标题、封面标题和文案正文放在最前面。” 等它交回汇报。第一期构建失败、修不好时，照“边界”停下来汇报，不再做第二期。
 
 这是无人值守的定时运行：不要向用户提问，需要拿主意的地方按文档的默认做法处理，并在汇报里写明。
 
@@ -33,4 +33,4 @@
 - 除了用 tools/assets.mjs 取公开授权素材，不从网上下载任何文件。
 - 构建连续失败时停下来，把错误原样汇报，不要硬凑一支。
 
-最后按 docs/ROUTINE.md 第 7 步的清单用中文简短汇报，两期分开写，每期的成片路径、发布标题、封面标题和文案正文放在最前面。
+最后按 docs/ROUTINE.md 第 7 步的清单用中文简短汇报（第二期用子任务交回的汇报），两期分开写，每期的成片路径、发布标题、封面标题和文案正文放在最前面。

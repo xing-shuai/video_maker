@@ -27,5 +27,7 @@ if .venv/bin/python -c 'import faster_whisper, pypinyin' 2>/dev/null; then
   .venv/bin/python -c 'from faster_whisper import WhisperModel as M; M("small", device="cpu", compute_type="int8", local_files_only=True)' 2>/dev/null \
     && ok "listen-back (faster-whisper + its speech model)" || warn "listen-back: the speech model is not on this machine (the film still builds; a person can run  .venv/bin/python tools/listen.py --fetch  once)"
 else warn "listen-back: faster-whisper / pypinyin are not in .venv (the film still builds, the narration is just not checked; see README.md)"; fi
+BL=${BLENDER:-$HOME/video_3d/tools/blender-4.5.3-linux-x64/blender}
+[[ -x "$BL" ]] && ok "Blender at $BL (3D shots, docs/more/blender.md)" || warn "Blender not found at $BL (set BLENDER): episodes that need 3D models cannot be made on this machine"
 git rev-parse --git-dir >/dev/null 2>&1 && ok "git repository (snapshots)" || warn "not a git repository: tools/snapshot.sh will skip"
 [[ $bad -eq 0 ]] && echo "READY" || { echo "NOT READY: fix the FAIL lines above (see README.md)"; exit 1; }
