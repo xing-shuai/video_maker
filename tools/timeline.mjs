@@ -131,8 +131,8 @@ else {
     if (lay === 'bigtype' && cl2.some(l => len(l) > 4)) warns.push('cover.layout "bigtype": the lines are set huge, 2–4 characters each reads best');
   }
   const before = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')), prev = before[before.length - 1], layOf = c => (c && c.layout) || 'poster';
-  const same = before.slice(-2).filter(e => e.cover && layOf(e.cover) === layOf(cover)).map(e => e.id);
-  if (same.length) warns.push(`same cover layout "${layOf(cover)}" as ${same.join(', ')}: covers in a row should not look alike, pick another of ${['poster', ...COVER_LAYOUTS].join(', ')} (docs/more/cover.md "版式")`);
+  const same = before.slice(-5).filter(e => e.cover && layOf(e.cover) === layOf(cover)).map(e => e.id);
+  if (same.length) warns.push(`same cover layout "${layOf(cover)}" as ${same.join(', ')}: covers within 5 episodes should not look alike, pick another of ${['poster', ...COVER_LAYOUTS].join(', ')} (docs/more/cover.md "版式")`);
   const poster = before.filter(e => e.cover && !e.cover.layout).pop();      // among posters, the title's style still alternates
   if (!lay && poster && (poster.cover.style || 'block') === (cover.style || 'block')) warns.push(`same cover style "${cover.style || 'block'}" as the last poster cover (${poster.id}): pick another`);
 }

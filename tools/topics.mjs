@@ -95,7 +95,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   console.log(`    情绪 mood:         ${uniq(lastN(2).map(e => e.mood)).join(' / ') || '—'}（最近 2 期）`);
   console.log(`    律动 groove:       ${uniq(lastN(3).map(e => (e.music || {}).groove)).join(' / ') || '—'}（最近 3 期）`);
   console.log(`    音色 voice:        ${uniq(lastN(1).map(e => e.voice)).join(' / ') || '—'}（上一期）`);
-  console.log(`    封面版式 layout:   ${uniq(lastN(2).map(layoutOf)).join(' / ') || '—'}（最近 2 期；“海报”= 不写 layout）   上一张海报的样式 style: ${lastPoster ? lastPoster.cover.style || 'block' : '—'}`);
+  console.log(`    封面版式 layout:   ${uniq(lastN(5).map(layoutOf)).join(' / ') || '—'}（最近 5 期；“海报”= 不写 layout）   上一张海报的样式 style: ${lastPoster ? lastPoster.cover.style || 'block' : '—'}`);
+  // every layout should get its turn: the portrait ones nobody has used yet first, then the least used (engine/cover.js COVER_LAYOUT; keep in step with timeline.mjs)
+  const LAYOUTS = ['海报', 'bigtype', 'chat', 'lens', 'card', 'comic', 'minimal', 'number', 'magazine', 'vs', 'alert', 'exam', 'newspaper', 'polaroid', 'movie'];
+  const used = {}; eps.filter(e => e.format === 'portrait' && e.cover).forEach(e => { const l = layoutOf(e); used[l] = (used[l] || 0) + 1; });
+  const fresh = LAYOUTS.filter(l => !used[l]), rare = LAYOUTS.filter(l => used[l]).sort((x, y) => used[x] - used[y]).slice(0, 4);
+  console.log(`    封面版式用过几次:  还没用过 ${fresh.join(' / ') || '—'}；用得最少 ${rare.map(l => l + ' ' + used[l]).join(' / ') || '—'}（题目合适时优先选这些）`);
   console.log(`    非 line 的结构:    ${uniq(lastN(2).map(e => e.structure).filter(s => s && s !== 'line')).join(' / ') || '—'}（line 可以连用）`);
   console.log(`    提示条 nudges:     ${uniq(lastN(1).flatMap(nudgeKinds)).join(' / ') || '—'}（上一期的种类）   结尾条 signoff: ${signoffs.length ? signoffs.join(' / ') : '最近 2 期都没有'}`);
   console.log(`    发布标题的开头和句式别和这几条一样: ${lastN(3).map(e => e.publishTitle).filter(Boolean).join(' ｜ ')}`);
