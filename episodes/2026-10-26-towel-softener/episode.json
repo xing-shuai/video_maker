@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-26",
+  "title": "毛巾加柔顺剂，为什么有时吸水变慢？",
+  "publishTitle": "毛巾加了柔顺剂，柔软和吸水却不是一回事",
+  "tag": "洗护日常",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "无未做观众点题或用户排题。洗毛巾、擦手是每周的家庭场景，围绕柔顺剂的用量和洗护选择，四问过1、3、4，不编造流传谣言；第一期作为家务材料方向对照，第二期须走四条已验证路线之一。核查百度与抖音榜单、天气和万圣节节点后，不牵强附会热点。",
+  "moment": "你在家洗完手，拿起刚洗好的棉毛巾擦手，摸着柔软却觉得水还留在手上。",
+  "field": "材料",
+  "principle": "某些柔顺成分附着于棉纤维表面后降低润湿性，使水不易快速铺展并进入纤维间隙；吸水表现的变化取决于配方、用量和测试方式，不等于完全防水。",
+  "keywords": ["毛巾柔顺剂", "棉纤维", "润湿性", "吸水速度", "毛细作用"],
+  "look": "kraft",
+  "art": "sketch",
+  "theme": "forest",
+  "mood": "lofi",
+  "music": {"groove": "boombap"},
+  "voice": "breeze-ruorou",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "cover": {
+    "title": "毛巾加柔顺剂\n有时*吸水慢*？",
+    "style": "band",
+    "draw": "cover",
+    "colors": ["#146B83", "#FFD16B"],
+    "hi": "#FFD16B",
+    "pos": "top"
+  },
+  "sources": [
+    {"title": "Yoshizumi et al. (1993): Characteristics of Water Absorption of Cotton Terry Towel Treated with Household Softeners（摘要；两种配方表现不同）", "url": "https://www.jstage.jst.go.jp/article/fiber1944/49/8/49_8_448/_article/-char/en"},
+    {"title": "Igarashi & Nakamura (2021): Improvement of the Water Absorbency of Softener-treated Fabric（全文；作者来自花王研究部门，pp.509–519）", "url": "https://www.jstage.jst.go.jp/article/jos/70/4/70_ess20297/_article/-char/en"},
+    {"title": "香港消费者委员会：浴巾毛巾Q&A（柔顺剂过量、残留及护理标签）", "url": "https://www.consumer.org.hk/sc/article/546-bath-towels/546-bath-towels-questions-and-answers"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "kicker": "洗护日常", "title": "柔软了，吸水却慢了？", "motif": "bokeh"}, "cues": [
+      {"say": "毛巾变软了，吸水却可能变慢。"},
+      {"say": "你洗完毛巾加点柔顺剂，怎么反而擦不干爽？"}
+    ]},
+    {"type": "hero", "transition": "iris", "props": {"name": "wetting", "chapter": "水怎么进去", "fallback": {"type": "flow", "props": {"heading": "吸水从表面开始", "nodes": [{"id": "w", "icon": "水", "label": "水滴", "x": 500, "y": 100}, {"id": "s", "icon": "棉", "label": "纤维表面", "x": 500, "y": 470}, {"id": "g", "icon": "隙", "label": "纤维空隙", "x": 500, "y": 850}], "links": [{"from": "w", "to": "s", "label": "先润湿", "at": 1}, {"from": "s", "to": "g", "label": "再进入", "at": 1}]}}}, "cues": [
+      {"say": "放大这条棉毛巾。它不是一整块实心布，纤维之间留着很多细小空隙。"},
+      {"say": "水能润湿棉纤维，沿着这些空隙往里走，这种吸水过程就叫毛细作用。", "gap": 0.7},
+      {"say": "某些柔顺成分会附着在纤维表面，让水不那么容易铺开、润湿它。"},
+      {"say": "于是同样一滴水，这边已经往里走，那边还留在表面，你擦起来就没那么干爽。", "sub": "同样一滴水，这边进去了，那边还留表面，擦起来就没那么干爽。", "gap": 0.9}
+    ]},
+    {"type": "hero", "props": {"name": "boundary", "chapter": "柔软不等于快", "fallback": {"type": "flow", "props": {"heading": "不是完全防水", "nodes": [{"id": "a", "icon": "配", "label": "配方与用量", "x": 500, "y": 150}, {"id": "b", "icon": "水", "label": "吸水表现", "x": 500, "y": 780}], "links": [{"from": "a", "to": "b", "label": "影响不同", "at": 1}]}}}, "cues": [
+      {"say": "这不是给毛巾套上了防水袋，也不是说它一点水都吸不进去。"},
+      {"say": "影响随配方和用量而变，不是所有柔顺剂都会让毛巾吸水变差。"},
+      {"say": "所以，摸起来柔软，和吸水快不快，是两件事；洗护标签会提醒你。", "gap": 0.6}
+    ]},
+    {"type": "statement", "props": {"text": "柔软和吸水\n是*两件事*", "moment": "moment"}, "cues": [
+      {"say": "下次洗毛巾，先看标签，按说明用量，别把柔顺剂加得越多当成越好。"}
+    ]}
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "at": 0, "dt": 1.15, "type": "pour", "amp": 0.08, "dur": 0.5},
+    {"scene": 1, "cue": 0, "at": 0.12, "type": "rise", "amp": 0.07, "dur": 0.8},
+    {"scene": 1, "cue": 1, "at": 0.36, "type": "pour", "amp": 0.07, "dur": 1.0},
+    {"scene": 1, "cue": 2, "at": 0.36, "type": "tap", "amp": 0.09},
+    {"scene": 1, "cue": 3, "at": 0.24, "type": "drop", "amp": 0.07},
+    {"scene": 2, "cue": 0, "at": 0.76, "type": "bubble", "amp": 0.06, "n": 2},
+    {"scene": 2, "cue": 1, "at": 0.25, "type": "click", "amp": 0.08},
+    {"scene": 2, "cue": 2, "at": 0.8, "type": "ding", "amp": 0.07}
+  ]
+}
