@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-25",
+  "title": "薯片袋子这么鼓，为什么没装满？",
+  "publishTitle": "薯片没装满，那层空隙不只是占地方",
+  "tag": "别只看袋子大小",
+  "origin": "日常",
+  "lane": "辟谣·吃的",
+  "why": "用户不满意湿巾片，换题重做，不覆盖往期。买零食时常见花钱买空气的抱怨，过四问2、3、4，不宣称人人本周吃过薯片；选题助手独立复核推荐薯片而非牛奶，因开袋反差可见。已读百度与抖音聚合榜，前者时政、医疗节目、出口、动物个案，后者赛事、台风、救援，未核实的线索不采用；不硬贴霜降或万圣节，选稳定日常消费题。",
+  "field": "消费",
+  "principle": "薯片充气包装常以氮气置换空气，降低氧气以减慢油脂氧化，气体空间也能提供缓冲；充气有功能不等于任意包装都合理或足量，不能凭鼓袋判断净含量。",
+  "keywords": ["薯片包装", "氮气置换", "油脂氧化", "包装缓冲", "净含量"],
+  "format": "portrait",
+  "look": "pop",
+  "art": "comic",
+  "theme": "festive",
+  "mood": "bright",
+  "music": {"groove": "disco"},
+  "voice": "breeze-casual-f",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "moment": "周末你坐在茶几前，双手撕开一包鼓鼓的薯片，袋口张开，里面的薯片没有铺到袋口。",
+  "cover": {"title": "薯片这么大袋\n*为啥没装满？*", "style": "outline", "draw": "cover", "hi": "#FFE04B"},
+  "sources": [
+    {"title": "香港食物安全中心：氮气－岂只是包装气体（2021）", "url": "https://www.cfs.gov.hk/sc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_177_02.html"},
+    {"title": "Marasca et al., Impact of nitrogen flushing and oil choice on the progression of lipid oxidation in unwashed fried sliced potato crisps, Food Chemistry (2016)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4725252/"},
+    {"title": "市场监管总局：食品标识管理规定，第十条（定量包装标注净含量）", "url": "https://www.samr.gov.cn/zljds/zcfg/art/2023/art_12c44dc6d03440a38057ce7461f3e49f.html"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "title": "薯片为啥没装满？", "motif": "bokeh"}, "cues": [
+      {"say": "袋子这么鼓，撕开却没装满！"},
+      {"say": "你买薯片时，也觉得这是花钱买空气吗？"}
+    ]},
+    {"type": "hero", "transition": "iris", "props": {"name": "flush", "chapter": "空隙里有什么", "fallback": {"type": "flow", "props": {"heading": "充气包装的作用", "nodes": [{"id": "a", "label": "氮气置换空气", "x": 500, "y": 100}, {"id": "b", "label": "袋内氧气减少", "x": 500, "y": 500}, {"id": "c", "label": "油脂氧化变慢", "x": 500, "y": 900}], "links": [{"from": "a", "to": "b", "at": 0}, {"from": "b", "to": "c", "at": 2}]}}}, "cues": [
+      {"say": "这类充气包装，常用氮气把袋里的空气排出去。氮气本身不容易和食物反应，袋子还得密封，才留得住它。", "sub": "常用氮气排出袋内空气，还要密封，才留得住它。", "gap": 0.7},
+      {"say": "薯片里有油，空气中的氧气会和油脂反应，慢慢产生油哈味。", "gap": 0.6},
+      {"say": "换进氮气，氧气少了，这个反应就能慢下来；不是把薯片杀菌。", "gap": 0.8},
+      {"say": "所以你闻到油哈味，就别吃了；充气也不是永远保鲜。"}
+    ]},
+    {"type": "hero", "transition": "push", "props": {"name": "cushion", "chapter": "还给薯片留缓冲", "fallback": {"type": "flow", "props": {"heading": "留空隙不等于足量", "nodes": [{"id": "a", "label": "气体空间缓冲", "x": 500, "y": 100}, {"id": "b", "label": "不能保证不碎", "x": 500, "y": 500}, {"id": "c", "label": "份量看净含量", "x": 500, "y": 900}], "links": [{"from": "a", "to": "b", "at": 1}, {"from": "b", "to": "c", "at": 2}]}}}, "cues": [
+      {"say": "再看这层空隙：运输时，袋里的气体还能缓冲挤压，减少薯片被压碎。", "gap": 0.8},
+      {"say": "但这不保证一片不碎，也不代表袋子越大就越合理。"},
+      {"say": "充了什么气、留多少空间，各家会不同；有没有少装，不能只看鼓不鼓。"}
+    ]},
+    {"type": "statement", "transition": "wipe", "props": {"text": "空隙有用\n份量看*净含量*", "moment": "moment"}, "cues": [
+      {"say": "下次你挑薯片，别只捏袋子比大小，先看净含量，再比价格。"}
+    ]}
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "at": 0, "dt": 1.0, "type": "sweep", "amp": 0.08},
+    {"scene": 0, "cue": 0, "at": 0, "dt": 1.0, "type": "click", "amp": 0.08},
+    {"scene": 1, "cue": 0, "at": 0.45, "type": "wind", "dur": 1.0, "amp": 0.06},
+    {"scene": 1, "cue": 1, "at": 0.7, "type": "drop", "amp": 0.07},
+    {"scene": 1, "cue": 2, "at": 0.25, "type": "ding", "amp": 0.07},
+    {"scene": 1, "cue": 3, "at": 0.5, "type": "tap", "amp": 0.07},
+    {"scene": 2, "cue": 0, "at": 0.5, "type": "thud", "amp": 0.07},
+    {"scene": 2, "cue": 1, "at": 0.5, "type": "click", "amp": 0.06},
+    {"scene": 2, "cue": 2, "at": 0.65, "type": "count", "n": 3, "dur": 0.5, "amp": 0.06},
+    {"scene": 3, "cue": 0, "at": 0.7, "type": "chime", "amp": 0.06}
+  ]
+}
