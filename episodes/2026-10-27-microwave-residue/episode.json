@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-27",
+  "title": "微波热饭会残留辐射吗？",
+  "publishTitle": "微波炉热过的饭，不用等它散辐射",
+  "tag": "午休热饭",
+  "origin": "日常",
+  "lane": "辟谣·吃的",
+  "why": "午休端出热饭时有人担心残留辐射；独立复核按四问2、3、4通过，不声称人人这周都用过，也不冒称当天热搜。与防晒的电子能级机制不同，本期讲交变电场驱动极性响应及停机后微波输入与温度的区别。",
+  "field": "物理",
+  "principle": "微波交变电场驱动食物中水等极性分子的取向响应，能量耗散成热；停止加热后微波不留在食物中，升高的温度却仍可维持。",
+  "keywords": ["微波炉", "微波热饭", "残留微波", "极性响应", "介电加热"],
+  "look": "chalk",
+  "art": "sketch",
+  "theme": "sunset",
+  "mood": "warm",
+  "music": {"groove": "reggae"},
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "午休在茶水间，微波炉提示音刚响，你戴着隔热手套端出一碗热饭，犹豫要不要等辐射散掉",
+  "cover": {"title": "微波热饭\n会*残留辐射*吗？", "style": "outline", "draw": "cover", "hi": "#FFD35A", "colors": ["#C94C38", "#F2B453"]},
+  "sources": [
+    {"title": "FDA：Microwave Ovens（吸收能量转热，不使食物放射性；炉门损坏停用、防烫）", "url": "https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens"},
+    {"title": "Health Canada：Microwave ovens（关机后微波不留在食物或炉中）", "url": "https://www.canada.ca/en/health-canada/services/health-risks-safety/radiation/everyday-things-emit-radiation/microwave-ovens.html"},
+    {"title": "USC Viterbi Illumin：The Engineering Behind the Microwave Oven（极性水分子响应交变电场）", "url": "https://illumin.usc.edu/the-engineering-behind-the-microwave-oven/"},
+    {"title": "USDA FSIS：Cooking with Microwave Ovens（静置让热量继续分布；正文抓取403，已核检索摘录）", "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/food-safety-basics/cooking-microwave-ovens"},
+    {"title": "北京党员教育／重庆科技馆：微波炉、手机、WiFi……身边的它们到底有没有辐射危害？（用于核实流传说法存在）", "url": "https://www.bjcc.gov.cn/article/600566170.html"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "title": "微波热饭会残留辐射吗？", "motif": "bokeh"}, "cues": [
+      {"say": "热还在，微波却没留下。", "gap": 0.7},
+      {"say": "你端出这碗饭，为什么不用等它散辐射？"}
+    ]},
+    {"type": "hero", "props": {"name": "heat", "chapter": "微波变成热", "transition": "iris", "fallback": {"type": "flow", "props": {"heading": "能量变成热", "nodes": [{"id": "a", "label": "微波", "x": 500, "y": 120}, {"id": "b", "label": "分子响应", "x": 500, "y": 500}, {"id": "c", "label": "热", "x": 500, "y": 850}], "links": [{"from": "a", "to": "b"}, {"from": "b", "to": "c"}]}}}, "cues": [
+      {"say": "加热时，微波的电场不断换方向，带着饭里的水分子来回转。", "gap": 0.8},
+      {"say": "水分子两头的电性不同，所以会受到电场的拉动。看这块饭的放大图。", "gap": 1.0},
+      {"say": "它们在周围分子的牵制下转动，把吸收的能量变成热，饭就热起来了。", "gap": 1.0},
+      {"say": "你关掉加热，微波输入停了，升高的温度却不会立刻降下来。", "gap": 1.0}
+    ]},
+    {"type": "hero", "props": {"name": "after", "chapter": "热仍在饭里", "transition": "wipe", "fallback": {"type": "flow", "props": {"heading": "停机以后", "nodes": [{"id": "a", "label": "停止加热", "x": 500, "y": 100}, {"id": "b", "label": "没有残留微波", "x": 500, "y": 500}, {"id": "c", "label": "仍需防烫", "x": 500, "y": 850}], "links": [{"from": "a", "to": "b"}, {"from": "b", "to": "c"}]}}}, "cues": [
+      {"say": "炉门关不严、已经变形就停用；端热饭也要防烫，别直接上手。", "gap": 0.6},
+      {"say": "微波没有留在饭里，也不会因此让饭变成放射性食物。", "gap": 0.7},
+      {"say": "按说明静置，是让热量继续分布，不是散辐射；饭有没有变质，还得另判断。", "sub": "按说明静置是让热量分布，不是散辐射；变质还得另判断"}
+    ]},
+    {"type": "statement", "props": {"text": "不用等微波散掉\n要防的是*烫*", "moment": "moment"}, "cues": [
+      {"say": "下次你热完饭，按说明静置，等到不烫口；不用专门等微波散掉。"}
+    ]}
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "dt": 1.1, "type": "ding", "amp": 0.1},
+    {"scene": 1, "cue": 0, "at": 0.3, "type": "zap", "amp": 0.07},
+    {"scene": 1, "cue": 1, "at": 0.76, "type": "whoosh", "amp": 0.08},
+    {"scene": 1, "cue": 2, "at": 0.64, "type": "bloom", "amp": 0.08},
+    {"scene": 1, "cue": 3, "at": 0.2, "type": "click", "amp": 0.12},
+    {"scene": 2, "cue": 0, "at": 0.35, "type": "tap", "amp": 0.09},
+    {"scene": 2, "cue": 2, "at": 0.4, "type": "sweep", "amp": 0.06}
+  ]
+}
