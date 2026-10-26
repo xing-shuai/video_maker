@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-26",
+  "title": "区间测速，为什么不只看终点车速？",
+  "publishTitle": "过区间测速终点，表针相同也不是同一趟路",
+  "tag": "路上的计时器",
+  "origin": "日常",
+  "why": "开车经过区间测速提示牌时，容易把终点的瞬时车速当成全程结果；用同路程、同终点速度而总用时不同的两次示意回放，解释总距离与总时间。四问仅2/3/4通过，1不通过；点刹做法的传播依据为浙江法制报2017年交警报道，不宣称今天普遍。独立选题复核经补证后通过。",
+  "field": "交通",
+  "principle": "区间测速通过匹配同一车辆在起点和终点的时间记录，用区间距离除以总用时得到平均车速；终点瞬时车速不能替代全程平均车速。",
+  "keywords": ["区间测速", "平均车速", "瞬时车速", "起终点时间差", "总用时"],
+  "format": "portrait",
+  "look": "blueprint",
+  "art": "flat",
+  "theme": "ice",
+  "mood": "tech",
+  "music": {"groove": "halftime"},
+  "voice": "breeze-casual-m",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "moment": "开车接近区间测速终点，双手握着方向盘，眼前的速度表和路边终点提示同时进入视野。",
+  "cover": {
+    "title": "区间测速\n只看*终点*够吗？",
+    "draw": "cover",
+    "style": "outline",
+    "pos": "top",
+    "hi": "#FFD16A"
+  },
+  "sources": [
+    {"title": "通辽市市场检验检测中心：单点测速和区间测速的区别（通辽市政府，2023）", "url": "https://www.tongliao.gov.cn/zwgk/zfxxgk/fdzdgknr/fdzdlzzcjd/qtjd/202312/t20231218_633152.html?slb=true"},
+    {"title": "Colorado DOT：Frequently Asked Questions — images, timestamps and distance divided by travel time", "url": "https://www.codot.gov/programs/speedenforcement/faq"},
+    {"title": "浙江法制报：点刹减速规避测速？这招不灵啦（2017，仅用原理和真实传播依据，不引用旧处罚尺度）", "url": "https://www.pazjw.gov.cn/yaowen/201709/t20170901_4916986.shtml"}
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {"style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "区间测速，只看终点够吗？", "motif": "lines"},
+      "cues": [
+        {"say": "终点车速一样，全程均速却不同。", "gap": 0.95},
+        {"say": "你开到区间测速终点，为什么不能只看这一刻？"}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {"name": "records", "chapter": "两次记录之间", "fallback": {"type": "flow", "props": {"heading": "区间测速", "nodes": [{"id":"a","icon":"起","label":"起点记录","x":500,"y":120},{"id":"b","icon":"时","label":"整段用时","x":500,"y":490},{"id":"c","icon":"终","label":"终点记录","x":500,"y":860}],"links":[{"from":"a","to":"b","label":"驶入时间","at":0},{"from":"b","to":"c","label":"驶出时间","at":1}]}}},
+      "cues": [
+        {"say": "把同一段路摊开。起点拍下车辆，记下进入时间；终点认出同一辆车，再记下驶出时间。", "sub": "起点记下进入时间；终点认出同车，再记下驶出时间。"},
+        {"say": "两次记录一减，得到的就是这辆车，走完整段路的总用时。", "gap": 1.0},
+        {"say": "路程相同，用时越短，平均速度越高。这就是区间测速算的量。", "gap": 1.0},
+        {"say": "所以，你要全程按限速平稳行驶，不要临近设备才突然减速。"},
+        {"say": "回看这两趟：虽然终点表针一样，先前跑过的过程，却没有因此变成一样。", "sub": "终点表针一样，先前跑过的过程，却没有因此变成一样。", "gap": 0.9}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "wipe",
+      "props": {"name": "boundary", "chapter": "这一刻与全程", "fallback": {"type": "chart", "props": {"heading": "瞬时不等于全程", "kind": "line", "labels": ["起点","中途","终点"], "series": [{"name":"示意回放甲","data":[0.7,1.15,0.7]},{"name":"示意回放乙","data":[0.7,0.85,0.7]}], "yMin": 0, "yMax": 1.4}}},
+      "cues": [
+        {"say": "减速当然会增加用时，但最后的瞬时车速，不能代替整段路的平均速度。"},
+        {"say": "反过来也一样：平均速度符合限速，不等于中间每一刻，都符合限速。", "gap": 0.65}
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {"text": "看*整段*\n不只看终点", "moment": "moment", "motif": "lines"},
+      "cues": [{"say": "下次你看到区间测速牌，记住它看的不是终点那一眼，而是整段路。"}]
+    }
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0.35,"type":"click","amp":0.11},
+    {"scene":1,"cue":0,"at":0.12,"type":"sweep","amp":0.06},
+    {"scene":1,"cue":0,"at":0.31,"type":"shutter","amp":0.10},
+    {"scene":1,"cue":0,"at":0.83,"type":"shutter","amp":0.10},
+    {"scene":1,"cue":1,"at":0.22,"type":"tap","amp":0.10},
+    {"scene":1,"cue":2,"at":0.30,"type":"count","n":3,"dur":0.6,"amp":0.07},
+    {"scene":1,"cue":3,"at":0.23,"type":"ding","amp":0.08},
+    {"scene":1,"cue":4,"at":0.12,"type":"whoosh","amp":0.07},
+    {"scene":2,"cue":0,"at":0.50,"type":"pop","amp":0.09},
+    {"scene":2,"cue":1,"at":0.54,"type":"blip","amp":0.08}
+  ]
+}
