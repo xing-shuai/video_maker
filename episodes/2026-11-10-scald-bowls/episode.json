@@ -1,0 +1,74 @@
+{
+  "date": "2026-11-10",
+  "title": "开水烫碗筷，能把细菌烫死吗？",
+  "publishTitle": "饭前拿开水烫碗筷，实测细菌只少了不到三成",
+  "tag": "饭前一烫",
+  "origin": "日常",
+  "lane": "辟谣·家务",
+  "why": "下馆子先用热茶或开水烫一遍碗筷，几乎人人做过，也普遍被当成“消毒”；入冬后碗更凉、水降温更快。过了选题四问的全部四问，独立复核通过。手动加做的一期，计划 2026-11-10 发布，排在已有往期之后。",
+  "field": "厨房",
+  "principle": "热力杀菌要温度够、时间够：细菌在高温下不是一碰就死，而是随时间一批批减少；餐桌上的茶水往往不是滚开的，倒进凉碗里还会降温，涮几秒就倒掉，所以只能去掉一部分细菌（实测开水烫 5 秒菌落少了不到三成），不能代替沸水煮、蒸汽或消毒柜这类正规消毒。",
+  "keywords": ["烫碗筷", "开水烫碗", "餐具消毒", "热力杀菌", "温度和时间", "下馆子"],
+  "format": "portrait",
+  "look": "memo",
+  "art": "doodle",
+  "theme": "mint",
+  "mood": "lofi",
+  "music": { "groove": "boombap" },
+  "voice": "breeze-casual-f",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "moment": "下馆子刚坐下，你拎起茶壶往碗里倒热茶，把碗筷涮一圈，再倒进旁边的空碗。",
+  "next": "家里的消毒柜，到底是靠高温还是靠紫外线？",
+  "cover": {
+    "title": "开水烫碗筷\n能*消毒*吗？",
+    "layout": "exam",
+    "draw": "cover",
+    "options": ["细菌全烫死？", "只少了一些？", "要看烫多久？"],
+    "note": "为啥？",
+    "style": "block"
+  },
+  "sources": [
+    { "title": "中国日报网易号（转南方都市报，2026-07-30）：烫碗“含金量”…——厦门市场监管局冲烫实验、央视《生活圈》100℃烫 5 秒菌落总数下降不到 30%、南京市场监管部门 80℃ 30 秒菌落约减少 50%", "url": "https://c.m.163.com/news/a/L33OJRRC0530SFP3.html" },
+    { "title": "扬子晚报网（转南京发布，2025-06-24）：餐厅提供的水可能不到 60℃，冲洗时还会降温；科普中国：消毒需 100℃ 并冲 30 秒以上", "url": "https://www.yzwb.net/news/jiangsu/nanjing/202506/t20250624_226260.html" },
+    { "title": "上海长宁（澎湃政务，2023-10-07）：热水烫碗能消毒杀菌？常见致病菌的耐热温度与时间", "url": "https://m.thepaper.cn/newsDetail_forward_24854062" },
+    { "title": "星岛头条：佛山消委会人工污染餐具实验，100℃ 冲 30 秒细菌约减 9 成、60℃ 不足 25%", "url": "https://www.stheadline.com/zh-hans/food-safety/3600523/" },
+    { "title": "中国矿业大学餐具消毒办法（依据餐饮服务食品安全规范）：煮沸、蒸汽消毒 100℃ 保持 10 分钟以上", "url": "https://zwb.cumt.edu.cn/__local/3/00/DD/9B6FBFCD32BE0C6556BBEBFCF8A_43BADDCB_4B6F0.pdf" },
+    { "title": "台北市餐具消毒规定附表：煮沸 100℃ 5 分钟以上、蒸汽 100℃ 10 分钟以上", "url": "https://www.laws.taipei.gov.tw/lawatt/Law/A040170061011000-20131014-4000-002.pdf" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "showTitle": false, "title": "开水烫碗筷\n能把细菌烫死吗？", "motif": "rings" }, "cues": [
+      { "say": "烫过一遍的碗，细菌大多还在。", "gap": 0.6 },
+      { "say": "你下馆子先拿热茶烫碗筷，到底烫死了多少？", "gap": 0.4 }
+    ]},
+    { "type": "hero", "transition": "zoom", "props": { "name": "heat", "chapter": "温度乘时间", "fallback": { "type": "flow", "props": { "heading": "杀菌要温度够、时间够", "nodes": [ {"id":"a","icon":"🫖","label":"茶已不滚","x":500,"y":140}, {"id":"b","icon":"🥣","label":"凉碗吸热","x":500,"y":480}, {"id":"c","icon":"⏱","label":"几秒倒掉","x":500,"y":820} ], "links": [ {"from":"a","to":"b","at":2}, {"from":"b","to":"c","at":3} ] } } }, "cues": [
+      { "say": "细菌怕热，但不是一碰就死，而是泡在热水里，一批一批地死。", "gap": 0.6 },
+      { "say": "水越烫，死得越快；可就算是一百度，也得多泡一会儿。", "gap": 0.6 },
+      { "say": "再看你手里这壶茶：从后厨端上桌，往往早就不是滚开的了。" },
+      { "say": "倒进凉碗里，热先被碗吸走，水温又往下掉；晃几秒，就倒掉了。", "gap": 0.9 }
+    ]},
+    { "type": "hero", "transition": "push", "props": { "name": "tests", "chapter": "实测烫几秒", "fallback": { "type": "chart", "props": { "heading": "细菌少了多少", "kind": "bars", "labels": ["开水烫5秒", "80℃冲30秒"], "data": [30, 50], "unit": "%" } } }, "cues": [
+      { "say": "有人实测过：一百度的开水烫五秒，细菌只少了不到三成。" },
+      { "say": "八十度冲三十秒，也就少了一半左右。", "gap": 0.8 },
+      { "say": "真要消毒，得在沸水里煮上好几分钟，或者交给蒸汽和消毒柜。" },
+      { "say": "烫一下能冲掉点灰；要是碗上有油、有怪味，直接让店家换一副。", "gap": 0.6 }
+    ]},
+    { "type": "statement", "transition": "iris", "props": { "text": "烫碗冲的是*灰*\n消毒靠的是*后厨*", "moment": "moment" }, "cues": [
+      { "say": "下次你再烫碗就知道了：这一下冲走的是灰，真正杀菌的那一步，在后厨。", "sub": "下次再烫碗就知道了：这一下冲走的是灰，真正杀菌的那一步在后厨。", "gap": 0.8 }
+    ]}
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.05, "type": "pour", "amp": 0.08, "dur": 1.0 },
+    { "scene": 0, "cue": 1, "at": 0.55, "type": "whoosh", "amp": 0.06 },
+    { "scene": 1, "cue": 0, "at": 0.55, "type": "pop", "amp": 0.07 },
+    { "scene": 1, "cue": 1, "at": 0.7, "type": "tick", "amp": 0.05, "dur": 1.2, "every": 0.25 },
+    { "scene": 1, "cue": 2, "at": 0.6, "type": "drop", "amp": 0.06 },
+    { "scene": 1, "cue": 3, "at": 0.2, "type": "pour", "amp": 0.07, "dur": 0.8 },
+    { "scene": 1, "cue": 3, "at": 0.85, "type": "sweep", "amp": 0.05, "dur": 0.6 },
+    { "scene": 2, "cue": 0, "at": 0.6, "type": "stamp", "amp": 0.07 },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "stamp", "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.4, "type": "bubble", "amp": 0.06, "n": 5 },
+    { "scene": 2, "cue": 3, "at": 0.65, "type": "click", "amp": 0.06 }
+  ]
+}
