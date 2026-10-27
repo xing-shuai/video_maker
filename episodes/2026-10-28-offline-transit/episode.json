@@ -1,0 +1,43 @@
+{
+  "date":"2026-10-28",
+  "title":"手机没网，有些乘车码为什么还能刷？",
+  "publishTitle":"没网也能刷的乘车码，把核验提前准备好了",
+  "tag":"通勤刷码",
+  "origin":"日常",
+  "lane":"城市·看不见的系统",
+  "why":"通勤刷码时手机没网会着急，解释支持离线服务为何不必逐次现场联网。独立复核通过1、3、4问，不把直觉包装成流传谣言；已开通及当地支持是必要条件。",
+  "field":"网络通信",
+  "principle":"支持双离线的乘车码方案把授权资料和验签公钥提前存到设备；手机在授权期限内生成带签名的码，终端本地验签并检查有效期等业务条件，通行与后续上传扣费不必同时完成",
+  "keywords":["乘车码","双离线","数字签名","本地验签","授权缓存"],
+  "moment":"早高峰站在公交扫码机前，你举起已开通的乘车码，手机显示没网，扫码机却亮了通行绿灯。",
+  "look":"blueprint","art":"line","theme":"ocean","mood":"tech","music":{"groove":"breakbeat"},
+  "voice":"breeze-casual-m","transition":"mix","format":"portrait","structure":"line","signoff":false,
+  "cover":{"title":"有些乘车码\n没网也能刷？","style":"band","draw":"cover","colors":["#136E8C","#FFCF46"],"hi":"#FFCF46"},
+  "sources":[
+    {"title":"银联国际：港铁乘车码FAQ，第4、5问，先乘后付与有限离线使用","url":"https://m.unionpayintl.com/hk/servicesProducts/products/innovativeProducts/mobilePayment/cjwt.shtml"},
+    {"title":"专利公开CN115049029A：一种基于双离线二维码的快速展码方法，授权缓存、离线生码和预存公钥验签；仅作公开方案示例，不代表全部运营商实现","url":"https://patents.google.com/patent/CN115049029A/zh"},
+    {"title":"广西地方标准DBJT45/T 018—2020：二维码支付技术要求，签名和有效期核验（通过搜索索引核对；正文直取失败）","url":"https://jtt.gxzf.gov.cn/ztzl/jtkjybzh/P020210430357858058910.pdf"},
+    {"title":"知晓程序采访腾讯乘车码团队及羊城通：手机离线生码、机具离线验码及后扣费（2017年采访，非当前所有城市承诺）","url":"https://developer.cloud.tencent.com/article/1170901?policyId=1004"}
+  ],
+  "scenes":[
+    {"type":"title","props":{"style":"cold","moment":"moment","showTitle":false,"kicker":"通勤刷码","title":"没网，怎么还能刷？","motif":"grid"},"cues":[
+      {"say":"手机没网，乘车码却刷过去了！你在公交上，靠什么验得过？","sub":"手机没网，乘车码却刷过去了！\n你在公交上，靠什么验得过？"},
+      {"say":"关键是，核验要用的资料，不一定非等扫码那一刻才联网取。","sub":"核验资料，不一定要等扫码时才联网取。"}
+    ]},
+    {"type":"hero","props":{"name":"prepare","chapter":"先把资料存好","fallback":{"type":"flow","props":{"nodes":[{"id":"a","icon":"云","label":"预先授权","x":500,"y":100},{"id":"b","icon":"码","label":"离线生码","x":500,"y":500},{"id":"c","icon":"验","label":"本地核验","x":500,"y":900}],"links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":2}]}}},"cues":[
+      {"say":"以一种公开的双离线方案为例：联网时，手机先存好有期限的授权资料。","sub":"以一种双离线方案为例：\n联网时，先存好有期限的授权资料。"},
+      {"say":"断网后，它仍能用这些资料，生成带有数字签名的乘车码。","sub":"断网后，仍能生成\n带有数字签名的乘车码。","gap":0.7},
+      {"say":"签名不是画上去的章，而是按数据算出来的一段校验信息。","sub":"数字签名不是图章，\n而是按数据算出的校验信息。"},
+      {"say":"扫码机用预先存好的验证公钥，算一遍，核对来源和内容有没有被改动。","sub":"扫码机用预存公钥核验：\n来源对不对，内容有没有被改？","gap":0.8}
+    ]},
+    {"type":"hero","props":{"name":"settle","chapter":"通行不等于扣费","fallback":{"type":"flow","props":{"nodes":[{"id":"a","icon":"验","label":"核验条件","x":500,"y":100},{"id":"b","icon":"通","label":"记录通行","x":500,"y":500},{"id":"c","icon":"账","label":"后续扣费","x":500,"y":900}],"links":[{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":1}]}}},"cues":[
+      {"say":"再检查码有没有过期等条件，符合规则才放行，不必现场向后台逐次请求批准。","sub":"还要检查有效期等条件，\n符合规则才放行。","gap":0.6},
+      {"say":"通行记录之后再上传、处理扣费。所以你刷过去了，账单却可能晚一点来。","sub":"通行记录之后再上传、扣费，\n所以账单可能晚一点来。","gap":0.7},
+      {"say":"但得先开通，而且当地服务支持；离线有期限或次数限制，不是所有乘车码都行。","sub":"须已开通、当地支持，\n且受期限或次数限制。"}
+    ]},
+    {"type":"statement","props":{"text":"没网能刷\n不等于*不用核验*","moment":"moment","motif":"grid"},"cues":[
+      {"say":"下次你没网也刷过了，别当成免单：只是核验在本地，扣费可以在后面。","sub":"下次没网也刷过，别当免单：\n核验在本地，扣费可以在后面。"}
+    ]}
+  ],
+  "sfx":[{"scene":0,"cue":0,"at":0,"dt":1.25,"type":"success","amp":0.13},{"scene":1,"cue":0,"at":0.58,"type":"tap","amp":0.1},{"scene":1,"cue":1,"at":0.6,"type":"shutter","amp":0.08},{"scene":1,"cue":2,"at":0.65,"type":"count","n":3,"amp":0.07},{"scene":1,"cue":3,"at":0.5,"type":"click","amp":0.1},{"scene":2,"cue":0,"at":0.65,"type":"success","amp":0.11},{"scene":2,"cue":1,"at":0.25,"type":"whoosh","amp":0.08},{"scene":2,"cue":2,"at":0.52,"type":"tap","amp":0.08}]
+}
