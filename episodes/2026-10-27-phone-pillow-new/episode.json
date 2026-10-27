@@ -1,0 +1,271 @@
+{
+  "date": "2026-10-27",
+  "title": "手机放枕头边睡觉，有辐射吗？",
+  "publishTitle": "手机放枕边，有辐射就会伤身体吗",
+  "tag": "睡前聊两句",
+  "origin": "日常",
+  "why": "用户明确要求同题新做70秒版本、旧版保留，文案家常口语化；旧版episodes/2026-11-11-phone-pillow不修改。新版从黑屏不等于断网切入，主线分清射频存在与人体风险证据，不沿用旧版基因链撞击动画。",
+  "field": "物理",
+  "principle": "手机通过射频电磁波通信，黑屏不等于停止无线通信；射频单光子能量不足以像X射线直接电离、损伤遗传物质，但不能仅凭这一机制宣称绝对安全；当前人群研究总体未显示手机使用与脑瘤风险增加有关，研究仍有局限；增加距离可降低人体射频暴露，充电覆盖的散热风险另论。",
+  "keywords": [
+    "枕边手机",
+    "手机辐射",
+    "射频",
+    "非电离辐射",
+    "充电散热"
+  ],
+  "allowRepeat": true,
+  "format": "portrait",
+  "look": "notebook",
+  "art": "pen",
+  "theme": "ocean",
+  "mood": "calm",
+  "music": {
+    "groove": "bossa"
+  },
+  "voice": "breeze-casual-m",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "targetSeconds": 70,
+  "moment": "晚上躺好，你按灭手机屏幕，正要放在枕头旁，手机又亮了一下。",
+  "cover": {
+    "title": "手机放枕边\n*辐射伤人吗*？",
+    "layout": "polaroid",
+    "draw": "cover",
+    "style": "outline",
+    "colors": [
+      "#257B8E",
+      "#FFD259"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Cancer Research UK：Do mobile phones cause cancer?（独立癌症研究机构；人群研究总体无一致关联，长期研究继续）",
+      "url": "https://www.cancerresearchuk.org/about-cancer/causes-of-cancer/cancer-myths/do-mobile-phones-cause-cancer"
+    },
+    {
+      "title": "NCI：Cell Phones and Cancer Risk（射频/能量、流行病学总体证据、局限、距离）",
+      "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/radiation/cell-phones-fact-sheet"
+    },
+    {
+      "title": "Urbinello & Röösli 2013：Impact of one’s own mobile phone in stand-by mode on personal RF exposure（待机仍可发射，不外推发射时长或固定频率）",
+      "url": "https://edoc.unibas.ch/33006/"
+    },
+    {
+      "title": "Apple：Important safety information for iPhone（充电通风，不压在枕头/被子/身体下）",
+      "url": "https://support.apple.com/guide/iphone/important-safety-information-iph301fc905/ios"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "title": "手机放枕边\n有辐射就伤人吗？",
+        "motif": "rings"
+      },
+      "cues": [
+        {
+          "say": "有辐射，手机黑屏了，也不等于没信号。",
+          "gap": 0.4
+        },
+        {
+          "say": "你把它放枕边睡觉，真正想问的，是会不会伤身体，对吧？",
+          "gap": 0.8
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "radio",
+        "chapter": "信号怎么来的",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "手机靠电波通信",
+            "nodes": [
+              {
+                "id": "phone",
+                "icon": "📱",
+                "label": "手机",
+                "x": 500,
+                "y": 250
+              },
+              {
+                "id": "network",
+                "icon": "📶",
+                "label": "网络",
+                "x": 500,
+                "y": 750
+              }
+            ],
+            "links": [
+              {
+                "from": "phone",
+                "to": "network",
+                "label": "无线电波",
+                "at": 0
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "手机收消息、接电话，靠的是无线电波。信号发出去，这就是一种辐射。",
+          "gap": 1.2
+        },
+        {
+          "say": "但它跟拍片子的爱克斯光不一样：每一份能量很低，不能像爱克斯光那样直接损伤遗传物质。",
+          "sub": "手机电波每份能量低，不能像X光那样直接损伤遗传物质。",
+          "gap": 1.5
+        },
+        {
+          "say": "光听这句话，还不能下结论。对身体有没有影响，得看实际研究。",
+          "gap": 0.6
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "bedside",
+        "chapter": "别把两件事混了",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "信号和发热分开看",
+            "left": {
+              "label": "射频",
+              "icon": "📱",
+              "title": "看研究证据",
+              "points": [
+                "不等于必然伤人"
+              ]
+            },
+            "right": {
+              "label": "充电",
+              "icon": "🔌",
+              "title": "别压在枕头下",
+              "points": [
+                "保持通风散热"
+              ]
+            }
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "先插一句：充电别塞枕头底下，也别盖被子。手机会发热，捂住了，热就不好往外散。",
+          "sub": "充电别压枕头下、别盖被子，不然手机的热不好往外散。",
+          "gap": 1.1
+        },
+        {
+          "say": "研究者会跟踪用手机的人，看他们用了多久、打了多少电话，再比较脑瘤风险。",
+          "sub": "跟踪手机使用情况，再比较脑瘤风险。",
+          "gap": 0.8
+        },
+        {
+          "say": "从现有的人群研究看，没看到手机使用与脑瘤风险增加有明确关联。",
+          "gap": 0.9
+        },
+        {
+          "say": "但这不是保证任何用法都绝对安全，长期影响还在继续研究。",
+          "gap": 0.4
+        },
+        {
+          "say": "你要是还不放心，挪到床头柜就行。离远一点，身体接收到的射频就会少一些。",
+          "sub": "不放心就挪到床头柜。离远一点，接收到的射频会少一些。",
+          "gap": 1.47
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "transition": "none",
+      "props": {
+        "text": "有电波\n*不等于会伤人*\n充电别盖着",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次睡前，别被有辐射三个字吓住。把手机放开些，充电别盖着，记这两件事就行。",
+          "sub": "下次睡前，别一听辐射就紧张。手机放开些，充电别盖着。",
+          "gap": 0.8
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.22,
+      "type": "click",
+      "amp": 0.07
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.55,
+      "type": "ding",
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.33,
+      "type": "sweep",
+      "dur": 0.7,
+      "amp": 0.05
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.2,
+      "type": "tap",
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.7,
+      "type": "pop",
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.23,
+      "type": "whoosh",
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.22,
+      "type": "tap",
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.25,
+      "type": "sweep",
+      "amp": 0.06
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.6,
+      "type": "tap",
+      "amp": 0.06
+    }
+  ]
+}
