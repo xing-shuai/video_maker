@@ -112,3 +112,5 @@
 | 2026-10-28 | 手机没网，有些乘车码为什么还能刷？ | 网络通信 · 预先授权与公钥本地验签，通行后再上传扣费 | 日常：早高峰刷码手机没网却放行，独立四问1/3/4通过 | ocean / tech · breakbeat | 竖屏 blueprint/line；breeze-casual-m；title(cold)→hero→hero→statement；mix；封面海报/band「有些乘车码／没网也能刷？」；2D；手机扫码屏实拍 | 成功，盲评后修正，59.60秒，验收附件交付 |
 | 2026-10-28 | 橙子榨汁滤掉渣，和直接吃有什么不同？ | 人体 · 过滤弃渣分离部分纤维，糖仍随汁入杯，食物形态与组成改变 | 日常：早餐吃水果与喝果汁的选择，独立四问1/3/4通过，不硬造辟谣 | forest / playful · shuffle | 竖屏 cream/flat；breeze-casual-f；title(cold)→hero→hero→statement；line，无额外互动；mix；封面vs/海报/block「橙子榨汁滤渣／还等于直接吃？」；2D；橙子榨汁实拍 | 成功，独立盲评后改开场动效，57.70秒，成片文件验收通过 |
 | 2026-10-28 | 榨橙汁时，为什么有些纤维没进杯子？（用户指定重做） | 人体 · 果肉碎片被滤网拦住、弃渣带走部分纤维，部分随汁液通过 | 按用户反馈聚焦纤维去向，删除糖/咀嚼/维生素支线 | mint / warm · cradle | title(cold) → hero → hero → statement；竖屏cream/flat；breeze-wan；封面海报band“橙汁滤掉渣／纤维去哪了？”；2D，无3D，有Pexels橙汁实拍 | 成功；56.70s；新版文案两轮独立复述、图包盲评、机器回听及成片验收；目录2026-10-28-juice-whole-fruit |
+
+| 2026-10-28 | 洗碗海绵用久了，比马桶圈还脏？ | 厨房 · 多孔留水残渣有利积菌、擦拭可转移；总菌数不等于危险排名 | 用户指定，盘子洗净却忽略湿海绵；不拼接海绵与马桶圈检测数字 | ice / bright · clave | 竖屏；memo / doodle；breeze-casual-m；cold→hero→hero→statement，mix；封面海报 / block「洗碗海绵用久了／比马桶圈脏？」蓝底湿海绵与盘子；2D孔隙与转移示意无3D；Pexels洗碗实拍 | 是，64%主场景 / 84%可视化 / 0%纯文字；文案两审及独立图包盲评；62.47秒；LISTEN 0 differ / 1 maybe；袖口握持已修正 |
