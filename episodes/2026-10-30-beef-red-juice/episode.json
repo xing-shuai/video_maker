@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-30",
+  "title": "解冻牛肉的红水，是血没放干净吗？",
+  "publishTitle": "解冻牛肉流出的红水，主要不是血",
+  "tag": "牛肉红汁",
+  "origin": "日常",
+  "lane": "辟谣·吃的",
+  "why": "冰箱取出的牛肉解冻后渗出红汁，是做饭者能直接代入的日常时刻，不宣称人人本周亲手解冻。MSU收到消费者关于冻牛肉放血不足的真实提问，国内科信中心也记录将红汁当血水的疑虑；不宣称该说法在中国广泛流传。独立选题复核保守通过2/3/4，1不严格通过；只纠正放血不净的担心，不包装成购买、退货或丢弃指南。不硬蹭热点。",
+  "field": "厨房",
+  "principle": "解冻牛肉渗出的红色肉汁主要是水及肌红蛋白等物质；肌红蛋白本来就在肌肉中并赋予肉颜色，冻融影响持水性，水分渗出时带走色素蛋白，不能把红汁直接当作未放干净的血，也不能据此判断肉的食品安全。",
+  "keywords": ["牛肉红汁", "解冻失水", "肌红蛋白", "肉汁与血液", "持水性"],
+  "moment": "准备晚饭时，你把冷藏解冻的牛肉连盘取出，轻轻挪开肉块，发现盘底留着一摊红水。",
+  "look": "collage",
+  "art": "cutout",
+  "theme": "mint",
+  "mood": "warm",
+  "music": {"groove": "clave"},
+  "voice": "breeze-wan",
+  "transition": "wipe",
+  "format": "portrait",
+  "structure": "line",
+  "signoff": false,
+  "cover": {
+    "title": "牛肉解冻的红水\n是*血*吗？",
+    "layout": "lens",
+    "style": "band",
+    "draw": "cover",
+    "colors": ["#148E86", "#FFD05A"],
+    "hi": "#FFD05A"
+  },
+  "sources": [
+    {"title": "MSU Extension：Is there anything I can do with beef that wasn't allowed to hang and drain for the proper amount of time?（2018-04-13，正文实读：消费者冻牛肉放血不足提问；肌红蛋白存在肌肉中、赋色；几乎全部血在屠宰初期排出，未说绝无残血；储存和解冻方式影响purge）", "url": "https://msu-prod.dotcmscloud.com/news/is-there-anything-i-can-do-with-beef-that-wasn-t-allowed-to-hang-and-drain-for-the-proper-amount-of-time"},
+    {"title": "科信食品与健康信息交流中心：带“血水”的牛排吃了安全吗？（中国食品新闻网2022-02-17转载，正文实读：红汁主要成分水和肌红蛋白；不采用其关于原切牛排内部无菌与熟度安全的简化说法）", "url": "https://cfnews.com.cn/kepu/detail/19507.html"},
+    {"title": "哈密市政府消费提示：如何科学食用冷冻肉？（正文实读：冻融形成冰晶、持水性下降及解冻肉汁流失；不使用百分比、保存时长及菌落倍数）", "url": "https://www.hami.gov.cn/hami/c120182/202203/9bd35eb837814f878051901fb0c145ab.shtml"},
+    {"title": "香港食物安全中心：冷藏肉类的食物安全贴士（2020-05，正文实读：冷冻不能杀灭细菌、用防漏容器避免肉汁污染即食食物；不使用片外温度数字）", "url": "https://www.cfs.gov.hk/sc_chi/multimedia/multimedia_pub/multimedia_pub_fsf_166_01.html"}
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {"style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "牛肉红水，是血吗？", "motif": "bokeh"},
+      "cues": [
+        {"say": "红得像血，未必是血。你解冻牛肉，这摊红水是血没放干净吗？", "sub": "牛肉解冻流出的红水\n是血没放干净吗？", "gap": 0.95}
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {"name": "juice", "chapter": "红色从哪来", "transition": "iris", "fallback": {"type": "flow", "props": {"heading": "肉里的水，带出肉的颜色", "nodes": [{"id": "muscle", "icon": "肉", "label": "肌肉中的水", "x": 500, "y": 150}, {"id": "pigment", "icon": "红", "label": "带出色素蛋白", "x": 500, "y": 500}, {"id": "juice", "icon": "汁", "label": "形成红色肉汁", "x": 500, "y": 840}], "links": [{"from": "muscle", "to": "pigment", "label": "解冻渗出", "at": 1}, {"from": "pigment", "to": "juice", "label": "主要不是血", "at": 2}]}}},
+      "cues": [
+        {"say": "牛肉是肌肉，里面本来就有不少水，还含着一种能让它呈红色的蛋白质。", "sub": "肌肉里有水\n也有自带颜色的蛋白质", "gap": 0.6},
+        {"say": "冷冻和解冻会影响肉留住水的能力，解冻时，一部分水就从肉里流出来。", "sub": "冻融影响留水能力\n部分水分渗出", "gap": 1.0},
+        {"say": "水把这种色素蛋白也带出来，肉汁就有了红色。它叫肌红蛋白，原本就在肌肉里。", "sub": "水带出肌红蛋白\n肉汁呈现红色", "gap": 1.0},
+        {"say": "所以这摊红水，主要是水带出了色素蛋白，不能据此说血没放干净。", "sub": "红色肉汁\n不代表血没放干净", "gap": 0.7}
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {"name": "safe", "chapter": "肉汁仍要防污", "transition": "push", "fallback": {"type": "flow", "props": {"heading": "红汁仍可能带菌", "nodes": [{"id": "raw", "icon": "汁", "label": "生肉汁可带菌", "x": 500, "y": 160}, {"id": "tray", "icon": "盒", "label": "防漏容器盛装", "x": 500, "y": 500}, {"id": "ready", "icon": "隔", "label": "不碰即食食物", "x": 500, "y": 840}], "links": [{"from": "raw", "to": "tray", "label": "接住", "at": 0}, {"from": "tray", "to": "ready", "label": "防交叉污染", "at": 0}]}}},
+      "cues": [
+        {"say": "但这种红汁仍可能带菌，要用防漏容器接住，别碰到直接入口的食物。", "sub": "肉汁可能带菌：防漏盛装\n别碰到直接入口的食物", "gap": 1.2},
+        {"say": "红汁的颜色，也不能单独用来判断肉是不是安全。", "sub": "红汁的颜色\n判断不了肉是否安全", "gap": 1.8}
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {"text": "肉里的水\n带出了*肌肉的颜色*", "moment": "moment", "motif": "bokeh"},
+      "cues": [
+        {"say": "下次解冻牛肉，别把红汁直接当成血；这是肉里的水，把肌肉的颜色带了出来。", "sub": "别把红汁直接当成血\n水带出了肌肉的颜色", "gap": 0.85}
+      ]
+    }
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "at": 0.18, "type": "pour", "dur": 0.75, "amp": 0.06},
+    {"scene": 1, "cue": 0, "at": 0.392, "type": "pop", "amp": 0.07},
+    {"scene": 1, "cue": 1, "at": 0.499, "type": "pour", "dur": 1.0, "amp": 0.06},
+    {"scene": 1, "cue": 2, "at": 0.241, "type": "sweep", "dur": 0.8, "amp": 0.05},
+    {"scene": 1, "cue": 2, "at": 0.596, "type": "ding", "amp": 0.07},
+    {"scene": 1, "cue": 3, "at": 0.544, "type": "tap", "amp": 0.07},
+    {"scene": 2, "cue": 0, "at": 0.406, "type": "click", "amp": 0.08},
+    {"scene": 2, "cue": 1, "at": 0.276, "type": "stamp", "amp": 0.07}
+  ]
+}
