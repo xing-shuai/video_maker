@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-29",
+  "title": "衣服正着晒、反着晒，有什么区别？",
+  "publishTitle": "衣服反着晒能护色，想快干还得看另一件事",
+  "tag": "晾衣区别",
+  "origin": "日常",
+  "why": "用户指定：衣服反着晒和正着晒，有区别吗，要讲清楚区别。围绕翻面改变哪面直接受光这一主线，讲清护色与快干的不同，不把普通洗衣习惯包装成惊人反转。",
+  "field": "材料",
+  "principle": "翻面改变衣物外表直接受日光照射的程度，可帮助减缓外表染料的光致褪色，但不能完全阻止光损伤或代替阴干；反晒不保证更快干，水分蒸发还受布料、天气、空气流动与铺展状态影响。",
+  "keywords": ["衣服正反晒", "反晒护色", "染料褪色", "晾衣通风", "阴干洗标"],
+  "moment": "洗衣后在阳台拿起同款深色上衣，准备挂出去时犹豫要不要翻到里朝外。",
+  "look": "kraft",
+  "art": "cutout",
+  "theme": "forest",
+  "mood": "warm",
+  "music": {"groove": "reggae"},
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "format": "portrait",
+  "structure": "line",
+  "signoff": false,
+  "cover": {
+    "title": "衣服正晒反晒\n*有啥区别*？",
+    "layout": "vs",
+    "style": "outline",
+    "sides": ["正着晒", "反着晒"],
+    "draw": "cover",
+    "colors": ["#20AA9A", "#FFCD66"],
+    "hi": "#FFDA63"
+  },
+  "sources": [
+    {"title": "Canadian Conservation Institute: Caring for textiles and costumes — Light and ultraviolet / Fading（正文核对：光致褪色、累积损伤、遮光部分与外表比较）", "url": "https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/textiles-costumes.html"},
+    {"title": "Kansas State University: Essential Living Skills — Apparel Management, p.74（正文核对：蒸发、风、湿度、阴处减轻褪色）", "url": "https://www.leavenworth.k-state.edu/fcs/clothing_textiles/essential-living-skills-apparel-management_S134H.pdf"},
+    {"title": "GINETEX: Care symbols — Natural drying（正文核对：阴干、悬挂或平摊按洗标）", "url": "https://www.ginetex.net/gb/labelling/care-symbols.asp"},
+    {"title": "American Cleaning Institute: Transition to Summer（搜索索引交叉核对：户外晾晒前翻面有助于防褪色；页面直取403，不作独有机制依据）", "url": "https://www.cleaninginstitute.org/transition-summer"},
+    {"title": "宁国市人民政府转载物理消毒科普（正文核对：日晒受天气、翻面等条件影响；织物清洗后晾干。不采用固定日晒时长或普遍消毒承诺）", "url": "https://www.ningguo.gov.cn/ConsolidateHygiene/show/1390650.html"}
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {"style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "正晒反晒，有什么区别？", "motif": "bokeh"},
+      "cues": [
+        {"say": "反着晒，有助于护色！你晾衣服时，正着晒和反着晒，到底有什么区别？", "sub": "反晒有助于护色\n正晒反晒，到底差在哪？"}
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {"name": "colour", "chapter": "翻面护哪里", "fallback": {"type": "compare", "props": {"heading": "哪面直接受光", "left": {"label": "正晒", "title": "外表直接受光", "points": ["光照可能让染料褪色"]}, "right": {"label": "反晒", "title": "外表少受直射", "points": ["有助护色，但并非晒不坏"]}}}},
+      "cues": [
+        {"say": "拿你这件深色上衣看，正晒是穿出去那面朝外；反晒，就是把贴身那面翻出来。", "sub": "正晒：外表朝外\n反晒：贴身面翻出来", "gap": 0.65},
+        {"say": "太阳光能让部分染料发生化学变化，颜色慢慢变淡。晒得越久，越可能受影响。", "sub": "部分染料受光后变化\n颜色会慢慢变淡", "gap": 0.7},
+        {"say": "反晒后，穿出去那面少受直接照射，有助于减少褪色；但不是翻个面就晒不坏。", "sub": "反晒减少外表直接受光\n有助护色，不是晒不坏", "gap": 0.8},
+        {"say": "所以，深色衣服可以反着晾；洗标要求阴干的，就别放在太阳下暴晒。", "sub": "深色衣服可反晾\n要求阴干的，仍要避开直晒", "gap": 0.65}
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {"name": "dry", "chapter": "翻面不是万能", "fallback": {"type": "flow", "props": {"heading": "想晾干，先让空气流通", "nodes": [{"id": "wet", "icon": "衣", "label": "湿衣服", "x": 500, "y": 150}, {"id": "open", "icon": "风", "label": "撑开通风", "x": 500, "y": 500}, {"id": "dry", "icon": "干", "label": "彻底晾干", "x": 500, "y": 850}], "links": [{"from": "wet", "to": "open", "label": "水分蒸发", "at": 0}, {"from": "open", "to": "dry", "label": "空气带走水汽", "at": 1}]}}},
+      "cues": [
+        {"say": "反晒不保证干得更快。晾干靠水分蒸发，布料、天气和通风都有影响。", "sub": "反晒不保证更快干\n布料、天气、通风都有影响", "gap": 0.6},
+        {"say": "衣服挤在一起，翻哪面都容易闷住；把它撑开、彼此留缝，让空气带走水汽。", "sub": "撑开、留缝、通风\n让空气带走水汽", "gap": 0.8}
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {"text": "反晒护外观\n不保证*更快干*\n按洗标晾，撑开通风", "moment": "moment", "motif": "bokeh"},
+      "cues": [
+        {"say": "下次晾衣服，反晒可以护外观，却不保证干得更快；按洗标晾，再撑开通风。", "sub": "反晒护外观，不保证更快干\n按洗标晾，撑开通风"}
+      ]
+    }
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "at": 0.12, "type": "click", "amp": 0.1},
+    {"scene": 1, "cue": 0, "at": 0.60, "type": "whoosh", "amp": 0.07},
+    {"scene": 1, "cue": 1, "at": 0.55, "type": "drop", "amp": 0.08},
+    {"scene": 1, "cue": 2, "at": 0.55, "type": "tap", "amp": 0.08},
+    {"scene": 1, "cue": 3, "at": 0.60, "type": "click", "amp": 0.08},
+    {"scene": 2, "cue": 0, "at": 0.55, "type": "bubble", "n": 2, "amp": 0.05},
+    {"scene": 2, "cue": 1, "at": 0.70, "type": "wind", "dur": 1.4, "amp": 0.06}
+  ]
+}

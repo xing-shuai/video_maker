@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-29",
+  "title": "汗出得越多，脂肪就减得越多吗？",
+  "publishTitle": "运动后一身汗，秤上少的未必都是脂肪",
+  "tag": "汗与体重",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "用户要求新一期并提醒观众未必使用电脑。撤下硬盘容量题，晕车候选独立复核未达门槛也撤下。本题无专业背景门槛，体育总局正文记录出汗越多运动效果越好、暴汗后称轻的真实误解；四问保守仅2/3/4通过，不称人人本周运动或已验证频道画像。只解释汗量与脂肪变化不能等同，不做减肥教程，不蹭高温时令。",
+  "field": "人体",
+  "principle": "运动产热可引发出汗散热；汗主要是水，失水会使短时体重下降，补回流失水分后这部分重量可回来。天气、衣着等也影响汗量，因此汗量不能作为脂肪消耗量表，不能将运动后秤上减少的重量全计作脂肪。",
+  "keywords": ["汗量与减脂", "运动后称重", "短时失水", "体重与脂肪", "捂汗误区"],
+  "moment": "运动后回到家，汗湿的衣角贴在身上，你站上体重秤，看到指针比运动前低了一点。",
+  "look": "memo",
+  "art": "doodle",
+  "theme": "violet",
+  "mood": "curious",
+  "music": {"groove": "bossa"},
+  "voice": "breeze-wan",
+  "transition": "curtain",
+  "format": "portrait",
+  "structure": "line",
+  "signoff": false,
+  "cover": {
+    "title": "汗出得越多\n*减脂就越多*？",
+    "style": "block",
+    "draw": "cover",
+    "colors": ["#2364AF", "#FFC95B"],
+    "hi": "#FFC95B"
+  },
+  "sources": [
+    {"title": "国家体育总局：高温天暴汗减脂有误区（原《中国体育报》，正文核对：运动产热、出汗调温；环境和着装影响汗量；失水称轻、补水回重；不建议暴汗减脂。不采用其脱水百分比和脂肪代谢速率表述）", "url": "https://www.sport.gov.cn/n20001280/n20745751/c25763337/content.html"},
+    {"title": "Cleveland Clinic: Does Sweating Burn More Calories?（正文核对：蒸发散热、汗量不等于能量消耗、运动后即时失重主要为水及补水后回重；不采用每磅热量数字）", "url": "https://health.clevelandclinic.org/does-sweating-burn-calories"}
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {"style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "汗多，就减脂多吗？", "motif": "rings"},
+      "cues": [
+        {"say": "秤轻了，不等于脂肪少了！你运动后出了一身汗，汗越多，就减脂越多吗？", "sub": "秤轻了，不等于脂肪少了\n汗越多，就减脂越多吗？"}
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {"name": "water", "chapter": "秤轻在哪里", "transition": "iris", "fallback": {"type": "flow", "props": {"heading": "汗水离开，重量也会变", "nodes": [{"id": "heat", "icon": "热", "label": "运动产热", "x": 500, "y": 160}, {"id": "sweat", "icon": "水", "label": "出汗散热", "x": 500, "y": 490}, {"id": "weight", "icon": "秤", "label": "短时失水称轻", "x": 500, "y": 820}], "links": [{"from": "heat", "to": "sweat", "label": "帮助降温", "at": 0}, {"from": "sweat", "to": "weight", "label": "水也有重量", "at": 1}]}}},
+      "cues": [
+        {"say": "运动时，肌肉工作会产热，身体于是出汗，汗水蒸发能帮助散热。", "sub": "运动产热，出汗散热\n汗水蒸发能带走热量"},
+        {"say": "汗液主要是水。水从身体里排出去，也有重量，所以你短时间上秤，可能发现自己轻了。", "sub": "汗液主要是水\n失水也能让你暂时变轻", "gap": 0.7},
+        {"say": "这时少掉的重量里有水分，不能把秤上少的重量，全算成减掉的脂肪。", "sub": "秤上少掉的重量\n不能全算成脂肪", "gap": 0.75},
+        {"say": "等你补回流失的水分，这部分重量也会回来，因为水又回到了身体里。", "sub": "补回流失水分后\n这部分重量也会回来", "gap": 0.75}
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {"name": "return", "chapter": "汗不是量表", "transition": "push", "fallback": {"type": "flow", "props": {"heading": "补回水分，这部分重量会回来", "nodes": [{"id": "water", "icon": "水", "label": "补回失水", "x": 500, "y": 170}, {"id": "weight", "icon": "秤", "label": "水重回来", "x": 500, "y": 500}, {"id": "fat", "icon": "？", "label": "汗量不测脂肪", "x": 500, "y": 820}], "links": [{"from": "water", "to": "weight", "label": "不是脂肪长回", "at": 0}, {"from": "weight", "to": "fat", "label": "不能等同", "at": 1}]}}},
+      "cues": [
+        {"say": "别为了多出汗而刻意多穿、多捂，这可能造成脱水，甚至中暑。", "sub": "别刻意多穿、多捂来追汗\n当心脱水、中暑"},
+        {"say": "而且，天气热不热、衣服透不透气，也会影响汗量，不只是运动强度说了算。", "sub": "天气、衣着也影响汗量\n不只取决于运动强度", "gap": 0.6},
+        {"say": "运动能消耗脂肪，但汗出得多，不代表脂肪一定消耗得多。", "sub": "运动能消耗脂肪\n但不能靠汗量衡量", "gap": 0.75}
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {"text": "体重变化\n不只来自脂肪\n别拿汗量当*成绩单*", "moment": "moment", "motif": "rings"},
+      "cues": [
+        {"say": "下次运动后上秤，记住，体重变化不只来自脂肪；别把一身汗，当成减脂成绩单。", "sub": "体重变化，不只来自脂肪\n别拿汗量当减脂成绩单"}
+      ]
+    }
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "at": 0.12, "type": "click", "amp": 0.09},
+    {"scene": 1, "cue": 0, "at": 0.40, "type": "rise", "dur": 0.6, "amp": 0.06},
+    {"scene": 1, "cue": 1, "at": 0.48, "type": "drop", "amp": 0.07},
+    {"scene": 1, "cue": 2, "at": 0.63, "type": "tap", "amp": 0.08},
+    {"scene": 1, "cue": 3, "at": 0.22, "type": "pour", "dur": 1.1, "amp": 0.06},
+    {"scene": 2, "cue": 0, "at": 0.43, "type": "stamp", "amp": 0.08},
+    {"scene": 2, "cue": 1, "at": 0.55, "type": "wind", "dur": 0.8, "amp": 0.05},
+    {"scene": 2, "cue": 2, "at": 0.62, "type": "click", "amp": 0.07}
+  ]
+}

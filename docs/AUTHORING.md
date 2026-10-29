@@ -41,7 +41,7 @@
   "theme": "sunset",       // 强调色的色系：mint | ocean | sunset | festive | violet | forest | ice（每种风格有自己的一套配色），或 {"name":"mint","accent":"#..","accent2":"#.."}
   "mood": "curious",       // 配乐的情绪：curious | bright | calm | warm | playful | tech | wonder | mystery | lofi，见“配乐”
   "music": { "groove": "bossa" },   // 配乐的律动（鼓型和节奏感觉），每期写明、每期换；还可以指定乐器、速度等，见“配乐”
-  "voice": "breeze-wan",   // 旁白音色：engine/series.json 里 voices 的键（轮换的是 breeze-wan、breeze-ruorou、breeze-casual-m、breeze-casual-f 四个，`node tools/topics.mjs` 会列出），见“音色”
+  "voice": "breeze-wan",   // 频道固定音色：本机 Breeze 克隆的龙婉，见“音色”
   "transition": "mix",     // 转场：mix（每个切换都不同）或某一种，见“转场”；单个场景可以用自己的 "transition" 覆盖
   "structure": "line",     // 默认一条主线；旁白里的短猜测或观察提示不需要 guess 卡片
   "signoff": false,        // 不需要结尾条时显式关闭；需要时改成自己的 {label, text, key}（见 `docs/more/fun.md`）
@@ -203,11 +203,10 @@ HERO.moment = S => {
 
 ### 音色
 
-`engine/series.json` 的 `voices` 是音色池，`episode.json` 里写 `"voice": "<键>"`。**每期换一个，不要和上一期相同**
-（`node tools/topics.mjs` 会列出往期用的音色和每个音色的说明），按题目气质来选，四个都要轮到。
-轮换的是四个本机 Breeze-TTS-2 的音色：`breeze-wan`（**默认音色**，没写 `voice` 时用它；克隆自 Qwen 的龙婉）、`breeze-ruorou`（克隆自安若柔）、
-`breeze-casual-m`（口语化男声）、`breeze-casual-f`（口语化女声）。用 Breeze 前先读 `docs/more/breeze.md`（共用的服务、按场景合成、许可）。
-Qwen 原版的 `wan`、`fengyue`、`ruorou` 还在 `series.json` 里，但用户说先屏蔽，不要选。池外的音色不要用；往期的 `episode.json` 里还写着池外的键，重配往期的旁白前先把它的 `voice` 换成池里的一个。
+**新片固定使用龙婉女声，不随题材或期数轮换**：`episode.json` 写 `"voice": "breeze-wan"`，对应本机 Breeze-TTS-2 克隆的龙婉，和衣服正反晒那期一致；不是 Qwen 原版 `wan`。语速和合成方式保持稳定，靠选题、画面及配乐变化，不为凑时长另换声音。
+`engine/series.json` 的 `fixedVoice` 指定该键；不写 `voice` 时也默认用它。`topics.mjs` 列出固定音色，`timeline.mjs` 不再对重复使用它报轮换警告；新片选了其他声音会提示核对。
+`voices` 仍保留旧音色供历史复现，**不批量修改往期**；用户明确指定改音色时再处理。Qwen 原版的 `wan`、`fengyue`、`ruorou` 继续屏蔽，不自行启用；池外音色不要用。
+用 Breeze 前先读 `docs/more/breeze.md`（共用的服务、按场景合成、许可）。
 每个音色在 `series.json` 里自带引擎、模型和语速（`speed`），不要在一期里另改。
 不同音色语速不同，**旁白字数按该音色的建议范围写**（`topics.mjs` 会列出），`tts.py` 会打印成片预计时长，落在 55–65 秒才算合适（建议范围是按 60 秒标定的；`targetSeconds` 另写时按比例放大，比如原理要多讲几句时写 70）。
 

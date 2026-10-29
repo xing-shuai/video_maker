@@ -328,7 +328,7 @@ REDO = set(sys.argv[3:]) if len(sys.argv) > 3 and sys.argv[2] == "--redo" else s
 async def main():
     ep = pathlib.Path(sys.argv[1]).resolve()
     episode = json.loads((ep / "episode.json").read_text())
-    pick = episode.get("voice")
+    pick = episode.get("voice") or SERIES.get("fixedVoice")
     if pick:                                                 # a key of series.voices, or a raw MiniMax voice id
         VOICE.update(SERIES.get("voices", {}).get(pick) or {"voice_id": pick})
     global ENGINE

@@ -80,7 +80,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     if (e.fun && (e.fun.character || e.fun.analogy)) console.log(`    趣味: 角色 ${e.fun.character || '?'}   比方 ${e.fun.analogy || '?'}`);
     console.log(`    类型: ${e.origin || '?'}${e.lane ? '（' + e.lane + '）' : ''}   领域: ${e.field || '?'}   原理: ${cut(e.principle, 90)}`);
     console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   风格/画风: ${e.look || 'night'}/${e.art || 'flat'}   theme/mood: ${e.theme}/${e.mood}   结构: ${e.structure || 'guess'}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
-    console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   配乐: ${e.mood || 'curious'}${e.music && e.music.groove ? ' / ' + e.music.groove : ''}   音色: ${e.voice || 'teacher'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'blender.py')) ? 'Blender' : fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? 'G3' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
+    console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   配乐: ${e.mood || 'curious'}${e.music && e.music.groove ? ' / ' + e.music.groove : ''}   音色: ${e.voice || series.fixedVoice || 'teacher'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'blender.py')) ? 'Blender' : fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? 'G3' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
   }
   // what the next episode must not reuse: the rotation rules of docs/ROUTINE.md / AUTHORING.md in one place (timeline.mjs warns on each)
   const lastN = n => eps.slice(-n), uniq = a => [...new Set(a.filter(Boolean))];
@@ -94,7 +94,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   console.log(`    主题色 theme:      ${uniq(lastN(3).map(e => e.theme)).join(' / ') || '—'}（最近 3 期）`);
   console.log(`    情绪 mood:         ${uniq(lastN(2).map(e => e.mood)).join(' / ') || '—'}（最近 2 期）`);
   console.log(`    律动 groove:       ${uniq(lastN(3).map(e => (e.music || {}).groove)).join(' / ') || '—'}（最近 3 期）`);
-  console.log(`    音色 voice:        ${uniq(lastN(1).map(e => e.voice)).join(' / ') || '—'}（上一期）`);
+  if (!series.fixedVoice) console.log(`    音色 voice:        ${uniq(lastN(1).map(e => e.voice)).join(' / ') || '—'}（上一期）`);
   console.log(`    封面版式 layout:   ${uniq(lastN(5).map(layoutOf)).join(' / ') || '—'}（最近 5 期；“海报”= 不写 layout）   上一张海报的样式 style: ${lastPoster ? lastPoster.cover.style || 'block' : '—'}`);
   // every layout should get its turn: the portrait ones nobody has used yet first, then the least used (engine/cover.js COVER_LAYOUT; keep in step with timeline.mjs)
   const LAYOUTS = ['海报', 'bigtype', 'chat', 'lens', 'card', 'comic', 'minimal', 'number', 'magazine', 'vs', 'alert', 'exam', 'newspaper', 'polaroid', 'movie'];
@@ -137,6 +137,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   for (const [f, v] of Object.entries(series.styleByField || {})) console.log(`    ${f.padEnd(5, '　')} look: ${v.look.join(' / ').padEnd(28)} art: ${v.art.join(' / ')}`);
   console.log(`    全部 look: ${Object.keys(series.looks || {}).join(' / ')}`);
   console.log(`    art 配 look: ${Object.entries(series.arts || {}).map(([k, v]) => k + (v.looks ? '(' + v.looks.join('|') + ')' : '(任意)')).join('  ')}`);
-  console.log('可选音色 voice:');
-  for (const [k, v] of Object.entries(series.voices || {})) if (v.rotate !== false) console.log(`    ${k.padEnd(15)} ${cut(v.note, 40)}   旁白 ${v.chars[0]}–${v.chars[1]} 字`);
+  console.log(series.fixedVoice ? '频道固定音色 voice（不轮换）:' : '可选音色 voice:');
+  for (const [k, v] of Object.entries(series.voices || {})) if (series.fixedVoice ? k === series.fixedVoice : v.rotate !== false) console.log(`    ${k.padEnd(15)} ${cut(v.note, 40)}   旁白 ${v.chars[0]}–${v.chars[1]} 字`);
 }

@@ -16,7 +16,7 @@ if [[ -f .env ]]; then ok ".env exists (narration key)"; else
   .venv/bin/python -c 'import edge_tts' 2>/dev/null && warn "no .env: narration falls back to Edge TTS (the voice pool in engine/series.json is not used)" || fail "no .env and no edge-tts in .venv: there is no way to make narration"
 fi
 B="${BREEZE_HOME:-$HOME/Code/python/Breeze-TTS-2}"
-[[ -x "$B/src/build/breeze-server" && -f "$B/models/breeze-tts-2-q4_k.gguf" ]] && ok "Breeze-TTS-2 at $B (the breeze-* voices in rotation)" || fail "Breeze-TTS-2 not found at $B (BREEZE_HOME): the voices in rotation are all breeze-*"
+[[ -x "$B/src/build/breeze-server" && -f "$B/models/breeze-tts-2-q4_k.gguf" ]] && ok "Breeze-TTS-2 at $B (local Breeze voices)" || fail "Breeze-TTS-2 not found at $B (BREEZE_HOME): the voices in rotation are all breeze-*"
 if command -v fc-list >/dev/null; then
   for f in "Noto Sans CJK SC" "Noto Serif CJK SC" "Noto Color Emoji" "Montserrat" "JetBrains Mono"; do
     fc-list : family | grep -qi "$f" && ok "font: $f" || warn "font missing: $f (the film still builds, but its typography changes)"

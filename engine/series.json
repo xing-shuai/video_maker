@@ -9,6 +9,7 @@
   "format": "portrait",
   "coverHold": 0.3,
   "voiceLead": 0.2,
+  "fixedVoice": "breeze-wan",
   "voice": {
     "engine": "breeze",
     "model": "q4_k",
@@ -57,7 +58,8 @@
       "model": "q4_k",
       "voice_id": "casual-m",
       "speed": 1.09,
-      "note": "Breeze 口语化青年男声，像 UP 主唠嗑；数码、网络、工程、轻松的题目（本机合成，权重仅限非商用）",
+      "note": "Breeze 口语化青年男声（历史音色，保留供复现；本机合成，权重仅限非商用）",
+      "rotate": false,
       "chars": [
         275,
         330
@@ -68,7 +70,8 @@
       "model": "q4_k",
       "voice_id": "casual-f",
       "speed": 1.09,
-      "note": "Breeze 口语化青年女声，随口聊天带笑意；日常、厨房、消费、母婴（本机合成，权重仅限非商用）",
+      "note": "Breeze 口语化青年女声（历史音色，保留供复现；本机合成，权重仅限非商用）",
+      "rotate": false,
       "chars": [
         270,
         320
@@ -79,7 +82,7 @@
       "model": "q4_k",
       "voice_id": "wan",
       "speed": 1.25,
-      "note": "Breeze 克隆的龙婉（女）：细腻、柔声；默认音色，题材不限（本机合成，权重仅限非商用）",
+      "note": "Breeze 克隆的龙婉（女）：频道固定音色，细腻、柔声（本机合成，权重仅限非商用）",
       "chars": [
         265,
         310
@@ -90,7 +93,8 @@
       "model": "q4_k",
       "voice_id": "ruorou",
       "speed": 1.05,
-      "note": "Breeze 克隆的安若柔（女）：带气声、知性；天文、节气、传统、安静的题目（本机合成，权重仅限非商用）",
+      "note": "Breeze 克隆的安若柔（历史音色，保留供复现；本机合成，权重仅限非商用）",
+      "rotate": false,
       "chars": [
         265,
         310
