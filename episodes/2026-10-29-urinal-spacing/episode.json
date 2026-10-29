@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-29",
+  "title": "七个小便池，为什么三个人就像满了？",
+  "publishTitle": "7个小便池只站3个人，怎么就不好选了",
+  "tag": "选位数学",
+  "origin": "日常",
+  "why": "用户指定做小便池选位问题样片。日常可辨认的场景中，用7个等距位置演示最远优先形成1/4/7的饱和状态，而1/3/5/7可容纳4个不相邻的人；不把模型当行为调查或礼仪建议。",
+  "field": "数学",
+  "principle": "在7个等距、排成一行的位置上，人暂不离开且不相邻；首人选1，后人最大化到最近占用者的距离，会依次选7、4，形成不可再添加的3人配置，但1/3/5/7是4人的最大配置。局部最远选择不保证不相邻人数最大。",
+  "keywords": ["小便池选位", "不相邻站位", "极大独立集", "最远优先", "贪心选位"],
+  "moment": "你走进公共卫生间准备选位，一排七个小便池站着三个人，看着还空着四个，却没有一个能让你不挨着别人。",
+  "format": "portrait",
+  "look": "paper",
+  "art": "flat",
+  "theme": "ocean",
+  "mood": "playful",
+  "music": {"groove": "swing"},
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "cover": {"title": "小便池还空着\n*怎么不好选*？", "style": "outline", "draw": "cover", "badge": "3个人站着", "hi": "#FFD066"},
+  "sources": [
+    {"title": "Kranakis & Krizanc (2010), The Urinal Problem, FUN 2010, pp.284–295；§3饱和定义、§3.3最大化到最近占用者距离、§4.3动态假设边界。正文经PDF提取核对，7格为本片按定义构造的例子，非实测统计。", "url": "https://people.scs.carleton.ca/~kranakis/Papers/urinal.pdf"},
+    {"title": "NetworkX: maximal_independent_set，独立集、不可再添加与最大基数独立集的区别；正文核对。本片7格所有配置经本地穷举核算。", "url": "https://networkx.org/documentation/stable/reference/algorithms/generated/networkx.algorithms.mis.maximal_independent_set.html"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "showTitle": false, "title": "七个位置，怎么就像满了？", "kicker": "每日一问", "motif": "grid"}, "cues": [
+      {"say": "还空着四个，却不好站了！七个小便池只站了三个人，你怎么就觉得像满了？", "sub": "还空着4个，却不好站了\n7个小便池，3个人就像满了？"}
+    ]},
+    {"type": "hero", "props": {"name": "choose", "chapter": "一步步选位", "transition": "iris", "fallback": {"type": "flow", "props": {"heading": "尽量远，怎么选", "nodes": [{"id": "first", "icon": "1", "label": "先站最左", "x": 500, "y": 150}, {"id": "second", "icon": "7", "label": "再站最右", "x": 500, "y": 490}, {"id": "third", "icon": "4", "label": "中间也站人", "x": 500, "y": 820}], "links": [{"from": "first", "to": "second", "label": "离得最远", "at": 1}, {"from": "second", "to": "third", "label": "剩下都挨人", "at": 3}]}}}, "cues": [
+      {"say": "先定个简化规则：人暂时不走，都不愿紧挨着别人，新来的人尽量站得远。", "sub": "简化规则：人暂不走\n不愿相邻，尽量离别人远"},
+      {"say": "第一个人站最左边，第二个人想离他最远，就站到最右边。", "sub": "先站最左边\n再选离他最远的右边", "gap": 0.55},
+      {"say": "第三个人站中间，离两边的人都尽量远，于是占了第四个。", "sub": "第三个人站中间\n占了第4个位置", "gap": 0.8},
+      {"say": "这时你再来，剩下四个虽然空着，却每一个都紧挨着人：不是没空位，是没有不挨人的空位。", "sub": "剩下4个，全都挨着人\n没有不挨人的空位", "gap": 0.9}
+    ]},
+    {"type": "hero", "props": {"name": "compare", "chapter": "换种站法", "transition": "push", "fallback": {"type": "chart", "props": {"heading": "同样7个位置，不同排法", "kind": "bars", "labels": ["1、4、7", "1、3、5、7"], "data": [3, 4], "unit": "人", "yMin": 0, "yMax": 4}}}, "cues": [
+      {"say": "如果让所有人重新排一遍，站第一、第三、第五和第七个，同样七个位置，就能站下四个人，还互不相邻。", "sub": "所有人重新排：1、3、5、7\n能站4个人，还互不相邻", "gap": 1.0},
+      {"say": "所以，各自挑眼前最远的位置，不一定能让更多人互不相邻；先来的选法，会影响后来的人。", "sub": "各自挑眼前最远的位置\n不保证能站下更多人", "gap": 0.7},
+      {"say": "这只是数学模型。现实中有隔板，也有人离开，更不是人人都介意挨着站。", "sub": "这是数学模型\n不代表每个人的真实选择"}
+    ]},
+    {"type": "statement", "props": {"text": "有空位\n不等于\n有*合意的位置*", "moment": "moment", "motif": "grid"}, "cues": [
+      {"say": "下次你再遇到这种场面，就能分清：还有空位，和还有不挨着别人的位置，是两回事。", "sub": "看着空着\n和满足间隔要求，是两回事"}
+    ]}
+  ],
+  "sfx": [
+    {"scene": 0, "cue": 0, "at": 0.17, "type": "brake", "amp": 0.08},
+    {"scene": 1, "cue": 0, "at": 0.42, "type": "click", "amp": 0.07},
+    {"scene": 1, "cue": 1, "at": 0.2007, "dt": 0.25, "type": "tap", "amp": 0.08},
+    {"scene": 1, "cue": 1, "at": 0.3385, "dt": 0.25, "type": "whoosh", "amp": 0.06},
+    {"scene": 1, "cue": 2, "at": 0.1925, "dt": 0.25, "type": "pop", "amp": 0.08},
+    {"scene": 1, "cue": 3, "at": 0.241, "dt": 0.3, "type": "fail", "amp": 0.07},
+    {"scene": 2, "cue": 0, "at": 0.2828, "dt": 0.2, "type": "tap", "amp": 0.06},
+    {"scene": 2, "cue": 0, "at": 0.3587, "dt": 0.2, "type": "pop", "amp": 0.06},
+    {"scene": 2, "cue": 0, "at": 0.4276, "dt": 0.2, "type": "ding", "amp": 0.06},
+    {"scene": 2, "cue": 0, "at": 0.4989, "dt": 0.2, "type": "tap", "amp": 0.06},
+    {"scene": 2, "cue": 1, "at": 0.4, "type": "tap", "amp": 0.06},
+    {"scene": 2, "cue": 2, "at": 0.4072, "dt": 0.2, "type": "click", "amp": 0.06}
+  ]
+}
