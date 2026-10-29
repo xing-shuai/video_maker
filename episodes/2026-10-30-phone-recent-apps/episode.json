@@ -1,0 +1,273 @@
+{
+  "date": "2026-10-30",
+  "title": "不清后台，手机就会更费电吗？",
+  "publishTitle": "后台卡片还留着，应用未必一直在干活",
+  "tag": "手机后台",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "睡前打开最近任务、想靠划掉卡片省电，是无需电脑经验即可理解的手机使用时刻，但不声称人人本周都清过后台。2016年人民邮电报文章曾公开倡导每天清后台并称不清费电，仅作真实说法传播实例，不作2026年流行度或科学结论。独立选题复核2/3/4过、1不严格过，采纳收窄为不清后台是否更费电；不声称清后台反而必然更费电。第一期厨房/辟谣·吃的已完成，本期数码/试新，领域与刚完成厨房及此前数学不同，不硬蹭热点。",
+  "field": "数码",
+  "principle": "最近任务卡片用于返回最近访问的界面，不等于持续执行任务的清单；Android可保留闲置应用状态并限制缓存进程执行，在支持并启用缓存应用冻结器的设备上可暂停其执行而保留任务卡片；音乐等持续任务可能继续运行，因此不能仅按卡片数量判断后台耗电。",
+  "keywords": [
+    "最近任务卡片",
+    "清后台省电",
+    "缓存应用冻结",
+    "应用执行状态",
+    "后台任务管理"
+  ],
+  "moment": "睡前，你拿着手机打开最近任务，手指正准备把留下的应用卡片一张张划掉，想让手机省点电。",
+  "look": "blueprint",
+  "art": "line",
+  "theme": "sunset",
+  "mood": "tech",
+  "music": {
+    "groove": "halftime"
+  },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "format": "portrait",
+  "structure": "line",
+  "signoff": false,
+  "cover": {
+    "title": "不清后台\n手机*更费电*吗？",
+    "layout": "polaroid",
+    "style": "outline",
+    "draw": "cover",
+    "colors": [
+      "#244E9B",
+      "#FFD060"
+    ],
+    "hi": "#FFD060"
+  },
+  "sources": [
+    {
+      "title": "Google Android：进程和应用生命周期（更新2025-07-27；2026-10-30正文实读：系统管理进程，缓存进程用于高效切换且可回收，缓存状态应停工，Android13起可只有有限或无执行时间；不把所有后台都等同缓存）",
+      "url": "https://developer.android.com/guide/components/activities/process-lifecycle?hl=zh-cn"
+    },
+    {
+      "title": "AOSP：缓存的应用冻结器（更新2025-03-26；2026-10-30全文实读：支持并选择启用时停止缓存进程执行，降低相关CPU资源消耗；不向用户推荐改开发者设置，不量化省电）",
+      "url": "https://source.android.com/docs/core/perf/cached-apps-freezer?hl=zh-cn"
+    },
+    {
+      "title": "Google Android：“最近”屏幕（更新2026-10-24；2026-10-30全文实读：列最近访问activity和任务，可保留已完成任务；卡片不与应用进程一一对应）",
+      "url": "https://developer.android.com/guide/components/activities/recents?hl=zh-cn"
+    },
+    {
+      "title": "Google Android：前台服务类型（2026-10-30实读mediaPlayback段：音乐或视频可在后台持续播放；片中只保留音乐例外，不展开API）",
+      "url": "https://developer.android.com/develop/background-work/services/fgs/service-types?hl=zh-cn"
+    },
+    {
+      "title": "Android Authority：6 common battery myths you probably believe（2026-10-30正文实读第5节；独立机构交叉核对最近任务不等于需要逐个杀掉的耗电清单，以及异常应用可持续运行的边界；不采用其绝对化task killer结论、不用其百分比或反向耗电承诺）",
+      "url": "https://www.androidauthority.com/battery-myths-688089/"
+    },
+    {
+      "title": "人民邮电报 / 中国网信网转载：运营商不得不面对的“吐槽”（2016-03-15；2026-10-30正文实读，只证明不清后台费电/每日清理的说法曾公开传播，不作当前科学依据或2026年普遍性证据）",
+      "url": "https://www.cac.gov.cn/2016-03/15/c_1118335225.htm"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "不清后台，就更费电？",
+        "motif": "grid"
+      },
+      "cues": [
+        {
+          "say": "卡片还在，应用却未必在忙。你也会睡前清空后台，觉得这样更省电吗？",
+          "sub": "卡片还在，应用未必在忙\n不清后台就更费电吗？",
+          "gap": 0.6
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "cached",
+        "chapter": "卡片与执行",
+        "transition": "iris",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "卡片留下，不等于一直执行",
+            "nodes": [
+              {
+                "id": "used",
+                "icon": "看",
+                "label": "刚用过的界面",
+                "x": 500,
+                "y": 150
+              },
+              {
+                "id": "saved",
+                "icon": "留",
+                "label": "闲置状态可保留",
+                "x": 500,
+                "y": 470
+              },
+              {
+                "id": "frozen",
+                "icon": "停",
+                "label": "条件满足可冻结",
+                "x": 500,
+                "y": 820
+              }
+            ],
+            "links": [
+              {
+                "from": "used",
+                "to": "saved",
+                "label": "切回桌面",
+                "at": 1
+              },
+              {
+                "from": "saved",
+                "to": "frozen",
+                "label": "系统管理",
+                "at": 3
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "这些卡片主要帮你找回最近打开的界面，不是一张正在耗电的应用清单。",
+          "sub": "最近任务卡片\n不等于正在耗电的应用清单",
+          "gap": 0.4
+        },
+        {
+          "say": "比如你看完一张照片，切回桌面；应用虽然不再显示，卡片却能留下。",
+          "sub": "照片应用退出前台\n最近任务里仍能留下卡片",
+          "gap": 0.6
+        },
+        {
+          "say": "没有持续任务时，系统可能把这个应用留在内存里备用，不必一直执行工作。",
+          "sub": "闲置状态可留在内存\n不必一直执行工作",
+          "gap": 0.7
+        },
+        {
+          "say": "在支持并启用冻结功能的安卓手机上，这类闲置应用还能被暂停执行，卡片照样在。",
+          "sub": "支持并启用冻结时\n执行可暂停，卡片仍留下",
+          "gap": 0.9
+        },
+        {
+          "say": "这叫缓存应用冻结，暂停的是应用的执行，不是让整部手机停止耗电。",
+          "sub": "缓存应用冻结：暂停应用执行\n不等于整部手机停止耗电",
+          "gap": 0.5
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "props": {
+        "heading": "卡片都在，任务不同",
+        "chapter": "音乐仍能播放",
+        "transition": "push",
+        "left": {
+          "label": "正在播放音乐",
+          "title": "播放仍在继续",
+          "tone": "neutral",
+          "draw": "playing"
+        },
+        "right": {
+          "label": "闲置照片应用",
+          "title": "状态仍可变化",
+          "tone": "neutral",
+          "draw": "idle"
+        },
+        "verdict": "不能只数卡片"
+      },
+      "cues": [
+        {
+          "say": "同样留着卡片，音乐应用却可能还在放歌：它有需要继续执行的播放任务。",
+          "sub": "音乐应用有持续播放任务\n留下卡片时，仍可能继续工作",
+          "gap": 0.8
+        },
+        {
+          "say": "应用以后也可能再被唤醒，具体管理要看系统和状态，不能只数卡片。",
+          "sub": "应用仍可能再被唤醒\n管理方式因系统和状态而异",
+          "gap": 0.6
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "留在列表\n不等于*一直干活*",
+        "moment": "moment",
+        "motif": "grid"
+      },
+      "cues": [
+        {
+          "say": "所以下次你想靠清空后台省电，不一定有用：有些应用可能早已停工，卡片留下不等于一直干活。",
+          "sub": "清空卡片不一定省电\n闲置应用可能早已停工",
+          "gap": 0.8
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.18,
+      "type": "click",
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.2604,
+      "type": "pop",
+      "amp": 0.06
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.31431,
+      "type": "sweep",
+      "dur": 0.6,
+      "amp": 0.05
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.61399,
+      "type": "tap",
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.64661,
+      "type": "click",
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 4,
+      "at": 0.08287,
+      "type": "ding",
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.4634,
+      "type": "chime",
+      "amp": 0.05
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.2646,
+      "type": "tap",
+      "amp": 0.06
+    }
+  ]
+}
