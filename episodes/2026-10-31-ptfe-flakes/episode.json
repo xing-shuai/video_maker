@@ -80,12 +80,12 @@
     }
   ],
   "sfx":[
-    {"scene":0,"cue":0,"at":0.55,"type":"tap","amp":0.07},
-    {"scene":1,"cue":0,"at":0.32,"type":"rise","dur":0.6,"amp":0.055},
-    {"scene":1,"cue":1,"at":0.76,"type":"sweep","amp":0.055},
-    {"scene":1,"cue":2,"at":0.83,"type":"thud","amp":0.065},
-    {"scene":2,"cue":0,"at":0.38,"type":"tick","dur":0.6,"every":0.2,"amp":0.045},
-    {"scene":2,"cue":1,"at":0.18,"type":"click","amp":0.06},
-    {"scene":2,"cue":2,"at":0.4,"type":"pop","amp":0.055}
+    {"scene":0,"cue":0,"at":0.42,"type":"tap","amp":0.07},
+    {"scene":1,"cue":0,"at":0.319,"type":"rise","dur":0.6,"amp":0.055},
+    {"scene":1,"cue":1,"at":0.5651,"dt":0.65,"type":"sweep","amp":0.055},
+    {"scene":1,"cue":2,"at":0.7991,"dt":0.45,"type":"thud","amp":0.065},
+    {"scene":2,"cue":0,"at":0.2184,"type":"tick","dur":0.6,"every":0.2,"amp":0.045},
+    {"scene":2,"cue":1,"at":0.151,"type":"click","amp":0.06},
+    {"scene":2,"cue":2,"at":0.5052,"type":"pop","amp":0.055}
   ]
 }
