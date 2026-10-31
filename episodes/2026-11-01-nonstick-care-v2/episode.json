@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-01",
+  "title": "不粘锅掉皮建议换，就说明碎屑毒性很大吗？",
+  "publishTitle": "不粘锅掉皮建议换，不等于碎屑毒性很大",
+  "tag": "补全解释版",
+  "origin": "日常",
+  "why": "用户明确要求返修73.63秒nonstick-care，补清为何掉涂层建议停用、危害是什么与多大，允许加几十秒。原先同时展开掉皮误食和过热吸入的130秒双风险稿，两轮独立复述仍有混淆，按ROUTINE3.5缩小问题，旧范围停止不放行。本版只回答更换建议是否意味着碎屑毒性很大：表面损坏/继续掉屑是更换理由，少量偶然误食通常不预期健康损害，长期不能外推；再接同一锅的温和维护。删除独立过热吸入症状/肺损伤/暴露程度四句，过热仅一条保养提醒，毒理细节放发布补充。不把缩小问题伪称旧范围第三轮通过。新目录保留旧片，铁锅篇不动；目标110秒，固定音色语速。memo/doodle延续原片，日期仅建议排期不发布。", 
+  "field": "厨房",
+  "principle": "明显剥落说明不粘功能表面受损并可能继续掉屑，更换是处理损坏、减少不必要的继续掉屑，不是断言碎屑毒性很大；常见PTFE少量碎屑偶然误食通常不预期健康损害，因为性质稳定不消化原样排出，不能将有限判断外推为长期反复摄入安全，也不编患病概率。保养是避免继续损伤，不是补回涂层。", 
+  "keywords": ["不粘锅", "涂层剥落", "风险解释", "聚四氟乙烯", "过热烟气", "保养"],
+  "allowRepeat": true,
+  "targetSeconds": 110,
+  "look": "memo",
+  "art": "doodle",
+  "theme": "ice",
+  "mood": "calm",
+  "music": {"groove": "swing"},
+  "voice": "breeze-wan",
+  "transition": "curtain",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "晚饭后收拾厨房，你拿起还煎得了蛋的不粘锅，在内壁发现明显剥落，想知道更换是因为已经有毒，还是为了避免继续使用损坏的表面。",
+  "cover": {
+    "title": "不粘锅掉皮\n为何*建议换*？",
+    "layout": "lens",
+    "style": "block",
+    "draw": "cover",
+    "colors": ["#207DA3", "#FFD256"],
+    "hi": "#FFD256"
+  },
+  "sources": [
+    {"title": "BfR FAQ（2025-07-02）：PTFE脱落颗粒偶然误食不被消化、原样排出，不预期健康损害；过热可释放不可见有害气体。不能把该判断扩成所有粒径/长期反复接触的保证。", "url": "https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/selected-questions-and-answers-on-cookware-ovenware-and-frying-pans-with-a-non-stick-coating-made-of-ptfe/"},
+    {"title": "市场监管总局：食品相关产品选购和使用提示，不粘锅段明确可见开裂/脱落建议更换；防干烧、热锅冷洗、硬铲和钢丝球。不采用正文其他产品段的化学简化及统一寿命。", "url": "https://www.samr.gov.cn/zljds/xfzn/art/2023/art_a07d4830f9b14af7bff1835eaa5c02a6.html"},
+    {"title": "Singapore Food Agency：Safe Practices for Non-Stick Pans，损坏、过度刮伤/剥落更换，持续微纳颗粒接触不能用偶然误食结论覆盖；温和加热、软洗及通风。", "url": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/safe-practices-for-non-stick-pans"},
+    {"title": "美国National Capital Poison Center：Protect yourself from teflon flu，过热聚合物烟气吸入可能发热/寒战、气道刺激；严重肺损伤罕见，多见高温或密闭长时暴露。报告数不能给每口锅风险概率。", "url": "https://www.poison.org/articles/teflon-flu"},
+    {"title": "Health Canada：The safe use of cookware and bakeware，防粘与保护表面、过热烟气，避免空锅预热/高温/保持通风。原文不粘段未写剥落更换，不误引搜索摘要。", "url": "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html"},
+    {"title": "Tefal PTFE Q&A：划伤可降低不粘性能，涂层损坏建议更换；商业来源仅用于功能及产品建议交叉核对，不独立承担毒理结论。", "url": "https://www.tefal.com/weoweyouthebest/nonstick-coating-PTFE"},
+    {"title": "Tefal UNLIMITED FAQ：轻表印与功能退化、热冲击可使锅体变形；按产品说明维护。", "url": "https://www.tefal.com/instructions-for-use/csp/RANGE-06GU-G"},
+    {"title": "科普中国/科学辟谣·钟凯（2019）：仅交叉核对PTFE大分子不消化原样排出；不采用全部磨损无风险/可继续用/统一寿命和旧PFAS摄入数字等外推。", "url": "https://piyao.kepuchina.cn/h5/rumordetail?id=RJwM"}
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {"style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "不粘锅掉皮，碎屑毒性很大吗？", "motif": "rings"},
+      "cues": [
+        {"say": "掉皮，不等于吃一口就中毒。", "sub": "掉皮，不等于吃一口就中毒。"},
+        {"say": "你发现不粘锅起皮，为什么还建议换？碎屑究竟有多危险？", "sub": "不粘锅起皮，为什么建议换？\n碎屑究竟有多危险？"}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "damage",
+        "chapter": "先说更换理由",
+        "fallback": {"type": "flow", "props": {"heading": "更换建议不等于已经中毒", "nodes": [{"id":"surface","icon":"锅","label":"功能表面损坏","x":500,"y":130},{"id":"flake","icon":"屑","label":"可能继续掉屑","x":500,"y":480},{"id":"replace","icon":"换","label":"明显剥落更换","x":500,"y":840}],"links":[{"from":"surface","to":"flake","at":1},{"from":"flake","to":"replace","at":2}]}}
+      },
+      "cues": [
+        {"say": "这里说常见的聚四氟乙烯涂层，它隔在食物和锅体之间，帮助减少粘附。", "sub": "常见PTFE涂层隔在食物和锅体之间，\n帮助减少粘附。"},
+        {"say": "涂层明显开裂、剥落，就不是完好的不粘表面了：可能更粘，也可能继续掉屑，所以建议停用更换。", "sub": "明显剥落，可能更粘、继续掉屑，\n所以建议停用更换。", "gap": 0.8},
+        {"say": "这首先是在处理一口已经损坏的锅，不是因为吃到碎屑就一定会中毒。", "sub": "更换首先是处理损坏，\n不是吃到碎屑就一定中毒。"},
+        {"say": "如果偶然吃进去少量这类碎屑，通常不用因此担心中毒。它性质稳定，不被消化，会随粪便排出。", "sub": "少量PTFE碎屑偶然误食，\n通常不用因此担心中毒。", "gap": 0.8},
+        {"say": "这些资料没有给出长期反复吃进碎屑的患病概率；少量偶然误食的结论，不能变成继续用破锅的保证。", "sub": "少量偶然误食的结论，\n不能保证长期反复摄入也安全。"},
+        {"say": "因此，换锅是停止使用破损表面、减少继续掉屑，并非认定碎屑毒性很大。刷油也补不回涂层。", "sub": "更换是处理损坏、减少掉屑，\n不是认定碎屑毒性很大。", "gap": 0.7}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "wipe",
+      "props": {
+        "name": "care",
+        "chapter": "完好时怎样保养",
+        "fallback": {"type": "flow", "props": {"heading": "保养减少损伤，不是修补", "nodes": [{"id":"low","icon":"火","label":"不空烧避过热","x":500,"y":120},{"id":"tool","icon":"铲","label":"少硬刮","x":500,"y":390},{"id":"cool","icon":"凉","label":"自然降温","x":500,"y":650},{"id":"wash","icon":"洗","label":"泡软后轻洗","x":500,"y":900}],"links":[{"from":"low","to":"tool","at":1},{"from":"tool","to":"cool","at":2},{"from":"cool","to":"wash","at":3}]}}
+      },
+      "cues": [
+        {"say": "完好的锅，按说明用中小火；不空烧、不过热，并保持通风，避免涂层高温分解。", "sub": "完好的锅也要不空烧、不过热，\n避免涂层高温分解。"},
+        {"say": "用木铲或耐热硅胶铲推食物，不用硬铲切划；洗锅不用钢丝球。", "sub": "木铲或耐热硅胶铲推食物；\n不用硬铲切划、钢丝球擦洗。", "gap": 0.6},
+        {"say": "用后先自然降温，别热锅冲冷水，温差太大可能损伤涂层或让锅变形。", "sub": "先自然降温，别热锅冲冷水；\n温差太大可能伤锅。"},
+        {"say": "粘住的残渣先泡软，再用洗洁精和软海绵轻洗。保养是在少伤它，不是把掉皮养回来。", "sub": "残渣泡软后用软海绵洗；\n保养不能把掉皮养回来。", "gap": 0.7},
+        {"say": "一条浅擦痕不等于明显掉皮，要按具体说明书判断。", "sub": "浅擦痕按具体说明书判断，\n不等于明显掉皮。"}
+      ]
+    },
+    {
+      "type": "statement",
+      "transition": "curtain",
+      "props": {"text": "明显掉皮*建议换*\n不是判定已经中毒", "moment": "moment", "motif": "rings"},
+      "cues": [
+        {"say": "下次你洗完锅再看：明显起皮就换，别把它当中毒诊断；完好的温和用、温和洗。", "sub": "明显起皮建议换，不是中毒诊断；\n完好的温和用、温和洗。"}
+      ]
+    }
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0.40,"type":"tap","amp":0.055},
+    {"scene":1,"cue":0,"at":0.20,"type":"rise","amp":0.045,"dur":0.5},
+    {"scene":1,"cue":1,"at":0.69,"type":"click","amp":0.05},
+    {"scene":1,"cue":2,"at":0.28,"type":"sweep","amp":0.045},
+    {"scene":1,"cue":3,"at":0.91,"type":"sweep","amp":0.045},
+    {"scene":1,"cue":5,"at":0.82,"type":"pour","amp":0.045,"dur":0.6},
+    {"scene":2,"cue":0,"at":0.25,"type":"click","amp":0.05},
+    {"scene":2,"cue":1,"at":0.42,"type":"sweep","amp":0.05},
+    {"scene":2,"cue":2,"at":0.18,"type":"drop","amp":0.05},
+    {"scene":2,"cue":3,"at":0.20,"type":"pour","amp":0.045,"dur":0.6}
+  ]
+}
