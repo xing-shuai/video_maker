@@ -370,6 +370,13 @@ tl.scenes.forEach((s, i) => { s.t1 = i + 1 < tl.scenes.length ? tl.scenes[i + 1]
 const target = episode.targetSeconds || series.targetSeconds || 60;   // an episode may set its own length (a 3-minute special)
 if (target <= 75 && (episode.scenes || []).some(x => x.type === 'outro')) warns.push('the film ends on a closing card (outro): viewers leave as soon as they see an ending, and a short film has no room for one — end on the statement, its last line carries the sign-off (docs/ROUTINE.md "骨架")');
 if (target <= 75 && nudges.length > 1) warns.push(`${nudges.length} nudges: a short film asks the viewer for one thing in the middle, not more (docs/more/fun.md "互动")`);
+// the why decides the length (docs/ROUTINE.md "长度和骨架")
+if ((episode.scenes || []).some(x => x.type === 'hero')) {
+  const links = Array.isArray(episode.chain) ? episode.chain.length : 0;
+  if (!links) warns.push('episode.chain is missing: write why this happens as 2–5 links (docs/ROUTINE.md step 2); they decide the length');
+  else if (links > 5) warns.push(`${links} links in episode.chain: more than one question, split it into two episodes`);
+  else if (target < (links >= 5 ? 90 : links === 4 ? 75 : 60) * 0.99 && target <= 90) warns.push(`${links} links in episode.chain need more time than ${target}s: raise targetSeconds to ${links >= 5 ? 90 : 75}`);
+}
 if (tl.total > target * 1.15) warns.push(`film is ${tl.total.toFixed(1)}s, over the ${target}s target: trim the script`);
 if (tl.total < target * 0.75) warns.push(`film is ${tl.total.toFixed(1)}s, well under the ${target}s target`);
 tl.scenes.forEach(s => { const d = s.t1 - s.t0; if (d < 4) warns.push(`scene ${s.idx} (${s.type}) lasts only ${d.toFixed(1)}s`); if (d > 30) warns.push(`scene ${s.idx} (${s.type}) lasts ${d.toFixed(1)}s: consider splitting it`); });

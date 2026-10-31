@@ -3,7 +3,7 @@
 #   tools/remote.sh tts episodes/<id> [--redo s1c2 ...]    voice the lines there, bring the clips back
 #   tools/remote.sh listen episodes/<id>                   listen back there, bring listen.json back
 #   tools/remote.sh check                                  can narration run? (tools/doctor.sh)
-#   tools/remote.sh deliver episodes/<id>                  move the finished film to $VIDEO_DIR there, last step of a run
+#   tools/remote.sh deliver episodes/<id>                  move the finished film to $VIDEO_DIR there and copy publish.md beside it, last step of a run
 #   tools/remote.sh fetch episodes/<id>                    bring a delivered film back to out/ (build.sh --audio)
 # deliver removes the film here only after its checksum matches there, and leaves out/delivered.txt with where it went.
 # tts.py and listen.py run unchanged in $VOICE_DIR on $VOICE_HOST, in build/voice/<id> (not tracked), with the tools
@@ -33,17 +33,27 @@ if [[ "$TOOL" == deliver || "$TOOL" == fetch ]]; then
     echo "FETCHED $EP/out/$(basename "$FAR")"
     exit 0
   fi
-  FILM=$(ls "$EP"/out/*.mp4 2>/dev/null | head -1)
-  [[ -n "$FILM" ]] || { echo "no finished film in $EP/out"; exit 1; }
+  send() {                                                       # copy one file there and compare checksums
+    rsync -as "$1" "$HOST:$2"
+    [[ "$(sha256sum < "$1")" == "$(ON "sha256sum < $(printf %q "$2")")" ]] || { echo "DELIVER FAILED: checksums differ for $1, it stays here"; exit 1; }
+  }
+  DOC=$EP/out/publish.md
+  [[ -f "$DOC" ]] || { echo "no $DOC: write it first"; exit 1; }
   PREFIX=每日一问_$(basename "$EP")_
-  NAME=$(basename "$FILM")
-  [[ "$NAME" == "$PREFIX"* ]] || NAME=$PREFIX$NAME             # a fetched film already carries it
-  FAR=$VIDEOS/$NAME
-  rsync -as "$FILM" "$HOST:$FAR"
-  HERE=$(sha256sum < "$FILM")
-  THERE=$(ON "sha256sum < $(printf %q "$FAR")")
-  [[ "$HERE" == "$THERE" ]] || { echo "DELIVER FAILED: checksums differ, $FILM stays here"; exit 1; }
-  ON "for f in $(printf %q "$VIDEOS/$PREFIX")*.mp4; do [[ \"\$f\" == $(printf %q "$FAR") ]] || rm -- \"\$f\"; done"   # a rebuild replaces this episode's older film
+  FILM=$(ls "$EP"/out/*.mp4 2>/dev/null | head -1 || true)
+  if [[ -n "$FILM" ]]; then
+    NAME=$(basename "$FILM")
+    [[ "$NAME" == "$PREFIX"* ]] || NAME=$PREFIX$NAME           # a fetched film already carries it
+    FAR=$VIDEOS/$NAME
+    send "$FILM" "$FAR"
+  elif [[ -f "$MARK" ]]; then
+    FAR=$(cat "$MARK")                                          # the film is already there: only the copy changed
+  else
+    echo "no finished film in $EP/out"; exit 1
+  fi
+  send "$DOC" "${FAR%.mp4}.md"
+  # a rebuild replaces this episode's older film and copy
+  ON "for f in $(printf %q "$VIDEOS/$PREFIX")*.mp4 $(printf %q "$VIDEOS/$PREFIX")*.md; do [[ \"\$f\" == $(printf %q "$FAR") || \"\$f\" == $(printf %q "${FAR%.mp4}.md") ]] || rm -- \"\$f\"; done"
   rm -f "$EP"/out/*.mp4
   printf '%s\n' "$FAR" > "$MARK"
   echo "DELIVERED $HOST:$FAR"
