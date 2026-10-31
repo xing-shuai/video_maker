@@ -9,7 +9,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 EP=${1:?usage: tools/build.sh episodes/<id> [--video]}
 EP=${EP%/}
-WORKERS=${WORKERS:-3}
+WORKERS=${WORKERS:-2}
 mkdir -p "$EP/build" "$EP/out"
 renice -n 15 -p $$ >/dev/null 2>&1 || true
 
@@ -17,7 +17,7 @@ if [[ "${2:-}" == "--audio" ]]; then
   NAME=$(node tools/topics.mjs --filename "$EP")
   FILM=$(ls "$EP"/out/*.mp4 2>/dev/null | head -1)
   [[ -n "$FILM" ]] || { echo "no finished film in $EP/out: run a full build first"; exit 1; }
-  .venv/bin/python tools/tts.py "$EP"
+  tools/remote.sh tts "$EP"
   cp "$EP/build/timeline.json" "$EP/build/timeline.before.json" 2>/dev/null || true
   node tools/timeline.mjs "$EP"
   # the picture is only reusable if the narration timing did not move
@@ -31,7 +31,7 @@ if [[ "${2:-}" == "--audio" ]]; then
   exit 0
 fi
 if [[ "${2:-}" != "--video" ]]; then
-  .venv/bin/python tools/tts.py "$EP"
+  tools/remote.sh tts "$EP"
   node tools/timeline.mjs "$EP"
   node tools/audio.mjs "$EP"
 fi

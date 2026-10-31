@@ -9,8 +9,8 @@ Clips are cached by (engine, voice, speed, text): re-running only regenerates li
 Voice settings live in engine/series.json: "voice" is the default, "voices" the pool an episode can pick from with
 "voice": "<key>" in its episode.json. Each voice names its engine: "qwen" is Alibaba Bailian's Qwen-Audio-TTS
 (DASHSCOPE_API_KEY, and optionally DASHSCOPE_WORKSPACE for the workspace's own endpoint), "minimax" is MiniMax
-(MINIMAX_API_KEY). Keys are read from ./.env. Without the key for the picked voice it falls back to Edge TTS so the
-pipeline still runs. "breeze" is Breeze-TTS-2 run on this machine (no key): its breeze-server at BREEZE_URL is used if it
+(MINIMAX_API_KEY). Keys are read from ./.env. Without the key for the picked voice it stops, so a film never goes out
+in the wrong voice. "breeze" is Breeze-TTS-2 run on this machine (no key): its breeze-server at BREEZE_URL is used if it
 is up, otherwise one is started from BREEZE_HOME for this run; "voice_id" names a saved voice (tools/breeze_voice.py).
 Breeze speaks a whole scene per request and cuts it back into cues (see breeze_scene).
 """
@@ -41,7 +41,7 @@ if env_file.exists():
 SERIES = json.loads((ROOT / "engine" / "series.json").read_text())
 VOICE = dict(SERIES["voice"])
 KEY = os.environ.get("MINIMAX_API_KEY", "")
-ENGINE = os.environ.get("TTS_ENGINE", VOICE.get("engine", "minimax") if KEY else "edge")
+ENGINE = os.environ.get("TTS_ENGINE", VOICE.get("engine", "minimax"))
 EDGE_VOICE, EDGE_RATE = "zh-CN-XiaoxiaoNeural", "+8%"
 BREEZE_HOME = pathlib.Path(os.environ.get("BREEZE_HOME", pathlib.Path.home() / "Code/python/Breeze-TTS-2"))
 BREEZE_URL = os.environ.get("BREEZE_URL", "http://127.0.0.1:8137")
@@ -332,10 +332,11 @@ async def main():
     if pick:                                                 # a key of series.voices, or a raw MiniMax voice id
         VOICE.update(SERIES.get("voices", {}).get(pick) or {"voice_id": pick})
     global ENGINE
-    if "TTS_ENGINE" not in os.environ:                       # the picked voice decides the engine; no key for it -> Edge
+    if "TTS_ENGINE" not in os.environ:                       # the picked voice decides the engine; no key for it -> stop
         ENGINE = VOICE.get("engine", "minimax")
-        if ENGINE != "breeze" and not os.environ.get("DASHSCOPE_API_KEY" if ENGINE == "qwen" else "MINIMAX_API_KEY"):
-            ENGINE = "edge"
+        need = "DASHSCOPE_API_KEY" if ENGINE == "qwen" else "MINIMAX_API_KEY"
+        if ENGINE != "breeze" and not os.environ.get(need):
+            sys.exit(f"voice {pick or VOICE['voice_id']} needs {need}: pick a breeze voice instead")
     vo = ep / "build" / "vo"
     vo.mkdir(parents=True, exist_ok=True)
     cues = []

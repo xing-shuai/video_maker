@@ -12,7 +12,6 @@
   "keywords": ["四季", "地轴倾斜", "公转", "夏至", "冬至"],
   "theme": "ocean",
   "mood": "calm",
-  "voice": "senior",
   "sources": [
     { "title": "NASA Space Place: What Causes the Seasons?", "url": "https://spaceplace.nasa.gov/seasons/en/" },
     { "title": "NOAA SciJinks: What Causes the Seasons?", "url": "https://scijinks.gov/earths-seasons/" }

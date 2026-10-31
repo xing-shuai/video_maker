@@ -17,7 +17,7 @@ argument-hint: "[题目，可省略；可以带“横屏”，不带就是竖屏
 1. 项目根目录是同时有 `engine/`、`tools/`、`docs/` 的那个目录（这份文件在它的 `.claude/skills/make-episode/` 下），所有命令在根目录执行。
 2. 运行 `tools/doctor.sh`。输出 `READY` 才继续；有 `FAIL` 就停下，把那几行原样告诉用户（装法见 `README.md`），不要自己装软件。
 3. 这件事需要你能执行命令、读写文件、**看图片**、**联网搜索**，并连续工作约半小时；缺哪一项先说清楚再开始。
-4. 读 `docs/ROUTINE.md`（全文），严格按它的第 0–7 步做。**`docs/AUTHORING.md` 到第 3 步写分镜之前再读**；`docs/more/` 下的文件做到那一步、文档里写着“先读”时才读。`docs/WHY.md` 是规则的来由，出片时不读。
+4. 读 `docs/ROUTINE.md`（全文），严格按它的第 0–7 步做。**`docs/AUTHORING.md` 到第 3 步之前再读，`docs/more/hero.md` 到第 4 步之前再读，`docs/more/check.md` 到第 5 步看图时再读**；`docs/more/` 下的文件做到那一步、文档里写着“先读”时才读。`docs/WHY.md` 是规则的来由，出片时不读。
 5. 范例：`demo/flask/`（竖屏写法）、`episodes/2026-11-07-car-differential/`（Blender 3D 镜头）。看范例只看要学的那一段，不要整份读。
 
 底线（细则在 `docs/ROUTINE.md` 的“边界”）：只生成，不发布、不登录、不替用户发消息；不读、不打印、不改 `.env`；存档和推送只用 `tools/snapshot.sh`；

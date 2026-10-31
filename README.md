@@ -11,8 +11,8 @@
 
 ```
 episode.json + hero.js
-   │  tools/tts.py        每句旁白一段配音（阿里百炼 Qwen-Audio-TTS，没有密钥时退回 Edge）
-   │  tools/listen.py     回听：本机语音识别把每句配音转写回来和稿子比，并记下每个字的时间（可选，没装就跳过）
+   │  tools/tts.py        每句旁白一段配音（GPU 主机上的 Breeze-TTS-2，由 tools/remote.sh 调用）
+   │  tools/listen.py     回听：GPU 主机上的语音识别把每句配音转写回来和稿子比，并记下每个字的时间（可选，没装就跳过）
    │  tools/timeline.mjs  校验、查重、画面预算，把旁白排成时间轴
    │  tools/audio.mjs     合成配乐（9 种情绪 × 20 种律动，每期换调、速度、乐器和旋律）和音效，和旁白混音
    │  tools/render.mjs    无头 Chrome 逐帧渲染 engine/film.html
@@ -70,7 +70,9 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
 | `tools/` | 配音、时间轴、配乐、渲染、素材检索、往期列表、存档脚本；`build.sh` 一条命令出片 |
 | `requests.md` | 观众点题：把评论区里的问题贴在这里，出片时优先选；“用户排的题”下面写你自己想做的题，排在观众点题之后 |
 | `docs/ROUTINE.md` | 每日流程（选题优先级、查证、预检、交付、标题和文案的写法） |
-| `docs/AUTHORING.md` | `episode.json` 和主场景 `hero.js` 的写法、模板参数、绘图 API |
+| `docs/AUTHORING.md` | `episode.json` 的写法、模板参数、风格、配乐、音效、画幅（第 3 步读） |
+| `docs/more/hero.md` | 主场景 `hero.js` 的写法和绘图 API（第 4 步读） |
+| `docs/more/check.md` | 预检看图清单（第 5 步读） |
 | `docs/more/` | 按需读的部分（做到那一步、用到了才读）：自动选题、指定题目和观众点题、封面、趣味和互动、素材、盲评、交付和汇报、回听没对上怎么办、别的开头样式和结尾卡、风格和画风一览、各画风的画法、配乐一览、3D（G3 和 Blender） |
 | `docs/WHY.md` | 各条规则的来由（出片时不读） |
 | `docs/TASK_PROMPT.md` | 定时任务提示词的副本 |
@@ -90,7 +92,7 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
 
 直接说“做一期视频”“做一期讲 X 的”也会触发。不支持 skill 的 agent 会读到 `AGENTS.md`，它指向同一个入口
 （`.claude/skills/make-episode/SKILL.md`）。agent 需要能执行命令、读写文件、看图片、联网搜索，一期大约跑半小时。
-规则只写在 `docs/ROUTINE.md`、`docs/AUTHORING.md` 和它们指到的 `docs/more/` 里，想改出片的要求就改这两份文档。
+规则只写在 `docs/ROUTINE.md`、`docs/AUTHORING.md` 和它们指到的 `docs/more/` 里，想改出片的要求就改这些文档。
 
 ## 在一台新机器上部署
 
@@ -105,19 +107,18 @@ episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
 - 字体：Noto Sans CJK SC、Noto Serif CJK SC、Noto Color Emoji、Montserrat、JetBrains Mono。缺了不会报错，但画面字体会变样
 - 手写白板风格（`memo`）另外需要一个手写体文件 `engine/fonts/hand.ttf`（不入库；现在用的是小赖字体，OFL 许可，许可文本在 `engine/fonts/OFL.txt`）。没有它时 `tools/doctor.sh` 会提示，出片改用手绘笔记
 - 3D 场景会用核显渲染（`--use-angle=gl-egl`），不可用时自动退回软件渲染，只是慢一些
-- 实物的 3D（车、机器、零件）用 Blender 4.5 建模渲染：默认找 `~/video_3d/tools/blender-4.5.3-linux-x64/blender`，别处的用环境变量 `BLENDER` 指定（`docs/more/blender.md`）
+- 实物的 3D（车、机器、零件）在有 Blender 4.5 的机器上用它建模渲染，没有时改用 `G3` 或精细 2D：默认找 `~/video_3d/tools/blender-4.5.3-linux-x64/blender`，别处的用环境变量 `BLENDER` 指定（`docs/more/blender.md`）
 
 ### 2. 取代码
 
 ```bash
 git clone git@github.com:xing-shuai/video_maker.git make_video
 cd make_video
-python3 -m venv .venv && .venv/bin/pip install edge-tts
 ```
 
-`edge-tts` 只在没有配音密钥时作为备用。
+配音和回听都在 GPU 主机上运行，本机不需要 `.venv`。下面的安装都在 GPU 主机的 `video_maker_opt` 目录里做。
 
-**回听（可选，建议装）**：出片前把每句配音转写回来和稿子比对，拦下读错的数字、漏掉的词（`docs/ROUTINE.md` 第 5 步）。它在本机用 CPU 跑，装一次：
+**回听（可选，建议装）**：出片前把每句配音转写回来和稿子比对，拦下读错的数字、漏掉的词（`docs/ROUTINE.md` 第 5 步）。它在 GPU 主机上用 CPU 跑，装一次：
 
 ```bash
 .venv/bin/pip install faster-whisper pypinyin      # 约 200 MB
@@ -127,18 +128,11 @@ python3 -m venv .venv && .venv/bin/pip install edge-tts
 从 huggingface.co 下载慢的话，可以先设 `HF_ENDPOINT` 指到你信得过的镜像再跑 `--fetch`。没装时 `tools/doctor.sh` 只给一条 WARN，片子照样能出，只是配音没人听过。
 每天的自动流程不会自己去装或下载它。想换更准的模型，设环境变量 `LISTEN_MODEL`（比如 `large-v3-turbo`，1.6 GB）后再 `--fetch` 一次。
 
-### 3. 配音密钥
+### 3. 配音
 
-在项目根目录建 `.env`（不入库）：
-
-```
-DASHSCOPE_API_KEY=阿里百炼的 API Key
-MINIMAX_API_KEY=MiniMax 的密钥
-```
-
-音色配置在 `engine/series.json`：`fixedVoice` 指向固定音色，`voices` 保留引擎、模型、音色 ID 和语速。当前使用本机 Breeze-TTS-2，不需要配音密钥；其他引擎缺密钥时会退回 Edge。
-频道音色规则见 `docs/AUTHORING.md` 的“音色”，本机服务及许可见 `docs/more/breeze.md`。
-想用业务空间专属地址时再加一行 `DASHSCOPE_WORKSPACE=业务空间 ID`，不写就走通用地址。
+配音只用 GPU 主机上的 Breeze-TTS-2，不需要密钥，也不需要 `.env`。`tools/remote.sh` 把文字传过去、在那里合成，再把音频传回来。主机和目录用环境变量 `VOICE_HOST`、`VOICE_DIR` 指定，默认是 `192.168.200.112` 和 `/home/xingshuai/Code/python/video_maker_opt`。
+音色配置在 `engine/series.json`：`fixedVoice` 指向固定音色，`voices` 保留引擎、模型、音色 ID 和语速。选了其他引擎的音色又没有密钥时，`tools/tts.py` 会报错停下，不会换声音。
+频道音色规则见 `docs/AUTHORING.md` 的“音色”，Breeze 服务及许可见 `docs/more/breeze.md`。
 
 ### 4. 试跑
 
@@ -166,8 +160,8 @@ tools/build.sh demo/showcase
 
 ```bash
 node tools/topics.mjs                              # 往期、未来 10 天的节点、可选音色
-.venv/bin/python tools/tts.py episodes/<id>         # 配音（只重新合成改过的句子）
-.venv/bin/python tools/listen.py episodes/<id>      # 回听：配音和稿子对不对得上（没装识别模型时跳过）
+tools/remote.sh tts episodes/<id>                   # 配音（只重新合成改过的句子）
+tools/remote.sh listen episodes/<id>                # 回听：配音和稿子对不对得上（没装识别模型时跳过）
 node tools/timeline.mjs episodes/<id>               # 校验 + 时间轴
 node tools/render.mjs episodes/<id> --check         # 每句旁白一格的预检图 -> build/check/sheet-*.png，外加封面的缩略图对比 cover-wall.png
 python3 tools/blind.py episodes/<id>                # 盲评用的图包（交给谁看、怎么看，见 docs/ROUTINE.md 第 5 步）

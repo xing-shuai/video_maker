@@ -18,7 +18,6 @@
   "theme": "festive",
   "mood": "curious",
   "music": { "groove": "bossa" },
-  "voice": "hunyin",
   "transition": "mix",
   "sources": [
     { "title": "Wikipedia: Vacuum flask（杜瓦 1892 年发明；两层瓶在瓶颈处相连，夹层近真空；镀银减少辐射；热量主要经瓶颈和开口传递）", "url": "https://en.wikipedia.org/wiki/Vacuum_flask" },

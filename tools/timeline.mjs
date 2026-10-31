@@ -322,10 +322,10 @@ for (const c of timed) {
 }
 tl.total = Math.ceil((t + TAIL) * tl.fps) / tl.fps;
 // the listen-back (docs/ROUTINE.md step 5): nobody hears the narration before the film is built, so say where it stands
-if (!listen) warns.push(`the narration has not been listened back: run  .venv/bin/python tools/listen.py ${path.relative(ROOT, ep)}  (S.W uses estimated word times until then)`);
+if (!listen) warns.push(`the narration has not been listened back: run  tools/remote.sh listen ${path.relative(ROOT, ep)}  (S.W uses estimated word times until then)`);
 else {
   const stale = timed.filter(c => !(listen[c.id] && listen[c.id].file === c.file)).map(c => c.id);
-  if (stale.length) warns.push(`${stale.length} line(s) were re-voiced since the last listen-back (${stale.join(', ')}): run tools/listen.py again`);
+  if (stale.length) warns.push(`${stale.length} line(s) were re-voiced since the last listen-back (${stale.join(', ')}): run tools/remote.sh listen again`);
   for (const lv of ['differs', 'maybe']) {
     const ids = timed.filter(c => listen[c.id] && listen[c.id].file === c.file && listen[c.id].level === lv).map(c => c.id);
     if (ids.length) warns.push(lv === 'differs' ? `listen-back: ${ids.join(', ')} did not sound like the text — rewrite or respell that line, or name it in the report (docs/ROUTINE.md step 5 "回听")`
