@@ -1,0 +1,316 @@
+{
+  "date": "2026-11-01",
+  "title": "不粘锅掉涂层还能用吗，怎样保养？",
+  "publishTitle": "掉皮的不粘锅该换了，保养不能把涂层补回来",
+  "tag": "续集",
+  "origin": "日常",
+  "why": "用户看过2026-10-31-ptfe-flakes后明确追加本题，指定约75秒，并再要一期铁锅比较。本期按用户主动延伸作续集：上一期问少量偶然误食PTFE碎屑的去向，本期问发现掉皮后怎么处置、完好时怎样减少表面损伤，不重讲消化链。用户指定连续厨房题，领域相同不擅自换题。排期两期均为2026-11-01（仅记录建议日期，不自动发布）；第二期默认60秒，须本期第0–7步全部完成后顺序制作。topics按日期列出的11月未来样本不当作实际最新交付；实际上一期collage/cutout/forest/curious/shuffle，再前white/flat/ocean/wonder/ambient。",
+  "field": "厨房",
+  "principle": "不粘涂层是锅的功能表面；明显开裂剥落应停用更换，家用刷油不能重建失去的涂层。完好时避免过热、骤冷及硬物刮磨可减少损伤，保养不能代替更换已剥落锅具；浅表擦痕结合具体说明书判断，不作统一寿命或健康保证。",
+  "keywords": [
+    "不粘锅",
+    "涂层剥落",
+    "保养",
+    "刮擦损伤",
+    "热锅冷洗",
+    "停用更换"
+  ],
+  "allowRepeat": true,
+  "targetSeconds": 75,
+  "look": "memo",
+  "art": "doodle",
+  "theme": "ice",
+  "mood": "warm",
+  "music": {
+    "groove": "bossa"
+  },
+  "voice": "breeze-wan",
+  "transition": "curtain",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "晚饭后收拾厨房，你拿起还煎得了蛋的不粘锅，在内壁发现一块明显剥落的涂层，犹豫继续养锅还是换掉。",
+  "next": "铁锅比不粘锅好吗？",
+  "cover": {
+    "title": "不粘锅掉涂层\n*还能用*吗？",
+    "layout": "lens",
+    "style": "block",
+    "draw": "cover",
+    "colors": [
+      "#207DA3",
+      "#FFD256"
+    ],
+    "hi": "#FFD256"
+  },
+  "sources": [
+    {
+      "title": "市场监管总局：食品相关产品选购和使用提示（不粘锅段：明显开裂脱落更换，木或耐热硅胶铲，防干烧、热锅冷洗和硬物擦洗）",
+      "url": "https://www.samr.gov.cn/zljds/xfzn/art/2023/art_a07d4830f9b14af7bff1835eaa5c02a6.html"
+    },
+    {
+      "title": "Singapore Food Agency：Safe Practices for Non-Stick Pans（明显劣化、剥落应更换；中小火、不空锅、软海绵温和清洗）",
+      "url": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/safe-practices-for-non-stick-pans"
+    },
+    {
+      "title": "Tefal：UNLIMITED使用FAQ（涂层出厂时施作；轻表面擦痕不等于失效；热冲击可能变形，降温再洗；避免硬物和过热，使用寿命随使用条件变化）",
+      "url": "https://www.tefal.com/instructions-for-use/csp/RANGE-06GU-G"
+    },
+    {
+      "title": "BfR：No adverse health effects to be expected from cookware with PTFE non-stick coating（2025-07-02；过热分解与不可见气体，只用定性边界，不复述误食主线）",
+      "url": "https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/selected-questions-and-answers-on-cookware-ovenware-and-frying-pans-with-a-non-stick-coating-made-of-ptfe/"
+    },
+    {
+      "title": "Health Canada：The safe use of cookware and bakeware（避免空锅和高温，按说明书使用，不将其他材质的更换建议误写成PTFE原文）",
+      "url": "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "不粘锅掉皮，*还能用吗*？",
+        "motif": "rings"
+      },
+      "cues": [
+        {
+          "say": "还能煎蛋，不代表该继续用。",
+          "sub": "还能煎蛋，\n不代表该继续用。"
+        },
+        {
+          "say": "你发现不粘锅掉了涂层：该换锅，还是保养就能恢复？",
+          "sub": "你发现不粘锅掉了涂层：\n该换，还是保养就能恢复？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "surface",
+        "chapter": "先看锅面",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "保养不能修补掉皮",
+            "nodes": [
+              {
+                "id": "lost",
+                "icon": "锅",
+                "label": "明显剥落",
+                "x": 500,
+                "y": 160
+              },
+              {
+                "id": "oil",
+                "icon": "油",
+                "label": "刷油不能补回",
+                "x": 500,
+                "y": 490
+              },
+              {
+                "id": "stop",
+                "icon": "换",
+                "label": "停用更换",
+                "x": 500,
+                "y": 840
+              }
+            ],
+            "links": [
+              {
+                "from": "lost",
+                "to": "oil",
+                "at": 0
+              },
+              {
+                "from": "oil",
+                "to": "stop",
+                "at": 0
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "涂层是锅的表面，掉了就不能靠刷油补回来。明显开裂、起皮或脱落，应停用更换。",
+          "sub": "刷油补不回涂层；\n明显开裂、起皮或脱落应更换。",
+          "gap": 0.8
+        },
+        {
+          "say": "所以，保养是尽量少伤完好的涂层，不是修补掉皮。先看热和刮擦是怎么伤锅的。",
+          "sub": "保养是减少损伤，\n不是修补掉皮。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "care",
+        "chapter": "少伤这层表面",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "完好时减少损伤",
+            "nodes": [
+              {
+                "id": "heat",
+                "icon": "火",
+                "label": "不空锅过热",
+                "x": 500,
+                "y": 120
+              },
+              {
+                "id": "cool",
+                "icon": "凉",
+                "label": "自然降温",
+                "x": 500,
+                "y": 370
+              },
+              {
+                "id": "soft",
+                "icon": "软",
+                "label": "避免硬物刮擦",
+                "x": 500,
+                "y": 620
+              },
+              {
+                "id": "wash",
+                "icon": "洗",
+                "label": "泡软后轻洗",
+                "x": 500,
+                "y": 870
+              }
+            ],
+            "links": [
+              {
+                "from": "heat",
+                "to": "cool",
+                "at": 2
+              },
+              {
+                "from": "cool",
+                "to": "soft",
+                "at": 3
+              },
+              {
+                "from": "soft",
+                "to": "wash",
+                "at": 4
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "先避热：别空锅干烧，日常用中小火；锅里有油，也别把油烧到冒烟。",
+          "sub": "不空锅干烧，日常中小火；\n别把油烧到冒烟。"
+        },
+        {
+          "say": "常见的聚四氟乙烯涂层，过热可能分解，释放有害气体，完好的锅也要避免过热。",
+          "sub": "常见PTFE涂层过热可能分解；\n完好的锅也要避免过热。"
+        },
+        {
+          "say": "冷热变化也别太猛：热锅直接冲冷水，可能让锅变形、涂层受损，先让它自然降温。",
+          "sub": "别热锅直接冲冷水；\n先让它自然降温。",
+          "gap": 0.6
+        },
+        {
+          "say": "再避刮：用木铲或耐热硅胶铲推食物，别拿铁铲切划。硬物反复刮，会磨伤表面。",
+          "sub": "木铲或耐热硅胶铲推食物；\n硬物切划会磨伤表面。",
+          "gap": 0.7
+        },
+        {
+          "say": "洗锅也一样，别用钢丝球。残渣先泡软，再用洗洁精和软海绵洗净，不靠硬刮。",
+          "sub": "不用钢丝球，残渣先泡软；\n洗洁精加软海绵轻洗。",
+          "gap": 0.6
+        },
+        {
+          "say": "洗净后再看一眼锅面：浅擦痕和明显掉皮不同，能否继续用，要按具体说明书判断。",
+          "sub": "洗净后看锅面；\n浅擦痕按具体说明书判断。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "transition": "wipe",
+      "props": {
+        "text": "明显掉皮*就换锅*\n保养不是修补",
+        "moment": "moment",
+        "motif": "rings"
+      },
+      "cues": [
+        {
+          "say": "下次你收拾锅：明显掉皮就换；完好的少刮、少过热、降温后软洗，别把保养当修补。",
+          "sub": "明显掉皮就换；完好的少刮、避过热，\n降温软洗，不拿保养当修补。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.1531,
+      "type": "sweep",
+      "amp": 0.055
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.3496,
+      "type": "pour",
+      "dur": 0.5,
+      "amp": 0.05
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.8495,
+      "type": "tap",
+      "amp": 0.065
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.4265,
+      "type": "click",
+      "amp": 0.055
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.4225,
+      "type": "rise",
+      "dur": 0.5,
+      "amp": 0.045
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.7837,
+      "type": "drop",
+      "amp": 0.055
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.5982,
+      "type": "sweep",
+      "amp": 0.05
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.7152,
+      "type": "pour",
+      "dur": 0.7,
+      "amp": 0.05
+    }
+  ]
+}
