@@ -1,0 +1,90 @@
+{
+  "date": "2026-11-01",
+  "title": "84和酸性洁厕剂，为什么不能混用？",
+  "publishTitle": "84与酸性洁厕剂别混用，伤害可能来自吸入",
+  "tag": "清洁安全",
+  "origin": "日常",
+  "lane": "辟谣·家务",
+  "why": "卫生间清洁时接连使用两种产品是会改变安全选择的具体场景；中国疾控专家明确把84和洁厕灵一起用列为已有误区。独立选题复核②③④成立、①不计，不声称多数人相信或本周广泛混用。本轮第一期为消费试新，本期材料反应及空气暴露路径补足成熟路线；不蹭事故、不教危险实验。",
+  "field": "材料",
+  "principle": "次氯酸钠型84遇酸性洁厕剂可发生化学反应释放氯气；气体从液体进入周围空气，吸入可刺激呼吸道，严重暴露可损伤肺。",
+  "keywords": ["84消毒液", "酸性洁厕剂", "次氯酸钠", "氯气", "吸入暴露", "清洁剂混用"],
+  "look": "kraft",
+  "art": "sketch",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": { "groove": "breakbeat" },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "你在卫生间刷马桶，用过一瓶清洁剂后又伸手拿另一瓶，想清得更彻底。",
+  "cover": {
+    "title": "84与酸性洁厕剂\n*为何不能混用*？",
+    "style": "band",
+    "draw": "cover",
+    "hi": "#FFD65C"
+  },
+  "sources": [
+    { "title": "中国疾控中心环境所：战疫情！中国疾控中心专家：居家消毒存在两大误区（2020-02-01）", "url": "https://iehs.chinacdc.cn/jkfh/kpzs/202002/t20200201_212132.html" },
+    { "title": "中国疾控中心职业卫生所：家庭清洁剂安全科普（2025-07-22；仅采用混用、呼吸道及离开现场段）", "url": "https://niohp.chinacdc.cn/kpdw/202507/t20250722_308659.htm" },
+    { "title": "National Capital Poison Center：Chlorine gas: What happens if you mix bleach and other cleaners", "url": "https://www.poison.org/articles/chlorine-gas" },
+    { "title": "University of Utah IBC：Sodium Hypochlorite (Bleach) Chemical Incompatibility", "url": "https://ibc.utah.edu/library/sodium-hypochlorite-bleach-chemical-incompatibility.php" },
+    { "title": "US CDC：Chlorine（2026-06-11复核；暴露量/时长及呼吸道湿组织损伤）", "url": "https://www.cdc.gov/chemical-emergencies/chemical-fact-sheets/chlorine.html" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "84和酸性洁厕剂\n为何*不能混用*？", "motif": "rings" },
+      "cues": [
+        { "say": "液体没碰你，也可能伤到你。你刷马桶时，八四别和酸性洁厕剂混用。", "sub": "液体没碰你，也可能伤到你。刷马桶时，84别和酸性洁厕剂混用。", "gap": 0.4 },
+        { "say": "为什么两瓶液体相遇，会让人吸入有害气体？", "sub": "为什么两瓶液体相遇，会让人吸入有害气体？", "gap": 0.0 }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "reaction",
+        "chapter": "从液体到空气",
+        "fallback": { "type": "flow", "props": { "heading": "定性示意 · 不要混用", "nodes": [{"id":"a","icon":"液","label":"次氯酸钠遇酸","x":500,"y":110},{"id":"b","icon":"气","label":"生成氯气","x":500,"y":470},{"id":"c","icon":"呼","label":"吸入伤呼吸道","x":500,"y":830}], "links": [{"from":"a","to":"b","label":"发生反应","at":1},{"from":"b","to":"c","label":"进入空气","at":2}] } }
+      },
+      "cues": [
+        { "say": "八肆里的消毒成分叫次氯酸钠，酸性洁厕剂里含酸。", "sub": "84的消毒成分：次氯酸钠。酸性洁厕剂：含酸。", "gap": 1.0 },
+        { "say": "次氯酸钠溶液遇到酸，会发生化学反应，生成氯气。", "sub": "次氯酸钠溶液遇酸，发生化学反应，生成氯气。", "gap": 1.3 },
+        { "say": "氯气从液体逸出，进入周围空气；你吸进去，可能刺激呼吸道，严重时损伤肺。", "sub": "氯气逸出进入空气。吸入可能刺激呼吸道，严重时损伤肺。", "gap": 1.3 }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "exposure",
+        "chapter": "先离开污染处",
+        "fallback": { "type": "flow", "props": { "heading": "误混先离开", "nodes": [{"id":"a","icon":"离","label":"离开污染处","x":500,"y":180},{"id":"b","icon":"气","label":"到新鲜空气处","x":500,"y":500},{"id":"c","icon":"助","label":"呼吸困难求助","x":500,"y":820}], "links": [{"from":"a","to":"b","at":0},{"from":"b","to":"c","at":0}] } }
+      },
+      "cues": [
+        { "say": "如果误混，先离开到新鲜空气处，别凑近闻、别停留处理；呼吸困难立即求助。", "sub": "误混先离开，到新鲜空气处。别凑近闻或停留处理，呼吸困难立即求助。", "gap": 1.0 },
+        { "say": "伤害有多重，要看空气里氯气的浓度，以及吸入的时间。", "sub": "伤害程度与空气中氯气浓度、吸入时间有关。", "gap": 1.0 },
+        { "say": "预防时还要留意残留：用过一种又加另一种，也可能让八四和酸性洁厕剂相遇。", "sub": "预防时也要留意残留。接连使用，也可能让84和酸性洁厕剂相遇。", "gap": 1.0 }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": { "text": "别让它们混用\n风险也在*空气里*", "moment": "moment", "motif": "rings" },
+      "cues": [
+        { "say": "下次你刷马桶，先看标签，别让八肆和酸性洁厕剂混用，风险不只在液体里。", "sub": "下次刷马桶先看标签。84别和酸性洁厕剂混用，风险不只在液体里。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.2283, "type": "tap", "amp": 0.06 },
+    { "scene": 1, "cue": 0, "at": 0.3632, "type": "click", "amp": 0.06 },
+    { "scene": 1, "cue": 1, "at": 0.7852, "type": "pop", "amp": 0.06 },
+    { "scene": 1, "cue": 2, "at": 0.1487, "type": "sweep", "amp": 0.05 },
+    { "scene": 2, "cue": 0, "at": 0.1595, "type": "whoosh", "amp": 0.06 },
+    { "scene": 2, "cue": 1, "at": 0.5766, "type": "tick", "dur": 0.8, "amp": 0.04 },
+    { "scene": 2, "cue": 2, "at": 0.2064, "type": "tap", "amp": 0.06 }
+  ]
+}
