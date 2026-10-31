@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-31",
+  "title": "不粘锅掉的涂层，吃下去就会中毒吗？",
+  "publishTitle": "不粘锅掉了涂层，少量误食和空锅过热要分开看",
+  "tag": "锅里的两种风险",
+  "origin": "日常",
+  "lane": "辟谣·吃的",
+  "why": "用户撤下鸡肉及面包题后明确要求厨房相关、有争议的新题，并在独立选题复核后确认制作。实际争论是把少量偶然误食直接当作中毒，与借此继续用明显剥落的锅。独立选题四问②③④过、①严格不过，不宣称全民高频或当前热搜。当前实际制作顺序phone-recent-apps数码→magnetic-stainless-v2材料→本期厨房，鸡肉和面包均撤下，未来日期目录不当作最近发布。",
+  "field": "厨房",
+  "principle": "合格锅具常见PTFE涂层的少量普通颗粒偶然误食，因材料惰性、不被消化而排出，预计不会造成健康损害；不同于空锅过热使涂层分解释放有害气体。少量误食的结论不能推广至全部涂层和所有粒径，也不能作为继续使用明显开裂剥落锅具的理由。",
+  "keywords": ["不粘锅", "聚四氟乙烯", "PTFE", "涂层剥落", "颗粒误食", "过热分解"],
+  "look": "collage",
+  "art": "cutout",
+  "theme": "forest",
+  "mood": "curious",
+  "music": {"groove": "shuffle"},
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "洗不粘锅时拿起锅看内壁，发现一小片涂层已经剥落，担心掉进菜里的碎屑吃下去就会中毒。",
+  "cover": {
+    "title": "不粘锅掉涂层\n吃下去*有毒*吗？",
+    "style": "band",
+    "draw": "cover",
+    "hi": "#FFE070"
+  },
+  "sources": [
+    {"title":"BfR：No adverse health effects to be expected from cookware with PTFE non-stick coating（2025-07-02；普通脱落颗粒偶然误食、不被消化而原样排出；过热可放出不可见有害气体）","url":"https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/selected-questions-and-answers-on-cookware-ovenware-and-frying-pans-with-a-non-stick-coating-made-of-ptfe"},
+    {"title":"科普中国·科学辟谣／钟凯：不粘锅掉漆了，会不会有毒？（2019-10-29；仅采用聚四氟乙烯大分子不被消化而排出的交叉说明，不沿用磨损可继续用等旧建议）","url":"https://piyao.kepuchina.cn/h5/rumordetail?id=RJwM"},
+    {"title":"市场监管总局：食品相关产品选购和使用提示（不粘锅段：肉眼可见开裂脱落立即更换，切忌干烧）","url":"https://www.samr.gov.cn/zljds/xfzn/art/2023/art_a07d4830f9b14af7bff1835eaa5c02a6.html"},
+    {"title":"Health Canada：The safe use of cookware and bakeware（避免空锅预热、高温及厨房通风）","url":"https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html"},
+    {"title":"Singapore Food Agency：Safe Practices for Non-Stick Pans（损伤锅具更换、持续微纳颗粒暴露不应被少量普通颗粒结论覆盖）","url":"https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/safe-practices-for-non-stick-pans"}
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {"style":"cold","moment":"moment","showTitle":false,"kicker":"每日一问","title":"掉进菜里，就会中毒吗？","motif":"particles"},
+      "cues": [
+        {"say":"吃到涂层碎屑，不等于中毒。","sub":"吃到涂层碎屑，\n不等于中毒。"},
+        {"say":"你洗不粘锅，发现涂层掉了一块。掉进菜里吃下去，就会中毒吗？","sub":"你发现不粘锅掉涂层，\n吃下去就会中毒吗？"}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name":"flakes",
+        "chapter":"跟着碎屑走",
+        "fallback":{"type":"flow","props":{"heading":"仅指少量普通PTFE碎屑偶然误食","nodes":[{"id":"p","icon":"锅","label":"普通涂层颗粒","x":500,"y":150},{"id":"g","icon":"消","label":"不被消化","x":500,"y":500},{"id":"o","icon":"出","label":"随粪便排出","x":500,"y":850}],"links":[{"from":"p","to":"g","at":0},{"from":"g","to":"o","at":1}]}}
+      },
+      "cues": [
+        {"say":"这里说的是合格锅具常见的聚四氟乙烯涂层，偶然误食少量肉眼可见的碎屑。","sub":"仅指合格锅具常见的PTFE涂层，\n偶然误食少量可见碎屑。"},
+        {"say":"这种材料不容易发生反应。颗粒不被消化，会随粪便排出，所以少量误食不等于中毒。","sub":"颗粒不被消化，会随粪便排出；\n少量误食不等于中毒。","gap":0.8},
+        {"say":"这不代表破锅还能继续用。明显开裂、剥落，仍应停用更换。","sub":"涂层明显开裂、剥落，\n仍应停用更换。","gap":0.8}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name":"heat",
+        "chapter":"不是同一回事",
+        "fallback":{"type":"flow","props":{"heading":"别空锅过热，也别继续用脱皮锅","nodes":[{"id":"h","icon":"热","label":"空锅过热","x":500,"y":150},{"id":"d","icon":"解","label":"涂层可能分解","x":500,"y":500},{"id":"a","icon":"气","label":"可能释放有害气体","x":500,"y":850}],"links":[{"from":"h","to":"d","at":0},{"from":"d","to":"a","at":0}]}}
+      },
+      "cues": [
+        {"say":"即使涂层完好，也别空锅过热：涂层可能分解，释放有害气体，和吞入固体碎屑不同。","sub":"即使涂层完好，也别空锅过热；\n有害气体与固体碎屑不同。"},
+        {"say":"气体未必看得见，不能靠冒不冒烟判断安全。","sub":"气体未必看得见，\n不能靠冒不冒烟判断安全。"},
+        {"say":"少量偶然误食的结论，不能当成所有涂层、所有颗粒都安全。","sub":"少量可见碎屑偶然误食的结论，\n不能推广到所有涂层、所有颗粒。","gap":0.7}
+      ]
+    },
+    {
+      "type":"statement",
+      "transition":"wipe",
+      "props":{"text":"少量误食≠中毒\n明显剥落*就换锅*","moment":"moment","motif":"particles"},
+      "cues":[
+        {"say":"下次你发现锅掉皮：少量误吃这种涂层不等于中毒，但明显剥落，就换锅。","sub":"少量误吃这种涂层≠中毒；\n明显剥落，就换锅。"}
+      ]
+    }
+  ],
+  "sfx":[
+    {"scene":0,"cue":0,"at":0.55,"type":"tap","amp":0.07},
+    {"scene":1,"cue":0,"at":0.32,"type":"rise","dur":0.6,"amp":0.055},
+    {"scene":1,"cue":1,"at":0.76,"type":"sweep","amp":0.055},
+    {"scene":1,"cue":2,"at":0.83,"type":"thud","amp":0.065},
+    {"scene":2,"cue":0,"at":0.38,"type":"tick","dur":0.6,"every":0.2,"amp":0.045},
+    {"scene":2,"cue":1,"at":0.18,"type":"click","amp":0.06},
+    {"scene":2,"cue":2,"at":0.4,"type":"pop","amp":0.055}
+  ]
+}
