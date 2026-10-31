@@ -232,5 +232,5 @@ tools/build.sh episodes/<id>
 - 不发布、不上传、不登录、不替用户发消息、不花钱。
 - 无人值守时不提问，按本文默认做法处理并在汇报里写明。手动运行时，`docs/more/given-topic.md` 里说要停下来的情况照常停下来问。
 - git 只通过 `tools/snapshot.sh`；不自己 `git push`、不重试或强推、不改远程、不 `git reset` / `git checkout` 丢弃改动、不改写历史。
-- 只用 `tools/assets.mjs` 取公开授权素材，不下载别的。回听模型没有就跳过，不替用户装。
+- 只用 `tools/assets.mjs` 取公开授权素材，不下载别的。`tools/hot.mjs` 只读公开榜单的文字，不存文件。回听模型没有就跳过，不替用户装。
 - 找不到合格选题才自由发挥。构建连续失败时停下，把错误原样汇报，不硬凑一支。
