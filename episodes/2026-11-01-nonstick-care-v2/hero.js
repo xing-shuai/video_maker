@@ -61,8 +61,10 @@
   const routePts=[[340,701],[510,750],[711,838],[586,926],[361,1004],[504,1105],[709,1193]];
   function pathAt(p){const q=clamp(p)*(routePts.length-1),i=Math.min(routePts.length-2,Math.floor(q)),v=q-i;return [lerp(routePts[i][0],routePts[i+1][0],v),lerp(routePts[i][1],routePts[i+1][1],v)];}
   function route(){ctx.save();ctx.lineJoin='round';ctx.lineCap='round';ctx.beginPath();routePts.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=mix(COL.blue,COL.bg,.65);ctx.lineWidth=101;ctx.stroke();ctx.strokeStyle=COL.panel;ctx.lineWidth=72;ctx.stroke();ctx.restore();arrow(710,1220,710,1272,COL.blue,7,1,18);}
-  HERO.damage=S=>{
-    const stage=S.cues.reduce((n,c,i)=>S.t>=c.t0?i:n,0),u=S.t-S.cues[stage].t0;
+  // 短段合成保持同一讲解顺序；cueOffset只映射原画面步骤。局部保音高节奏处理记录在build/pacing-normalization.json。
+  HERO.damage=original=>{
+    const offset=original.props.cueOffset||0,S={...original,W:(i,...args)=>original.W(i-offset,...args)};
+    const local=S.cues.reduce((n,c,i)=>S.t>=c.t0?i:n,0),stage=local+offset,u=S.t-S.cues[local].t0;
     if(stage===0){
       L('先看不粘表面',540,315,46);pan(494,640,.73,-.45,false,1,Math.sin(u*.7)*12);
       line(603,625,770,916,COL.ink,3,.5,[8,8]);section(160,1065,760,false);
@@ -78,7 +80,7 @@
       L('更换是在处理损坏',540,315,44);damagePair(S);
     }else if(stage===3){
       L('只说少量、偶然误食',540,315,43);pan(334,483,.42,-.44,true);flake(768,490,1.2,.1);
-      L('PTFE',773,411,38);L('去向示意',770,571,34,COL.blue);route();
+      L('PTFE',773,411,38);L('消化道示意',770,571,34,COL.blue);route();
       const p=E.io(S.W(3,'少量',5.6)),exit=E.io(S.W(3,'排出',.55)),[x,y]=pathAt(p);
       flake(lerp(x,710,exit),lerp(y,1272,exit),.95,-.13);
       fade(S.W(3,'不被消化',.3),()=>L('不被消化',225,906,36));fade(S.W(3,'排出',.3),()=>L('原样排出',471,1265,37,COL.blue));
@@ -105,8 +107,9 @@
   }
   function water(x,y,t,a=1){fade(a,()=>{for(let i=0;i<5;i++){const q=(t*.65+i*.2)%1;line(x+i*12,y+q*150,x+i*12,y+q*150+34,COL.blue,5,.8);}});}
   function tool(x,y,k,r,wood=true){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.scale(k,k);fillR({x:-15,y:-198,w:30,h:168},wood?COL.sun:STEEL,13);oval(0,-170,4,8,COL.bg);ctx.beginPath();ctx.moveTo(-19,-45);ctx.lineTo(-54,17);ctx.bezierCurveTo(-58,29,58,29,54,17);ctx.lineTo(19,-45);ctx.closePath();ctx.fillStyle=wood?COL.sun:STEEL;ctx.fill();for(let i=-1;i<=1;i++)line(i*22,-8,i*25,11,COL.ink,3,.6);ctx.restore();}
-  HERO.care=S=>{
-    const stage=S.cues.reduce((n,c,i)=>S.t>=c.t0?i:n,0),u=S.t-S.cues[stage].t0;
+  HERO.care=original=>{
+    const offset=original.props.cueOffset||0,S={...original,W:(i,...args)=>original.W(i-offset,...args)};
+    const local=S.cues.reduce((n,c,i)=>S.t>=c.t0?i:n,0),stage=local+offset,u=S.t-S.cues[local].t0;
     if(stage===0){
       L('与掉皮不同：另防过热',540,315,42);const heat=1-E.io(S.W(0,'中小火',1.2));stove(S,.18+heat*.65);pan(508,728,.79,-.32,false,1,Math.sin(u*.7)*8);
       L('完好锅也要防',540,441,39,COL.hot);no(847,1234,.85);L('不空烧',738,1237,38,COL.hot);
