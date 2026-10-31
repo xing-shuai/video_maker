@@ -19,6 +19,9 @@ episode.json + hero.js
    │  tools/blind.py      盲评用的图包：封面、前两秒、每句一帧，交给一个没看过稿子的子任务看
    ▼
 episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
+   │  tools/remote.sh deliver  验收后把成片移到 192.168.200.112:/home/xingshuai/Videos，本地不留
+   ▼
+/home/xingshuai/Videos/每日一问_<id>_<发布标题>.mp4
 ```
 
 ## 风格匹配表
@@ -179,7 +182,7 @@ node tools/audio.mjs --sampler
 ```
 
 会在 `demo/sound/` 生成每种律动（鼓型和节奏感觉）、每种情绪各一段和全部音效一条的 mp3，加一份对照表。某种律动、情绪或乐器不好听，从 `tools/audio.mjs` 的 `GROOVES` / `MOODS` 里删掉即可。
-只想给已经出好的片子换声音：`tools/build.sh episodes/<id> --audio`。
+只想给已经出好的片子换声音：`tools/build.sh episodes/<id> --audio`。片子已移到 GPU 主机时它会自动取回，换完再跑一次 `tools/remote.sh deliver episodes/<id>`。
 
 ## 素材和授权
 

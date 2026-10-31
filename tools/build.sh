@@ -15,6 +15,7 @@ renice -n 15 -p $$ >/dev/null 2>&1 || true
 
 if [[ "${2:-}" == "--audio" ]]; then
   NAME=$(node tools/topics.mjs --filename "$EP")
+  [[ -n "$(ls "$EP"/out/*.mp4 2>/dev/null)" || ! -f "$EP/out/delivered.txt" ]] || tools/remote.sh fetch "$EP"
   FILM=$(ls "$EP"/out/*.mp4 2>/dev/null | head -1)
   [[ -n "$FILM" ]] || { echo "no finished film in $EP/out: run a full build first"; exit 1; }
   tools/remote.sh tts "$EP"

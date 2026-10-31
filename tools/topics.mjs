@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // the finished film: out/video.mp4, or whatever name it was given afterwards
-const hasFilm = dir => fs.existsSync(dir) && fs.readdirSync(dir).some(f => f.endsWith('.mp4'));
+const hasFilm = dir => fs.existsSync(dir) && fs.readdirSync(dir).some(f => f.endsWith('.mp4') || f === 'delivered.txt');
 // engine/calendar.json "evergreen": { field: [topics] } — fallback topics; the keys are the field names
 const calendar = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'engine/calendar.json'), 'utf8'));
 export function topicBank() {

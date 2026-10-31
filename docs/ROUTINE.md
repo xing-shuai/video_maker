@@ -216,11 +216,13 @@ tools/build.sh episodes/<id>
 - 从成片抽 2–3 帧，确认不是黑屏或错位。
 - `out/封面.png` 和预检时一致。
 
-成片在 `out/<发布标题>.mp4`，不改名、不另存副本。出片后换标题：`mv` 改文件名，同步改 `publishTitle` 和 `publish.md`，不用重渲。
+成片在 `out/<发布标题>.mp4`，不改名、不另存副本，第 7 步最后才移走。出片后换标题：`mv` 改文件名，同步改 `publishTitle` 和 `publish.md`，不用重渲。
 
 ## 7. 交付
 
-**先读 `docs/more/publish.md`**，照它做：写 `out/publish.md` → 在 `episodes/index.md` 末尾追加一行 → `tools/snapshot.sh "episode <id>: <题目>"` → 按清单汇报。
+**先读 `docs/more/publish.md`**，照它做：写 `out/publish.md` → 在 `episodes/index.md` 末尾追加一行 → `tools/snapshot.sh "episode <id>: <题目>"` → `tools/remote.sh deliver episodes/<id>` → 按清单汇报。
+
+`deliver` 把成片移到 `192.168.200.112:/home/xingshuai/Videos/每日一问_<id>_<发布标题>.mp4`，校验一致后删除本地原片，封面留在本地。必须看到 `DELIVERED` 才算交付；失败时本地成片保留，把错误写进汇报。之后换标题或重新出片，都要再跑一次 `deliver`，它会替换这一期的旧片。
 
 ## 边界
 

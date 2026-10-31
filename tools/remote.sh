@@ -3,6 +3,9 @@
 #   tools/remote.sh tts episodes/<id> [--redo s1c2 ...]    voice the lines there, bring the clips back
 #   tools/remote.sh listen episodes/<id>                   listen back there, bring listen.json back
 #   tools/remote.sh check                                  can narration run? (tools/doctor.sh)
+#   tools/remote.sh deliver episodes/<id>                  move the finished film to $VIDEO_DIR there, last step of a run
+#   tools/remote.sh fetch episodes/<id>                    bring a delivered film back to out/ (build.sh --audio)
+# deliver removes the film here only after its checksum matches there, and leaves out/delivered.txt with where it went.
 # tts.py and listen.py run unchanged in $VOICE_DIR on $VOICE_HOST, in build/voice/<id> (not tracked), with the tools
 # and voices sent from here first, so both machines always run the same code. Only text goes up, only audio comes back.
 set -euo pipefail
@@ -18,7 +21,35 @@ if [[ "$TOOL" == check ]]; then
     .venv/bin/python -c "from faster_whisper import WhisperModel as M; import pypinyin; M(\"small\", device=\"cpu\", compute_type=\"int8\", local_files_only=True)" 2>/dev/null && echo listen || true'
   exit 0
 fi
-[[ "$TOOL" == tts || "$TOOL" == listen ]] || { echo "unknown tool $TOOL: use tts, listen or check"; exit 1; }
+if [[ "$TOOL" == deliver || "$TOOL" == fetch ]]; then
+  EP=${2:?usage: tools/remote.sh $TOOL episodes/<id>}
+  EP=${EP%/}
+  VIDEOS=${VIDEO_DIR:-/home/xingshuai/Videos}
+  MARK=$EP/out/delivered.txt
+  if [[ "$TOOL" == fetch ]]; then
+    [[ -f "$MARK" ]] || { echo "not delivered: no $MARK"; exit 1; }
+    FAR=$(cat "$MARK")
+    rsync -as "$HOST:$FAR" "$EP/out/$(basename "$FAR")"
+    echo "FETCHED $EP/out/$(basename "$FAR")"
+    exit 0
+  fi
+  FILM=$(ls "$EP"/out/*.mp4 2>/dev/null | head -1)
+  [[ -n "$FILM" ]] || { echo "no finished film in $EP/out"; exit 1; }
+  PREFIX=每日一问_$(basename "$EP")_
+  NAME=$(basename "$FILM")
+  [[ "$NAME" == "$PREFIX"* ]] || NAME=$PREFIX$NAME             # a fetched film already carries it
+  FAR=$VIDEOS/$NAME
+  rsync -as "$FILM" "$HOST:$FAR"
+  HERE=$(sha256sum < "$FILM")
+  THERE=$(ON "sha256sum < $(printf %q "$FAR")")
+  [[ "$HERE" == "$THERE" ]] || { echo "DELIVER FAILED: checksums differ, $FILM stays here"; exit 1; }
+  ON "for f in $(printf %q "$VIDEOS/$PREFIX")*.mp4; do [[ \"\$f\" == $(printf %q "$FAR") ]] || rm -- \"\$f\"; done"   # a rebuild replaces this episode's older film
+  rm -f "$EP"/out/*.mp4
+  printf '%s\n' "$FAR" > "$MARK"
+  echo "DELIVERED $HOST:$FAR"
+  exit 0
+fi
+[[ "$TOOL" == tts || "$TOOL" == listen ]] || { echo "unknown tool $TOOL: use tts, listen, check, deliver or fetch"; exit 1; }
 EP=${2:?usage: tools/remote.sh tts|listen episodes/<id> [--redo ...]}
 EP=${EP%/}
 shift 2
