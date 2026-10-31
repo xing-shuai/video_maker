@@ -1,0 +1,76 @@
+{
+  "date": "2026-11-12",
+  "title": "洗衣机真比马桶还脏吗？",
+  "publishTitle": "同一圈洗衣机胶条，下半截的细菌比上半截多了快三百倍",
+  "tag": "天天在用",
+  "origin": "日常",
+  "lane": "辟谣·家务",
+  "why": "洗衣机人人每周都用，“洗衣机比马桶还脏”流传很广；入冬换洗被罩和厚衣服，洗衣机用得更勤。过了选题四问，今天百度热搜没有能自然接上的生活热点，不贴热点。计划 2026-11-12 发布，排在已有往期之后。",
+  "field": "生物",
+  "principle": "滚筒洗衣机里的细菌集中在水流不走的地方：同一圈门胶条，上半截水很快流干，下半截褶皱存水，加上衣物带来的皮屑污垢，德国 10 台机器的平均菌数相差近 280 倍；所以让机器晾干比纠结“比马桶脏”更有用。",
+  "keywords": ["洗衣机", "门胶条", "细菌", "马桶", "滚筒洗衣机", "晾干"],
+  "look": "cream",
+  "art": "flat",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": { "groove": "shuffle" },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "晾好刚洗完的衣服，你顺手把洗衣机的门关上。",
+  "next": "波轮洗衣机的内外筒夹层，到底要不要拆开洗？",
+  "cover": {
+    "title": "洗衣机门胶条\n真比马桶脏？",
+    "layout": "card",
+    "draw": "cover",
+    "card": { "head": "洗衣机门胶条", "big": "近300倍", "note": "下半截比上半截多" },
+    "style": "block"
+  },
+  "sources": [
+    { "title": "Jacksch et al. 2021, Microorganisms 9(5):905：德国 10 台家用滚筒洗衣机，门胶条上部约 111 CFU/cm²，下部约 3.1×10⁴ CFU/cm²；上部低可能因水很快流走；建议不用时开门晾干，定期清洁洗衣液盒和胶条下部", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8146927/" },
+    { "title": "Whitehead et al. 2025, Frontiers in Microbiology：美国 10 户，无菌毛巾洗后平均约 6 log10 CFU/条，未检出最高致病等级，健康人风险低，免疫力低下者可能需要额外注意（部分作者任职于 Reckitt）", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12575129" },
+    { "title": "Jacksch et al. 2020, Microbial Ecology：13 台洗衣机的细菌群落随采样部位而不同，建议定期清洁接触衣物的部件", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7022543/" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "showTitle": false, "title": "洗衣机真比\n马桶还脏吗？", "motif": "rings" },
+      "cues": [
+        { "say": "同一圈洗衣机门胶条，下半截的细菌，比上半截多了快三百倍。", "sub": "同一圈洗衣机门胶条，下半截的细菌，比上半截多了快 300 倍", "gap": 0.3 },
+        { "say": "你天天关的这扇门后面，真比马桶还脏吗？", "gap": 0.4 }
+      ] },
+    { "type": "hero", "transition": "zoom", "props": { "name": "seal", "chapter": "同一圈胶条",
+      "fallback": { "type": "stat", "props": { "heading": "同一圈*门胶条*", "value": 31000, "prefix": "约 ", "unit": "个/cm²", "caption": "下半截的细菌", "note": "上半截约 110 个；10 台滚筒机的平均" } } },
+      "cues": [
+        { "say": "比马桶脏这句话，我们没查到靠谱的对比，先别信。" },
+        { "say": "查得到的，是德国研究者测的十台滚筒机。", "sub": "查得到的，是德国研究者测的 10 台滚筒机" },
+        { "say": "胶条上半截，每平方厘米一百多个细菌；下半截，大约三万个。", "sub": "胶条上半截，每平方厘米 100 多个细菌；下半截，大约 3 万个", "gap": 0.5 },
+        { "say": "同一块橡胶，差别只在一件事：水往下流。", "gap": 0.4 },
+        { "say": "上半截很快流干了，下半截的褶皱里，总存着一点水。", "gap": 0.3 },
+        { "say": "皮屑和污垢也留在这儿，细菌有水有吃的，就住下了。", "gap": 0.4 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "cloth", "chapter": "沾到衣服吗",
+      "fallback": { "type": "stat", "props": { "heading": "*无菌毛巾*洗一遍", "value": 100, "unit": "万个", "prefix": "约 ", "caption": "每条带上的细菌", "note": "美国 10 户的小研究" } } },
+      "cues": [
+        { "say": "洗出来的衣服会沾上吗？美国一项小研究里，测试用的无菌毛巾洗一遍，每条带上上百万个细菌。", "sub": "衣服会沾吗？无菌测试毛巾洗一遍，每条带上上百万个细菌", "gap": 0.4 },
+        { "say": "不过研究者没检出高致病的种类，认为健康人风险很低；免疫力很低的人要多上心。", "sub": "没检出高致病种类，健康人风险低；免疫力很低的人要多上心", "gap": 0.4 }
+      ] },
+    { "type": "statement", "transition": "iris", "props": { "text": "别急着关门\n*让它晾干*", "moment": "moment" },
+      "cues": [
+        { "say": "马桶不用比。下次你洗完别急着关门：敞开门和洗衣液盒，擦擦胶条褶皱，让它晾干，研究者就是这么建议的。", "sub": "马桶不用比。下次洗完别急着关门，敞开门和洗衣液盒，擦胶条晾干", "gap": 0.6 }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.2, "type": "bubble", "n": 3 },
+    { "scene": 0, "cue": 1, "at": 0.3, "type": "stamp" },
+    { "scene": 1, "cue": 2, "at": 0.15, "type": "pop" },
+    { "scene": 1, "cue": 2, "at": 0.62, "type": "count", "n": 8, "dur": 1.6, "amp": 0.06 },
+    { "scene": 1, "cue": 3, "at": 0.72, "type": "sweep", "dur": 1.1, "amp": 0.08 },
+    { "scene": 1, "cue": 4, "at": 0.6, "type": "bubble", "n": 4 },
+    { "scene": 1, "cue": 5, "at": 0.65, "type": "bloom" },
+    { "scene": 2, "cue": 0, "at": 0.35, "type": "pour", "dur": 1.4, "amp": 0.08 },
+    { "scene": 2, "cue": 0, "at": 0.62, "type": "pop" },
+    { "scene": 2, "cue": 1, "at": 0.1, "type": "success" },
+    { "scene": 3, "cue": 0, "at": 0.12, "type": "click" }
+  ]
+}
