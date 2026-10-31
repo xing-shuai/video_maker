@@ -149,9 +149,7 @@ tools/build.sh demo/showcase
 
 ### 5. 定时任务
 
-定时任务存在 Claude 桌面应用里，不在仓库里。在新机器的 Claude 里打开这个项目目录，新建一个每天定时的任务（现在用的是 17:00），
-提示词用 `docs/TASK_PROMPT.md` 分隔线之后的全部内容（它只是调用 `make-episode` 技能）。项目路径不是
-`/home/xingshuai/Code/python/video_maker` 的话，改提示词里的路径。建好后先手动运行一次，把它需要的工具权限批准掉。
+定时任务存在 Claude 桌面应用里，不在仓库里。现在是每天本机 10:00 做一期，提示词在 `docs/TASK_PROMPT.md` 分隔线之后，换机器时照它重建。应用要开着才会运行。
 
 ### 注意
 
