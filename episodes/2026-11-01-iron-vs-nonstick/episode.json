@@ -1,0 +1,116 @@
+{
+  "date": "2026-11-01",
+  "title": "铁锅比不粘锅更好吗？",
+  "publishTitle": "选铁锅还是不粘锅，先看你常做什么菜",
+  "tag": "选锅",
+  "origin": "日常",
+  "why": "用户指定本轮第二期“铁锅比不粘锅好吗”，在75秒保养篇完全验收、存档和三附件交付后顺序启动，本期默认60秒。将宽泛优劣收窄到无涂层铁锅和常见PTFE锅的家常烹调用途与养护取舍，不作营养/健康万能排名。建议排期2026-11-01，仅记录不自动发布。连续厨房为用户指定；上一期是已掉皮的处置及完好涂层维护，本期是不同功能表面和使用习惯的选择，少量误食/损伤清单只保留必要一句边界，不重讲。实际最近第一期memo/doodle/ice/warm/bossa，再前collage/cutout/forest/curious/shuffle，未来日期样本不当实际最新。",
+  "field": "厨房",
+  "principle": "常见PTFE锅靠涂层减少黏附，适合中小火少油烹调但要避免空烧过热；无涂层铁锅没有这层现成的防粘表面，煎蛋更依赖火候、用油和锅面养护，也没有PTFE涂层过热分解的顾虑，通常更适合较高温快炒，但用后需擦干防锈。没有全面更好，按菜式和愿意投入的养护选择；不把铸铁与薄铁锅的热惯性混为一谈，不单教养锅化学。", 
+  "keywords": ["铁锅", "选锅", "锅面养护", "锅面状态", "烹调方式", "PTFE"],
+  "allowRepeat": true,
+  "targetSeconds": 60,
+  "look": "kraft",
+  "art": "sketch",
+  "theme": "mint",
+  "mood": "bright",
+  "music": {"groove": "clave"},
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "准备做早饭时，你站在厨房灶台前拿起铁锅，看着粘住的一点蛋白，又望向旁边的不粘锅，犹豫下一次煎蛋该用哪口。",
+  "cover": {
+    "title": "铁锅比不粘锅\n*更好吗*？",
+    "layout": "vs",
+    "sides": ["无涂层铁锅", "常见PTFE锅"],
+    "marks": ["?", "?"],
+    "style": "outline",
+    "draw": "cover",
+    "colors": ["#D95E30", "#207E8A"],
+    "hi": "#FFD567"
+  },
+  "sources": [
+    {"title": "BfR FAQ PTFE cookware（2025-07-02，减少黏附与低脂烹调、正确使用及避免过热边界）", "url": "https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/selected-questions-and-answers-on-cookware-ovenware-and-frying-pans-with-a-non-stick-coating-made-of-ptfe/"},
+    {"title": "Singapore Food Agency: Safe Practices for Non-Stick Pans（中低火，较高热用无涂层金属锅，具体使用要求）", "url": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/safe-practices-for-non-stick-pans"},
+    {"title": "Harold McGee, On Food and Cooking: Seasoning Cast Iron and Carbon Steel（油脂受热氧化交联形成保护层）", "url": "https://app.ckbk.com/reference/food00011c14s001e004se005se001/seasoning-cast-iron-and-carbon-steel"},
+    {"title": "Virginia Tech food scientist dispels the myths behind cast iron pan use（2024，油脂反应保护层、防锈、擦干与火候；不采用纯铁/无限健康保证等过度表述）", "url": "https://news.vt.edu/articles/2024/08/cast-iron-myths.html"},
+    {"title": "C&EN: Periodic Graphics — The chemistry of cast-iron cookware（2024-09-24勘误：聚合层是否完整解释不粘未获确证，故不把它当本片已证实因果）", "url": "https://cen.acs.org/food/food-science/Periodic-Graphics-chemistry-cast-iron/102/i9"},
+    {"title": "Health Canada: The safe use of cookware and bakeware（按厂商预期用途/说明，PTFE不空烧不过热，未涂覆铸铁不长期煮放酸食）", "url": "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html"}
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {"style": "cold", "moment": "moment", "showTitle": false, "kicker": "每日一问", "title": "铁锅就比不粘锅*好吗*？", "motif": "particles"},
+      "cues": [
+        {"say": "铁锅，也可能把蛋粘住。", "sub": "铁锅，也可能把蛋粘住。"},
+        {"say": "你准备煎蛋，又在铁锅和不粘锅之间犹豫：铁锅真的更好吗？", "sub": "你准备煎蛋，\n铁锅真的比不粘锅更好吗？"}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "curtain",
+      "props": {
+        "name": "surfaces", "chapter": "先看表面",
+        "fallback": {"type": "flow", "props": {
+          "heading": "表面不同，用法不同",
+          "nodes": [
+            {"id":"ptfe","icon":"锅","label":"常见PTFE锅","x":280,"y":150},
+            {"id":"coat","icon":"层","label":"涂层减少黏附","x":280,"y":440},
+            {"id":"iron","icon":"锅","label":"无涂层铁锅","x":720,"y":150},
+            {"id":"film","icon":"油","label":"养护保护表面","x":720,"y":440},
+            {"id":"choose","icon":"选","label":"按用途选择","x":500,"y":820}
+          ],
+          "links": [
+            {"from":"ptfe","to":"coat","at":1},
+            {"from":"iron","to":"film","at":2},
+            {"from":"coat","to":"choose","at":3},
+            {"from":"film","to":"choose","at":3}
+          ]
+        }}
+      },
+      "cues": [
+        {"say": "这里比较无涂层铁锅，和常见的聚四氟乙烯涂层锅，差别先看表面。", "sub": "无涂层铁锅，对比常见PTFE锅；\n差别先看表面。", "gap": 0.8},
+        {"say": "不粘锅靠涂层减少黏附，中小火少油煎蛋通常更省事；但别空烧、别过热。", "sub": "PTFE涂层减少黏附，中小火少油；\n别空烧、别过热。", "gap": 0.7},
+        {"say": "铁锅没有这层现成的涂层。煎蛋顺不顺，更依赖火候、用油和锅面养护。", "sub": "铁锅煎蛋顺不顺，\n更依赖火候、用油和锅面养护。", "gap": 0.8},
+        {"say": "没有聚四氟乙烯涂层，也就不用顾及它过热分解，所以铁锅通常更适合较高温快炒。", "sub": "不必顾及PTFE涂层过热分解；\n铁锅通常更适合较高温快炒。", "gap": 0.6}
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "wipe",
+      "props": {
+        "name": "choice", "chapter": "用途与养护",
+        "fallback": {"type":"compare", "props": {
+          "heading":"先选常做的菜",
+          "left":{"label":"快炒 · 愿意养","title":"无涂层铁锅","draw":"iron_use","tone":"neutral"},
+          "right":{"label":"煎蛋 · 图省心","title":"常见PTFE锅","draw":"coated_use","tone":"neutral"},
+          "verdict":"按用途和养护取舍"
+        }}
+      },
+      "cues": [
+        {"say": "但铁锅也别长时间空烧，用后要擦干防锈。常快炒、愿意养锅，你可以选它。", "sub": "铁锅也别长时间空烧，用后擦干；\n常快炒、愿意养锅，可以选它。", "gap": 0.6},
+        {"say": "少油煎蛋图省心，通常选不粘锅；两种锅都要按各自说明使用。", "sub": "少油煎蛋图省心，通常选不粘锅；\n都要按各自说明使用。", "gap": 0.7}
+      ]
+    },
+    {
+      "type": "statement", "transition": "push",
+      "props": {"text": "先看常做的菜\n再看*愿不愿养*", "moment": "moment", "motif": "particles"},
+      "cues": [
+        {"say": "下次你选锅，先想常做什么菜、愿不愿意养护，而不是认定铁锅全面更好。", "sub": "下次选锅，先看用途和养护；\n不是铁锅就全面更好。"}
+      ]
+    }
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0.5,"type":"tap","amp":0.06},
+    {"scene":1,"cue":0,"at":0.874,"type":"sweep","amp":0.055},
+    {"scene":1,"cue":1,"at":0.1976,"type":"whoosh","amp":0.05},
+    {"scene":1,"cue":1,"at":0.8089,"type":"click","amp":0.05},
+    {"scene":1,"cue":2,"at":0.629,"type":"bloom","amp":0.06},
+    {"scene":1,"cue":2,"at":0.8843,"type":"chime","amp":0.06},
+    {"scene":1,"cue":3,"at":0.8881,"type":"tick","dur":0.5,"amp":0.04},
+    {"scene":2,"cue":0,"at":0.4179,"type":"whoosh","amp":0.05},
+    {"scene":2,"cue":1,"at":0.05,"type":"ding","amp":0.05}
+  ]
+}
