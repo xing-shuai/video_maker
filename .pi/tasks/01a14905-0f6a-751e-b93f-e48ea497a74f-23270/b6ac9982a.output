@@ -1,0 +1,26 @@
+engine=qwen  voice=longwan_v3.1  8 cues  258 chars  speech 49.3s  film ≈ 56.1s (target 60s)
+film file: 秒针没停，你为什么觉得它卡了一下.mp4
+interact: 
+visual budget: hero 68%  visual 81%  text-only 0%
+format portrait 1080x1920
+total 55.67s  0:title@0.0  1:hero@7.5  2:hero@27.3  3:statement@45.1
+WARNINGS:
+  same cover layout "card" as 2026-10-17-clock-first-second: covers in a row should not look alike, pick another of poster, bigtype, chat, lens, card, comic, minimal, number, magazine (docs/ROUTINE.md "封面")
+  mood "wonder" was used in one of the last two episodes (wonder, playful): pick another of curious, bright, calm, warm, playful, tech, wonder, mystery, lofi
+  look "dusk" was used in one of the last two episodes (dusk, cream): the user wants the style to change from film to film — pick another
+  groove "waltz" was used in one of the last three episodes (dembow, waltz, dembow): pick another
+  same topic as 2026-10-17-clock-first-second "刚看向钟，第一秒为何变长？" (shared keywords: 时间停滞错觉, 眼跳, 第一秒, 知觉回溯, 秒针错觉) — allowed by allowRepeat
+  same voice as the previous episode (2026-10-17-dog-word-expectation-v2): rotate to another one
+  same transition as the previous episode (2026-10-17-dog-word-expectation-v2): pick another, or use "mix"
+  "structure" is missing: say how this film is told — one of guess（先猜后揭晓）, judge（家庭裁判）, which（对号入座）, self（角色自述）, try（跟做实验）, rewind（先讲错的再推翻） (docs/ROUTINE.md "结构")
+  structure "guess" was used in one of the last two episodes (try, guess): tell this one another way — judge, which, self, rewind
+  the ending (“打个加一”) is the same as in one of the last two episodes: give this one its own (episode.signoff — docs/ROUTINE.md "互动")
+  no "guess": ask the viewer to pick an answer in the first seconds and confirm it later (docs/ROUTINE.md "互动")
+  no "nudges": give the viewer one thing to do or answer in the middle of the film (docs/ROUTINE.md "互动")
+  the narration has not been listened back: run  .venv/bin/python tools/listen.py episodes/2026-10-17-clock-first-second-v2  (S.W uses estimated word times until then)
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second-v2/build/check/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second-v2/build/check/sheet-2.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second-v2/build/check/sheet-3.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second-v2/build/check/cover-wall.png
+on-screen characters per shot: 0 11 13 14 30 28 38 23 12 12
+CHECK: no runtime errors; now look at the sheets

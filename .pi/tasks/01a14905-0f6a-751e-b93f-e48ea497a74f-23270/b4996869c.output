@@ -1,0 +1,30 @@
+interact: guess 6.0–9.8s  reveal 24.2s  ask 38.6s  +1 49.4s
+visual budget: hero 45%  visual 64%  text-only 0%
+format landscape 1920x1080
+total 55.07s  0:title@0.0  1:hero@9.5  2:photo@34.2  3:outro@44.5
+WARNINGS:
+  episode.origin should say what kind of topic this is: 日常 / 热点 / 节日 / 自由 (everyday life / hot topic / holiday or calendar node / free choice — preferred in that order)
+  episode.publishTitle is missing: the title this film is published under, which also names the output file (docs/ROUTINE.md "标题")
+  the cover is a frame of the film: a diagram rarely reads as a thumbnail. Draw a poster for it (cover.draw) or use a photo of the thing itself (cover.image) — docs/AUTHORING.md "封面"
+  mood "calm" was used in one of the last two episodes (warm, calm): pick another of curious, bright, calm, warm, playful, tech, wonder, mystery, lofi
+  episode.look is missing: choose the look and the art style by the topic's field — looks: sky, white, night, paper, chalk, blueprint, pop, cream, kraft, ink, dusk, crt, notebook, storybook, memo, lineart, collage; arts: flat, sketch, comic, cutout, line, neon, pixel, pen, crayon, lineart, doodle (docs/AUTHORING.md "风格和画风")
+  episode.music.groove is missing: pick the rhythm for this film — for mood "calm": ambient, sixeight, bossa, waltz, halftime, swing
+  episode.voice "senior" is not a key of engine/series.json voices (wan, fengyue, ruorou, breeze-casual-m, breeze-casual-f, breeze-wan, breeze-ruorou); it will be sent to the TTS engine as a raw voice id
+  title style "search": open on the hero scene in motion instead (style "cold") unless the user asked for a title card
+  episode.moment is missing: one line saying when and where the viewer meets this in their own life (docs/ROUTINE.md "场景感")
+  the film does not open on the viewer's moment: draw it (HERO.moment) and play it in the cold open — title props "moment"
+  neither of the first two lines says “你”: open inside a moment of the viewer's own life
+  the last lines never send the viewer back to their own life (“下次你……”): close on what they will notice or do next time
+  episode.fun.character is missing: who the film follows — the invisible thing given a face, and what it wants (docs/ROUTINE.md "趣味")
+  episode.fun.analogy is missing: the one everyday comparison the film keeps coming back to (docs/ROUTINE.md "趣味")
+  episode.fun.twist is missing: the moment the viewer's assumption is turned over (docs/ROUTINE.md "趣味")
+  the narration has not been listened back: run  .venv/bin/python tools/listen.py demo/showcase  (S.W uses estimated word times until then)
+  the film ends on a closing card (outro): viewers leave as soon as they see an ending, and a short film has no room for one — end on the statement, its last line carries the sign-off (docs/ROUTINE.md "骨架")
+WebGL: ANGLE (Intel, Mesa Intel(R) Graphics (ADL-N), OpenGL ES 3.2)
+/home/xingshuai/code/make_video/demo/showcase/build/check/sheet-1.png
+/home/xingshuai/code/make_video/demo/showcase/build/check/sheet-2.png
+/home/xingshuai/code/make_video/demo/showcase/build/check/sheet-3.png
+/home/xingshuai/code/make_video/demo/showcase/build/check/sheet-4.png
+/home/xingshuai/code/make_video/demo/showcase/build/check/cover-wall.png
+on-screen characters per shot: 0 12 21 21 19 26 26 10 15 21 11 56 56
+CHECK: no runtime errors; now look at the sheets

@@ -1,0 +1,31 @@
+engine=qwen  voice=longwan_v3.1  9 cues  256 chars  speech 47.5s  film ≈ 55.8s (target 60s)
+film file: 你喊球却拿飞盘，狗能发现你拿错了吗.mp4
+interact: 
+visual budget: hero 76%  visual 86%  text-only 0%
+format portrait 1080x1920
+total 55.27s  0:title@0.0  1:hero@5.3  2:hero@29.0  3:statement@47.3
+WARNINGS:
+  same cover layout "comic" as 2026-10-17-dog-word-expectation: covers in a row should not look alike, pick another of poster, bigtype, chat, lens, card, comic, minimal, number, magazine (docs/ROUTINE.md "封面")
+  mood "playful" was used in one of the last two episodes (playful, wonder): pick another of curious, bright, calm, warm, playful, tech, wonder, mystery, lofi
+  look "cream" was used in one of the last two episodes (cream, dusk): the user wants the style to change from film to film — pick another
+  groove "dembow" was used in one of the last three episodes (tresillo, dembow, waltz): pick another
+  same topic as 2026-10-17-dog-word-expectation "狗听到球，会想到球吗？" (shared keywords: 狗物体词, 脑电不匹配, 玩具名称, 指称理解, 物品预期) — allowed by allowRepeat
+  same voice as the previous episode (2026-10-17-clock-first-second): rotate to another one
+  "structure" is missing: say how this film is told — one of guess（先猜后揭晓）, judge（家庭裁判）, which（对号入座）, self（角色自述）, try（跟做实验）, rewind（先讲错的再推翻） (docs/ROUTINE.md "结构")
+  structure "guess" was used in one of the last two episodes (guess, try): tell this one another way — judge, which, self, rewind
+  no "guess": ask the viewer to pick an answer in the first seconds and confirm it later (docs/ROUTINE.md "互动")
+  no "nudges": give the viewer one thing to do or answer in the middle of the film (docs/ROUTINE.md "互动")
+  the narration has not been listened back: run  .venv/bin/python tools/listen.py episodes/2026-10-17-dog-word-expectation-v2  (S.W uses estimated word times until then)
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/sheet-2.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/sheet-3.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/cover-wall.png
+on-screen characters per shot: 0 11 15 16 18 15 36 25 28 12 12
+CHECK: no runtime errors; now look at the sheets
+BLIND PACK /home/xingshuai/code/make_video/build/blind/vqhl7096
+  1-封面.png
+  2-前两秒.png
+  3-全片-1.png
+  3-全片-2.png
+  3-全片-3.png
+next: give this folder and the prompt in docs/BLIND_REVIEW.md to a reviewer with a fresh context (docs/ROUTINE.md step 5)

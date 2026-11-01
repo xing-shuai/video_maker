@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-17",
+  "format": "portrait",
+  "targetSeconds": 60,
+  "title": "拿错了玩具，狗能发现吗？",
+  "publishTitle": "你喊球却拿飞盘，狗能发现你拿错了吗",
+  "tag": "易懂对照版",
+  "origin": "日常",
+  "allowRepeat": true,
+  "why": "用户明确要求把狗这一期按更易理解的流程重做，保留第一版供对比。新版本采用一个具体问题→同一件事演清楚→给出发现→解释能说明什么→一句必要限制；不加猜题卡、跨场景比方、中段互动、结尾引导，不强行填常规结构轮换。仍用Qwen原版wan，尽量保持原版风格和配乐感觉以便对比。不提交不推送。",
+  "revisionOf": "2026-10-17-dog-word-expectation",
+  "narrative": "用户指定：单问题线性解释",
+  "field": "生物",
+  "principle": "与原版同一实验：熟悉物体词之后展示匹配与不匹配实物，狗的脑电反应不同，支持熟悉物品词唤起对象预期；不等于读取脑内图像或人类式整句理解。",
+  "keywords": ["狗物体词", "脑电不匹配", "玩具名称", "指称理解", "物品预期"],
+  "look": "cream",
+  "art": "comic",
+  "theme": "mint",
+  "mood": "playful",
+  "music": {"groove": "dembow", "seed": 17, "melody": 0.2},
+  "voice": "wan",
+  "transition": "none",
+  "moment": "你坐在客厅面对小狗，说出它熟悉的球的名字，却把手中的球换成飞盘。",
+  "fun": {
+    "character": "沿用原版黄耳朵的小狗，表情只做轻微动画，不用表情冒充研究测得的情绪。",
+    "analogy": "本次不使用跨场景比方，直接演示同一句话与两件玩具。",
+    "twist": "结果本身回答开头的问题，不另加反转。"
+  },
+  "signoff": false,
+  "cover": {"title": "喊的是球\n*拿的是飞盘*", "style": "block", "layout": "comic", "draw": "cover", "say": "咦？", "punct": "?", "badge": "能发现吗", "colors": ["#247D91", "#FFE169"], "hi": "#FFE169"},
+  "sources": [
+    {"title": "Boros et al. (2024), Neural evidence for referential understanding of object words in dogs, Current Biology；18只狗，词与实物匹配/不匹配脑电", "url": "https://pubmed.ncbi.nlm.nih.gov/38521063/"},
+    {"title": "The Guardian 2024-03-22：实验设置、作者关于理解与泛化限制的解释及独立专家评论", "url": "https://www.theguardian.com/science/2024/mar/22/dogs-understand-meaning-nouns-research-finds"},
+    {"title": "NHS：EEG用贴在头皮上的小电极记录脑的电活动；本片只解释记录原理，不作医疗建议", "url": "https://www.nhs.uk/tests-and-treatments/electroencephalogram/"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "title": "拿错了玩具\n狗能*发现*吗？", "hold": 3}, "cues": [
+      {"say": "你喊的是球，拿出来的却是飞盘。狗能发现，你拿错了吗？"}
+    ]},
+    {"type": "hero", "props": {"name": "setup", "chapter": "怎么测", "fallback": {"type": "flow", "props": {"heading": "同一句话，两种玩具", "nodes": [{"id":"a","label":"说球","x":500,"y":100},{"id":"b","label":"拿球或飞盘","x":500,"y":480},{"id":"c","label":"记录脑电","x":500,"y":850}],"links":[{"from":"a","to":"b","at":2},{"from":"b","to":"c","at":3}]}}}, "cues": [
+      {"say": "要回答这件事，研究者没有让狗去捡玩具，而是给十八只狗贴上小电极，记录脑电。", "sub": "研究者不给狗下捡玩具的任务，而是给18只狗贴小电极，记录脑电"},
+      {"say": "脑电，就是从头皮上记录大脑活动产生的微弱电信号。"},
+      {"say": "先让主人说出熟悉玩具的名字，再把玩具亮出来。"},
+      {"say": "说球，拿出球；还是说球，这次却拿出飞盘。", "gap": 1.8}
+    ]},
+    {"type": "hero", "props": {"name": "result", "chapter": "发现了什么", "fallback": {"type": "statement", "props": {"text": "名字和玩具对不上\n脑电反应*不同*"}}}, "cues": [
+      {"say": "两种情况反复比较，名字和东西对不上时，狗的脑电反应确实不一样。"},
+      {"say": "这支持一种解释：狗听见熟悉的玩具名，会对接下来出现的东西有所期待。", "sub": "这支持一种解释：听到熟悉玩具名，狗会对接下来出现的东西有所期待"},
+      {"say": "当然，这不代表狗像人一样理解整句话，也不是拍到了它脑中的画面。"}
+    ]},
+    {"type": "statement", "props": {"text": "没去叼回来\n不等于*没有听懂*", "moment": "moment"}, "cues": [
+      {"say": "所以下次你喊球，它没有去叼，不能只凭这一个动作，就认定它没听懂。"}
+    ]}
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0.30,"type":"pop","amp":0.08},
+    {"scene":1,"cue":0,"at":0.75,"type":"click","amp":0.07},
+    {"scene":1,"cue":3,"at":0.70,"type":"whoosh","amp":0.07},
+    {"scene":2,"cue":0,"at":0.75,"type":"ding","amp":0.08}
+  ]
+}

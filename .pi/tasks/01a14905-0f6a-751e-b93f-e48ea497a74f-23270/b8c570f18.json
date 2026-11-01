@@ -1,0 +1,28 @@
+{
+  "id": "b8c570f18",
+  "name": "时钟最终画面确认",
+  "command": "node --check episodes/2026-10-17-clock-first-second/hero.js && node tools/render.mjs episodes/2026-10-17-clock-first-second --check && node tools/render.mjs episodes/2026-10-17-clock-first-second --stills 1.5,2.5,35.5,40.3",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b8c570f18.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792229218824,
+  "endTime": 1792229239207,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 34793,
+  "bytesWritten": 984,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

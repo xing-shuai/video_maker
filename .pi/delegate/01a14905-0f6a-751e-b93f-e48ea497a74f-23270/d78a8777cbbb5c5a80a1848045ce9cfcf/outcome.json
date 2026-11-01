@@ -1,0 +1,1 @@
+{"error_code":null,"launch_nonce":"ff31dc8b7e5eece923f38739d322ecb2","observed_task_status":"completed","outcome":{"answerBytes":7251,"answerSha256":"8485bb4e9fd5159e2bf5cfb9ec580985d895af6fe479e80b2b7f9cd9b29f893f","status":"committed","toolCalls":29,"turns":8},"schema_version":"pi-background-tasks.delegate-outcome.v1","task_id":"d78a8777cbbb5c5a80a1848045ce9cfcf"}

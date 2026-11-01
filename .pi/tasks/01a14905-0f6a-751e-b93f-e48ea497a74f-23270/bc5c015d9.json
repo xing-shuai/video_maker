@@ -1,0 +1,28 @@
+{
+  "id": "bc5c015d9",
+  "name": "取回狗球照片",
+  "command": "node tools/assets.mjs add episodes/2026-10-17-dog-word-expectation dog pexels:29680163",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/bc5c015d9.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228077569,
+  "endTime": 1792228080233,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 26754,
+  "bytesWritten": 174,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

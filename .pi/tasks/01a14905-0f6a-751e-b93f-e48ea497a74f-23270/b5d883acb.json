@@ -1,0 +1,28 @@
+{
+  "id": "b5d883acb",
+  "name": "时钟二轮预检",
+  "command": "node tools/render.mjs episodes/2026-10-17-clock-first-second --check && python3 tools/blind.py episodes/2026-10-17-clock-first-second && node tools/render.mjs episodes/2026-10-17-clock-first-second --stills 17.4,29.1,52.9",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b5d883acb.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228989680,
+  "endTime": 1792229007467,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 33589,
+  "bytesWritten": 1157,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

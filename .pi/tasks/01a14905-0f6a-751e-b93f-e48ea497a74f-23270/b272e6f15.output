@@ -1,0 +1,30 @@
+6 usable images for "wall clock" (0 skipped by the licence filter)
+
+ 1. pexels:30335440
+    An array of vintage wall clocks in a dimly lit industrial setting, hi…  7728×5152
+    Sami TÜRK · Pexels 许可 · Pexels
+    An array of vintage wall clocks in a dimly lit industrial setting, highlighting time and nostalgia.
+ 2. pexels:14976142
+    A minimalist wall clock and abstract painting in a modern interior se…  7728×5152
+    Yusuf Çelik · Pexels 许可 · Pexels
+    A minimalist wall clock and abstract painting in a modern interior setting.
+ 3. pexels:38556133
+    A collection of vintage clocks reflected in an ornate antique mirror …  6240×4160
+    Aditya Oberai · Pexels 许可 · Pexels
+    A collection of vintage clocks reflected in an ornate antique mirror in Bengaluru, India.
+ 4. pexels:191703
+    A classic wooden wall clock featuring a traditional dial and elegant …  4272×2848
+    Anthony DeRosa · Pexels 许可 · Pexels
+    A classic wooden wall clock featuring a traditional dial and elegant design, perfect for timeless decor.
+ 5. pexels:23916841
+    Elegant vintage wall clock with Roman numerals in an interior setting.  4096×3072
+    Ansar Muhammad · Pexels 许可 · Pexels
+    Elegant vintage wall clock with Roman numerals in an interior setting.
+ 6. pexels:277371
+    Collection of vintage wall clocks with unique designs on a wooden wal…  5472×3648
+    Pixabay · Pexels 许可 · Pexels
+    Collection of vintage wall clocks with unique designs on a wooden wall, creating a rustic decor vibe.
+
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/asset-search/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/asset-search/sheet-2.png
+Look at the sheets above (Read), then: node tools/assets.mjs add <ep> <key> <id>

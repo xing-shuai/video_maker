@@ -1,0 +1,30 @@
+6 usable images for "dog ball indoors" (0 skipped by the licence filter)
+
+ 1. pexels:32635830
+    Dynamic photo of a Border Collie eagerly catching a tennis ball in mi…  6108×4076
+    Mykhailo Petrenko · Pexels 许可 · Pexels
+    Dynamic photo of a Border Collie eagerly catching a tennis ball in mid-air.
+ 2. pexels:374644
+    A pug puppy plays with a pink spiky ball in dim lighting, creating a …  5200×3467
+    Burst · Pexels 许可 · Pexels
+    A pug puppy plays with a pink spiky ball in dim lighting, creating a cozy atmosphere.
+ 3. pexels:15013953
+    A playful brown dog stands on wooden flooring, holding a tennis ball …  3637×2433
+    Richard Issa Bockari · Pexels 许可 · Pexels
+    A playful brown dog stands on wooden flooring, holding a tennis ball indoors.
+ 4. pexels:29680163
+    A lively Labrador Retriever playing indoors with a green and yellow b…  4112×3084
+    Ar kay · Pexels 许可 · Pexels
+    A lively Labrador Retriever playing indoors with a green and yellow ball.
+ 5. pexels:20049701
+    A Labrador Retriever holding a blue spiky ball in its mouth, lying on…  4032×3024
+    Yogi Yogesh · Pexels 许可 · Pexels
+    A Labrador Retriever holding a blue spiky ball in its mouth, lying on stairs.
+ 6. pexels:5732492
+    Small purebred dogs pastime in light room near small colorful balloon…  6000×4000
+    Sam Lion · Pexels 许可 · Pexels
+    Small purebred dogs pastime in light room near small colorful balloons on white background
+
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/asset-search/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/asset-search/sheet-2.png
+Look at the sheets above (Read), then: node tools/assets.mjs add <ep> <key> <id>

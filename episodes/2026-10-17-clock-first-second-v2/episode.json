@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-17",
+  "format": "portrait",
+  "targetSeconds": 60,
+  "title": "刚看钟，为什么觉得秒针卡了？",
+  "publishTitle": "秒针没停，你为什么觉得它卡了一下",
+  "tag": "易懂对照版",
+  "origin": "日常",
+  "allowRepeat": true,
+  "revisionOf": "2026-10-17-clock-first-second",
+  "narrative": "用户指定：单问题线性解释",
+  "why": "用户反馈狗的线性对照版更好理解，要求时钟也按相同方式重做。保留原版；只讲看书→看钟→第一眼觉得停得久这一条过程，不加猜题、跟做、剪辑师、色条或评论引导。Qwen原版wan，不提交不推送。",
+  "field": "心理",
+  "principle": "眼跳后最初看到的刺激间隔可能被主观高估。知觉起点回溯是一种解释：将眼跳后刺激的开始时刻主观估得更早；并非物理时钟改变，机制尚非完全定论。",
+  "keywords": ["时间停滞错觉", "眼跳", "第一秒", "知觉回溯", "秒针错觉"],
+  "look": "dusk",
+  "art": "flat",
+  "theme": "ocean",
+  "mood": "wonder",
+  "music": {"groove": "waltz", "seed": 17, "melody": 0.2},
+  "voice": "wan",
+  "transition": "none",
+  "signoff": false,
+  "moment": "你在书桌前看书，抬眼看墙上的秒针钟，最初看到的一格似乎停得久，随后又感觉正常跳动。",
+  "fun": {
+    "character": "沿用原版拟人挂钟，只是轻微表情点缀，不引入第二个剪辑师角色。",
+    "analogy": "不使用跨场景比方；只用书、眼睛和同一张钟面解释发生先后。",
+    "twist": "直接回答开场的问题，不为凑结构另加反转。"
+  },
+  "cover": {"title": "才看一眼\n*秒针卡了*？", "style": "outline", "layout": "card", "draw": "cover", "badge": "钟坏了吗", "card": {"head": "刚看向时钟", "big": "1", "unit": "秒", "note": "怎么这么久？"}, "colors": ["#4A328D", "#FFCD70"], "hi": "#FFCD70"},
+  "sources": [
+    {"title": "Yarrow et al. (2001), Illusory perceptions of space and time preserve cross-saccadic perceptual continuity, Nature 414:302–305；原实验与知觉开始时间回溯假说", "url": "https://www.nature.com/articles/35104551"},
+    {"title": "翟梦蝶等（2023），眼跳诱发的时间知觉扭曲及其机制，《心理科学》46(2):274–281；眼跳、视觉抑制与时间停滞的机制综述", "url": "https://jps.ecnu.edu.cn/EN/Y2023/V46/I2/274"},
+    {"title": "Vision During Saccadic Eye Movements, Annual Review of Vision Science；眼跳期视觉加工综述", "url": "https://doi.org/10.1146/annurev-vision-091517-034317"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "title": "刚看向钟\n秒针怎么*卡了*？", "hold": 3}, "cues": [
+      {"say": "你有时刚看向挂钟，会觉得秒针卡了一下。可接着盯下去，它又走得很正常。", "sub": "刚看向挂钟，秒针像卡了一下；接着盯下去，它又走得很正常"}
+    ]},
+    {"type": "hero", "props": {"name": "look", "chapter": "先看发生了什么", "fallback": {"type": "flow", "props": {"heading": "看书，再看钟", "nodes": [{"id":"a","label":"看书","x":500,"y":100},{"id":"b","label":"快速转眼","x":500,"y":480},{"id":"c","label":"看见钟","x":500,"y":850}],"links":[{"from":"a","to":"b","at":1},{"from":"b","to":"c","at":2}]}}}, "cues": [
+      {"say": "先看你看钟前的动作：你在看桌上的书，接着把目光移到墙上的钟。", "sub": "你先看桌上的书，接着把目光移到墙上的钟"},
+      {"say": "眼睛这样快速换一个注视点，叫眼跳。它不是眨眼，眼睛也没闭上。"},
+      {"say": "但眼跳前后，一部分视觉信息会被压低，所以你通常看不到一路扫过去的拖影。", "sub": "眼跳前后，部分视觉信息被压低，你通常看不到一路扫过的拖影", "gap": 0.7}
+    ]},
+    {"type": "hero", "props": {"name": "feeling", "chapter": "为什么觉得久", "fallback": {"type": "statement", "props": {"text": "钟照常走\n是你*觉得更久了*"}}}, "cues": [
+      {"say": "一种解释是：大脑把你开始看见钟面的时间，往前算了一点。"},
+      {"say": "你觉得这根秒针早就在这里了，却迟迟没往前走，第一下就显得特别长。", "sub": "你觉得秒针早就在这里了，却还没往前走，第一下就显得特别长"},
+      {"say": "钟其实照常走。变长的是你觉得它停留的时间，这叫时间停滞错觉。"}
+    ]},
+    {"type": "statement", "props": {"text": "不是钟停了\n是你*觉得更久了*", "moment": "moment"}, "cues": [
+      {"say": "下次你刚看钟有这种感觉，不一定是电池没电。这种错觉不是次次都有，机制也还在研究。", "sub": "刚看钟像卡了，不一定是没电。错觉并非次次都有，机制仍在研究"}
+    ]}
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0.1,"type":"tick","dur":2.5,"every":1,"amp":0.045},
+    {"scene":1,"cue":0,"at":0.65,"type":"whoosh","amp":0.06},
+    {"scene":1,"cue":1,"at":0.3,"type":"click","amp":0.06},
+    {"scene":1,"cue":2,"at":0.4,"type":"sweep","amp":0.05},
+    {"scene":2,"cue":0,"at":0.7,"type":"pop","amp":0.06},
+    {"scene":2,"cue":2,"at":0.1,"type":"ding","amp":0.06}
+  ]
+}

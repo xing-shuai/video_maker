@@ -1,0 +1,25 @@
+film file: 你刚看钟的那一秒，可能被大脑悄悄加了时.mp4
+interact: guess 6.6–10.4s  reveal 28.1s  try 16.4s  +1 51.9s
+visual budget: hero 68%  visual 84%  text-only 0%
+format portrait 1080x1920
+total 60.63s  0:title@0.0  1:hero@10.1  2:hero@30.8  3:statement@51.1
+WARNINGS:
+  same voice as the previous episode (2026-10-17-dog-word-expectation): rotate to another one
+  the narration has not been listened back: run  .venv/bin/python tools/listen.py episodes/2026-10-17-clock-first-second  (S.W uses estimated word times until then)
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/check/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/check/sheet-2.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/check/sheet-3.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/check/sheet-4.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/check/cover-wall.png
+on-screen characters per shot: 0 12 12 21 18 34 23 47 50 27 36 11 11
+CHECK: no runtime errors; now look at the sheets
+BLIND PACK /home/xingshuai/code/make_video/build/blind/rj5w6thl
+  1-封面.png
+  2-前两秒.png
+  3-全片-1.png
+  3-全片-2.png
+  3-全片-3.png
+next: give this folder and the prompt in docs/BLIND_REVIEW.md to a reviewer with a fresh context (docs/ROUTINE.md step 5)
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/stills/t0017.40.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/stills/t0029.10.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/stills/t0052.90.png

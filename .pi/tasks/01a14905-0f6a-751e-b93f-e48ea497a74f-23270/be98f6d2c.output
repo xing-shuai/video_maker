@@ -1,0 +1,33 @@
+engine=qwen  voice=longwan_v3.1  11 cues  276 chars  speech 52.7s  film ≈ 61.1s (target 60s)
+film file: 你刚看钟的那一秒，可能被大脑悄悄加了时.mp4
+interact: guess 6.6–10.4s  reveal 28.1s  try 16.4s  +1 51.9s
+visual budget: hero 68%  visual 84%  text-only 0%
+format portrait 1080x1920
+total 60.63s  0:title@0.0  1:hero@10.1  2:hero@30.8  3:statement@51.1
+WARNINGS:
+  same voice as the previous episode (2026-10-17-dog-word-expectation): rotate to another one
+  the narration has not been listened back: run  .venv/bin/python tools/listen.py episodes/2026-10-17-clock-first-second  (S.W uses estimated word times until then)
+mix.wav 60.6s  voice -16.0 dB vs backing -30.5 dB while speaking
+score: mood=wonder groove=waltz bpm=102 key=+1 lead=epiano pad=glass arp=off
+seg0.mp4 0/600 frames, 2s
+seg1.mp4 0/600 frames, 2s
+seg2.mp4 0/619 frames, 2s
+seg0.mp4 150/600 frames, 42s
+seg1.mp4 150/600 frames, 42s
+seg2.mp4 150/619 frames, 42s
+seg1.mp4 300/600 frames, 77s
+seg2.mp4 300/619 frames, 77s
+seg0.mp4 300/600 frames, 78s
+seg1.mp4 450/600 frames, 110s
+seg0.mp4 450/600 frames, 111s
+seg2.mp4 450/619 frames, 111s
+done seg1.mp4 600 frames in 148s
+seg2.mp4 600/619 frames, 150s
+done seg2.mp4 619 frames in 153s
+done seg0.mp4 600 frames in 154s
+COVER /home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/out/封面-横版.png
+COVER /home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/out/封面.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-clock-first-second/build/check/cover-wall.png
+duration=60.633333
+size=11022092
+BUILD OK episodes/2026-10-17-clock-first-second/out/你刚看钟的那一秒，可能被大脑悄悄加了时.mp4

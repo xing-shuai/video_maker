@@ -1,0 +1,28 @@
+{
+  "id": "b0fc20e8b",
+  "name": "时钟错觉画面预检",
+  "command": "node tools/timeline.mjs episodes/2026-10-17-clock-first-second && node tools/render.mjs episodes/2026-10-17-clock-first-second --check && python3 tools/blind.py episodes/2026-10-17-clock-first-second && node tools/render.mjs episodes/2026-10-17-clock-first-second --stills 17.4,29.1,52.9",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b0fc20e8b.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228889313,
+  "endTime": 1792228908838,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 32796,
+  "bytesWritten": 1708,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

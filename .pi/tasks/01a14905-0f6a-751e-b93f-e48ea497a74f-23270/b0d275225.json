@@ -1,0 +1,28 @@
+{
+  "id": "b0d275225",
+  "name": "易懂版画面预检",
+  "command": "TTS_ENGINE=qwen .venv/bin/python tools/tts.py episodes/2026-10-17-dog-word-expectation-v2 && node tools/timeline.mjs episodes/2026-10-17-dog-word-expectation-v2 && node tools/render.mjs episodes/2026-10-17-dog-word-expectation-v2 --check && python3 tools/blind.py episodes/2026-10-17-dog-word-expectation-v2",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b0d275225.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792231231813,
+  "endTime": 1792231253888,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 43370,
+  "bytesWritten": 2798,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

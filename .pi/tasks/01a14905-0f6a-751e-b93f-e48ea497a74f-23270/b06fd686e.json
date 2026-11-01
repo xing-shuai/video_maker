@@ -1,0 +1,28 @@
+{
+  "id": "b06fd686e",
+  "name": "取回时钟照片",
+  "command": "node tools/assets.mjs add episodes/2026-10-17-clock-first-second clock pexels:14976142",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b06fd686e.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228784341,
+  "endTime": 1792228787271,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 32422,
+  "bytesWritten": 174,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

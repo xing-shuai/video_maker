@@ -1,0 +1,13 @@
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/sheet-2.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/sheet-3.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation-v2/build/check/cover-wall.png
+on-screen characters per shot: 0 11 15 16 18 15 36 25 28 12 12
+CHECK: no runtime errors; now look at the sheets
+BLIND PACK /home/xingshuai/code/make_video/build/blind/cqwr1dry
+  1-封面.png
+  2-前两秒.png
+  3-全片-1.png
+  3-全片-2.png
+  3-全片-3.png
+next: give this folder and the prompt in docs/BLIND_REVIEW.md to a reviewer with a fresh context (docs/ROUTINE.md step 5)

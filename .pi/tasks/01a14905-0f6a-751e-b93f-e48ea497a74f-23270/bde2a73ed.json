@@ -1,0 +1,28 @@
+{
+  "id": "bde2a73ed",
+  "name": "狗认词二轮预检",
+  "command": "node --check episodes/2026-10-17-dog-word-expectation/hero.js && node tools/render.mjs episodes/2026-10-17-dog-word-expectation --check && python3 tools/blind.py episodes/2026-10-17-dog-word-expectation && node tools/render.mjs episodes/2026-10-17-dog-word-expectation --stills 29.9,39.9,53.0",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/bde2a73ed.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228275524,
+  "endTime": 1792228286562,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 27655,
+  "bytesWritten": 1171,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

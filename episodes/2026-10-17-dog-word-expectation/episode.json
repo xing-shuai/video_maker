@@ -1,0 +1,66 @@
+{
+  "date": "2026-10-17",
+  "format": "portrait",
+  "targetSeconds": 60,
+  "title": "狗听到球，会想到球吗？",
+  "publishTitle": "喊球却拿出飞盘，狗的脑电露出了破绽",
+  "tag": "宠物认知",
+  "origin": "日常",
+  "why": "用户指定，先做狗的物体词理解，再做时钟错觉；两期计划同日交付。养狗的人在客厅喊玩具名时常以是否叼来判断听懂没有，本期只解释熟悉物品词是否能唤起物品预期。用户指定 Qwen 原版 wan，覆盖默认 Breeze 及音色轮换要求；不提交、不推送。",
+  "field": "生物",
+  "principle": "2024 年物体词—实物匹配实验记录18只宠物狗的脑电；熟悉物体名称后展示不匹配实物，相较匹配实物产生不同脑电反应，支持名称唤起对象表征或预期；不是脑内图像的直接读取，不能推出人类式整句理解或对所有同类物体的泛化。",
+  "keywords": ["狗物体词", "脑电不匹配", "玩具名称", "指称理解", "物品预期"],
+  "look": "cream",
+  "art": "comic",
+  "theme": "mint",
+  "mood": "playful",
+  "music": {"groove": "dembow"},
+  "voice": "wan",
+  "transition": "mix",
+  "structure": "guess",
+  "moment": "晚上你在客厅举着狗熟悉的球叫它，它抬起头，没走过来；随后你把手里的球换成飞盘。",
+  "fun": {
+    "character": "一只黄耳朵的小狗豆豆，只想等到熟悉的球；从期待到疑惑，再到平静。表情只是解释实验的拟人化，不冒充脑电能读出的情绪。",
+    "analogy": "听名字像拿到一张取货单，随后出现的实物是收到的货；单和货对不上，出现不匹配。取货单只是对物品预期的比方，不是狗脑内的真实照片。",
+    "twist": "不用让狗叼东西也能比较脑反应；但检测到不匹配，不等于读出了它脑中的图像。"
+  },
+  "cover": {"title": "喊的是球\n*拿的却不是*", "style": "block", "layout": "comic", "draw": "cover", "say": "咦？", "punct": "?!", "badge": "它发现了吗", "colors": ["#247D91", "#FFE169"], "hi": "#FFE169"},
+  "guess": {"q": "它只认口令，还是会有*预期*？", "label": "先猜一个", "options": ["只认口令", "会有物品预期"], "answer": 1, "common": 0, "at": [0,1], "reveal": [1,3,0.6], "revealText": "实验支持 · 会有物品预期"},
+  "nudges": [{"at": [2,1,0.5], "kind": "ask", "text": "你家狗认识哪个玩具名？"}],
+  "signoff": {"label": "评论区", "text": "留一个它熟悉的玩具名", "key": "名字"},
+  "sources": [
+    {"title": "Boros et al. (2024), Neural evidence for referential understanding of object words in dogs, Current Biology；18只狗；匹配/不匹配脑电；不是直接读取图像", "url": "https://pubmed.ncbi.nlm.nih.gov/38521063/"},
+    {"title": "The Guardian (2024-03-22)：实验设置与独立专家评论；能否泛化到其他球仍需研究", "url": "https://www.theguardian.com/science/2024/mar/22/dogs-understand-meaning-nouns-research-finds"},
+    {"title": "AP (2024-03-28)：非侵入脑电与物体词实验报道", "url": "https://apnews.com/article/5fdb75601a3bce5fcb36b5f87b3455ab"}
+  ],
+  "scenes": [
+    {"type": "title", "props": {"style": "cold", "moment": "moment", "title": "狗听到球\n会*想到球*吗？"}, "cues": [
+      {"say": "不去捡球，不一定是没听懂。晚上你在客厅喊球，它只抬了下头。"},
+      {"say": "它只认口令，还是有所期待？"}
+    ]},
+    {"type": "hero", "transition": "iris", "props": {"name": "test", "chapter": "说球拿飞盘", "fallback": {"type": "flow", "props": {"heading": "不是让狗去叼", "nodes": [{"id":"a","label":"听名字","x":500,"y":100},{"id":"b","label":"看实物","x":500,"y":470},{"id":"c","label":"比较脑电","x":500,"y":850}],"links":[{"from":"a","to":"b","at":1},{"from":"b","to":"c","at":3}]}}}, "cues": [
+      {"say": "研究者给十八只狗戴上脑电帽，让主人说出熟悉玩具的名字。", "sub": "研究者记录18只狗的脑电，让主人说出熟悉玩具的名字"},
+      {"say": "接着亮出玩具：有时说球拿球，有时说球，却拿来飞盘。"},
+      {"say": "狗不用去叼，也不用按按钮。只记录它脑中的反应。", "gap": 0.7},
+      {"say": "名字和实物对不上时，脑电反应出现了差异。"}
+    ]},
+    {"type": "hero", "transition": "push", "props": {"name": "meaning", "chapter": "预期不是读心", "fallback": {"type": "statement", "props": {"text": "支持物品*预期*\n不等于读心"}}}, "cues": [
+      {"say": "像你点了奶茶，店员却递来一双袜子：咦，不是这个。"},
+      {"say": "这支持熟悉的名字能唤起物品预期。想想你家狗认识哪个玩具名。"},
+      {"say": "但脑电不是读心术，不能证明它脑中真有一张球的照片。"},
+      {"say": "也不能说它听懂整句话，或者认识所有的球。"}
+    ]},
+    {"type": "statement", "props": {"text": "没去捡\n不等于*没听懂*", "moment": "moment"}, "cues": [
+      {"say": "下次你喊球，它没去捡，先别急着判它听不懂。评论区留个它熟悉的玩具名字。", "sub": "下次喊球它没去捡，先别判它没听懂。留个它熟悉的玩具名"}
+    ]}
+  ],
+  "sfx": [
+    {"scene":0,"cue":0,"at":0.3,"type":"pop"},
+    {"scene":1,"cue":0,"at":0.3,"type":"click"},
+    {"scene":1,"cue":1,"at":0.55,"type":"whoosh"},
+    {"scene":1,"cue":3,"at":0.55,"type":"ding"},
+    {"scene":2,"cue":0,"at":0.7,"type":"fail"},
+    {"scene":2,"cue":2,"at":0.1,"type":"stamp"},
+    {"scene":2,"cue":3,"at":0.3,"type":"sweep","amp":0.08}
+  ]
+}

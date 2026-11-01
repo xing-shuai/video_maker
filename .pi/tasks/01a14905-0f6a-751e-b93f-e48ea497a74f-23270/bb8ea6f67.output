@@ -1,0 +1,22 @@
+engine=qwen  voice=longwan_v3.1  11 cues  270 chars  speech 51.5s  film ≈ 60.8s (target 60s)
+film file: 喊球却拿出飞盘，狗的脑电露出了破绽.mp4
+interact: guess 5.9–9.7s  reveal 28.9s  ask 38.9s  +1 52.0s
+visual budget: hero 69%  visual 85%  text-only 0%
+format portrait 1080x1920
+total 60.33s  0:title@0.0  1:hero@9.4  2:hero@31.1  3:statement@51.3
+WARNINGS:
+  the narration has not been listened back: run  .venv/bin/python tools/listen.py episodes/2026-10-17-dog-word-expectation  (S.W uses estimated word times until then)
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-2.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-3.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-4.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/cover-wall.png
+on-screen characters per shot: 0 10 10 15 21 16 32 13 16 13 15 9 9
+CHECK: no runtime errors; now look at the sheets
+BLIND PACK /home/xingshuai/code/make_video/build/blind/ixzqjrgm
+  1-封面.png
+  2-前两秒.png
+  3-全片-1.png
+  3-全片-2.png
+  3-全片-3.png
+next: give this folder and the prompt in docs/BLIND_REVIEW.md to a reviewer with a fresh context (docs/ROUTINE.md step 5)
