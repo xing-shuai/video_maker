@@ -11,15 +11,15 @@
 
 ```
 episode.json + hero.js
-   │  tools/tts.py        每句旁白一段配音（GPU 主机上的 Breeze-TTS-2，由 tools/remote.sh 调用）
-   │  tools/listen.py     回听：GPU 主机上的语音识别把每句配音转写回来和稿子比，并记下每个字的时间（可选，没装就跳过）
+   │  tools/tts.py        每句旁白一段配音（本机的 Breeze-TTS-2，由 tools/remote.sh 调用）
+   │  tools/listen.py     回听：本机的语音识别把每句配音转写回来和稿子比，并记下每个字的时间（可选，没装就跳过）
    │  tools/timeline.mjs  校验、查重、画面预算，把旁白排成时间轴
    │  tools/audio.mjs     合成配乐（9 种情绪 × 20 种律动，每期换调、速度、乐器和旋律）和音效，和旁白混音
    │  tools/render.mjs    无头 Chrome 逐帧渲染 engine/film.html
    │  tools/blind.py      盲评用的图包：封面、前两秒、每句一帧，交给一个没看过稿子的子任务看
    ▼
 episodes/<id>/out/<发布标题>.mp4  +  out/封面.png
-   │  tools/remote.sh deliver  验收后把成片移到 192.168.200.112:/home/xingshuai/Videos，本地不留；publish.md 复制一份放在旁边
+   │  tools/remote.sh deliver  验收后把成片移到本机的 /home/xingshuai/Videos，仓库里不留；publish.md 复制一份放在旁边
    ▼
 /home/xingshuai/Videos/每日一问_<id>_<发布标题>.mp4  +  同名 .md
 ```
@@ -119,9 +119,9 @@ git clone git@github.com:xing-shuai/video_maker.git make_video
 cd make_video
 ```
 
-配音和回听都在 GPU 主机上运行，本机不需要 `.venv`。下面的安装都在 GPU 主机的 `video_maker_opt` 目录里做。
+配音和回听都在本机运行（这台机器就是跑 Breeze 的 GPU 主机），用仓库里的 `.venv`：`python3 -m venv .venv`。
 
-**回听（可选，建议装）**：出片前把每句配音转写回来和稿子比对，拦下读错的数字、漏掉的词（`docs/ROUTINE.md` 第 5 步）。它在 GPU 主机上用 CPU 跑，装一次：
+**回听（可选，建议装）**：出片前把每句配音转写回来和稿子比对，拦下读错的数字、漏掉的词（`docs/ROUTINE.md` 第 5 步）。它在本机用 CPU 跑，装一次：
 
 ```bash
 .venv/bin/pip install faster-whisper pypinyin      # 约 200 MB
@@ -133,7 +133,7 @@ cd make_video
 
 ### 3. 配音
 
-配音只用 GPU 主机上的 Breeze-TTS-2，不需要密钥，也不需要 `.env`。`tools/remote.sh` 把文字传过去、在那里合成，再把音频传回来。主机和目录用环境变量 `VOICE_HOST`、`VOICE_DIR` 指定，默认是 `192.168.200.112` 和 `/home/xingshuai/Code/python/video_maker_opt`。
+配音只用本机的 Breeze-TTS-2，不需要密钥，也不需要 `.env`。`tools/remote.sh` 在本机直接运行 `tools/tts.py` 和 `tools/listen.py`，不再走 ssh。`BREEZE_HOME` 指向 Breeze-TTS-2 的目录，默认 `~/Code/python/Breeze-TTS-2`；`deliver` 的成片目录用 `VIDEO_DIR` 指定，默认 `/home/xingshuai/Videos`。
 音色配置在 `engine/series.json`：`fixedVoice` 指向固定音色，`voices` 保留引擎、模型、音色 ID 和语速。选了其他引擎的音色又没有密钥时，`tools/tts.py` 会报错停下，不会换声音。
 频道音色规则见 `docs/AUTHORING.md` 的“音色”，Breeze 服务及许可见 `docs/more/breeze.md`。
 
@@ -180,7 +180,7 @@ node tools/audio.mjs --sampler
 ```
 
 会在 `demo/sound/` 生成每种律动（鼓型和节奏感觉）、每种情绪各一段和全部音效一条的 mp3，加一份对照表。某种律动、情绪或乐器不好听，从 `tools/audio.mjs` 的 `GROOVES` / `MOODS` 里删掉即可。
-只想给已经出好的片子换声音：`tools/build.sh episodes/<id> --audio`。片子已移到 GPU 主机时它会自动取回，换完再跑一次 `tools/remote.sh deliver episodes/<id>`。
+只想给已经出好的片子换声音：`tools/build.sh episodes/<id> --audio`。片子已移到 Videos 目录时它会自动取回，换完再跑一次 `tools/remote.sh deliver episodes/<id>`。
 
 ## 素材和授权
 

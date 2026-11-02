@@ -29,7 +29,7 @@
 1. `tools/doctor.sh` 输出 `READY` 再开工。
 2. 存档：`tools/snapshot.sh "before run $(date +%F)"`（没有改动时什么都不做）。
 3. 用 `date +%F` 取日期 `DATE`。同一天可以有多期，但每次都是**新题目**、不同的 slug，绝不重做当天或往期的题目。
-4. 配音只用 GPU 主机上的 Breeze-TTS-2，通过 `tools/remote.sh` 运行，不需要 `.env`。`.env` 存在时**不打印、不读取、不修改**。配音报错说音色缺 key 时，改用 Breeze 音色，不换别的配音引擎。
+4. 配音只用本机的 Breeze-TTS-2，通过 `tools/remote.sh` 运行，不需要 `.env`。`.env` 存在时**不打印、不读取、不修改**。配音报错说音色缺 key 时，改用 Breeze 音色，不换别的配音引擎。
 5. 运行 `node tools/topics.mjs`：最近 5 期、轮换清单（封面项按 `docs/more/cover.md` 判断，不是禁用）、观众点题、用户排的题、往期留下的问题、未来 10 天的节点、可选的情绪 / 律动 / 风格 / 音色。
    查更早的往期用 `--search <词> <词>`；各种风格、画风、律动的样子用 `--catalog`。不读 `episodes/index.md` 全文（它只追加）。
 
@@ -232,7 +232,7 @@ tools/build.sh episodes/<id>
 
 **先读 `docs/more/publish.md`**，照它做：写 `out/publish.md` → 在 `episodes/index.md` 末尾追加一行 → `tools/snapshot.sh "episode <id>: <题目>"` → `tools/remote.sh deliver episodes/<id>` → 按清单汇报。
 
-`deliver` 把成片移到 `192.168.200.112:/home/xingshuai/Videos/每日一问_<id>_<发布标题>.mp4`，并把 `out/publish.md` 复制到旁边，用同名的 `.md`。校验一致后才删除本地原片；封面和 `publish.md` 留在本地。必须看到 `DELIVERED` 才算交付；失败时本地成片保留，把错误写进汇报。之后换标题、重新出片或改文案，都要再跑一次 `deliver`，它会替换这一期的旧文件；只改文案时不用取回成片。
+`deliver` 把成片移到本机的 `/home/xingshuai/Videos/每日一问_<id>_<发布标题>.mp4`（目录用 `VIDEO_DIR` 指定），并把 `out/publish.md` 复制到旁边，用同名的 `.md`。校验一致后才删除本地原片；封面和 `publish.md` 留在本地。必须看到 `DELIVERED` 才算交付；失败时本地成片保留，把错误写进汇报。之后换标题、重新出片或改文案，都要再跑一次 `deliver`，它会替换这一期的旧文件；只改文案时不用取回成片。
 
 ## 边界
 
