@@ -2,10 +2,13 @@
 
 第 5 步看图时读。`--check` 在 `build/check/` 生成 `sheet-N.png`，第一格是封面，之后每句旁白一格。**用 Read 把每一张都看一遍**。
 
+渲检查片之前先跑 `node tools/render.mjs episodes/<id> --chars`：只取每格屏上字数、不画图，有 TEXT HEAVY 先改完再渲，省掉一整轮 `--check` 返工。
+
 每一格取在一句话的后段，只在前半出现的东西拍不到（停三秒的实拍、弹出又收走的气泡、反转的那一下）。各句时间在 `build/timeline.json` 的 `cues`，用下面的命令补图：
 
 ```bash
 node tools/render.mjs episodes/<id> --stills <秒>,<秒>
+node tools/render.mjs episodes/<id> --stills preflight    # 一次出齐常查的点：前两秒、每个切换中点、每句中段
 ```
 
 ## 每期都看

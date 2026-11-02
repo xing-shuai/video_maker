@@ -22,6 +22,7 @@ import json
 import math
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import urllib.error
@@ -344,6 +345,14 @@ async def main():
         for ci, c in enumerate(sc["cues"]):
             cues.append({"id": f"s{si}c{ci}", "scene": si, "say": c["say"], "sub": c.get("sub", c["say"]),
                          "gap": c.get("gap", 0.8 if ci == len(sc["cues"]) - 1 else 0.35), "gap_set": "gap" in c})
+    # phrasings the engine is known to garble (tools/listen.py history): fix the "say", keep the "sub"
+    SPEAK_LINT = [
+        (re.compile(r"^\s*(不是|没有|没人|别|不|没)"), "句首的否定词配音时容易被吞掉，意思会反——把否定往后挪或加个主语"),
+        (re.compile(r"[“「『]"), "引号里的词有被整句吞掉的先例——say 里去掉引号，sub 保留原样"),
+    ]
+    lints = [f"  {c['id']} {c['say']}\n    → {m}" for c in cues for pat, m in SPEAK_LINT if pat.search(c["say"])]
+    if lints:
+        print("SPEAK-LINT（这些写法配音翻过车，改 say 就行，sub 不变）：\n" + "\n".join(lints))
     sem = asyncio.Semaphore(4 if ENGINE == "edge" else 1)   # MiniMax accounts have a low requests-per-minute cap; breeze-server takes one at a time
     server = breeze_start(ep / "build" / "breeze-server.log") if ENGINE == "breeze" else None
     try:

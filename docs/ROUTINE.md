@@ -197,12 +197,13 @@ node tools/assets.mjs add episodes/<id> <键名> <commons:ID | nasa:ID>
 tools/remote.sh tts episodes/<id>
 tools/remote.sh listen episodes/<id>      # 回听：把每句配音转写回来，和稿子比
 node tools/timeline.mjs episodes/<id>
+node tools/render.mjs episodes/<id> --chars   # 先数屏上字数：不报 TEXT HEAVY 才渲检查片
 node tools/render.mjs episodes/<id> --check
 ```
 
 - **回听**：`LISTEN OK` 就往下做。报 `differs` / `maybe` / `LISTEN SKIPPED` 时**先读 `docs/more/listen.md`**。它抓不住读错的多音字，所以汇报里“请重点听”照旧要写。它还记下每个字的时间，主场景用 `S.W(i, '词')` 踩点。
 - `timeline.mjs` 报 `EPISODE ERRORS` 必须改；`WARNINGS` 逐条判断。`VISUAL BUDGET ERRORS` 就把文字场景改成可视化或加第二个主场景，不用 `allowTextHeavy` 绕过。
-- `--check` 报 `TEXT HEAVY` 就删字改图；报 `FILM ERRORS` 就修了再查。
+- `--chars` / `--check` 报 `TEXT HEAVY` 就删字改图；报 `FILM ERRORS` 就修了再查。`tts` 打印 `SPEAK-LINT` 时先改 `say` 再回听，少跑一轮。
 - **看图**：**先读 `docs/more/check.md`**，把 `build/check/sheet-*.png` 逐张看完。
 - **盲评**：自己看完改完后，出片前让没看过稿子的再看一遍。
   1. `--check` 之后跑 `python3 tools/blind.py episodes/<id>`，它打印一个图包目录。

@@ -1,7 +1,11 @@
 // Drive headless Chrome over the DevTools protocol (no npm deps) and capture engine/film.html frame by frame.
 //
 //   node tools/render.mjs episodes/<id> --check                 stills of every cue -> <ep>/build/check/sheet-*.png
+//   node tools/render.mjs episodes/<id> --chars                 the same late-cue frames, on-screen character counts only
+//                                                               (fast TEXT HEAVY audit before the sheet render)
 //   node tools/render.mjs episodes/<id> --stills 3.5,12,40      -> <ep>/build/stills/t0003.50.png ...
+//   node tools/render.mjs episodes/<id> --stills preflight      the standing set from docs/more/check.md: the first
+//                                                               two seconds, every cut mid-transition, mid-cue
 //   node tools/render.mjs episodes/<id> --cover                 only the film's first frame -> <ep>/out/封面.png
 //   node tools/render.mjs episodes/<id> --cover --wide          opt in to an extra 1920×1080 cover (portrait films only)
 //                                                               (--ratio 4:3 opts in too, adding a 1920×1440 cover)
@@ -71,9 +75,12 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
     if (v.startsWith('ERR')) throw new Error('coverWide: ' + v);
     return v ? Buffer.from(v.split(',')[1], 'base64') : null;
   };
-  const frame = async (t, fmt = 'jpeg') => {
+  const render = async t => {
     const r = await send('Runtime.evaluate', { awaitPromise: true, expression: `renderFrame(${t}).then(() => 'ok', e => String(e.stack || e))` });
     if (r.result.value !== 'ok') throw new Error(`renderAt(${t}): ${r.result.value}`);
+  };
+  const frame = async (t, fmt = 'jpeg') => {
+    await render(t);
     const shot = await send('Page.captureScreenshot', fmt === 'png' ? { format: 'png', optimizeForSpeed: true } : { format: 'jpeg', quality: 96, optimizeForSpeed: true });
     return Buffer.from(shot.data, 'base64');
   };
@@ -83,7 +90,7 @@ async function launch(tag, gpu = !!TL.meta.three && process.env.CHROME_GL !== 's
     const r = await send('Runtime.evaluate', { expression: 'JSON.stringify(window.filmErrors())' });
     return { ...JSON.parse(r.result.value || '{}'), ...Object.fromEntries(pageErrors().map((e, i) => ['page:' + i, e])) };
   };
-  return { frame, wideCover, errors, stats, close: () => { try { ws.close(); } catch {} chrome.kill('SIGKILL'); rmrf(profile); } };
+  return { render, frame, wideCover, errors, stats, close: () => { try { ws.close(); } catch {} chrome.kill('SIGKILL'); rmrf(profile); } };
 }
 // the cover shrunk to thumbnail size beside the last few covers made on this machine -> <ep>/build/check/cover-wall.png
 function coverWall(file) {
@@ -93,6 +100,22 @@ function coverWall(file) {
   process.stdout.write(r.stdout + r.stderr);
 }
 const report = errs => { const k = Object.keys(errs); if (k.length) console.log('FILM ERRORS:\n' + k.map(x => `  ${x}: ${errs[x]}`).join('\n')); return k.length; };
+
+// one frame late in every cue (after its reveal animation), so each shot shows a settled state -- --check and --chars both sample these
+const cueShots = () => {
+  const shots = [];
+  for (const s of TL.scenes) s.cues.forEach((id, i) => { const c = TL.cues[id]; shots.push({ type: s.type, t: Math.min(c.t0 + Math.max(c.dur * 0.8, 1.2), s.t1 - 0.35), label: `scene ${s.idx} ${s.type} · cue ${i} · ` }); });
+  shots.push({ type: 'outro', t: TL.total - 1.2, label: 'end · ' });
+  return shots;
+};
+// on-screen text per shot (subtitles and HUD excluded): a film that reads like slides fails the check.
+// hero scenes should be nearly wordless; the end card carries the credits so it gets more room
+const heavyReport = shots => {
+  const limit = s => (s.type === 'hero' ? 50 : s.type === 'outro' ? 130 : 60), heavy = shots.filter(s => s.chars > limit(s));
+  console.log('on-screen characters per shot: ' + shots.map(s => s.chars).join(' '));
+  if (heavy.length) console.log(`TEXT HEAVY: ${heavy.length} shot(s) show too much text (limits: hero 50, templates 60, outro 130 characters):\n` + heavy.map(s => `  ${s.label}${s.t.toFixed(1)}s`).join('\n') + '\n  Cut the words and show it with shapes, motion or a chart instead.');
+  return heavy;
+};
 
 if (args.cover) {
   if (!TL.meta.cover) { console.log('no cover in episode.json: nothing to save'); process.exit(0); }
@@ -112,16 +135,33 @@ if (args.cover) {
   console.log('COVER ' + out);
   coverWall(out);
   process.exit(bad ? 2 : 0);
+} else if (args.chars) {
+  // the TEXT HEAVY audit without the sheet render: same late-cue frames as --check, character counts only.
+  // Run this first; when it is clean, --check is the one render that produces images worth looking at.
+  const shots = cueShots();
+  const b = await launch('chars');
+  for (const s of shots) { await b.render(s.t); s.chars = (await b.stats()).chars; s.label += `${s.chars}字 · `; }
+  const bad = report(await b.errors());
+  b.close();
+  const heavy = heavyReport(shots);
+  console.log(bad ? 'CHARS: film errors above — fix them first' : heavy.length ? 'CHARS: fix these shots, then --check' : 'CHARS OK — now --check and look at the sheets');
+  process.exit(bad ? 2 : heavy.length ? 3 : 0);
 } else if (args.stills || args.check) {
   const dir = path.join(ep, 'build', args.check ? 'check' : 'stills');
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   let shots;
   if (args.check) {
-    // late in every cue (after its reveal animation), so each sheet tile shows a settled state
-    shots = [];
-    for (const s of TL.scenes) s.cues.forEach((id, i) => { const c = TL.cues[id]; shots.push({ type: s.type, t: Math.min(c.t0 + Math.max(c.dur * 0.8, 1.2), s.t1 - 0.35), label: `scene ${s.idx} ${s.type} · cue ${i} · ` }); });
-    shots.push({ type: 'outro', t: TL.total - 1.2, label: 'end · ' });
+    shots = cueShots();
     if (TL.meta.cover) shots.unshift({ type: 'cover', t: 0, label: 'COVER（第 0 帧）· ' });
+  } else if (args.stills === 'preflight') {
+    // the standing set docs/more/check.md calls for: the first two seconds, every cut mid-transition, and mid-cue
+    // (the sheets take each cue's tail; things that only exist early in a line, or under a crossfade, live here)
+    const raw = [0.5, 1.5, 2.5];
+    for (const s of TL.scenes) {
+      if (s.idx && s.t0 > 0.4) raw.push(s.t0);
+      for (const id of s.cues) { const c = TL.cues[id]; raw.push(Math.min(c.t0 + c.dur * 0.45, c.t1 - 0.2)); }
+    }
+    shots = [...new Set(raw.map(t => +t.toFixed(2)))].filter(t => t > 0 && t < TL.total).sort((a, b) => a - b).map(t => ({ t, label: '' }));
   } else shots = String(args.stills).split(',').map(s => ({ t: parseFloat(s), label: '' }));
   const b = await launch('stills');
   const files = [];
@@ -138,11 +178,7 @@ if (args.cover) {
     const r = spawnSync('python3', [path.join(ROOT, 'tools/sheet.py'), dir, ...files], { encoding: 'utf8' });
     process.stdout.write(r.stdout + r.stderr);
     if (TL.meta.cover) coverWall(files[0]);
-    // on-screen text per shot (subtitles and HUD excluded): a film that reads like slides fails the check
-    // hero scenes should be nearly wordless; the end card carries the credits so it gets more room
-    const limit = s => (s.type === 'hero' ? 50 : s.type === 'outro' ? 130 : 60), heavy = shots.filter(s => s.chars > limit(s));
-    console.log('on-screen characters per shot: ' + shots.map(s => s.chars).join(' '));
-    if (heavy.length) console.log(`TEXT HEAVY: ${heavy.length} shot(s) show too much text (limits: hero 50, templates 60, outro 130 characters):\n` + heavy.map(s => `  ${s.label}${s.t.toFixed(1)}s`).join('\n') + '\n  Cut the words and show it with shapes, motion or a chart instead.');
+    const heavy = heavyReport(shots);
     console.log(bad ? 'CHECK: errors above must be fixed (or set useFallback on the hero scene)' : heavy.length ? 'CHECK: no runtime errors, but fix the TEXT HEAVY shots' : 'CHECK: no runtime errors; now look at the sheets');
     process.exit(bad ? 2 : heavy.length ? 3 : 0);
   }
