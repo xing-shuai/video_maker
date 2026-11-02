@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-11",
+  "title": "“最后 3 件”*为啥*卖不完？",
+  "publishTitle": "喊了半宿“最后 3 件”，那个数其实是后台拧出来的",
+  "tag": "双十一",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "双十一当晚直播带货高峰，观众刷直播反复听见“最后 3 件”；四问全过：人人刷到、“只剩几件不买就没”是真信的说法、看完会改主意、就是观众原话；独立评审通过，限定“拍下未付款超时吐回库存”已留",
+  "field": "消费",
+  "principle": "直播间显示的“还剩几件”是本场单独放出的可售库存，运营在后台可随意设置并小批量循环放出（憋单），不等于仓库余量；稀缺提示叠加紧迫感诱发冲动下单",
+  "chain": [
+    "链接里“还剩几件”是本场放售数，后台想填几填几，不等于仓库总数",
+    "运营故意一小批一小批放货，秒光吊住人气、平台再推流量（行话叫憋单）",
+    "卖空就从仓库再拨一小撮进链接，“最后几件”能循环喊一整晚",
+    "“快没了”同时触发怕错过和“抢的人多=东西好”，催你冲动下单"
+  ],
+  "keywords": ["直播间", "最后三件", "库存", "憋单", "双十一", "稀缺"],
+  "look": "pop",
+  "art": "comic",
+  "theme": "festive",
+  "mood": "playful",
+  "music": { "groove": "clock" },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 75,
+  "cover": {
+    "title": "仅剩 3 件\n怎么还有？",
+    "layout": "alert",
+    "style": "block",
+    "draw": "cover",
+    "badge": "双十一",
+    "buttons": ["抢一件", "为什么？"],
+    "time": "23:47"
+  },
+  "moment": "双十一晚上躺床上刷直播，主播拍着桌子喊“最后 3 件”，你的拇指悬在“立即抢购”上",
+  "sources": [
+    { "title": "市场监管总局、国家网信办《直播电商监督管理办法》（2026-02-01 施行）", "url": "https://www.samr.gov.cn/wljys/gzzd/art/2026/art_fe860c192a4c45e0a77e39c14543be69.html" },
+    { "title": "市场监管总局关于加强网络直播营销活动监管的指导意见（国市监广〔2020〕175号）", "url": "https://www.gov.cn/zhengce/zhengceku/2020-11/06/content_5558424.htm" },
+    { "title": "中消协“双11”消费提示：警惕虚标库存、限时抢购等促销套路（新华社/齐鲁晚报）", "url": "https://epaper.qlwb.com.cn/mobile/qlwb/content/20201107/ArticelA14003GN.htm" },
+    { "title": "直播电商法律问题分析：虚假倒计时、库存倒数制造紧迫感诱导下单（Open Journal of Legal Science）", "url": "https://doi.org/10.12677/ojls.2025.137222" },
+    { "title": "Scarcity tactics in marketing: A meta-analysis（Journal of Retailing, 2022）", "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/423908416/392343368_oa.pdf" },
+    { "title": "直播带货“憋单”玩法详解（电商运营文档：小批量放库存、库存倒计时是标准话术步骤）", "url": "https://www.doukeplus.com/5891.html" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "cold", "moment": "moment", "kicker": "每日一问", "title": "“最后 3 件”\n*为啥*卖不完？", "hold": 3.4 },
+      "cues": [
+        { "say": "最后三件喊了半个钟头，居然还没拍完。", "sub": "“最后 3 件”喊了半个钟头，居然还没拍完。" },
+        { "say": "你点进去一看：说是库存见底，怎么总也卖不完？", "sub": "你点进去一看：说是*库存见底*，怎么总也卖不完？", "gap": 0.7 }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "dial",
+        "chapter": "数是后台填的",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "你看到的数 vs 仓库里的数",
+            "left": { "label": "链接里", "icon": "📱", "title": "本场放售数", "points": ["后台想填几填几", "只放一小批"], "tone": "bad" },
+            "right": { "label": "仓库里", "icon": "📦", "title": "真实库存", "points": ["整批货都在", "和屏幕数无关"], "tone": "good" },
+            "verdict": "“最后 3 件”是放出来的，不是剩下的"
+          }
+        }
+      },
+      "cues": [
+        { "say": "先看你屏幕上那个数。仅剩三件，说的不是仓库还剩多少，是这场直播放出来多少。", "sub": "“仅剩 3 件”说的不是仓库剩多少，是这场*放出来*多少。" },
+        { "say": "每个链接都有个可售库存，运营在后台想填几就填几；仓库里堆成山，也能只放三件。", "sub": "链接有个*可售库存*，后台想填几填几。", "gap": 0.7 },
+        { "say": "放这么点是故意的：十件一上就秒光，弹幕齐刷没抢到。", "sub": "放这么点是*故意*的：十件一上就秒光。" },
+        { "say": "你舍不得走，平台看人气高，又给你推来更多人。" },
+        { "say": "这套节奏行话叫憋单，一小批一小批地放，把你的停留和紧张都攒起来。", "sub": "行话叫*憋单*：小批量放货，攒你的停留。" },
+        { "say": "所以你听到的那句最后三件，其实是同一批货切出来的第好几片。", "sub": "“最后 3 件”，是同一批货切出的第好几片。", "gap": 0.8 }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "cycle",
+        "chapter": "喊不完的三件",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "同一批货，一轮一轮地“最后”",
+            "nodes": [
+              { "id": "wh", "icon": "📦", "label": "仓库", "x": 500, "y": 120 },
+              { "id": "link", "icon": "📱", "label": "直播链接", "x": 500, "y": 500 },
+              { "id": "you", "icon": "🧑", "label": "你", "x": 500, "y": 880 }
+            ],
+            "links": [
+              { "from": "wh", "to": "link", "label": "拨一小撮", "at": 0 },
+              { "from": "link", "to": "you", "label": "秒光", "at": 1 },
+              { "from": "wh", "to": "link", "label": "再拨一撮", "at": 2, "bend": 40 }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "它还能循环：这波卖空，再从仓库拨一小撮进链接。", "sub": "卖空一次，再从仓库*拨一小撮*进链接。" },
+        { "say": "倒计时重新起跳，一晚上能喊十几轮。", "gap": 0.7 },
+        { "say": "你之所以急，是快没了这三个字，同时按了两个开关。", "sub": "“快没了”同时按了*两个开关*：" },
+        { "say": "一边怕错过，一边觉得抢的人这么多，东西差不了。" },
+        { "say": "数字往回升，还有一种是真涨：有人拍下没付款，超时一取消，件数会吐回来。", "sub": "数字回升还有*真*的：未付款订单超时取消，件数会吐回来。", "gap": 0.7 },
+        { "say": "分辨也简单，过十分钟再回来，还在喊最后三件，那是节奏，不是库存。", "sub": "过十分钟再回来，还喊“最后 3 件”＝*节奏*。" },
+        { "say": "这不只是个小套路：拿只剩几件骗你下单，监管的口径里算虚假宣传。", "sub": "不只是套路：虚标“只剩几件”催单＝*虚假宣传*。", "gap": 0.8 }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "那是*放出来*的数，\n不是剩下的数。",
+        "note": "真想要的那件，多半还在",
+        "moment": "moment"
+      },
+      "cues": [
+        { "say": "下回再听见最后三件：那是放出来的数，不是剩下的数。你真想要的那件，多半还在。", "sub": "下回再听见“最后 3 件”：那是放出来的，不是剩下的。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.3, "type": "tick", "dur": 1.2, "amp": 0.08 },
+    { "scene": 0, "cue": 1, "at": 0.1, "type": "ding" },
+    { "scene": 1, "cue": 0, "at": 0.35, "type": "pop" },
+    { "scene": 1, "cue": 1, "at": 0.45, "type": "count", "n": 4, "dur": 0.8 },
+    { "scene": 1, "cue": 2, "at": 0.55, "type": "stamp" },
+    { "scene": 1, "cue": 4, "at": 0.3, "type": "blip" },
+    { "scene": 2, "cue": 0, "at": 0.5, "type": "whoosh" },
+    { "scene": 2, "cue": 1, "at": 0.2, "type": "count", "n": 5, "dur": 1.0 },
+    { "scene": 2, "cue": 2, "at": 0.6, "type": "click" },
+    { "scene": 2, "cue": 4, "at": 0.45, "type": "pop" },
+    { "scene": 2, "cue": 5, "at": 0.4, "type": "up", "amp": 0.12 },
+    { "scene": 3, "cue": 0, "at": 0.5, "type": "chime", "amp": 0.1 }
+  ]
+}
