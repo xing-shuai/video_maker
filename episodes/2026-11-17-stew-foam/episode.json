@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-17",
+  "title": "炖肉浮起的沫，要不要撇？",
+  "publishTitle": "同样一锅沫，第一批是腥味，第二批是香味",
+  "tag": "入冬炖肉",
+  "origin": "日常",
+  "why": "本周全国大降温、北方入冬，正是炖肉煲汤季；11 月 5 日百度热搜第 8 就是“炖肉时出现的浮沫该不该撇”。家里炖过肉的人都拿着漏勺犹豫过这一下，题目的两种说法（沫脏要撇净 / 沫是精华别撇）都真有人信。",
+  "lane": "辟谣·吃的",
+  "field": "厨房",
+  "principle": "头一批浮沫是肉里残留血液和肌红蛋白等可溶性蛋白受热变性的凝结物，裹住气泡浮上汤面，腥；蛋白质溶进汤里降低表面张力，沫才堆得住；撇净后续炖出的白沫主要是蛋白和脂肪，不脏、是风味",
+  "chain": [
+    "肉里残留的血和肌红蛋白等可溶性蛋白，一下锅受热变性凝结，兜住气泡浮上汤面，成了灰褐色的头批沫，腥味在这里面",
+    "溶出的蛋白把水面的张力拉低，气泡被蛋白膜包住不容易破，才堆成一层沫（纯水煮不出沫）",
+    "撇掉头批后接着炖，溶出的主要是蛋白和一点脂肪，浮起的白沫不脏、还是汤的鲜味来源",
+    "嘌呤溶在汤里不在沫上，撇沫降不了嘌呤；想少摄入要靠少喝肉汤"
+  ],
+  "keywords": ["浮沫", "炖肉", "焯水", "撇沫", "肌红蛋白", "嘌呤"],
+  "look": "collage",
+  "art": "cutout",
+  "theme": "festive",
+  "mood": "playful",
+  "music": { "groove": "swing" },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 75,
+  "cover": {
+    "title": "炖肉的沫\n*撇不撇*？",
+    "layout": "vs",
+    "sides": ["深色沫", "白色沫"],
+    "draw": "cover",
+    "colors": ["#C98A3E", "#8FC6E8"]
+  },
+  "moment": "周末降温，你在灶台边炖排骨，水一开，汤面浮起一层灰褐色的沫，你拿着漏勺，犹豫这一勺该不该撇。",
+  "next": "火锅汤越煮越鲜，为什么反而不能喝？",
+  "sources": [
+    { "title": "炖肉、煮豆浆时起的泡沫是精华还是脏东西？要撇吗？（中国互联网联合辟谣平台）", "url": "https://www.piyao.org.cn/2019-12/24/c_1210409691.htm" },
+    { "title": "煮出来的浮沫，到底是精华还是脏东西？要不要撇去？（杭州网，临床营养科）", "url": "https://hznews.hangzhou.com.cn/kejiao/content/2023-11/13/content_8642475.htm" },
+    { "title": "撇浮沫能去嘌呤？（科普中国·科学辟谣）", "url": "https://piyao.kepuchina.cn/h5/rumordetail?id=lxmw" },
+    { "title": "牛排里红色的东西真的是血吗？（科普中国：红色液体是肌红蛋白）", "url": "https://www.kepuchina.cn/article/articleinfo?ar_id=645400&business_type=100&classify=0" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "cold", "moment": "moment", "kicker": "每日一问", "title": "炖肉浮起的沫\n要不要撇？" },
+      "cues": [
+        { "say": "同一锅沫，有人说它最脏，有人说它最鲜。" },
+        { "say": "你家炖肉时浮起的这层沫，到底要不要撇？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "form",
+        "chapter": "沫从哪来",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "浮沫是怎么来的",
+            "steps": [
+              { "icon": "🥩", "label": "蛋白渗出", "desc": "肉里的残血和肌红蛋白遇热溶出" },
+              { "icon": "🌀", "label": "变性凝结", "desc": "蛋白受热缠成一团" },
+              { "icon": "🫧", "label": "兜住气泡", "desc": "浮上汤面，成了深色沫" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "先看这层沫是打哪来的。" },
+        { "say": "肉一下锅，残留的血和肌红蛋白受热变性，混进了汤里。" },
+        { "say": "纯水煮不出沫——有了这些蛋白，水面的张力就变小了。" },
+        { "say": "气泡才不容易破，一层层堆在汤面上。" },
+        { "say": "头一批沫就裹着血和杂质，浮在汤面上，灰褐色，腥味主要也在它身上。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "skim",
+        "chapter": "撇深留白",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "一锅沫，分两批",
+            "left": { "label": "头一批", "icon": "🟤", "title": "深色沫：撇掉", "points": ["残血和变性蛋白", "腥味重", "撇掉汤才清"], "tone": "bad" },
+            "right": { "label": "后面的", "icon": "⚪", "title": "白色沫：留着", "points": ["主要是蛋白和脂肪", "不脏", "汤的鲜味有它一份"], "tone": "good" },
+            "verdict": "看颜色：深色撇，白色留"
+          }
+        }
+      },
+      "cues": [
+        { "say": "把这层沫撇掉，火接着炖，过一会儿汤面又起沫了——这回是白的。" },
+        { "say": "白沫的成分换了：主要是后溶出来的蛋白和一点脂肪。" },
+        { "say": "汤的鲜味，有它一份。" },
+        { "say": "所以就看颜色：头一批深色沫，撇；后面的白沫，留着。", "gap": 0.8 }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "purine",
+        "chapter": "嘌呤不在沫",
+        "fallback": {
+          "type": "bullets",
+          "props": {
+            "heading": "嘌呤去哪了",
+            "variant": "list",
+            "items": [
+              { "icon": "🥩", "title": "从肉里溶出", "desc": "熬煮时嘌呤离开肉，进的是汤" },
+              { "icon": "🥣", "title": "溶在汤里", "desc": "不在沫上，撇沫带不走它" },
+              { "icon": "🚰", "title": "想少摄入", "desc": "靠的是少喝肉汤，不是撇沫" }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "支持撇沫的人还有个理由：说是连嘌呤也能一起撇掉。" },
+        { "say": "嘌呤是溶在汤里的，不在沫上。沫撇得再干净，汤里的嘌呤也没少。", "gap": 0.7 },
+        { "say": "真在意嘌呤的人，靠的不是撇那层沫，是少喝这碗汤。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": { "text": "深色撇掉，\n*白色留下*。", "moment": "moment" },
+      "cues": [
+        { "say": "下次炖肉，沫一浮起来先看颜色——" },
+        { "say": "深色的撇掉去腥，白色的留着，那才是汤的鲜味。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.6, "type": "bubble", "n": 5 },
+    { "scene": 1, "cue": 2, "at": 0.5, "type": "blip" },
+    { "scene": 1, "cue": 4, "at": 0.5, "type": "pop" },
+    { "scene": 2, "cue": 0, "at": 0.3, "type": "sweep" },
+    { "scene": 2, "cue": 0, "at": 0.85, "type": "bubble", "n": 4 },
+    { "scene": 2, "cue": 3, "at": 0.55, "type": "ding" },
+    { "scene": 3, "cue": 1, "at": 0.6, "type": "drop" },
+    { "scene": 4, "cue": 1, "at": 0.7, "type": "chime" }
+  ]
+}
