@@ -1,0 +1,30 @@
+{
+ "oil_heater": {
+  "title": "Electricaire Economaster 2400 Electric Oil Heater.jpg",
+  "author": "Fafibelord",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Electricaire_Economaster_2400_Electric_Oil_Heater.jpg",
+  "id": "commons:20381525",
+  "credit": "Fafibelord · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "oil_heater.jpg",
+  "w": 1520,
+  "h": 2560
+ },
+ "fan_heater": {
+  "title": "Termoventilatore Imetec Compact.jpg",
+  "author": "Air fans",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Termoventilatore_Imetec_Compact.jpg",
+  "id": "commons:141233867",
+  "credit": "Air fans · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "fan_heater.jpg",
+  "w": 1920,
+  "h": 1440
+ }
+}

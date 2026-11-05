@@ -1,0 +1,406 @@
+{
+ "date": "2026-11-18",
+ "title": "三台取暖器，*谁更费电*？",
+ "publishTitle": "都说油汀不吹风最省电？三台取暖器烧的是同一本账",
+ "tag": "取暖季",
+ "origin": "日常",
+ "why": "往期留下的问题。发布日 11-18 正值北方集中供暖第一周（北京 11-15 起、辽冀更早），暖气还没烧热或南方没供暖的家庭，正把电暖器搬进屋、盯着电费单；双十一刚收的取暖电器这周开始上岗。过四问：①电暖器是冬季高频物件，人人见过用过；②「油汀不吹风最省电」「小太阳费电大户」都是真流传说法（独立评审指出小太阳功率反而最低，辟谣靶子定为油汀）；③看完会改变开哪台、怎么用；④题目是观众原话。独立选题复核收窄后通过：功率差异前置、热泵制热做落点、油汀余热只说「一阵」不夸大、带风扇小太阳存在故不说「绝对没风」。",
+ "field": "消费",
+ "principle": "电暖器都是电阻加热：电能几乎全部变成热（效率约 100%），电费只由功率乘时间决定，与机型无关；差别在热的传递方式——小太阳定向辐射、暖风机对流吹散快、油汀蓄热余温久，决定各自要开多久；真正省电的是热泵制热，一度电搬三四度热",
+ "chain": [
+  "电费账本只认功率乘时间：三台机器功率从约 800 瓦到 2200 瓦，差近三倍",
+  "同功率下电费一分钱不差：电阻加热把电能几乎全部变成热，效率约 100%，一度电就是一度热量",
+  "差别在热怎么到人身上：小太阳定向辐射、暖风机对流吹散快、油汀蓄热余温久，决定各自要开多久",
+  "同样的热量比账单，热泵制热才是另一个量级：空调制热一度电搬三四度热"
+ ],
+ "keywords": [
+  "取暖器",
+  "电热油汀",
+  "小太阳",
+  "暖风机",
+  "电费",
+  "热泵"
+ ],
+ "lane": "试新",
+ "look": "pop",
+ "art": "comic",
+ "theme": "sunset",
+ "mood": "tech",
+ "music": {
+  "groove": "breakbeat"
+ },
+ "voice": "breeze-wan",
+ "transition": "mix",
+ "structure": "line",
+ "signoff": false,
+ "format": "portrait",
+ "targetSeconds": 75,
+ "moment": "晚上九点多，暖气还没烧热，客厅角落三台取暖器亮着：小太阳烤着脚边，暖风机吹着风，电热油汀安安静静立着，人捏着刚弹出的电费单，琢磨这三台谁更费电",
+ "cover": {
+  "title": "开一整晚\n谁最费电？",
+  "layout": "exam",
+  "draw": "cover",
+  "options": [
+   "小太阳",
+   "暖风机",
+   "电热油汀"
+  ],
+  "note": "都说油汀最省？",
+  "style": "block",
+  "pos": "top"
+ },
+ "sources": [
+  {
+   "title": "科普中国·电加热器",
+   "url": "https://www.kepuchina.cn/article/articleinfo?ar_id=276699&business_type=100&classify=0"
+  },
+  {
+   "title": "GreenBuildingAdvisor: Is Electric Resistance Heat Really 100 Percent Efficient?",
+   "url": "https://www.greenbuildingadvisor.com/article/is-electric-resistance-heat-really-100-percent-efficient"
+  },
+  {
+   "title": "多环保：冬天哪种取暖器最省电？小太阳、油汀、暖风机、空调？",
+   "url": "https://www.duohuanbao.com/archives/287828.html"
+  },
+  {
+   "title": "IEA：中国热泵的未来（The Future of Heat Pumps in China）",
+   "url": "https://iea.blob.core.windows.net/assets/0814f2e8-eb61-4401-92f9-532af78de658/TheFutureofHeatPumpsinChina_Chinese.pdf"
+  },
+  {
+   "title": "京东消费决策中心：电暖器怎么选——小太阳、暖风机和油汀",
+   "url": "https://dir.jd.com/guide/jd-geo-guide-jing-dong-zi-ying-dian-nuan-qi-v1-e2zfq9"
+  },
+  {
+   "title": "EDN 电子技术设计：产生同等热量下，空调和电暖器谁更省电？",
+   "url": "https://www.ednchina.com/news/20180206EDNC.html"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "title",
+   "props": {
+    "style": "cold",
+    "moment": "moment",
+    "kicker": "每日一问",
+    "title": "三台取暖器*谁更费电*？"
+   },
+   "cues": [
+    {
+     "say": "都说不吹风的油汀最省电？这账得拿功率牌重算。",
+     "sub": "都说不吹风的油汀最省电？这笔账得重算"
+    },
+    {
+     "say": "你家暖风机、小太阳、电热油汀，开一晚上到底谁更费电？",
+     "sub": "你家暖风机、小太阳、电热油汀，开一晚谁更费电？"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "props": {
+    "name": "bill",
+    "chapter": "功率牌",
+    "fallback": {
+     "type": "bullets",
+     "props": {
+      "heading": "功率牌*差近三倍*",
+      "items": [
+       {
+        "icon": "☀️",
+        "title": "小太阳",
+        "desc": "约 800 瓦"
+       },
+       {
+        "icon": "💨",
+        "title": "暖风机",
+        "desc": "约 2000 瓦"
+       },
+       {
+        "icon": "🛢️",
+        "title": "油汀",
+        "desc": "约 2200 瓦"
+       }
+      ]
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "先看功率牌：小太阳约八百瓦，暖风机约两千瓦，油汀约两千二百瓦。",
+     "sub": "小太阳≈800 瓦｜暖风机≈2000 瓦｜油汀≈2200 瓦"
+    },
+    {
+     "say": "电费只认功率乘时间：功率差近三倍，同开一小时电表多走近三倍。",
+     "sub": "电费=功率×时间：差近 3 倍，同开 1 小时表多走近 3 倍"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "props": {
+    "name": "same",
+    "chapter": "同一本账",
+    "fallback": {
+     "type": "compare",
+     "props": {
+      "heading": "一度电*到哪去*",
+      "left": {
+       "label": "进去",
+       "icon": "🔌",
+       "title": "电能",
+       "points": [
+        "几乎全部变热"
+       ],
+       "tone": "neutral"
+      },
+      "right": {
+       "label": "出来",
+       "icon": "🔥",
+       "title": "热能",
+       "points": [
+        "1 度电 = 1 度热"
+       ],
+       "tone": "good"
+      },
+      "verdict": "效率都顶到头"
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "可功率拉到一样，它们烧的就是同一本账。",
+     "sub": "功率拉到一样，它们烧的就是同一本账"
+    },
+    {
+     "say": "电阻加热把电能几乎全部变成热：一度电就是一度热，谁也变不出两度。",
+     "sub": "电阻加热：1 度电 ≈ 1 度热量，谁也变不出两度"
+    }
+   ]
+  },
+  {
+   "type": "hero",
+   "props": {
+    "name": "paths",
+    "chapter": "热的三条路",
+    "fallback": {
+     "type": "bullets",
+     "props": {
+      "heading": "热的*三条路*",
+      "items": [
+       {
+        "icon": "📡",
+        "title": "小太阳·辐射",
+        "desc": "红外线定向烤"
+       },
+       {
+        "icon": "💨",
+        "title": "暖风机·对流",
+        "desc": "热风满屋跑，散得快"
+       },
+       {
+        "icon": "🛢️",
+        "title": "油汀·蓄热",
+        "desc": "导热油存着，关机有余温"
+       }
+      ]
+     }
+    }
+   },
+   "cues": [
+    {
+     "say": "小太阳把红外线定向打过来，烤哪儿热哪儿。",
+     "sub": "小太阳：红外线定向打过来，烤哪儿热哪儿"
+    },
+    {
+     "say": "暖风机扇着热风满屋跑，升温快散得也快。",
+     "sub": "暖风机：热风满屋跑，升温快散得也快"
+    },
+    {
+     "say": "油汀靠导热油慢慢蓄热，关机还有一阵余温。",
+     "sub": "油汀：导热油慢慢蓄热，关机还有余温"
+    },
+    {
+     "say": "蓄得住热、烤得准的可以少开；热风满屋跑散得快的得一直开着。",
+     "sub": "蓄得住热烤得准的可以少开；热风满屋跑散得快的得一直开"
+    },
+    {
+     "say": "同样开一整晚，小太阳功率最低最省，油汀功率最高反而最费。",
+     "sub": "同样开一整晚：小太阳最省，油汀反而最费"
+    },
+    {
+     "say": "可谁真正省钱，还得看拿它干什么、开几个小时。",
+     "sub": "可谁真正省钱，还得看拿它干什么、开几个小时"
+    }
+   ]
+  },
+  {
+   "type": "flow",
+   "props": {
+    "heading": "热泵在*搬*热",
+    "nodes": [
+     {
+      "id": "elec",
+      "icon": "🔌",
+      "label": "1 度电",
+      "x": 200,
+      "y": 150
+     },
+     {
+      "id": "out",
+      "icon": "❄️",
+      "label": "室外冷空气",
+      "x": 750,
+      "y": 150
+     },
+     {
+      "id": "pump",
+      "icon": "♨️",
+      "label": "热泵",
+      "x": 480,
+      "y": 500
+     },
+     {
+      "id": "room",
+      "icon": "🏠",
+      "label": "室内",
+      "x": 480,
+      "y": 850
+     }
+    ],
+    "links": [
+     {
+      "from": "elec",
+      "to": "pump",
+      "label": "1 度电",
+      "at": 0
+     },
+     {
+      "from": "out",
+      "to": "pump",
+      "label": "吸热",
+      "at": 0
+     },
+     {
+      "from": "pump",
+      "to": "room",
+      "label": "放 3~4 倍热",
+      "at": 1
+     }
+    ]
+   },
+   "cues": [
+    {
+     "say": "真要比同样的热量花多少电，还有一个更省的路子。",
+     "sub": "真比“同样的热量花多少电”，还有一个更省的路子"
+    },
+    {
+     "say": "空调制热一度电能搬来三四度热：它不是造热，是搬热，这就是热泵。",
+     "sub": "空调制热：1 度电搬 3~4 度热——搬热不是造热，这就是热泵"
+    }
+   ]
+  },
+  {
+   "type": "statement",
+   "props": {
+    "text": "谁贵谁便宜，*功率牌*和开了几个小时说了算",
+    "note": "真要省电，热泵制热才是那个省的",
+    "moment": "moment",
+    "motif": "bokeh"
+   },
+   "cues": [
+    {
+     "say": "下次电费单弹出来，先看功率牌，再看开了几个小时。",
+     "sub": "下次电费单弹出来：先看功率牌，再看开了几个小时"
+    },
+    {
+     "say": "真要省电，热泵制热才是那个省的。",
+     "sub": "真要省电，热泵制热才是那个省的"
+    }
+   ]
+  }
+ ],
+ "sfx": [
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.15,
+   "type": "pop",
+   "amp": 0.2
+  },
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.5,
+   "type": "blip",
+   "amp": 0.18
+  },
+  {
+   "scene": 1,
+   "cue": 0,
+   "at": 0.85,
+   "type": "ding",
+   "amp": 0.18
+  },
+  {
+   "scene": 1,
+   "cue": 1,
+   "at": 0.35,
+   "type": "tick",
+   "dur": 1.6,
+   "every": 0.32,
+   "amp": 0.1
+  },
+  {
+   "scene": 2,
+   "cue": 0,
+   "at": 0.4,
+   "type": "zap",
+   "amp": 0.16
+  },
+  {
+   "scene": 2,
+   "cue": 1,
+   "at": 0.55,
+   "type": "bloom",
+   "amp": 0.14
+  },
+  {
+   "scene": 3,
+   "cue": 1,
+   "at": 0.3,
+   "type": "sparkle",
+   "amp": 0.12,
+   "dur": 0.8
+  },
+  {
+   "scene": 3,
+   "cue": 2,
+   "at": 0.25,
+   "type": "wind",
+   "dur": 1.4,
+   "amp": 0.07
+  },
+  {
+   "scene": 3,
+   "cue": 3,
+   "at": 0.4,
+   "type": "bloom",
+   "amp": 0.12,
+   "dur": 1.6
+  },
+  {
+   "scene": 4,
+   "cue": 0,
+   "at": 0.3,
+   "type": "blip",
+   "amp": 0.16
+  },
+  {
+   "scene": 4,
+   "cue": 1,
+   "at": 0.45,
+   "type": "success",
+   "amp": 0.18
+  }
+ ]
+}
