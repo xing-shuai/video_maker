@@ -1,0 +1,115 @@
+{
+  "date": "2026-11-16",
+  "title": "加湿器开一宿，桌上哪来的*白粉*？",
+  "publishTitle": "加湿器喷了一夜白雾，落在桌上的，是自来水里看不见的东西",
+  "tag": "供暖第二天",
+  "origin": "日常",
+  "lane": "辟谣·家务",
+  "why": "11-16 发布正是京津济西法定供暖（11-15 起）第二天、河北多市已供半个月，本周华北又连遇两股冷空气，屋里骤干、加湿器刚好上岗；用超声波加湿器加自来水的家庭，早起抹到桌上白粉正是这两天的遭遇。过了选题四问：①供暖季开加湿器的基数大、深色家具上白粉常见；②“白粉有毒/会引发肺炎”“加湿器必须用纯净水”是真实流传说法（中新网、光明网均有辟谣文）；③看完会换纯净水、洗水箱或改买冷蒸发；④题目是观众原话。独立评审带条件放行，限定均已落片：白粉=蒸干残留的溶解矿物（措辞不说加热析垢）、不讲“白粉致肺炎”只说颗粒可吸入且影响未明、真风险=脏水箱与乱加消毒剂、冷蒸发补“滤网要洗要换”、不夸大“自来水放毒”并讲清水质软硬。另一候选电热毯（4/4 但答案分情况、机制偏薄）排后。",
+  "field": "物理",
+  "principle": "超声波加湿器的压电振子每秒振动一百多万次，把水打碎成微米级小水滴喷成白雾；自来水里溶着的钙镁矿物质原样搭着水滴飞出，水分蒸发后矿物质留下，积成白色粉末（成分约等于水垢）；冷蒸发式只走水分子、矿物留在滤网上，所以不喷白粉",
+  "chain": [
+    "白雾不是水汽：压电振子每秒振动一百多万次，把水面打碎成 1–5 微米的小水滴，风扇一吹就成了白雾",
+    "自来水不是纯水，溶着钙、镁等矿物质；水被打碎喷出时，矿物质原样搭着水滴一起飞出",
+    "水滴飘出后很快蒸发，水分子走了、矿物质蒸发不了，析出成细小的固体微粒，落下积成白粉——成分跟水垢是一家",
+    "这些微粒细到能吸进肺：本身不是毒，但能少吸就少吸；更该当心的是几天不换的脏水箱，霉菌细菌跟着雾一起喷出来",
+    "所以说明书让加纯净水（软水机的钠钾水照样留粉）；想彻底没白粉用冷蒸发式——只有水分子出得去，矿物留在滤网上，代价是滤网要常洗常换"
+  ],
+  "keywords": ["加湿器", "超声波加湿器", "白粉", "矿物质", "雾化", "水垢"],
+  "look": "sky",
+  "art": "line",
+  "theme": "mint",
+  "mood": "curious",
+  "music": { "groove": "tresillo" },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 90,
+  "moment": "供暖第二天，屋里干得嗓子紧。睡前你开了加湿器，早起手一抹床头柜——指腹上一层白粉。",
+  "next": "暖风机、小太阳和电热油汀，开一晚上到底谁更费电？",
+  "cover": {
+    "title": "加湿器开一宿\n*白粉*哪来的？",
+    "layout": "lens",
+    "draw": "cover",
+    "badge": "摸过吧",
+    "style": "block",
+    "pos": "top"
+  },
+  "sources": [
+    { "title": "US EPA: Use and Care of Home Humidifiers（超声波/叶轮式加湿器会把水箱里的微生物和矿物质散播到室内空气；建议用蒸馏水等低矿物质水、每天换水、每三天清洗）", "url": "https://www.epa.gov/indoor-air-quality-iaq/use-and-care-home-humidifiers" },
+    { "title": "US CPSC: Dirty Humidifiers May Cause Health Problems（水中的矿物质随雾释放、沉降为白色粉末，颗粒小到能进入肺部，吸入影响尚不明确；建议蒸馏水/软化水以外不用自来水）", "url": "https://www.cpsc.gov/s3fs-public/5046.pdf" },
+    { "title": "University of Alberta (2020): 超声波加湿器用自来水运行产生的颗粒物浓度可相当于重污染城市，蒸馏水则不产生颗粒物；压电振子超声波振动把水打成小液滴，水蒸发后溶解的矿物质留作悬浮颗粒", "url": "https://www.ualberta.ca/en/science/news/2020/november/ultrasonic-humidifiers.html" },
+    { "title": "Virginia Tech News (2025, Andrea Dietrich): 超声波加湿器振动水成微小液滴，水分蒸发后溶解矿物质（含重金属）留作空气悬浮颗粒“rock dust/white dust”；软水机把水里的钙镁换成钠钾照样生尘；热蒸发式不产生矿物尘", "url": "https://news.vt.edu/articles/2025/03/eng-coe-your-humidifier-could-be-affecting-indoor-air-quality-says-expert.html" },
+    { "title": "Indoor Air 系统综述 (PMC9828259)：超声波加湿器排放颗粒与水箱水质正相关；有因吸入排放物致过敏性肺炎（成人及 6 个月婴儿）的病例报告；通风可缓解", "url": "https://ncbi.nlm.nih.gov/pmc/articles/PMC9828259/" },
+    { "title": "电子工程专辑：超声波雾化片振荡频率 1.7MHz / 2.4MHz，可将水雾化为 1–5 微米超微粒子", "url": "https://www.eet-china.com/mp/a130957.html" }
+  ],
+  "scenes": [
+    { "type": "title", "props": { "style": "cold", "moment": "moment", "kicker": "每日一问", "title": "加湿器开一宿，桌上哪来的*白粉*？" },
+      "cues": [
+        { "say": "加湿器喷了一宿，你桌上多了一层白粉。", "gap": 0.4 },
+        { "say": "它喷出来的明明是水，这粉是打哪来的？", "gap": 0.4 }
+      ] },
+    { "type": "photo", "transition": "zoom", "props": { "src": "humidifier_window", "layout": "framed", "caption": "超声波加湿器 · 实拍", "zoom": [1.08, 1.22], "focus": [0.5, 0.45],
+      "notes": [ { "x": 490, "y": 140, "text": "出雾口", "at": 0.4 }, { "x": 560, "y": 760, "text": "水箱", "at": 0.8 } ] },
+      "cues": [
+        { "say": "先认准它：肚子里嗡嗡响、往外吐白雾的，是超声波加湿器。", "sub": "肚子里嗡嗡响、往外吐白雾的，是超声波加湿器", "gap": 0.5 }
+      ] },
+    { "type": "hero", "transition": "iris", "props": { "name": "atomize", "chapter": "雾是小水滴",
+      "fallback": { "type": "steps", "props": { "heading": "白雾是*小水滴*", "steps": [ { "icon": "🔘", "label": "一片振子", "desc": "每秒振动一百多万次" }, { "icon": "💧", "label": "水面打碎", "desc": "打成极小的水滴" }, { "icon": "🌬️", "label": "风扇吹出", "desc": "一挂水滴就是白雾" } ] } } },
+      "cues": [
+        { "say": "把它剖开看：水箱底下沉着一片小圆片，是超声波振子。", "gap": 0.4 },
+        { "say": "一通电，它一秒钟振动一百多万次，把水面打碎成无数小水滴。", "sub": "每秒振动一百多万次，把水面打碎成无数小水滴", "gap": 0.5 },
+        { "say": "小风扇再把这捧水滴吹出去——那团白雾不是水汽，是无数极小的水滴。", "sub": "风扇把水滴吹出去——那团白雾不是水汽，是无数小水滴", "gap": 0.8 }
+      ] },
+    { "type": "hero", "transition": "push", "props": { "name": "leftover", "chapter": "水走了矿留下",
+      "fallback": { "type": "steps", "props": { "heading": "白粉是*蒸干的矿*", "steps": [ { "icon": "🚰", "label": "自来水有矿", "desc": "溶着钙、镁看不见" }, { "icon": "🫧", "label": "搭水滴飞出", "desc": "矿物一点没少" }, { "icon": "☀️", "label": "水蒸发矿留下", "desc": "白颗粒积成白粉" } ] } } },
+      "cues": [
+        { "say": "你倒进去的是自来水——水里一直溶着钙、镁这些矿物质。", "sub": "倒进去的是自来水，水里一直溶着钙、镁这些矿物质", "gap": 0.4 },
+        { "say": "水被打碎的时候，这些矿物质一点没少，整个儿搭着小水滴飞了出来。", "sub": "水被打碎时，矿物质一点没少，整个儿搭着小水滴飞了出来", "gap": 0.5 },
+        { "say": "水一蒸发，矿物质走不了，就留下来——你桌上那层粉，跟水壶里的水垢是一家。", "sub": "水一蒸发矿物质留下——桌上那层粉，跟水垢是一家", "gap": 0.7 }
+      ] },
+    { "type": "hero", "transition": "curtain", "props": { "name": "dirtytank", "chapter": "别喷脏水",
+      "fallback": { "type": "compare", "props": { "heading": "哪个更该*当心*", "left": { "label": "矿物粉", "icon": "🧂", "title": "不算毒", "points": ["细到能进肺", "能少吸就少吸"], "tone": "neutral" }, "right": { "label": "脏水箱", "icon": "🦠", "title": "真风险", "points": ["几天不换水", "霉菌细菌跟雾喷出"], "tone": "bad" } } } },
+      "cues": [
+        { "say": "粉弄明白了，再说它碍不碍事：它不算毒，就是颗粒细到能进肺——能少吸，就少吸。", "sub": "它不算毒，就是颗粒细到能进肺，能少吸就少吸", "gap": 0.5 },
+        { "say": "真要当心的是水箱里那汪水：放上几天不换，霉菌细菌先住进去，再跟着雾喷你一屋子。", "sub": "真要当心水箱：几天不换，霉菌细菌住进去，跟着雾喷出来", "gap": 0.7 }
+      ] },
+    { "type": "hero", "transition": "wipe", "props": { "name": "pickwater", "chapter": "躲开白粉",
+      "fallback": { "type": "compare", "props": { "heading": "怎么*躲开*白粉", "left": { "label": "还用它", "icon": "💧", "title": "加纯净水", "points": ["水里没矿只剩水", "水越硬粉越多"], "tone": "good" }, "right": { "label": "换机器", "icon": "🌀", "title": "冷蒸发式", "points": ["只有水分子出得去", "滤网要常洗常换"], "tone": "neutral" } } } },
+      "cues": [
+        { "say": "想躲开白粉，先把自来水换成纯净水：水里没矿，喷出来就只剩水。", "sub": "躲开白粉：换成纯净水，水里没矿，喷出来只剩水", "gap": 0.4 },
+        { "say": "自来水也不是不能用——水越硬、矿越多，粉就越多。", "sub": "自来水也能用，水越硬、矿越多，粉越多", "gap": 0.5 },
+        { "say": "想彻底没白粉，还有冷蒸发式：风穿过一张湿漉漉的帘子，只有水分子跑得出去，矿物质全留在帘子上。", "sub": "冷蒸发式：风穿过湿漉漉的帘子，只有水分子出得去，矿物留在帘子上", "gap": 0.5 },
+        { "say": "就是帘子得常洗常换——加湿器这东西，箱要勤洗，勤快最管用。", "sub": "帘子得常洗常换：加湿器这东西，箱要勤洗，勤快最管用", "gap": 0.7 }
+      ] },
+    { "type": "statement", "transition": "iris", "props": { "text": "那层粉不是脏东西\n是水里的*矿*\n搭*白雾*落了户", "moment": "moment" },
+      "cues": [
+        { "say": "下次再抹到桌上那层白粉，你就知道：它不是脏东西，是自来水里的矿物质，搭着白雾落了户。", "sub": "那层白粉不是脏东西，是自来水里的矿物质，搭着白雾落了户", "gap": 0.8 }
+      ] }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.1, "type": "bubble", "n": 3, "amp": 0.05 },
+    { "scene": 0, "cue": 0, "at": 0.7, "type": "sparkle", "n": 5, "dur": 0.9, "amp": 0.09 },
+    { "scene": 0, "cue": 1, "at": 0.3, "type": "ding" },
+    { "scene": 1, "cue": 0, "at": 0.2, "type": "blip", "note": 64 },
+    { "scene": 2, "cue": 0, "at": 0.2, "type": "blip", "note": 60 },
+    { "scene": 2, "cue": 1, "at": 0.15, "type": "tick", "dur": 1.4, "every": 0.12 },
+    { "scene": 2, "cue": 1, "at": 0.55, "type": "bubble", "n": 6, "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 0.2, "type": "whoosh", "dur": 1.2, "amp": 0.09 },
+    { "scene": 2, "cue": 2, "at": 0.8, "type": "chime" },
+    { "scene": 3, "cue": 0, "at": 0.15, "type": "pour", "dur": 1.0, "amp": 0.06 },
+    { "scene": 3, "cue": 1, "at": 0.4, "type": "sparkle", "n": 4, "dur": 0.8, "amp": 0.08 },
+    { "scene": 3, "cue": 2, "at": 0.2, "type": "drop", "amp": 0.08 },
+    { "scene": 3, "cue": 2, "at": 0.65, "type": "pop" },
+    { "scene": 4, "cue": 0, "at": 0.3, "type": "swell", "dur": 1.0, "amp": 0.06 },
+    { "scene": 4, "cue": 1, "at": 0.3, "type": "bubble", "n": 5, "amp": 0.07 },
+    { "scene": 4, "cue": 1, "at": 0.75, "type": "brake", "amp": 0.08 },
+    { "scene": 5, "cue": 0, "at": 0.3, "type": "ding" },
+    { "scene": 5, "cue": 1, "at": 0.3, "type": "fail", "amp": 0.07 },
+    { "scene": 5, "cue": 2, "at": 0.25, "type": "wind", "dur": 1.4, "amp": 0.07 },
+    { "scene": 5, "cue": 3, "at": 0.4, "type": "stamp", "amp": 0.08 },
+    { "scene": 6, "cue": 0, "at": 0.2, "type": "bloom", "amp": 0.1 }
+  ]
+}
