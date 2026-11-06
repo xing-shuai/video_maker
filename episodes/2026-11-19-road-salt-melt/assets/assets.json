@@ -1,0 +1,44 @@
+{
+ "saltroad": {
+  "title": "icy road",
+  "author": "Origami48616",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "Flickr",
+  "page": "https://www.flickr.com/photos/94945111@N03/11762654274",
+  "id": "openverse:ac8082b0-5a8a-4ea3-a687-4fff9457bea7",
+  "credit": "Origami48616 · CC BY 2.0 · Flickr",
+  "kind": "image",
+  "file": "saltroad.jpg",
+  "w": 1024,
+  "h": 765
+ },
+ "spreadtruck": {
+  "title": "Salt",
+  "author": "Beige Alert",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "Flickr",
+  "page": "https://www.flickr.com/photos/53332339@N00/313431383",
+  "id": "openverse:3db103ba-2911-4eaa-aef7-156d9ef7ae7d",
+  "credit": "Beige Alert · CC BY 2.0 · Flickr",
+  "kind": "image",
+  "file": "spreadtruck.jpg",
+  "w": 1024,
+  "h": 559
+ },
+ "plow": {
+  "title": "Chicago Snow Plow",
+  "author": "Dorsey Photography",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "Flickr",
+  "page": "https://www.flickr.com/photos/72780460@N08/8444776528",
+  "id": "openverse:16cf450c-74b7-4ad5-800d-b6771bff1a73",
+  "credit": "Dorsey Photography · CC BY 2.0 · Flickr",
+  "kind": "image",
+  "file": "plow.jpg",
+  "w": 1024,
+  "h": 768
+ }
+}
