@@ -1,0 +1,269 @@
+{
+  "date": "2026-11-07",
+  "title": "压缩包再压，为什么可能更大？",
+  "publishTitle": "压缩包再压一遍，怎么还变大了？",
+  "tag": "无损压缩",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "发送文件时常见的压缩套娃困惑；已查104条既有记录及部门作品，避开布雷斯、GPS、触屏手套及辛普森医院。按负责人要求自主完成备用待审片，不因独立审核缺位停工。",
+  "field": "数码",
+  "principle": "无损压缩利用可编码的规律，封装有额外成本；短编码数量少于原稿数量，因此不存在能把所有文件都严格缩短的可逆编码。",
+  "chain": [
+    "无损压缩通过更短的规律描述保存内容，解压必须完整恢复原稿。",
+    "已压缩输入可能缺少可利用的规律，新封装成本可能超过省下的字节，重复压缩可能增大。",
+    "四种两位串只有三种更短串，任意全缩短映射必碰撞，解压无法区分原稿，故没有通用必缩小算法。",
+    "仍有可压规律时可以继续缩小，但有限文件不能靠不断无损套娃无限缩短；应比较实际文件大小。"
+  ],
+  "keywords": [
+    "压缩包",
+    "无损压缩",
+    "可逆编码",
+    "计数论证",
+    "封装开销"
+  ],
+  "look": "cream",
+  "art": "flat",
+  "theme": "ocean",
+  "mood": "mystery",
+  "music": {
+    "groove": "clock"
+  },
+  "voice": "casual-f2",
+  "transition": "none",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 90,
+  "moment": "你在桌前发送文件，点击再压缩后，文件管理器里的大小反而增加。界面为自绘示意，不是平台截图。",
+  "cover": {
+    "title": "压缩包再压\n*怎么更大了*？",
+    "style": "block",
+    "draw": "cover",
+    "colors": [
+      "#075B78",
+      "#FFD66B"
+    ],
+    "hi": "#FFD66B"
+  },
+  "sources": [
+    {
+      "title": "RFC 1951 §1.1, §2, §3.2.4: counting argument, repeated strings and block overhead",
+      "url": "https://www.rfc-editor.org/rfc/rfc1951"
+    },
+    {
+      "title": "zlib Technical Details: Maximum Expansion Factor / Maximum Compression Factor",
+      "url": "https://www.zlib.net/zlib_tech.html"
+    },
+    {
+      "title": "David S. Touretzky, CMU: Information Theory Tutorial, efficient and variable length encodings",
+      "url": "https://www.cs.cmu.edu/~dst/Tutorials/Info-Theory/"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "title": "压缩包怎么更大了？"
+      },
+      "cues": [
+        {
+          "say": "压缩包再压一遍，居然更大了。"
+        },
+        {
+          "say": "它为什么不能像挤海绵一样，越压越小？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "rewrite",
+        "chapter": "先看怎样省",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "无损压缩\n需要*完整还原*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "这里说的是能把原文件完整还原的无损压缩。"
+        },
+        {
+          "say": "比如一长串重复的字母，可以改写成字母加次数。"
+        },
+        {
+          "say": "按约定展开，原文就回来了。省的是重复写法，不是扔掉内容。",
+          "gap": 0.7
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "overhead",
+        "chapter": "多套一层的代价",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "无损压缩\n需要*完整还原*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "可已经压过的文件，往往没多少现成规律可利用。"
+        },
+        {
+          "say": "再装一层压缩包，还得附上文件名、目录等信息，省下的可能不够新增的。",
+          "sub": "新增文件名、目录等，省下的可能不够新增的。"
+        },
+        {
+          "say": "本机这个小样例，三百九十字节，再压变成四百七十。",
+          "sub": "本机小样例：390字节 → 470字节。",
+          "gap": 0.7
+        },
+        {
+          "say": "这只是一次实测，换内容或算法，结果会变。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "counting",
+        "chapter": "为什么总有极限",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "无损压缩\n需要*完整还原*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "但能不能发明一种算法，让所有文件都变小？"
+        },
+        {
+          "say": "看这四种两位文件：零零、零一、一零、一一。",
+          "sub": "两位文件：00、01、10、11。"
+        },
+        {
+          "say": "每份都变短，只剩零、一，或者空着，三种写法。",
+          "sub": "更短的写法：0、1，或空串。",
+          "gap": 0.7
+        },
+        {
+          "say": "四份原稿，至少两份得共用一种短写法。"
+        },
+        {
+          "say": "解压只看到这个编码，分不出原来是哪份，就无法完整还原。",
+          "gap": 0.7
+        },
+        {
+          "say": "所以，无损压缩不能保证把每份文件都缩小。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "boundary",
+        "chapter": "有时还能再压",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "无损压缩\n需要*完整还原*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "有的压缩包还能继续变小，但不断套娃，不能无限省空间。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "省没省空间\n看*实际大小*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次发送文件，先看实际大小，别只看压缩了几遍。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.12,
+      "type": "click",
+      "amp": 0.12
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.65,
+      "type": "up",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.55,
+      "type": "sweep",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.3,
+      "type": "chime",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.6,
+      "type": "tap",
+      "amp": 0.12
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.65,
+      "type": "count",
+      "n": 2,
+      "amp": 0.08
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.3,
+      "type": "pop",
+      "amp": 0.1
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.4,
+      "type": "fail",
+      "amp": 0.08
+    },
+    {
+      "scene": 4,
+      "cue": 0,
+      "at": 0.4,
+      "type": "ding",
+      "amp": 0.1
+    }
+  ]
+}
