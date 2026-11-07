@@ -115,7 +115,7 @@ node tools/assets.mjs add episodes/<id> <键名> <commons:ID | nasa:ID>
 
 ### 长度和骨架
 
-- 时长按 `chain` 定，写进 `targetSeconds`（60 可省略）。字数以 `breeze-wan` 为准：
+- 时长按 `chain` 定，写进 `targetSeconds`（60 可省略）。字数以 `breeze-casual-f2-b-experimental` 为准：
 
   | `chain` | `targetSeconds` | 旁白 | 字数 |
   |---|---|---|---|

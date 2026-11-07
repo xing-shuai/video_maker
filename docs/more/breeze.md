@@ -1,6 +1,6 @@
 # 本地音色（Breeze-TTS-2）
 
-`engine/series.json` 里 `"engine": "breeze"` 的音色（`breeze-wan`、`breeze-ruorou` 克隆自同名的 Qwen 音色，`breeze-casual-m`、`breeze-casual-f` 是口语化的男声、女声）在本机生成（这台机器就是跑 Breeze 的 GPU 主机），由 `tools/remote.sh` 调用，不调接口、不花额度：
+`engine/series.json` 里 `"engine": "breeze"` 的音色（`breeze-casual-f2-b-experimental` 是频道固定的沉稳中低女声，`breeze-wan`、`breeze-ruorou` 克隆自同名的 Qwen 音色，`breeze-casual-m`、`breeze-casual-f` 是口语化的男声、女声）在本机生成（这台机器就是跑 Breeze 的 GPU 主机），由 `tools/remote.sh` 调用，不调接口、不花额度：
 Breeze-TTS-2 的 4bit 量化版（Q4_K，约 3.3 GB 显存），运行时和模型在 `~/Code/python/Breeze-TTS-2`（`BREEZE_HOME`，部署和评测记录见那里的 `README.md`）。
 频道固定音色及历史音色的使用规则见 `docs/AUTHORING.md` 的“音色”。
 
