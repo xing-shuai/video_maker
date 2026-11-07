@@ -264,7 +264,7 @@
 
 ## AUTHORING · 固定音色换成 casual-f2-b-experimental
 
-2026-11-07 用户做完一轮音色试听（`breeze-audition` 的 A 自然清晰 / B 沉稳中低 / C 加强描述引导，及 B 版按 casual-f2 的加强普通话调整），又用同一稿子对比「原 B 配置」和「新音色无加强指令」两条，最后把编码好的 `casual-f2-b-experimental.breeze` 定为频道固定音色：`series.json` 的 `fixedVoice` 和默认 `voice` 一起切过去，语速沿用 casual-f2 的 1.09。龙婉降为历史音色（`rotate: false`）供往期复现，不追改往期；固定音色不轮换的规则不变。
+2026-11-07 用户做完一轮音色试听（`breeze-audition` 的 A 自然清晰 / B 沉稳中低 / C 加强描述引导，及 B 版按 casual-f2 的加强普通话调整），又用同一稿子对比「原 B 配置」和「新音色无加强指令」两条，最后把编码好的 `casual-f2-b-experimental.breeze` 定为频道固定音色：`series.json` 的 `fixedVoice` 和默认 `voice` 一起切过去，语速沿用 casual-f2 的 1.09。龙婉降为历史音色（`rotate: false`）供往期复现，不追改往期；固定音色不轮换的规则不变。用户随后明确以后的期**只用**这一个音色：`tts.py` 见到 `episode.json` 写了别的音色会停下（沿用“绝不用错声音出片”的做法），往期按原音色重配要走 `TTS_VOICE=<键>` 显式指定；当天的备用片 compression-limit 也把 `casual-f2` 改成新固定键。
 
 ## 2026-10-31 精简文档时从正文移来的例子
 

@@ -163,8 +163,8 @@
 ### 音色
 
 **新片固定使用 `casual-f2-b-experimental` 女声，不随题材或期数轮换**：`episode.json` 写 `"voice": "breeze-casual-f2-b-experimental"`，对应本机 Breeze-TTS-2 的沉稳中低女声（2026-11-07 用户对比试听选定，替换了此前的龙婉女声）。语速和合成方式保持稳定，靠选题、画面及配乐变化，不为凑时长另换声音。
-`engine/series.json` 的 `fixedVoice` 指定该键；不写 `voice` 时也默认用它。`topics.mjs` 列出固定音色，`timeline.mjs` 不再对重复使用它报轮换警告；新片选了其他声音会提示核对。
-`voices` 仍保留旧音色供历史复现，**不批量修改往期**；用户明确指定改音色时再处理。Qwen 原版的 `wan`、`fengyue`、`ruorou` 继续屏蔽，不自行启用；池外音色不要用。
+`engine/series.json` 的 `fixedVoice` 指定该键，**新片的 `voice` 只写它或不写**（写了别的 `tools/tts.py` 会停下，不写默认用它）。`topics.mjs` 列出固定音色，`timeline.mjs` 对写了别的音色的新片报预检提示。
+`voices` 仍保留旧音色供历史复现，**不批量修改往期**；往期按它记着的音色重配时显式给 `TTS_VOICE=<往期音色键> tools/remote.sh tts …`，用户明确指定改音色时再处理。Qwen 原版的 `wan`、`fengyue`、`ruorou` 继续屏蔽，不自行启用；池外音色不要用。
 用 Breeze 前先读 `docs/more/breeze.md`（共用的服务、按场景合成、许可）。
 每个音色在 `series.json` 里自带引擎、模型和语速（`speed`），不要在一期里另改。
 不同音色语速不同，**旁白字数按该音色的建议范围写**（`topics.mjs` 会列出），`tools/remote.sh tts` 会打印成片预计时长，和 `targetSeconds` 相差不超过 15% 才算合适（建议范围是按 60 秒标定的；`targetSeconds` 另写时按比例放大，比如原理要多讲几句时写 70）。

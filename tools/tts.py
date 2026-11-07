@@ -7,7 +7,9 @@ Clips are cached by (engine, voice, speed, text): re-running only regenerates li
   .venv/bin/python tools/tts.py episodes/<id> --redo s1c2 [s2c0 ...]     voice these lines again although their text did not
                                                                           change (a dropped or garbled word: tools/listen.py)
 Voice settings live in engine/series.json: "voice" is the default, "voices" the pool an episode can pick from with
-"voice": "<key>" in its episode.json. Each voice names its engine: "qwen" is Alibaba Bailian's Qwen-Audio-TTS
+"voice": "<key>" in its episode.json. When "fixedVoice" names the channel voice, an episode.json that pins a different
+one stops the run (new episodes use only the fixed voice); TTS_VOICE=<key> overrides, e.g. to re-voice a historical
+episode in its recorded voice. Each voice names its engine: "qwen" is Alibaba Bailian's Qwen-Audio-TTS
 (DASHSCOPE_API_KEY, and optionally DASHSCOPE_WORKSPACE for the workspace's own endpoint), "minimax" is MiniMax
 (MINIMAX_API_KEY). Keys are read from ./.env. Without the key for the picked voice it stops, so a film never goes out
 in the wrong voice. "breeze" is Breeze-TTS-2 run on this machine (no key): its breeze-server at BREEZE_URL is used if it
@@ -329,7 +331,12 @@ REDO = set(sys.argv[3:]) if len(sys.argv) > 3 and sys.argv[2] == "--redo" else s
 async def main():
     ep = pathlib.Path(sys.argv[1]).resolve()
     episode = json.loads((ep / "episode.json").read_text())
-    pick = episode.get("voice") or SERIES.get("fixedVoice")
+    fixed = SERIES.get("fixedVoice")
+    if fixed and "TTS_VOICE" not in os.environ and episode.get("voice") and episode["voice"] != fixed:
+        sys.exit(f'episode.json pins voice "{episode["voice"]}", but the channel uses only the fixed voice "{fixed}" '
+                 f'for new episodes: set "voice" to "{fixed}" or drop it. To voice a historical episode in its '
+                 f'recorded voice: TTS_VOICE={episode["voice"]} tools/remote.sh tts {sys.argv[1]}')
+    pick = os.environ.get("TTS_VOICE") or episode.get("voice") or fixed
     if pick:                                                 # a key of series.voices, or a raw MiniMax voice id
         VOICE.update(SERIES.get("voices", {}).get(pick) or {"voice_id": pick})
     global ENGINE

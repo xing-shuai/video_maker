@@ -186,7 +186,7 @@ if (episode.transition && episode.transition !== 'mix' && !TRANSITIONS.includes(
 if (episode.voice && !(series.voices || {})[episode.voice]) warns.push(`episode.voice "${episode.voice}" is not a key of engine/series.json voices (${Object.keys(series.voices || {}).join(', ')}); it will be sent to the TTS engine as a raw voice id`);
 const last = pastEpisodes(ep).filter(e => e.date <= (episode.date || '9999')).pop();
 if (series.fixedVoice) {
-  if (episode.voice && episode.voice !== series.fixedVoice) warns.push(`episode.voice "${episode.voice}" differs from the channel's fixed voice "${series.fixedVoice}" (keep historical episodes unchanged; use the fixed voice for new episodes)`);
+  if (episode.voice && episode.voice !== series.fixedVoice) warns.push(`episode.voice "${episode.voice}" differs from the channel's fixed voice "${series.fixedVoice}": new episodes use only the fixed voice — set it to "${series.fixedVoice}" or drop the field (tools/tts.py stops on this unless TTS_VOICE is passed; keep historical episodes unchanged)`);
 } else if (last && episode.voice && last.voice === episode.voice) warns.push(`same voice as the previous episode (${last.id}): rotate to another one`);
 const styleOf = (e, type) => ((e.scenes || []).find(x => x.type === type) || {}).props?.style || (type === 'title' ? 'center' : 'list');
 // openings: the default is the cold open (the hero scene already moving); the slower title cards need a reason
