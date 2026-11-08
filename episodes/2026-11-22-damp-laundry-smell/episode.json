@@ -1,0 +1,330 @@
+{
+  "date": "2026-11-22",
+  "title": "衣服阴干了，为什么有股馊味？",
+  "publishTitle": "阴干衣服的馊味，是布上的细菌吃了皮脂放出来的",
+  "tag": "阴干的衣服",
+  "origin": "日常",
+  "lane": "辟谣·家务",
+  "why": "11-22 小雪，北方刚过暴雪大降温（百度/头条/澎湃 11-08 榜：暴雪暴雨大降温、秦皇岛积雪 23 厘米），南方入冬阴冷潮湿，家家衣服只能在屋里阴干。四问：①这周人人在晾衣服；②流传说法“没晒到太阳才臭，晒一晒就好”；③看完会改晾衣做法（开风扇除湿、已臭的重洗漂白）；④题目是观众原话。与 11-12 洗衣机门胶条期（机器里的菌）对象、原理不同；独立选题评审通过。",
+  "field": "生物",
+  "principle": "洗过的衣服纤维里仍留着少量细菌和皮脂；衣服久湿时细菌以皮脂为食繁殖，其中主犯莫拉菌把皮脂代谢成嗅阈极低的 4-甲基-3-己烯酸（几微克就闻得到）；莫拉菌耐干燥耐紫外线，晒干后仍活在纤维里，再受潮又放味，所以要缩短湿着的时间，已臭的要漂白重洗。",
+  "chain": [
+    "洗衣洗不成无菌：洗完的纤维里还留着少量细菌和没洗净的皮脂。",
+    "衣服湿着，细菌有水有吃的，就一分为二地繁殖；干得越慢、湿得越久，菌越多。",
+    "其中主犯莫拉菌把皮脂变成一种馊味脂肪酸（4M3H），布里只有几微克就闻得到。",
+    "莫拉菌耐干耐晒，衣服晒干了它还活着，一受潮又放味——晒能少臭，救不回已经臭的，已馊的要漂白重洗。"
+  ],
+  "next": "毛巾用久了发硬、发馊，还能救回来吗？",
+  "keywords": [
+    "阴干",
+    "馊味",
+    "莫拉菌",
+    "皮脂",
+    "晾衣服",
+    "衣物漂白剂"
+  ],
+  "look": "paper",
+  "art": "sketch",
+  "theme": "forest",
+  "mood": "lofi",
+  "music": {
+    "groove": "reggae"
+  },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 75,
+  "moment": "小雪前后的阴天，屋里晾衣杆上挂了两天的 T 恤终于摸着干了，你取下来凑近一闻，一股馊味。",
+  "cover": {
+    "title": "阴干的衣服\n为啥*一股馊味*？",
+    "layout": "movie",
+    "draw": "cover",
+    "tagline": "洗干净了 · 晾了两天",
+    "cast": "一件没干透的T恤",
+    "badge": "小雪"
+  },
+  "sources": [
+    {
+      "title": "Kubota H. et al. Moraxella Species Are Primarily Responsible for Generating Malodor in Laundry. Appl Environ Microbiol, 2012",
+      "url": "https://journals.asm.org/doi/full/10.1128/aem.07816-11"
+    },
+    {
+      "title": "Takeuchi K. et al. Identification of novel malodour compounds in laundry. Flavour Fragr J, 2012",
+      "url": "https://doi.org/10.1002/ffj.2088"
+    },
+    {
+      "title": "花王 2011 新闻稿：洗濯後に発生する衣類の悪臭の原因菌を解明",
+      "url": "https://news.e-expo.net/release/2011/05/post-170-25.html/"
+    },
+    {
+      "title": "Van Herreweghe J. et al. Biological and Chemical Processes that Lead to Textile Malodour Development. Microorganisms, 2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7692034/"
+    },
+    {
+      "title": "科普中国：阴干的衣服好臭啊……快速除臭方法看这里",
+      "url": "https://www.kepuchina.cn/article/articleinfo?ar_id=502340&business_type=100&classify=0"
+    },
+    {
+      "title": "花王 製品Q&A：洗たく物のニオイがなかなか取れないのですが？",
+      "url": "https://www.kao.com/jp/qa/detail/16623/"
+    },
+    {
+      "title": "東京ガス ウチコト：部屋干しの洗濯物の嫌なニオイ（花王访谈）",
+      "url": "https://uchi.tokyo-gas.co.jp/topics/5292"
+    },
+    {
+      "title": "食品百科全书：芝麻（千粒重 2～3.5 g，即每粒约 2～3.5 毫克）",
+      "url": "http://www.foodbk.com/wiki/%E8%8A%9D%E9%BA%BB"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "title": "阴干的衣服\n为啥发馊？"
+      },
+      "cues": [
+        {
+          "say": "你晾了两天的衣服，总算摸着干了，凑近一闻，一股馊味。"
+        },
+        {
+          "say": "明明是洗干净的，这股味到底是哪来的？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "fiber",
+        "chapter": "布里还剩什么",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "湿得越久\n*菌越多*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "把这块布放大看：洗过的纤维缝里，照样留着少量细菌，"
+        },
+        {
+          "say": "还有没洗净的一点皮脂和汗渍。"
+        },
+        {
+          "say": "衣服一直湿着，细菌有水、有吃的，就一个变两个、两个变四个。"
+        },
+        {
+          "say": "阴天屋里干得慢，衣服湿的时间越长，菌就越多。",
+          "gap": 0.7
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "smell",
+        "chapter": "馊味哪来的",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "馊味是细菌\n*吃皮脂放出来的*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "这些菌里，带出馊味的主要是一种，叫莫拉菌。"
+        },
+        {
+          "say": "它吃下皮脂，放出一种带馊味的脂肪酸。"
+        },
+        {
+          "say": "这种脂肪酸，一大块布里只要几个微克，",
+          "sub": "这种脂肪酸，一大块布里只要几微克，"
+        },
+        {
+          "say": "那可比一粒芝麻还轻得多，你就闻得出来。",
+          "gap": 0.6,
+          "sub": "比一粒芝麻还轻得多，你就闻得出来。"
+        },
+        {
+          "say": "所以馊不馊，关键看衣服湿了多久。"
+        },
+        {
+          "say": "同一缸洗的，干得快的那件不容易发臭；闷着的那件，最容易馊。",
+          "sub": "同一缸洗的，干得快的那件不容易臭，闷着的那件最容易馊。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "sun",
+        "chapter": "晒一晒行吗",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "晒能防臭\n*救不回已经臭的*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "很多人觉得，臭了拿去晒一晒就好。"
+        },
+        {
+          "say": "晒确实有用：衣服干得快，菌就长得少。"
+        },
+        {
+          "say": "可莫拉菌耐干又耐晒，衣服晒干了，它只是歇着，没被晒死。"
+        },
+        {
+          "say": "下次你一出汗、衣服一受潮，它接着吃、接着放味。",
+          "gap": 0.7
+        },
+        {
+          "say": "所以已经馊了的衣服，要用氧系漂白剂泡一泡，再重新洗。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "馊不馊\n看它*湿了多久*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下次阴天晾衣服，别等它慢慢干：开风扇、开除湿，让它少湿几个钟头。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.05,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.75,
+      "type": "bubble",
+      "n": 3,
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.6,
+      "type": "pop",
+      "amp": 0.1
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.5,
+      "type": "blip",
+      "amp": 0.1
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.6,
+      "type": "count",
+      "n": 5,
+      "dur": 1.2,
+      "amp": 0.07
+    },
+    {
+      "scene": 1,
+      "cue": 3,
+      "at": 0.6,
+      "type": "up",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 0,
+      "at": 0.75,
+      "type": "ding",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.3,
+      "type": "bubble",
+      "n": 2,
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.15,
+      "type": "tap",
+      "amp": 0.1
+    },
+    {
+      "scene": 2,
+      "cue": 4,
+      "at": 0.2,
+      "type": "tick",
+      "dur": 1.6,
+      "amp": 0.05
+    },
+    {
+      "scene": 2,
+      "cue": 5,
+      "at": 0.3,
+      "type": "wind",
+      "dur": 1.4,
+      "amp": 0.06
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.6,
+      "type": "bloom",
+      "amp": 0.08
+    },
+    {
+      "scene": 3,
+      "cue": 2,
+      "at": 0.4,
+      "type": "zap",
+      "amp": 0.07
+    },
+    {
+      "scene": 3,
+      "cue": 3,
+      "at": 0.3,
+      "type": "drop",
+      "amp": 0.08
+    },
+    {
+      "scene": 3,
+      "cue": 4,
+      "at": 0.4,
+      "type": "pour",
+      "dur": 1.4,
+      "amp": 0.07
+    },
+    {
+      "scene": 4,
+      "cue": 0,
+      "at": 0.5,
+      "type": "chime",
+      "amp": 0.1
+    }
+  ]
+}
