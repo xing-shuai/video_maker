@@ -1,0 +1,315 @@
+{
+  "date": "2026-11-23",
+  "title": "烧开的水放了一夜，还能喝吗？",
+  "publishTitle": "隔夜水不用倒——它想变'毒'，得先请细菌开工",
+  "tag": "隔夜水",
+  "origin": "日常",
+  "lane": "辟谣·吃的",
+  "why": "家家都有隔夜水：睡前烧的那壶、桌上那杯，早上倒不倒几乎天天发生；'隔夜水亚硝酸盐超标致癌'是流传多年的说法，今天又上了百度热搜（'隔夜白开水不能喝是真是假'）。",
+  "field": "厨房",
+  "principle": "水里的硝酸盐要变成亚硝酸盐，主要靠细菌还原（或反复烧几十次）；水烧开杀死了细菌、盖上盖子外面的进不去，放一夜亚硝酸盐几乎不涨，离限值和中毒剂量差着几个数量级。",
+  "chain": [
+    "烧开的自来水里本来就有一丁点硝酸盐；它要变成亚硝酸盐，得靠细菌还原、或反复烧上几十次才攒一点",
+    "烧开那几分钟把细菌杀灭，再盖上盖子外面的进不来，夜里这台'转化机器'根本开不了工",
+    "实测放了两天的水亚硝酸盐最高约0.014毫克每升，只有国标限值的七十分之一；要中毒得喝上万升",
+    "真正该倒掉的是敞口落灰、对嘴喝剩、放了好几天的水——是脏，不是'隔夜'"
+  ],
+  "keywords": [
+    "隔夜水",
+    "白开水",
+    "亚硝酸盐",
+    "硝酸盐",
+    "千滚水",
+    "凉白开"
+  ],
+  "look": "kraft",
+  "art": "cutout",
+  "theme": "ice",
+  "mood": "curious",
+  "music": {
+    "groove": "tresillo"
+  },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 75,
+  "moment": "早上起来进厨房倒水，看见昨晚烧的那壶水还剩半壶，犹豫要不要倒掉",
+  "cover": {
+    "title": "隔夜水\n*能喝吗*？",
+    "layout": "vs",
+    "sides": [
+      "盖好盖的",
+      "敞着口的"
+    ],
+    "draw": "cover"
+  },
+  "sources": [
+    {
+      "title": "千滚水、隔夜水到底能不能喝？— 黑龙江省疾病预防控制中心",
+      "url": "https://www.hljcdc.org/pc/index.php?a=index&c=zixundetail&id=6980&lid=120"
+    },
+    {
+      "title": "千滚水、隔夜水真的能致癌？— 广东省疾病预防控制中心",
+      "url": "https://cdcp.gd.gov.cn/jkjy/jkzt/hjyxxws/content/post_3440237.html"
+    },
+    {
+      "title": "千滚水致癌？隔夜水到底能不能喝？深圳疾控一个实验揭开真相 — 深圳新闻网",
+      "url": "https://www.sznews.com/news/content/2023-05/09/content_30219140.htm"
+    },
+    {
+      "title": "反复烧开的水和隔夜水能不能喝？— 北京疾控科普",
+      "url": "https://xinwen.bjd.com.cn/content/s66502199e4b00e934b5f7a5e.html"
+    },
+    {
+      "title": "隔夜的水不能喝？— 枣庄市市场监督管理局'真相枣知道'",
+      "url": "http://jbpy.zaozhuang.gov.cn/zjjd/202610/t20261028_2345462.html"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "kicker": "每日一问",
+        "title": "隔夜水\n*还能喝吗*？"
+      },
+      "cues": [
+        {
+          "say": "先别倒——你昨晚烧的那壶水，今天早上还能喝。"
+        },
+        {
+          "say": "都说它隔一夜就会长出亚硝酸盐、喝了致癌，真有这么回事吗？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "boil",
+        "chapter": "烧开那一下",
+        "fallback": {
+          "type": "steps",
+          "props": {
+            "heading": "烧开、盖好，毒就长不了",
+            "steps": [
+              {
+                "icon": "💧",
+                "label": "水里有硝酸盐",
+                "desc": "自来水本来就带一丁点"
+              },
+              {
+                "icon": "🔥",
+                "label": "烧开灭菌",
+                "desc": "几分钟细菌基本死光"
+              },
+              {
+                "icon": "🫙",
+                "label": "盖上盖子",
+                "desc": "外面的细菌进不来"
+              },
+              {
+                "icon": "🌙",
+                "label": "放一夜",
+                "desc": "亚硝酸盐几乎不涨"
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "你家电水壶烧出来的水，本来就带着一丁点硝酸盐，煮也煮不掉。"
+        },
+        {
+          "say": "它要变成亚硝酸盐，得有人动手——要么细菌来，要么反反复复烧上几十次。",
+          "sub": "它要变成亚硝酸盐，得有人动手——要么细菌来，要么反复烧几十次。"
+        },
+        {
+          "say": "可你就烧几分钟，细菌基本杀死；倒进杯子一盖，外面的进不来。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "night",
+        "chapter": "守了一夜",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "这一夜，两杯水",
+            "left": {
+              "label": "盖好盖的",
+              "icon": "🫙",
+              "tone": "good",
+              "title": "啥也没发生",
+              "points": [
+                "细菌进不来",
+                "亚硝酸盐几乎不涨"
+              ]
+            },
+            "right": {
+              "label": "敞着口的",
+              "icon": "🥃",
+              "tone": "bad",
+              "title": "掉东西",
+              "points": [
+                "灰、毛絮落进去",
+                "细菌混进去干活"
+              ]
+            },
+            "verdict": "问题不在隔夜，在敞口"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "盖好盖的，安安静静过了一夜，亚硝酸盐几乎没多。"
+        },
+        {
+          "say": "敞着口放的才有麻烦：灰、毛絮、细菌一晚上都能掉进去——可那是脏，不是毒。",
+          "gap": 0.8,
+          "sub": "敞口放的才有麻烦：灰、毛絮、细菌掉进去——那是脏，不是毒。"
+        },
+        {
+          "say": "把烧开的水放足两天再测，亚硝酸盐最高也才0.014毫克每升。",
+          "gap": 0.6
+        }
+      ]
+    },
+    {
+      "type": "stat",
+      "props": {
+        "heading": "离'有毒'有多远",
+        "value": 0.014,
+        "decimals": 3,
+        "unit": "mg/L",
+        "caption": "放两天的最高实测",
+        "draw": "scalebars",
+        "sideAt": 0
+      },
+      "cues": [
+        {
+          "say": "而饮用水的限值是1毫克每升——超标线都摸不着。"
+        },
+        {
+          "say": "想凑够中毒量，得一口气喝一万多升。"
+        },
+        {
+          "say": "千滚水也一样：烧开六十次才0.2毫克，没超标。",
+          "gap": 0.6
+        },
+        {
+          "say": "连'致癌'都谈不上：亚硝酸盐得撞上肉菜里的胺才变致癌物，白开水里只有水。",
+          "sub": "连'致癌'都谈不上：白开水里没有胺。"
+        }
+      ]
+    },
+    {
+      "type": "compare",
+      "props": {
+        "heading": "哪杯能喝，哪杯该倒",
+        "left": {
+          "label": "放心喝",
+          "icon": "✓",
+          "tone": "good",
+          "title": "隔夜水",
+          "draw": "okwater"
+        },
+        "right": {
+          "label": "倒掉不亏",
+          "icon": "✗",
+          "tone": "bad",
+          "title": "脏了的水",
+          "draw": "badwater"
+        },
+        "verdict": "差的不是'隔夜'两个字"
+      },
+      "cues": [
+        {
+          "say": "所以这条线记好：烧开的、盖好的、就隔一夜的，放心喝。"
+        },
+        {
+          "say": "敞口落灰的、对嘴喝剩的、摆好几天的——那才真脏，倒了不亏。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "隔夜水不用倒\n*盖好就行*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "明早再看见昨晚那杯水——盖好盖的，放心喝。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.8,
+      "type": "bubble",
+      "amp": 0.1,
+      "n": 6
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 1.0,
+      "type": "pour",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 2.0,
+      "type": "tap"
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.3,
+      "type": "wind",
+      "dur": 1.6,
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.7,
+      "type": "ding"
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.4,
+      "type": "count",
+      "n": 4
+    },
+    {
+      "scene": 4,
+      "cue": 0,
+      "at": 0.5,
+      "type": "success"
+    },
+    {
+      "scene": 4,
+      "cue": 1,
+      "at": 0.5,
+      "type": "fail"
+    },
+    {
+      "scene": 5,
+      "cue": 0,
+      "at": 0.6,
+      "type": "chime"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "pour": {
+  "title": "Person fills a glass with water from a bottle at home.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Person_fills_a_glass_with_water_from_a_bottle_at_home.jpg",
+  "id": "commons:186152717",
+  "credit": "Shixart1985 · CC BY 2.0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "pour.jpg",
+  "w": 1707,
+  "h": 2560
+ },
+ "kettle": {
+  "title": "Electric water boiler 2014.JPG",
+  "author": "Lesekreis",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Electric_water_boiler_2014.JPG",
+  "id": "commons:37293289",
+  "credit": "Lesekreis · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "kettle.jpg",
+  "w": 1920,
+  "h": 1579
+ }
+}
