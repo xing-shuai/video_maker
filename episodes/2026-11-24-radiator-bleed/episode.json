@@ -1,0 +1,154 @@
+{
+  "date": "2026-11-24",
+  "title": "暖气不热，\n*放放水*管用吗？",
+  "publishTitle": "暖气不热，要放的是气不是水",
+  "tag": "暖气放水",
+  "origin": "日常",
+  "lane": "城市·看不见的系统",
+  "why": "北方集中供暖 11-15 已开始，发布时正是供暖第 10 天、家家摸暖气片的气堵高发期；'暖气不热放放水'是年年流传的误操作（北京市政府 11-04 刚发文辟谣），讲清'放气≠放水'直接改变观众这周的行为。",
+  "field": "工程",
+  "principle": "集中供暖是封闭的压力循环：暖气片半热半凉多是气堵，开排气阀放走空气热水就灌满；而大量放水让系统掉压，换热站只能补冷水重新烧，整根立管水温被拉低，越放越冷还拖累邻居，且供暖水是加药软化水不能用。",
+  "chain": [
+    "集中供暖是一个封闭的圈：换热站用水泵把热水压进管道，流过每家的暖气片，放完热再回去重新烧，一冬天转的是同一圈水",
+    "暖气片半热半凉最常见的原因是气堵：循环水带的空气在暖气片顶部积成气泡，正好堵住热水进口",
+    "拧开顶上的排气阀把气放掉、见到稳水就关，热水灌满暖气片——'放气'才是对的",
+    "接着大量放水放走的是整圈循环水：系统掉压，换热站只能补进冷自来水重烧，整根立管的水温被拉低，越放越冷邻居也跟着凉；而且这是加过防腐药剂的软化水，放出来也不能用"
+  ],
+  "keywords": [
+    "暖气不热",
+    "暖气放水",
+    "气堵",
+    "排气阀",
+    "集中供暖",
+    "换热站"
+  ],
+  "look": "notebook",
+  "art": "pen",
+  "theme": "sunset",
+  "mood": "mystery",
+  "music": { "groove": "clock" },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 75,
+  "moment": "供暖十来天的晚上，在家摸到暖气片上半截是凉的，家里人出主意：拧开阀放放水就好了",
+  "cover": {
+    "title": "暖气不热\n*放放水*？",
+    "layout": "chat",
+    "chat": [
+      "暖气不热咋办",
+      "拧开阀放放水就好了",
+      "放的是气，不是水…"
+    ],
+    "people": ["grandpa", "mom"],
+    "say": "我憋着气呢",
+    "time": "晚上 8:03",
+    "colors": ["#1E3A5C", "#FF8A3D"],
+    "badge": "别放水",
+    "draw": "cover"
+  },
+  "sources": [
+    {
+      "title": "暖气不热就放放水？很多人都做错了（附正确方法）— 首都之窗（北京市人民政府门户网站），2026-11-04",
+      "url": "https://www.beijing.gov.cn/fuwu/bmfw/sy/jrts/202611/t20261104_4931921.html"
+    },
+    {
+      "title": "政策问答：供热知识 — 沂水县人民政府",
+      "url": "https://www.yishui.gov.cn/info/129364/407078.htm"
+    },
+    {
+      "title": "热力工作人员梳理总结供热初期常见问题及解决办法 — 太原新闻网",
+      "url": "http://www.tynews.com.cn/system/2021/11/14/030389425.shtml"
+    },
+    {
+      "title": "用户家中不热，是否放水就可解决问题？— 牡丹江热电有限公司",
+      "url": "https://www.mdjrd.com/index.php?c=article&id=64"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": { "style": "cold", "moment": "moment", "kicker": "每日一问", "title": "暖气不热，\n*放放水*管用吗？" },
+      "cues": [
+        { "say": "你家的暖气片摸上去，一半热，一半凉。" },
+        { "say": "家里人说，拧开阀放放水就好了——这招真灵吗？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "loop",
+        "chapter": "水在转圈",
+        "fallback": { "type": "flow", "props": { "heading": "封闭的一圈", "nodes": [
+          { "id": "station", "icon": "🏭", "label": "换热站", "x": 500, "y": 120 },
+          { "id": "supply", "icon": "🔥", "label": "供水管", "x": 220, "y": 500 },
+          { "id": "rad", "icon": "♨️", "label": "暖气片", "x": 500, "y": 850 },
+          { "id": "back", "icon": "💧", "label": "回水管", "x": 780, "y": 500 }
+        ], "links": [
+          { "from": "station", "to": "supply", "label": "热水出发" },
+          { "from": "supply", "to": "rad", "label": "流过放热" },
+          { "from": "rad", "to": "back", "label": "凉水回流" },
+          { "from": "back", "to": "station", "label": "重新烧热" }
+        ] } }
+      },
+      "cues": [
+        { "say": "这水从哪来？集中供暖是一个封闭的圈，换热站把热水压进每家暖气片。" },
+        { "say": "这圈水流过暖气片不排走，回水管送它回去重新烧——一冬天来回转。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "airlock",
+        "chapter": "顶住的是气",
+        "fallback": { "type": "steps", "props": { "heading": "半热半凉怎么办", "steps": [
+          { "icon": "🫧", "label": "气堵", "desc": "空气积在暖气片顶上，堵住进水" },
+          { "icon": "🔑", "label": "拧排气阀", "desc": "顶端小阀，嘶一声气跑出去" },
+          { "icon": "♨️", "label": "见稳水就关", "desc": "热水灌满，整片就热了" }
+        ] } }
+      },
+      "cues": [
+        { "say": "你这半凉的暖气，最常见的原因是气堵：水里带的空气，在顶上积成气泡。" },
+        { "say": "它正好堵住进水口，热水只能到下半截——一半热一半凉，就是它。" },
+        { "say": "拧开顶上的排气阀，嘶的一声气跑出去，热水跟着灌满，整片就热了。" },
+        { "say": "记住，放到流出稳稳的水就关，前后十几秒。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "drain",
+        "chapter": "越放越凉",
+        "fallback": { "type": "compare", "props": { "heading": "放气还是放水", "left": { "label": "放气", "icon": "✓", "tone": "good", "title": "十几秒", "points": ["只放走气泡", "热水灌满就热"] }, "right": { "label": "放水", "icon": "✗", "tone": "bad", "title": "越放越冷", "points": ["系统掉压补冷水", "整根立管变凉", "药水不能用"] }, "verdict": "放的是气，不是水" } }
+      },
+      "cues": [
+        { "say": "可要是拧着不撒手接着放，放走的就不是气，是整圈转着的热水。" },
+        { "say": "系统一掉压，换热站只能补进冷自来水，重新烧热再上路。" },
+        { "say": "整根立管的水温都被拉低：你家越放越冷，邻居家也跟着凉。" },
+        { "say": "再说这水也不是普通自来水——加了药剂，放出来也没用。" },
+        { "say": "要是放完气还不热，那是别的问题：找热力公司，别再放水。", "gap": 0.8 }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": { "text": "放的是*气*\n不是水", "moment": "moment" },
+      "cues": [
+        { "say": "所以记住这句话：暖气不热，放的是气，不是水。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.5, "type": "tap" },
+    { "scene": 1, "cue": 0, "at": 0.4, "type": "ding" },
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "whoosh", "amp": 0.06 },
+    { "scene": 2, "cue": 0, "at": 0.6, "type": "bubble", "amp": 0.08, "n": 5 },
+    { "scene": 2, "cue": 2, "at": 0.4, "type": "wind", "dur": 1.4, "amp": 0.07 },
+    { "scene": 2, "cue": 2, "at": 1.8, "type": "ding" },
+    { "scene": 3, "cue": 0, "at": 0.5, "type": "pour", "amp": 0.08 },
+    { "scene": 3, "cue": 1, "at": 0.4, "type": "drop" },
+    { "scene": 3, "cue": 2, "at": 0.5, "type": "sweep", "amp": 0.06 },
+    { "scene": 4, "cue": 0, "at": 0.6, "type": "chime" }
+  ]
+}
