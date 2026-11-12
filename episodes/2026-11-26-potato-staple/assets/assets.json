@@ -1,0 +1,30 @@
+{
+ "fries": {
+  "title": "French Fries.JPG",
+  "author": "StockSnap",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG",
+  "id": "commons:113264465",
+  "credit": "StockSnap · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "fries.jpg",
+  "w": 640,
+  "h": 428
+ },
+ "boiled_pot": {
+  "title": "baba's boiling potatoes",
+  "author": "thepinkpeppercorn",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "Flickr",
+  "page": "https://www.flickr.com/photos/33904751@N04/3897872846",
+  "id": "openverse:2f980d50-c0a9-41b4-a205-d61374df3ef5",
+  "credit": "thepinkpeppercorn · CC BY 2.0 · Flickr",
+  "kind": "image",
+  "file": "boiled_pot.jpg",
+  "w": 1024,
+  "h": 683
+ }
+}
