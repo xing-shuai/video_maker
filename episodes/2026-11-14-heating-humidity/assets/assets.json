@@ -1,0 +1,30 @@
+{
+ "radiator": {
+  "title": "247 Home Rescue radiator thermostat.jpg",
+  "author": "247homerescue",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:247_Home_Rescue_radiator_thermostat.jpg",
+  "id": "commons:33348200",
+  "credit": "247homerescue · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "radiator.jpg",
+  "w": 1920,
+  "h": 1080
+ },
+ "hygrometer": {
+  "title": "Thermohygrometer hanging on the wall.jpg",
+  "author": "Fumikas Sagisavas",
+  "license": "CC0",
+  "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Thermohygrometer_hanging_on_the_wall.jpg",
+  "id": "commons:155299158",
+  "credit": "Fumikas Sagisavas · CC0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "hygrometer.jpg",
+  "w": 1507,
+  "h": 1080
+ }
+}

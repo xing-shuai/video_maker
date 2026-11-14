@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-14",
+  "title": "暖气一开，湿度计为什么往下掉？",
+  "publishTitle": "暖气没吸水，为什么湿度计却往下掉？",
+  "tag": "供暖季",
+  "origin": "日常",
+  "why": "用户指定；冬季开启暖气后看到湿度读数下降。收窄原题的越来越干，避免暗示湿度持续单调下降。",
+  "field": "物理",
+  "principle": "水面蒸发与返回达到动态平衡时确定饱和水汽量；温度升高使更多水分子能够离开水面，需要更高水汽密度平衡返回。房间中水汽不增加时，加热使实际水汽相对饱和参照的比例降低，湿度计读数下降。",
+  "chain": [
+    "液态水的分子离开水面，水汽中的分子返回水面；在一定温度下两者速率相等时达到饱和。",
+    "升温使水分子更容易离开水面，需要更高的水汽密度来平衡返回，饱和水汽量随温度上升。",
+    "房间同一团空气只升温、不增减水汽时，饱和参照增大，实际水汽与参照的比值下降，湿度计显示较低的相对湿度。"
+  ],
+  "keywords": [
+    "暖气",
+    "相对湿度",
+    "饱和水汽压",
+    "蒸发平衡",
+    "湿度计"
+  ],
+  "look": "cream",
+  "art": "flat",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": {
+    "groove": "bossa"
+  },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "none",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "cover": {
+    "title": "暖气一开\n*湿度为何降*？",
+    "style": "block",
+    "draw": "cover",
+    "hi": "#FFE357"
+  },
+  "targetSeconds": 80,
+  "moment": "冬天在家打开暖气，过一会儿看见桌上的温湿度计温度升高、湿度读数下降。",
+  "sources": [
+    {
+      "title": "NWS — Discussion on Humidity",
+      "url": "https://www.weather.gov/lmk/humidity"
+    },
+    {
+      "title": "WHO Guidelines for Indoor Air Quality: Dampness and Mould — Moisture control and ventilation",
+      "url": "https://www.ncbi.nlm.nih.gov/books/NBK143947/"
+    },
+    {
+      "title": "OpenStax College Physics — Humidity, Evaporation, and Boiling",
+      "url": "https://openstax.org/books/college-physics-ap-courses-2e/pages/13-6-humidity-evaporation-and-boiling"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "title": "暖气一开\n湿度为何下降？",
+        "kicker": "每日一问"
+      },
+      "cues": [
+        {
+          "say": "你打开暖气，屋里热了，湿度计的数字却往下掉。",
+          "sub": "你打开暖气，屋里热了，湿度计的数字却往下掉。"
+        },
+        {
+          "say": "暖气又不吸水，湿度怎么还降了？",
+          "sub": "暖气又不吸水，湿度怎么还降了？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "balance",
+        "chapter": "什么叫饱和",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "什么叫饱和",
+            "nodes": [
+              {
+                "id": "warm",
+                "icon": "水",
+                "label": "分子离开水面",
+                "x": 500,
+                "y": 150
+              },
+              {
+                "id": "rh",
+                "icon": "汽",
+                "label": "分子返回水面",
+                "x": 500,
+                "y": 750
+              }
+            ],
+            "links": [
+              {
+                "from": "warm",
+                "to": "rh",
+                "label": "离开与返回",
+                "at": 0
+              },
+              {
+                "from": "rh",
+                "to": "warm",
+                "label": "达到平衡",
+                "at": 1
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "水汽即使没少，升温也会让湿度读数下降。",
+          "sub": "水汽即使没少，升温也会让湿度读数下降。"
+        },
+        {
+          "say": "先用一个装了少量水的带盖盒子，看看什么叫饱和。",
+          "sub": "先用一个装了少量水的带盖盒子，看看什么叫饱和。"
+        },
+        {
+          "say": "水分子不停地离开水面，水面上方的水分子也不断返回。",
+          "sub": "水分子不停地离开水面，水面上方的水分子也不断返回。"
+        },
+        {
+          "say": "每秒离开和返回的分子一样多，水汽量稳定下来，就达到了饱和。",
+          "sub": "每秒离开和返回的分子一样多，水汽量稳定下来，就达到了饱和。",
+          "gap": 0.8
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "warming",
+        "chapter": "升温后的平衡",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "升温后的平衡",
+            "nodes": [
+              {
+                "id": "warm",
+                "icon": "水",
+                "label": "分子离开水面",
+                "x": 500,
+                "y": 150
+              },
+              {
+                "id": "rh",
+                "icon": "汽",
+                "label": "分子返回水面",
+                "x": 500,
+                "y": 750
+              }
+            ],
+            "links": [
+              {
+                "from": "warm",
+                "to": "rh",
+                "label": "离开与返回",
+                "at": 0
+              },
+              {
+                "from": "rh",
+                "to": "warm",
+                "label": "达到平衡",
+                "at": 1
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "温度升高，水分子更容易离开水面。",
+          "sub": "温度升高，水分子更容易离开水面。"
+        },
+        {
+          "say": "水面上方要积累更多水汽，才有足够的分子返回，重新达到平衡。",
+          "sub": "水面上方要积累更多水汽，才有足够的分子返回，重新达到平衡。"
+        },
+        {
+          "say": "所以，温度越高，达到饱和需要的水汽就越多。",
+          "sub": "所以，温度越高，达到饱和需要的水汽就越多。",
+          "gap": 0.8
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "ratio",
+        "chapter": "回到湿度计",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "回到湿度计",
+            "nodes": [
+              {
+                "id": "warm",
+                "icon": "温",
+                "label": "空气升温",
+                "x": 500,
+                "y": 150
+              },
+              {
+                "id": "rh",
+                "icon": "湿",
+                "label": "相对湿度下降",
+                "x": 500,
+                "y": 750
+              }
+            ],
+            "links": [
+              {
+                "from": "warm",
+                "to": "rh",
+                "label": "水汽量不变",
+                "at": 0
+              }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "回到房间：湿度计比较的，是现有水汽量和当前温度下的饱和量。",
+          "sub": "回到房间：湿度计比较的，是现有水汽量和当前温度下的饱和量。"
+        },
+        {
+          "say": "这个百分比，就叫相对湿度。",
+          "sub": "这个百分比，就叫相对湿度。"
+        },
+        {
+          "say": "先只让同一团空气升温，不给它加水，也不让水汽流失。",
+          "sub": "先只让同一团空气升温，不给它加水，也不让水汽流失。"
+        },
+        {
+          "say": "实际水汽没少，饱和时需要的量却变多，占比自然下降。",
+          "sub": "实际水汽没少，饱和时需要的量却变多，占比自然下降。",
+          "gap": 0.8
+        },
+        {
+          "say": "做饭、洗澡会增加水汽，所以实际读数还会受这些影响。",
+          "sub": "做饭、洗澡会增加水汽，所以实际读数还会受这些影响。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "水汽没少\n升温让*占比降低*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "所以，暖气开了湿度下降，不等于水被吸走。",
+          "sub": "所以，暖气开了湿度下降，不等于水被吸走。"
+        },
+        {
+          "say": "同样的水汽，温度升高，离饱和更远，占比就更低。",
+          "sub": "同样的水汽，温度升高，离饱和更远，占比就更低。"
+        }
+      ]
+    }
+  ]
+}
