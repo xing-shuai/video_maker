@@ -1,0 +1,245 @@
+{
+  "date": "2026-11-30",
+  "title": "胶带慢慢撕和猛地撕，为什么手感不同？",
+  "publishTitle": "胶带撕得快，胶层也会换一种反应",
+  "tag": "撕胶带",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "用户指定第7题；揭盒子胶带时快慢拉动的手感差异，收窄到压敏胶的黏弹响应与脱开位置，不给万能除胶技巧。",
+  "field": "物理",
+  "principle": "压敏胶剥离前沿的拉伸与脱离存在时间尺度；慢加载时可松弛，快加载时较难同样松弛，导致变形、耗散及脱开方式随速率改变，且拉力非普遍单调、留胶或伤基材取决于破坏位置。",
+  "chain": [
+    "剥离沿前沿推进，局部胶层先拉伸再脱开",
+    "胶层具有随时间调整与回弹的黏弹响应",
+    "快慢改变局部调整与松弛时间，改变剥离阻力及脱开方式",
+    "是否残胶或损伤由胶层、界面及基材的破坏位置共同决定，不能用快慢一概而论"
+  ],
+  "keywords": [
+    "胶带剥离",
+    "黏弹响应",
+    "应力松弛",
+    "剥离速度",
+    "胶层失效"
+  ],
+  "look": "paper",
+  "art": "sketch",
+  "theme": "forest",
+  "mood": "playful",
+  "music": {
+    "groove": "swing"
+  },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "zoom",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 75,
+  "motif": "lines",
+  "moment": "在书桌上拆一个纸盒，手捏着透明胶带的一端向后揭，先缓缓拉，再换一小段迅速拉起。",
+  "cover": {
+    "title": "撕胶带的手感\n*快慢为啥不同*？",
+    "draw": "cover",
+    "layout": "vs",
+    "style": "outline",
+    "sides": [
+      "慢慢撕",
+      "快一点"
+    ],
+    "colors": [
+      "#56C996",
+      "#FFC857"
+    ]
+  },
+  "sources": [
+    {
+      "title": "Sato & Toda (2004) — Modeling of the Peeling Process of Pressure-sensitive Adhesive Tapes with the Combination of Maxwell Elements",
+      "url": "https://arxiv.org/html/cond-mat/0406746"
+    },
+    {
+      "title": "Transition from viscoelastic to fracture-like peeling of pressure-sensitive adhesives (2022), Soft Matter",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8808352/"
+    },
+    {
+      "title": "3M Scotch General Use Masking Tape 2025 — removal guidance",
+      "url": "https://www.3m.com/3M/en_US/p/d/b00035576/"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "title": "胶带快慢撕，手感为何不同？"
+      },
+      "cues": [
+        {
+          "say": "同款胶带，快慢撕起来手感还不一样。"
+        },
+        {
+          "say": "你揭盒子上的胶带，慢慢拉和猛地一扯，为什么会有差别？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "front",
+        "chapter": "先看剥离前沿",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "前沿的胶层\n先*拉伸*再脱开"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "先看正在揭开的边缘：胶带是沿着这条前沿，一点点和表面分开的。",
+          "sub": "剥离沿前沿推进\n胶带一点点离开表面"
+        },
+        {
+          "say": "在这个小区域里，胶层被拉伸，有时还拉出细丝，随后才脱开。",
+          "gap": 0.8,
+          "sub": "胶层先被拉伸，有时形成细丝\n随后才脱开"
+        },
+        {
+          "say": "纸张、漆面容易损伤，先按胶带说明操作，别直接拿猛撕当通用诀窍。",
+          "sub": "纸张、漆面易损\n按胶带说明操作，别把猛撕当通用诀窍"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "rate",
+        "chapter": "给胶层多少时间",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "快慢改变\n可供*调整的时间*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "胶层既能回弹，也能随时间慢慢变形，这种性子叫黏弹性。",
+          "sub": "既能回弹，也会随时间变形\n这叫黏弹性"
+        },
+        {
+          "say": "慢慢撕，分子链有时间逐渐挪动，胶层里绷着的力也能慢慢松下来。",
+          "gap": 0.8,
+          "sub": "慢撕：分子链有时间调整\n拉伸产生的力能逐渐松弛"
+        },
+        {
+          "say": "猛地拉，胶层来不及同样地松弛；同样拉伸时，抵抗变形的力往往更大。",
+          "gap": 0.8,
+          "sub": "快拉时来不及同样松弛\n同样拉伸下，阻力往往更大"
+        },
+        {
+          "say": "这里要分清：拉伸胶层和让它离开表面，是两回事；真正的剥离力，还取决于它怎样脱开。",
+          "sub": "拉伸胶层 ≠ 从表面脱开\n剥离力还取决于分离过程"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "limits",
+        "chapter": "快慢不是万能",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "残胶和破损\n还看*哪里先坏*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "所以不能认定越快越费劲，胶的配方、温度和撕开的角度，也都会改变结果。",
+          "sub": "越快不一定越费劲\n配方、温度、角度都会影响结果"
+        },
+        {
+          "say": "留胶可能是胶层自己裂开；撕破纸，则是纸先承受不住。干不干净也不能只看快慢。",
+          "sub": "留胶：胶层可能先裂开\n破纸：纸本身先承受不住"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "transition": "blinds",
+      "props": {
+        "text": "换个速度\n胶层*换种响应*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "下一次揭胶带，快慢改变了胶层调整的时间，也就改变了你拉开它时的手感。",
+          "sub": "快慢改变胶层调整的时间\n也就改变剥离时的手感"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.13,
+      "type": "click",
+      "amp": 0.09
+    },
+    {
+      "scene": 0,
+      "cue": 1,
+      "at": 0.55,
+      "type": "sweep",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.4,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.6,
+      "type": "pop",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.25,
+      "type": "wind",
+      "dur": 1,
+      "amp": 0.06
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.2,
+      "type": "thud",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 3,
+      "at": 0.6,
+      "type": "click",
+      "amp": 0.08
+    },
+    {
+      "scene": 3,
+      "cue": 1,
+      "at": 0.55,
+      "type": "tap",
+      "amp": 0.08
+    }
+  ]
+}
