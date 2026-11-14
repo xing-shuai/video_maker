@@ -1,0 +1,28 @@
+{
+  "id": "b18eadef9",
+  "name": "验证Qwen自检修正",
+  "command": "node tools/timeline.mjs demo/showcase && node tools/render.mjs demo/showcase --check",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b18eadef9.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228039194,
+  "endTime": 1792228048815,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 26429,
+  "bytesWritten": 3417,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 240,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

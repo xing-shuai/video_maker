@@ -1,0 +1,28 @@
+{
+  "id": "b60df1587",
+  "name": "寻找狗球实拍",
+  "command": "node tools/assets.mjs search \"dog ball indoors\" --source pexels --n 6 --sheet episodes/2026-10-17-dog-word-expectation",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b60df1587.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792227964526,
+  "endTime": 1792227970995,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 26158,
+  "bytesWritten": 1781,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

@@ -1,0 +1,39 @@
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-1.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-2.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-3.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/sheet-4.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/cover-wall.png
+on-screen characters per shot: 0 10 10 15 21 16 32 15 16 13 15 9 9
+CHECK: no runtime errors; now look at the sheets
+engine=qwen  voice=longwan_v3.1  11 cues  270 chars  speech 51.5s  film ≈ 60.8s (target 60s)
+film file: 喊球却拿出飞盘，狗的脑电露出了破绽.mp4
+interact: guess 5.9–9.7s  reveal 28.9s  ask 38.9s  +1 52.0s
+visual budget: hero 69%  visual 85%  text-only 0%
+format portrait 1080x1920
+total 60.33s  0:title@0.0  1:hero@9.4  2:hero@31.1  3:statement@51.3
+WARNINGS:
+  the narration has not been listened back: run  .venv/bin/python tools/listen.py episodes/2026-10-17-dog-word-expectation  (S.W uses estimated word times until then)
+mix.wav 60.3s  voice -16.0 dB vs backing -29.3 dB while speaking
+score: mood=playful groove=dembow bpm=95 key=+2 lead=marimba pad=glass arp=updown
+seg0.mp4 0/600 frames, 0s
+seg1.mp4 0/600 frames, 1s
+seg2.mp4 0/610 frames, 1s
+seg0.mp4 150/600 frames, 24s
+seg1.mp4 150/600 frames, 25s
+seg2.mp4 150/610 frames, 25s
+seg0.mp4 300/600 frames, 45s
+seg2.mp4 300/610 frames, 47s
+seg1.mp4 300/600 frames, 48s
+seg2.mp4 450/610 frames, 70s
+seg1.mp4 450/600 frames, 70s
+seg0.mp4 450/600 frames, 71s
+seg2.mp4 600/610 frames, 92s
+done seg1.mp4 600 frames in 95s
+done seg0.mp4 600 frames in 95s
+done seg2.mp4 610 frames in 99s
+COVER /home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/out/封面-横版.png
+COVER /home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/out/封面.png
+/home/xingshuai/code/make_video/episodes/2026-10-17-dog-word-expectation/build/check/cover-wall.png
+duration=60.333333
+size=5444030
+BUILD OK episodes/2026-10-17-dog-word-expectation/out/喊球却拿出飞盘，狗的脑电露出了破绽.mp4

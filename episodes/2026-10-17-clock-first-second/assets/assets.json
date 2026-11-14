@@ -1,0 +1,17 @@
+{
+ "clock": {
+  "title": "A minimalist wall clock and abstract painting in a modern interior setting.",
+  "author": "Yusuf Çelik",
+  "license": "Pexels 许可",
+  "licenseUrl": "https://www.pexels.com/license/",
+  "source": "Pexels",
+  "page": "https://www.pexels.com/photo/clock-and-painting-hanging-on-wall-14976142/",
+  "id": "pexels:14976142",
+  "credit": "Yusuf Çelik · Pexels 许可",
+  "kind": "image",
+  "file": "clock-crop.jpg",
+  "w": 940,
+  "h": 1100,
+  "modification": "Cropped the downloaded photo to its wall clock only (940x1100 at x1600,y150), excluding the framed artwork."
+ }
+}

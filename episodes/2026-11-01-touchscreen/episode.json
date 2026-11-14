@@ -1,0 +1,125 @@
+{
+  "date": "2026-11-01",
+  "title": "触摸屏是怎么知道你手指在哪的？",
+  "publishTitle": "手机屏幕里其实铺满了看不见的电极网",
+  "tag": "数码科普",
+  "origin": "日常",
+  "why": "日常题目，每个人都用手机触摸屏；应了科技感的主题",
+  "field": "数码",
+  "principle": "电容式触摸屏在玻璃下铺满两层交叉的导电电极，手指触摸时改变两电极间的电容，控制器测量电信号变化计算位置",
+  "keywords": ["触摸屏", "电容式", "电极", "互电容", "手机", "多点触控"],
+  "look": "blueprint",
+  "art": "line",
+  "theme": "violet",
+  "mood": "tech",
+  "music": { "groove": "twostep" },
+  "voice": "wan",
+  "transition": "mix",
+  "format": "portrait",
+  "cover": {
+    "title": "手指没碰\n怎么知道",
+    "style": "block",
+    "layout": "bigtype",
+    "badge": "看不见",
+    "draw": "cover"
+  },
+  "sources": [
+    { "title": "触摸屏技术与功耗优化 - 魅族内核团队", "url": "https://kernel.meizu.com/2024/05/16/TouchScreen-Basics/" },
+    { "title": "How do touch-sensitive screens work? - MIT School of Engineering", "url": "https://engineering.mit.edu/ask-an-engineer/how-do-touch-sensitive-screens-work" },
+    { "title": "电容传感微控制器触摸入门指南 - 瑞萨电子", "url": "https://www.renesas.com/en/document/apn/capacitive-sensor-microcontrollers-ctsu-capacitive-touch-introduction-guide" }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "kicker": "每日一问",
+        "title": "触摸屏是怎么\n知道你手指在哪的？"
+      },
+      "cues": [
+        { "say": "你手指还没碰到屏幕，手机就知道你要点哪儿。", "sub": "你手指还没碰到屏幕，手机就知道你要点哪儿。" },
+        { "say": "它是怎么做到的？", "sub": "它是怎么做到的？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "touchscreen",
+        "fallback": { "type": "steps", "props": { "heading": "触摸屏原理", "steps": [{ "icon": "📱", "label": "电极网", "desc": "屏幕下铺满导电电极" }, { "icon": "⚡", "label": "电容变化", "desc": "手指改变电极电容" }, { "icon": "🔢", "label": "计算位置", "desc": "控制器算出触摸点" }] } },
+        "chapter": "电极网"
+      },
+      "cues": [
+        { "say": "其实屏幕下面，铺满了一层看不见的电极网。", "sub": "其实屏幕下面，铺满了一层看不见的电极网。" },
+        { "say": "一层横着铺，一层竖着铺，像格子的经线和纬线。", "sub": "一层横着铺，一层竖着铺，像格子的经线和纬线。" },
+        { "say": "每两条线交叉的地方，都像一个极小的电容。", "sub": "每两条线交叉的地方，都像一个极小的电容。" },
+        { "say": "平时这些电容的值都是固定的。", "sub": "平时这些电容的值都是固定的。" },
+        { "say": "可当你手指靠近，身体电场就改变了这个电容。", "sub": "可当你手指靠近，身体电场就改变了这个电容。" },
+        { "say": "手指越近，电容变化越大。", "sub": "手指越近，电容变化越大。" },
+        { "say": "整个电极网里的电容信号，就这样被你的手指改写了。", "sub": "整个电极网里的电容信号，就这样被你的手指改写了。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "detect",
+        "fallback": { "type": "flow", "props": { "heading": "检测过程", "nodes": [{ "id": "scan", "icon": "🔍", "label": "扫描", "x": 200, "y": 100 }, { "id": "calc", "icon": "🧮", "label": "计算", "x": 500, "y": 100 }, { "id": "send", "icon": "📤", "label": "发送", "x": 800, "y": 100 }], "links": [{ "from": "scan", "to": "calc", "label": "电容值", "at": 0 }, { "from": "calc", "to": "send", "label": "坐标", "at": 1 }] } },
+        "chapter": "计算位置"
+      },
+      "cues": [
+        { "say": "芯片每秒扫描这层电极网几百次。", "sub": "芯片每秒扫描这层电极网几百次。" },
+        { "say": "哪里的电容变了，就知道手指在那儿。", "sub": "哪里的电容变了，就知道手指在那儿。" },
+        { "say": "算一下变化的幅度，还能算出手指的位置。", "sub": "算一下变化的幅度，还能算出手指的位置。" },
+        { "say": "所以两个手指一起摸，它也能分别知道。", "sub": "所以两个手指一起摸，它也能分别知道。" },
+        { "say": "这就是多点触控的原理。", "sub": "这就是多点触控的原理。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "下次你刷视频时，\n手指底下其实\n有一张看不见的电极网\n在等你",
+        "moment": "moment"
+      },
+      "cues": [
+        { "say": "下次你刷视频时，手指底下其实有一张看不见的电极网在等你。", "sub": "下次你刷视频时，手指底下其实有一张看不见的电极网在等你。" },
+        { "say": "看懂了打个加一。", "sub": "看懂了打个+1。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.5, "type": "whoosh" },
+    { "scene": 0, "cue": 1, "at": 0.3, "type": "blip" },
+    { "scene": 1, "cue": 0, "at": 0.4, "type": "sweep" },
+    { "scene": 1, "cue": 1, "at": 0.3, "type": "blip" },
+    { "scene": 1, "cue": 2, "at": 0.3, "type": "blip" },
+    { "scene": 1, "cue": 3, "at": 0.3, "type": "blip" },
+    { "scene": 1, "cue": 4, "at": 0.5, "type": "sparkle" },
+    { "scene": 1, "cue": 5, "at": 0.4, "type": "sparkle" },
+    { "scene": 1, "cue": 6, "at": 0.5, "type": "bloom" },
+    { "scene": 2, "cue": 0, "at": 0.4, "type": "tick" },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "ding" },
+    { "scene": 2, "cue": 2, "at": 0.5, "type": "up" },
+    { "scene": 2, "cue": 3, "at": 0.4, "type": "blip" },
+    { "scene": 2, "cue": 4, "at": 0.5, "type": "success" },
+    { "scene": 3, "cue": 0, "at": 0.6, "type": "chime" },
+    { "scene": 3, "cue": 1, "at": 0.5, "type": "success" }
+  ],
+  "guess": {
+    "q": "手机怎么知道\n你要点哪儿？",
+    "options": ["看你的指纹", "测你的温度", "屏幕有电极网"],
+    "answer": 2,
+    "common": 0,
+    "at": [0, 1],
+    "reveal": [1, 3]
+  },
+  "nudges": [
+    { "at": [2, 3], "kind": "try", "text": "用指尖轻轻摸" }
+  ],
+  "fun": {
+    "character": "那个被摸的电极：想和你连上",
+    "analogy": "电极网像一张会感应的渔网，手指就是那条游进来的鱼",
+    "twist": "手指还没碰到，电极就先察觉到了"
+  },
+  "moment": "拿起手机刷视频，手指还没碰到屏幕，图标就被点开了",
+  "structure": "guess"
+}

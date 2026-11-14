@@ -1,0 +1,2 @@
+engine=qwen  voice=longwan_v3.1  9 cues  256 chars  speech 47.5s  film ≈ 54.6s (target 60s)
+LISTEN SKIPPED: faster_whisper is not installed in .venv — set it up once: .venv/bin/pip install faster-whisper pypinyin && .venv/bin/python tools/listen.py --fetch

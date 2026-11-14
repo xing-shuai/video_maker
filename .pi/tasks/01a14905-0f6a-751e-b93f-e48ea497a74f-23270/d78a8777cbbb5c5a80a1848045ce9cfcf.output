@@ -1,0 +1,93 @@
+Warning: No project session found with id 'delegate-eb99ff6cdffd7db53ecb77bf7ed2a21d'; creating a new session with that id.
+## 结论
+
+这是一个**以时间轴驱动 Canvas 2D、可嵌入 Three.js 的逐帧合成引擎**，不是交互式动画框架。已完整阅读指定引擎文件，并查看横屏堵车、竖屏保温杯、3D 地球及模板检查 demo；仅静态只读调查，未运行渲染、未修改文件、未读取 `.env`。
+
+### 1. 模块职责与调用链【已确认】
+
+| 模块 | 职责 |
+|---|---|
+| `film.html` | 页面入口，按依赖顺序加载时间轴、引擎、可选 Three.js、当期 `hero.js`，最后启动合成 |
+| `core.js` | 画幅、安全区、颜色主题、字体、数学/时间函数、绘图原语、富文本与排版 |
+| `templates.js` | 通用场景；维护 `TEMPLATES`、`HERO`、`VIS` 注册表与运行时降级 |
+| `styles.js` | 转场、5 种开头、4 种结尾、照片模板、额外背景动效 |
+| `portrait.js` | 竖屏专用重排，替换需要上下构图的模板；不是把横屏等比缩小 |
+| `looks.js` | 背景/纹理/HUD/字幕外观，以及图形画风钩子与后处理 |
+| `art.js` | 猫、杯子等代码插画及海报组合工具；**画风实现不在这里** |
+| `three3d.js` | `G3`：舞台、相机、材质、几何、投影；透明 WebGL 离屏渲染后贴入 2D |
+| `media.js` | 图片预解码、视频帧按需加载、裁切缩放、署名 |
+| `cover.js` | 从 hero 指定时刻取景，绘制首帧封面及竖片的横版封面 |
+| `main.js` | 场景上下文、逐帧合成、字幕、预览、错误和文字量统计 |
+
+调用链：
+
+```text
+timeline.js → 引擎模块 → hero.js 注册动画 → main.js
+renderFrame(t)
+  → 等图片与手写字体
+  → renderAt(t)
+  → 若缺视频帧：加载后重绘，最多三轮
+```
+
+单帧图层顺序为：
+
+**缓存背景 → 场景淡入淡出/转场变换 → 画风 pre + 模板/hero → 章节条 → 转场覆盖 → 画风 post → 风格纹理 → HUD → 字幕 → 风格 finish → 黑场淡入淡出 → 封面。**
+
+证据：`engine/film.html:16–36`、`engine/main.js:92–134`。
+
+### 2. hero 契约、横竖屏及风格【已确认】
+
+- 当期用 `HERO.name = S => { ... }` 注册主场景；分镜使用 `type:"hero", props:{name, fallback}`。缺失或绘制抛错时走 fallback，没有有效 fallback 则显示首句字幕组成的 statement。`VIS.name(r,S,k)` 是模板内被裁剪的小动画插槽，出错返回图标/文字。
+  - 证据：`engine/templates.js:6–23,328–344`。
+- `S` 提供 `t/u/dur/t0/t1/props/cues`；`beat/B/F/p/at` 用旁白节拍驱动画面。动画须只由时间决定，状态修改须成对 `save/restore`。
+  - 证据：`engine/main.js:17–35`；`docs/AUTHORING.md:348–389`。
+- 画幅固定 30fps：竖屏 `1080×1920`、安全区 `(70,240,940,1080)`；横屏 `1920×1080`、安全区 `(100,110,1720,820)`。模板自动重排，hero 需要自己按画幅设计，不能假定自动适配。
+  - 证据：`engine/core.js:5–11`、`engine/portrait.js`；`docs/AUTHORING.md:447`。
+- **look / theme / art 三层分离**：
+  - `look`：底色、字体、卡片、纹理和字幕样式，现有 15 种。
+  - `theme`：7 组强调色色系，每种 look 有适配颜色。
+  - `art`：9 种图形处理；部分拦截 `ctx.fill/stroke`，部分重采样或抖动画面，pen/doodle/pixel 会延迟重画文字。
+  - URL 的 `?look=`、`?art=` 可覆盖分镜设置；未知值退回 night/flat。
+  - 证据：`engine/core.js:23–159`、`engine/looks.js:274–388`。
+- 封面直接调用 hero，额外设置 `S.cover=true`，允许隐藏小标签；不经过完整的普通场景后处理链。
+  - 证据：`engine/cover.js:87–99`；`demo/flask/hero.js` 的 `HERO.flask`。
+
+### 3. 确定性与性能设计【已确认】
+
+- **任意时间取帧**：用 `G.t/G.f`、固定种子 `mulberry/h1`，不用逐帧累计才能支持分段并行；转场 mix 也按期目录名确定性洗牌。
+  - `engine/main.js:92–95`；`tools/timeline.mjs:178–183`。
+- **重活前置**：背景首次绘制后缓存；噪声瓦片、排版结果、斜线图案缓存。堵车 demo 加载时预计算仿真进 TypedArray，并缓存时空图，每帧主要查表。
+  - `engine/looks.js:265–270`；`engine/core.js:523–549`；`demo/ghost-jam/hero.js:18–37,85–99`。
+- **素材同步**：图片预解码；视频以整数帧编号读取 JPEG，缓存最多约 90 帧；正式截图等资源补齐后重绘。
+  - `engine/media.js:7–17,48–66`。
+- **3D 按需加载和复用**：时间轴检测 `G3.` / `THREE.` 后加载依赖；舞台和物体建一次，共用延迟创建的 WebGL renderer，像素比固定 1、viewport/scissor 限制实际绘制尺寸。GPU 不可用时脚本尝试软件渲染。
+  - `tools/timeline.mjs:175`；`engine/three3d.js:18–27,48–79`；`tools/render.mjs:59–62`。
+
+### 4. 风险和文档不一致
+
+**已确认的代码行为／静态缺陷：**
+
+1. **延迟文字的透明度被重复乘入。**  
+   `txt()` 先乘 `o.alpha`，把结果存进队列；pen/pixel 重放时恢复该 alpha，又调用同一个 `txt(...,o)`，再次乘 `o.alpha`。例如 `.5` 会变 `.25`。doodle 复用 pen，也受影响。  
+   证据：`engine/core.js:206–212`、`engine/looks.js:318–325,341,379–382`。
+
+2. **延迟文字未保留原裁剪区域。**  
+   队列只记录文字、变换和 alpha；重放时 VIS/hero 的临时 clip 已恢复。因此 pen/doodle/pixel 下，文字存在越出插槽或揭示区域的风险。机制已确认，具体溢出画面未实测。  
+   证据：`engine/templates.js:15–22`、`engine/core.js:212`、`engine/looks.js:325,382`。
+
+3. **普通成片渲染发现 `filmErrors` 只打印，不因此设置失败退出。**  
+   `--check` 和 `--cover` 会按错误返回非零；普通视频分支仍打印 `done`。单靠正式渲染退出状态不能保证画面没降级。  
+   证据：`tools/render.mjs:96–100,127–130,145–150`。
+
+**已确认的文档漂移：**
+
+- `docs/AUTHORING.md:89` 要求默认 cold，但 `:94` 仍标 center 为默认；实际省略 style 取 center（`engine/styles.js:252`）。这是**创作规则默认与代码默认未统一**。
+- `docs/AUTHORING.md:192–194` 说自由挑选、手绘笔记不再默认，但 `:203–205` 又要求不明确时默认手绘笔记、只有特定情况才用后续候选。
+- `engine/cover.js:11` 注释说旁白等封面之后开始；实际是 `voiceLead=0.2`、封面停留 `0.3` 秒，旁白在封面下已开始。代码与新文档一致，旧注释过期（`tools/timeline.mjs:169–170`、`docs/AUTHORING.md:126`）。
+- `media.js:7` 标“LRU”，但读取缓存没有刷新顺序，实际是近似 FIFO（`:14–16,55`）。
+- `three3d.js:133` 示例写 `G3.setPoints`，实际导出为 `setPoint`（`:143,206`）。
+
+**条件性风险，尚未运行验证：**
+
+- 冷开场、封面切换取景时间时只改 `G.t`，没有同步 `G.f`；依赖 `noiseFill` 等帧号函数的 hero，可能与指定取景时间不一致。证据：`engine/styles.js:225–232`、`engine/cover.js:88–97`、`engine/main.js:94`。
+- sketch/pen/doodle 每帧执行全画面多次拷贝及条带重绘，3D 默认主光还带 `2048²` 阴影图；它们是明确的性能热点，但当前机器上的耗时未经测量。

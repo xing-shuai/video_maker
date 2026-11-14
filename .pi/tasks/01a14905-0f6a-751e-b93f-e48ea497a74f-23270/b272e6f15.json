@@ -1,0 +1,28 @@
+{
+  "id": "b272e6f15",
+  "name": "寻找时钟实拍",
+  "command": "node tools/assets.mjs search \"wall clock\" --source pexels --n 6 --sheet episodes/2026-10-17-clock-first-second",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b272e6f15.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228632894,
+  "endTime": 1792228638516,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 31699,
+  "bytesWritten": 1832,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

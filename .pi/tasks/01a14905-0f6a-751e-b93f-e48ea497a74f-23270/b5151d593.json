@@ -1,0 +1,28 @@
+{
+  "id": "b5151d593",
+  "name": "渲染易懂时钟版",
+  "command": "TTS_ENGINE=qwen WORKERS=3 tools/build.sh episodes/2026-10-17-clock-first-second-v2",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b5151d593.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792234128892,
+  "endTime": 1792234501435,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 56464,
+  "bytesWritten": 3287,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1500,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "b0b8807ed",
+  "name": "易懂版时钟配音",
+  "command": "TTS_ENGINE=qwen .venv/bin/python tools/tts.py episodes/2026-10-17-clock-first-second-v2 && .venv/bin/python tools/listen.py episodes/2026-10-17-clock-first-second-v2",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/b0b8807ed.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792232834258,
+  "endTime": 1792232853537,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 51072,
+  "bytesWritten": 301,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 900,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

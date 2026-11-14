@@ -1,0 +1,28 @@
+{
+  "id": "be98f6d2c",
+  "name": "渲染时钟错觉成片",
+  "command": "TTS_ENGINE=qwen WORKERS=3 tools/build.sh episodes/2026-10-17-clock-first-second",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/be98f6d2c.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792229401194,
+  "endTime": 1792229575803,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 35799,
+  "bytesWritten": 1695,
+  "isAgent": false,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 1500,
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

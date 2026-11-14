@@ -1,0 +1,49 @@
+{
+  "id": "bc98ff3cd",
+  "name": "独立狗片盲评",
+  "command": "PROMPT=$(python3 - <<'PY'\nfrom pathlib import Path\ns=Path('docs/BLIND_REVIEW.md').read_text().split('\\n---\\n',1)[1].strip()\nprint(s.replace('<目录>', '/home/xingshuai/code/make_video/build/blind/ogf8yxx5'))\nPY\n)\npi --provider openai-codex --model gpt-6.1-sol --thinking low --no-extensions --no-mcp --no-context-files --no-skills --no-prompt-templates --no-session --tools read -p \"$PROMPT\"",
+  "status": "completed",
+  "outputPath": ".pi/tasks/01a14905-0f6a-751e-b93f-e48ea497a74f-23270/bc98ff3cd.output",
+  "cwd": "/home/xingshuai/code/make_video",
+  "startTime": 1792228339831,
+  "endTime": 1792228373850,
+  "exitCode": 0,
+  "signal": null,
+  "pid": 28369,
+  "bytesWritten": 1029,
+  "isAgent": true,
+  "surviveReload": false,
+  "notified": true,
+  "notifyOnCompletion": true,
+  "triggerOnCompletion": true,
+  "timeoutSeconds": 300,
+  "contextUsage": {
+    "tokens": 7095,
+    "contextWindow": 1000000,
+    "percent": 0.7095
+  },
+  "tokenUsage": {
+    "input": 8148,
+    "output": 482,
+    "cacheRead": 14464,
+    "cacheWrite": 0,
+    "totalTokens": 23094,
+    "costTotal": 0.022562400000000003
+  },
+  "toolUsage": {
+    "total": 5,
+    "failed": 0,
+    "byName": {
+      "read": 5
+    }
+  },
+  "model": "openai-codex/gpt-6.1-sol",
+  "shellPolicy": {
+    "policy": "inherit",
+    "executable": "/bin/bash",
+    "argvPrefix": [
+      "-c"
+    ],
+    "dialect": "bash"
+  }
+}

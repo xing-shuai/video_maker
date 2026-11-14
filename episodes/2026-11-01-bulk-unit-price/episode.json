@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-01",
+  "title": "大包装就一定更划算吗？",
+  "publishTitle": "大包装装得多，不代表每一份更便宜",
+  "tag": "超市比价",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "超市比较同款大小包装会影响拿哪袋；香港消委会与CMA记录了大包装必定划算的真实判断捷径，独立复核②③④三问通过，①不泛化计分。双十一临近仅作购物背景，不冒称当天热搜或今日实价。用明确示意价的等量分摊过程解释单位价。",
+  "field": "消费",
+  "principle": "比较不同规格同款商品的价格，要把净含量与各自实付总价同步等分到相同数量；包装更大并不保证单位价更低。",
+  "keywords": ["大包装", "单位价格", "等量比较", "价格分摊", "包装规格"],
+  "look": "collage",
+  "art": "cutout",
+  "theme": "violet",
+  "mood": "lofi",
+  "music": { "groove": "dembow" },
+  "voice": "breeze-wan",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "moment": "你站在超市货架前，看着同款商品的小袋和大袋，伸手准备拿大袋。",
+  "cover": {
+    "title": "大包装\n一定*更划算*？",
+    "style": "outline",
+    "draw": "cover",
+    "hi": "#FFE16B"
+  },
+  "sources": [
+    {
+      "title": "香港消费者委员会：超市货品计量单位不一难直接格价 倡以统一单位标价助大众精明消费（2021-03-15；调查2020-12）",
+      "url": "https://www.consumer.org.hk/sc/press-release/533-unit-pricing-of-supermarket-products"
+    },
+    {
+      "title": "英国CMA：Summary of consumer research and unit pricing analysis（2024-01-30；价格快照2023-05-09）",
+      "url": "https://www.gov.uk/government/publications/unit-pricing-analysis-and-consumer-research/summary-of-consumer-research-and-unit-pricing-analysis"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "大包装就一定*更划算*吗？",
+        "motif": "bokeh"
+      },
+      "cues": [
+        {
+          "say": "大包装，每份反而更贵？你在超市伸手拿大袋，先别只凭大小选。",
+          "sub": "大包装，每份反而更贵？你在超市伸手拿大袋，先别只凭大小选。",
+          "gap": 0.6
+        },
+        {
+          "say": "大包装就一定更划算吗？要比的是：同款商品买同样多，分别花多少钱。",
+          "sub": "大包装就一定更划算吗？同款买同样多，分别花多少钱？",
+          "gap": 0.6
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "divide",
+        "chapter": "分成同样一份",
+        "fallback": {
+          "type": "chart",
+          "props": { "heading": "示意价 · 每100克", "kind": "bars", "labels": ["小袋", "大袋"], "data": [4, 5], "unit": "元", "yMin": 0, "yMax": 6 }
+        }
+      },
+      "cues": [
+        {
+          "say": "拿一组示意价：小袋二百克八元，大袋五百克二十五元，都换成每一百克。",
+          "sub": "示意价：小袋200克8元，大袋500克25元，都换成每100克。",
+          "gap": 0.8
+        },
+        {
+          "say": "小袋分成两份，每份一百克；八元也平分，一份就是四元。",
+          "sub": "小袋分成2份，每份100克；8元也平分，一份4元。",
+          "gap": 0.9
+        },
+        {
+          "say": "大袋分成五份，每份也一百克；二十五元跟着平分，一份就是五元。",
+          "sub": "大袋分成5份，每份也100克；25元跟着平分，一份5元。",
+          "gap": 0.9
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "push",
+      "props": {
+        "name": "equal",
+        "chapter": "只比同样多",
+        "fallback": {
+          "type": "chart",
+          "props": { "heading": "示意价 · 每100克", "kind": "bars", "labels": ["小袋", "大袋"], "data": [4, 5], "unit": "元", "yMin": 0, "yMax": 6 }
+        }
+      },
+      "cues": [
+        {
+          "say": "把同样的一百克并排，小袋四元，大袋五元。这个例子里，小袋每一百克更便宜。",
+          "sub": "每100克并排：小袋4元，大袋5元。这个例子里，小袋更便宜。",
+          "gap": 1.0
+        },
+        {
+          "say": "你看到的大袋装得多，不代表每份便宜。按同样数量算出的价格，就叫单位价。",
+          "sub": "大袋装得多，不代表每份便宜。按同样数量算出的价格，叫单位价。",
+          "gap": 0.8
+        },
+        {
+          "say": "这不等于大袋总是更贵。两袋得是同款、品质一样；再用实付的钱，按相同单位算。",
+          "sub": "不等于大袋总更贵。比同款同品质，用实付价格、相同单位算。",
+          "gap": 0.8
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "先比*同样多*\n再决定拿哪袋",
+        "moment": "moment",
+        "motif": "bokeh"
+      },
+      "cues": [
+        {
+          "say": "下次你伸手拿大包装，先比同样多要多少钱，再决定拿哪袋。",
+          "sub": "下次你伸手拿大包装，先比同样多要多少钱，再决定拿哪袋。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.22, "type": "tap", "amp": 0.07 },
+    { "scene": 1, "cue": 0, "at": 0.1, "type": "whoosh", "amp": 0.06 },
+    { "scene": 1, "cue": 1, "at": 0.2, "type": "click", "amp": 0.07 },
+    { "scene": 1, "cue": 1, "at": 0.86, "type": "ding", "amp": 0.08 },
+    { "scene": 1, "cue": 2, "at": 0.2, "type": "count", "n": 5, "dur": 0.8, "amp": 0.06 },
+    { "scene": 1, "cue": 2, "at": 0.87, "type": "pop", "amp": 0.06 },
+    { "scene": 2, "cue": 0, "at": 0.15, "type": "sweep", "amp": 0.06 },
+    { "scene": 2, "cue": 1, "at": 0.88, "type": "chime", "amp": 0.06 },
+    { "scene": 2, "cue": 2, "at": 0.52, "type": "tap", "amp": 0.06 }
+  ]
+}
