@@ -1,0 +1,30 @@
+{
+ "deice": {
+  "title": "De-icing arm (11844117684).jpg",
+  "author": "Payton Chung from DCA, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:De-icing_arm_(11844117684).jpg",
+  "id": "commons:54657803",
+  "credit": "Payton Chung from DCA, USA · CC BY 2.0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "deice.jpg",
+  "w": 1920,
+  "h": 1080
+ },
+ "spray": {
+  "title": "De-icing at SLC.jpg",
+  "author": "Doc Searls from Santa Barbara, USA",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:De-icing_at_SLC.jpg",
+  "id": "commons:10502804",
+  "credit": "Doc Searls from Santa Barbara, USA · CC BY 2.0 · Wikimedia Commons",
+  "kind": "image",
+  "file": "spray.jpg",
+  "w": 1920,
+  "h": 1465
+ }
+}
