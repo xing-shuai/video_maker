@@ -1,5 +1,5 @@
 // Every topic made so far, read straight from episodes/*/episode.json (the source of truth for avoiding repeats).
-//   node tools/topics.mjs                  the last 5 episodes, what the next one must not reuse, open requests, upcoming dates, the choices
+//   node tools/topics.mjs                  the last 5 episodes, recent style usage, open requests, upcoming dates, the choices
 //   node tools/topics.mjs --search 词 词    older episodes whose title, keywords or principle mention any of the words (checking for repeats)
 //   node tools/topics.mjs --all            older episodes one line each as well
 //   node tools/topics.mjs --full           every episode in full
@@ -69,7 +69,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     process.exit(0);
   }
   const full = argv.includes('--full'), all = full || argv.includes('--all'), recent = new Set(eps.slice(-5).map(e => e.id));
-  console.log(`${eps.length} 期已做（选题不得与任何一期重复：题目、核心原理、关键词都要避开）`);
+  console.log(`${eps.length} 期记录（含草稿；不重复同一问题与收益，同领域/原理/关键词可复用但须说明新增认识）`);
   if (!all && eps.length > 5) console.log(`更早的 ${eps.length - 5} 期不在这里列出：查重用  node tools/topics.mjs --search <词> <词>（标题、关键词、原理里含任一词的往期），timeline.mjs 也会按关键词比对；要一期一行的全表加 --all\n`);
   else console.log('');
   for (const e of eps) {
@@ -82,13 +82,13 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
     console.log(`    关键词: ${(e.keywords || []).join('、') || '?'}   风格/画风: ${e.look || 'night'}/${e.art || 'flat'}   theme/mood: ${e.theme}/${e.mood}   结构: ${e.structure || 'guess'}   模板: ${(e.scenes || []).map(s => s.type + (s.props && (s.props.variant || s.props.style) ? `(${s.props.variant || s.props.style})` : '')).join(', ')}`);
     console.log(`    画幅: ${e.format === 'portrait' ? '竖屏' : '横屏'}   配乐: ${e.mood || 'curious'}${e.music && e.music.groove ? ' / ' + e.music.groove : ''}   音色: ${e.voice || series.fixedVoice || 'teacher'}   3D: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'blender.py')) ? 'Blender' : fs.existsSync(path.join(ROOT, 'episodes', e.id, 'hero.js')) && /\b(G3|THREE)\./.test(fs.readFileSync(path.join(ROOT, 'episodes', e.id, 'hero.js'), 'utf8')) ? 'G3' : '没用'}   素材: ${fs.existsSync(path.join(ROOT, 'episodes', e.id, 'assets/assets.json')) ? '用了' : '没用'}`);
   }
-  // what the next episode must not reuse: the rotation rules of docs/ROUTINE.md / AUTHORING.md in one place (timeline.mjs warns on each)
+  // Recent usage informs selection; it is not a ban on reuse.
   const lastN = n => eps.slice(-n), uniq = a => [...new Set(a.filter(Boolean))];
   const layoutOf = e => e.cover ? (e.cover.layout || '海报') : null;
   const lastPoster = [...eps].reverse().find(e => e.cover && !e.cover.layout);
   const nudgeKinds = e => (e.nudges || []).map(n => n.kind);
   const signoffs = lastN(2).map(e => e.signoff && e.signoff.text).filter(Boolean);
-  console.log('\n这一期不能用（和最近几期撞了 timeline.mjs 会给 WARNING）:');
+  console.log('\n最近使用记录（允许复用；按题意、辨识度和观看收益选择，不是禁用清单）:');
   console.log(`    领域 field:        ${uniq(lastN(2).map(e => e.field)).join(' / ') || '—'}（最近 2 期）`);
   console.log(`    风格 look:         ${uniq(lastN(2).map(e => e.look)).join(' / ') || '—'}（最近 2 期）`);
   console.log(`    主题色 theme:      ${uniq(lastN(3).map(e => e.theme)).join(' / ') || '—'}（最近 3 期）`);
@@ -96,14 +96,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   console.log(`    律动 groove:       ${uniq(lastN(3).map(e => (e.music || {}).groove)).join(' / ') || '—'}（最近 3 期）`);
   if (!series.fixedVoice) console.log(`    音色 voice:        ${uniq(lastN(1).map(e => e.voice)).join(' / ') || '—'}（上一期）`);
   console.log(`    封面版式 layout:   ${uniq(lastN(5).map(layoutOf)).join(' / ') || '—'}（最近 5 期；“海报”= 不写 layout）   上一张海报的样式 style: ${lastPoster ? lastPoster.cover.style || 'block' : '—'}`);
-  // every layout should get its turn: the portrait ones nobody has used yet first, then the least used (engine/cover.js COVER_LAYOUT; keep in step with timeline.mjs)
+  // Layout usage for reference, not a requirement to cycle through every option.
   const LAYOUTS = ['海报', 'bigtype', 'chat', 'lens', 'card', 'comic', 'minimal', 'number', 'magazine', 'vs', 'alert', 'exam', 'newspaper', 'polaroid', 'movie'];
   const used = {}; eps.filter(e => e.format === 'portrait' && e.cover).forEach(e => { const l = layoutOf(e); used[l] = (used[l] || 0) + 1; });
   const fresh = LAYOUTS.filter(l => !used[l]), rare = LAYOUTS.filter(l => used[l]).sort((x, y) => used[x] - used[y]).slice(0, 4);
-  console.log(`    封面版式用过几次:  还没用过 ${fresh.join(' / ') || '—'}；用得最少 ${rare.map(l => l + ' ' + used[l]).join(' / ') || '—'}（题目合适时优先选这些）`);
+  console.log(`    封面版式用过几次:  还没用过 ${fresh.join(' / ') || '—'}；用得最少 ${rare.map(l => l + ' ' + used[l]).join(' / ') || '—'}（仅供参考，不设轮换配额）`);
   console.log(`    非 line 的结构:    ${uniq(lastN(2).map(e => e.structure).filter(s => s && s !== 'line')).join(' / ') || '—'}（line 可以连用）`);
   console.log(`    提示条 nudges:     ${uniq(lastN(1).flatMap(nudgeKinds)).join(' / ') || '—'}（上一期的种类）   结尾条 signoff: ${signoffs.length ? signoffs.join(' / ') : '最近 2 期都没有'}`);
-  console.log(`    发布标题的开头和句式别和这几条一样: ${lastN(3).map(e => e.publishTitle).filter(Boolean).join(' ｜ ')}`);
+  console.log(`    最近发布标题（清晰优先，不为换句式省掉条件）: ${lastN(3).map(e => e.publishTitle).filter(Boolean).join(' ｜ ')}`);
   const origins = eps.slice(-5).map(e => e.origin || '?');
   console.log(`最近 ${origins.length} 期的选题类型: ${origins.join(' → ')}（优先级：日常相关 > 热点和节日 > 自由发挥）`);
   // requests.md: questions viewers asked in the comments, pasted in by the user; the open ones come first when picking a topic
