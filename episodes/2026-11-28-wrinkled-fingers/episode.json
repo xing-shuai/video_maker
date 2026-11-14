@@ -1,0 +1,222 @@
+{
+  "date": "2026-11-28",
+  "title": "手指泡水，为什么会起皱？",
+  "publishTitle": "手指泡皱了，变化不只发生在皮肤表面",
+  "tag": "泡水起皱",
+  "origin": "日常",
+  "lane": "试新",
+  "why": "用户指定第5题；洗澡、洗碗后指腹起皱的日常困惑。排期接既有队列之后，不重做往期。",
+  "field": "人体",
+  "principle": "泡水诱发自主神经参与的指端血管收缩，指腹组织体积减少，覆盖其上的皮肤受组织连接与力学约束形成褶皱；并非单纯外层吸水膨胀。",
+  "chain": [
+    "泡水触发自主神经参与的局部反应",
+    "指腹血管收缩、局部血流减少",
+    "指腹组织体积随之减小",
+    "外层皮肤受组织连接约束而折出沟纹"
+  ],
+  "keywords": [
+    "泡水起皱",
+    "指腹",
+    "自主神经",
+    "指端血管",
+    "皮肤褶皱"
+  ],
+  "look": "cream",
+  "art": "flat",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": {
+    "groove": "bossa"
+  },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "iris",
+  "structure": "line",
+  "signoff": false,
+  "format": "portrait",
+  "targetSeconds": 75,
+  "motif": "rings",
+  "moment": "洗完澡站在洗手台前，伸出湿漉漉的手，发现指腹满是沟纹，再翻手看看手背。",
+  "cover": {
+    "title": "手指泡水\n为何*起皱*？",
+    "draw": "cover",
+    "style": "outline",
+    "layout": "comic",
+    "colors": [
+      "#087F8C",
+      "#FFE4A8"
+    ],
+    "say": "皱了？",
+    "punct": ""
+  },
+  "sources": [
+    {
+      "title": "Wilder-Smith & Chow (2003), Water-immersion wrinkling is due to vasoconstriction",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12635117/"
+    },
+    {
+      "title": "Kareklas et al. (2013), Water-induced finger wrinkles improve handling of wet objects",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3639753/"
+    },
+    {
+      "title": "Haseleu et al. (2014), Water-Induced Finger Wrinkles Do Not Affect Touch Acuity or Dexterity in Handling Wet Objects",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3885627/"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "title": "手指泡水为何起皱？",
+        "kicker": "每日一问"
+      },
+      "cues": [
+        {
+          "say": "泡一阵水，指尖就皱起来了。"
+        },
+        {
+          "say": "洗完澡伸手一看，这真是皮肤被水泡胀了吗？"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "props": {
+        "name": "inside",
+        "chapter": "皮下的变化",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "泡水后\n*血管收缩*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "要解释这些沟纹，得钻进指腹，看皮肤下面的细小血管。"
+        },
+        {
+          "say": "泡水会触发神经参与的反应，让血管收缩，局部流过的血液减少。这一步不用你主动下命令。",
+          "gap": 0.7,
+          "sub": "泡水触发神经反应，血管收缩、局部血流减少"
+        },
+        {
+          "say": "这套不用你主动指挥的调节，属于自主神经的工作。"
+        },
+        {
+          "say": "研究中，一些神经受损的手指就不再照常起皱；但别靠泡水给自己诊断。"
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "wipe",
+      "props": {
+        "name": "fold",
+        "chapter": "支撑变小了",
+        "fallback": {
+          "type": "statement",
+          "props": {
+            "text": "指腹体积变小\n皮肤*折出沟纹*"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "你平时摸到的饱满指腹，里面不只有皮肤，还有血管和软组织。"
+        },
+        {
+          "say": "随着血管收缩，指腹里面组织的体积变小，原本撑在外面的皮肤就松了。",
+          "gap": 0.8
+        },
+        {
+          "say": "皮肤又和下面的组织连着，没法整片滑走，只好折出一道道沟。",
+          "gap": 0.8
+        },
+        {
+          "say": "所以你指尖的皱纹，不只是外层吸了水，也和里面的支撑变小有关。"
+        },
+        {
+          "say": "画面把变化放大了：真正的指腹并不会像泄气气球那样大幅缩小。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "transition": "curtain",
+      "props": {
+        "text": "表面的皱纹\n也藏着*皮下变化*",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "离开水一段时间后，这些皱纹通常会逐渐消退。"
+        },
+        {
+          "say": "下次洗完澡再看指尖，你看到的可不只是水把皮肤泡胀了。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    {
+      "scene": 0,
+      "cue": 0,
+      "at": 0.12,
+      "type": "pour",
+      "dur": 1.0,
+      "amp": 0.08
+    },
+    {
+      "scene": 0,
+      "cue": 1,
+      "at": 0.15,
+      "type": "pop",
+      "amp": 0.1
+    },
+    {
+      "scene": 1,
+      "cue": 0,
+      "at": 0.25,
+      "type": "whoosh",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 1,
+      "at": 0.45,
+      "type": "drop",
+      "amp": 0.08
+    },
+    {
+      "scene": 1,
+      "cue": 2,
+      "at": 0.35,
+      "type": "blip",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 1,
+      "at": 0.45,
+      "type": "sweep",
+      "amp": 0.08
+    },
+    {
+      "scene": 2,
+      "cue": 2,
+      "at": 0.55,
+      "type": "tap",
+      "amp": 0.09
+    },
+    {
+      "scene": 3,
+      "cue": 0,
+      "at": 0.4,
+      "type": "bloom",
+      "amp": 0.08
+    }
+  ]
+}
