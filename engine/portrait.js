@@ -1,5 +1,5 @@
 'use strict';
-// Portrait layouts (1080×1920, for short-video platforms). Loaded with every film, but only acts when the episode says
+// Portrait layouts (1080×2160, for short-video platforms). Loaded with every film, but only acts when the episode says
 // "format": "portrait". Templates whose landscape layout just needs other numbers branch on PORTRAIT in place
 // (chart, dots, flow, photo, backdrops); the ones that need a different arrangement are replaced here: what sits side
 // by side in landscape is stacked, and headlines wrap into several short lines instead of shrinking.

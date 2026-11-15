@@ -21,7 +21,7 @@ const ep = path.resolve(process.argv[2] || '');
 const TL = JSON.parse(fs.readFileSync(path.join(ep, 'build/timeline.json'), 'utf8'));
 const args = Object.fromEntries(process.argv.slice(3).join(' ').split('--').filter(Boolean).map(s => { const [k, ...v] = s.trim().split(' '); return [k, v.join(' ') || true]; }));
 const FPS = TL.fps;
-const [VW, VH] = TL.meta.format === 'portrait' ? [1080, 1920] : [1920, 1080];
+const [VW, VH] = TL.meta.format === 'portrait' ? [1080, 2160] : [1920, 1080];
 
 // Chrome's scratch profile: removing it must never fail a render (a just-killed Chrome can still be writing into it)
 const rmrf = dir => { try { fs.rmSync(dir, { recursive: true, force: true, maxRetries: 8, retryDelay: 150 }); } catch { /* wiped on the next launch */ } };

@@ -26,7 +26,7 @@ const COVER_LAYOUTS = ['bigtype', 'chat', 'lens', 'card', 'comic', 'minimal', 'n
 const COVER_STYLES = ['block', 'outline', 'band'], COVER_POS = { portrait: ['top', 'bottom', 'center'], landscape: ['left', 'bottom', 'center'] };
 const assetsFile = path.join(ep, 'assets/assets.json'), assets = fs.existsSync(assetsFile) ? JSON.parse(fs.readFileSync(assetsFile, 'utf8')) : {};
 const needAsset = (where, key) => { if (key && !assets[key]) errors.push(`${where}: asset "${key}" is not in assets/assets.json (fetch it with: node tools/assets.mjs add <ep> ${key} <id>)`); };
-// picture format: landscape 1920×1080 (default) or portrait 1080×1920 for short-video platforms
+// picture format: landscape 1920×1080 or portrait 1080×2160 (series default) for short-video platforms
 const format = episode.format || series.format || 'landscape', portrait = format === 'portrait';
 if (!['landscape', 'portrait'].includes(format)) errors.push(`unknown format "${format}"; use "landscape" or "portrait"`);
 const long = (where, s, max) => { if (len(s) > max) warns.push(`${where}: "${s}" is ${len(s)} chars (max ${max} before it shrinks)`); };
@@ -388,6 +388,6 @@ if (fs.existsSync(bscript)) {
 }
 fs.writeFileSync(path.join(ep, 'build/timeline.json'), JSON.stringify(tl, null, 1));
 fs.writeFileSync(path.join(ep, 'build/timeline.js'), 'window.TIMELINE = ' + JSON.stringify(tl) + ';\n');
-console.log(`format ${format} ${portrait ? '1080x1920' : '1920x1080'}`);
+console.log(`format ${format} ${portrait ? '1080x2160' : '1920x1080'}`);
 console.log(`total ${tl.total.toFixed(2)}s  ` + tl.scenes.map(s => `${s.idx}:${s.type}@${s.t0.toFixed(1)}`).join('  '));
 if (warns.length) console.log('WARNINGS:\n  ' + warns.join('\n  '));

@@ -1,6 +1,6 @@
 """The cover at the size people actually meet it: python3 tools/coverwall.py <out.png> <cover.png> <label> <cover.png> <label> ...
 One row of thumbnails, the first pair being this episode's cover and the rest recent ones. A portrait cover is cropped
-to 3:4 (what a profile grid shows: y 240-1680 of 1080x1920) and shrunk to 270x360; a landscape one is shrunk to fit."""
+to 3:4 (what a profile grid shows: a centered 1440px slice of a 1080px-wide cover) and shrunk to 270x360; a landscape one is shrunk to fit."""
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont
 
@@ -21,8 +21,9 @@ d = ImageDraw.Draw(sheet)
 for i, (f, label) in enumerate(pairs):
     im = Image.open(f).convert("RGB")
     if im.height > im.width:
-        k = im.height / 1920
-        im = im.crop((0, round(240 * k), im.width, round(1680 * k))).resize((TW, TH), Image.LANCZOS)
+        crop_h = round(im.width * 4 / 3)
+        top = (im.height - crop_h) // 2
+        im = im.crop((0, top, im.width, top + crop_h)).resize((TW, TH), Image.LANCZOS)
     else:
         im = im.resize((TW, round(TW * im.height / im.width)), Image.LANCZOS)
     x = GAP + i * (TW + GAP)

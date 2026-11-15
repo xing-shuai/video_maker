@@ -130,7 +130,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === '-
   for (const n of nodes) console.log(`    ${n.date} ${n.name}（${n.inDays > 0 ? n.inDays + ' 天后' : n.inDays === 0 ? '今天' : '已过 ' + -n.inDays + ' 天'}${n.verify ? '，日期需联网核对' : ''}）: ${n.ideas.join(' / ')}`);
   const bank = topicBank();
   console.log(`\n领域名（field）: ${Object.keys(bank).join(' / ')}；日常题目 ${Object.values(bank).flat().length} 条在 engine/calendar.json 的 evergreen 里`);
-  console.log(`默认画幅: ${series.format === 'portrait' ? '竖屏 1080×1920' : '横屏 1920×1080'}（"format" 必须写明）`);
+  console.log(`默认画幅: ${series.format === 'portrait' ? '竖屏 1080×2160' : '横屏 1920×1080'}（"format" 必须写明）`);
   console.log('\n可选的情绪 mood → 常用律动 groove（各是什么感觉: node tools/topics.mjs --catalog）:');
   for (const [k, v] of Object.entries(MOODS)) console.log(`    ${k.padEnd(9)} ${cut(v.note, 26).padEnd(28, '　')} ${v.grooves.join(' / ')}`);
   console.log('各领域的风格 look / 画风 art 候选（只是参考；每种的样子: --catalog）:');

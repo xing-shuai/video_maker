@@ -3,9 +3,9 @@
 // so any frame can be rendered independently (the renderer splits the film across workers).
 
 const TL = window.TIMELINE;
-// "format": "portrait" in episode.json makes a 1080×1920 film for short-video platforms; the default is 1920×1080
+// "format": "portrait" in episode.json makes a 1080×2160 film for short-video platforms; the default is 1920×1080
 const PORTRAIT = !!(TL && TL.meta && TL.meta.format === 'portrait');
-const W = PORTRAIT ? 1080 : 1920, H = PORTRAIT ? 1920 : 1080, FPS = 30;
+const W = PORTRAIT ? 1080 : 1920, H = PORTRAIT ? 2160 : 1080, FPS = 30;
 // where a scene may put its content. Portrait keeps clear of the platform's own top bar and bottom caption,
 // and of the subtitle strip (landscape: y > 930, portrait: y 1350..1490).
 const SAFE = PORTRAIT ? { x: 70, y: 240, w: 940, h: 1080 } : { x: 100, y: 110, w: 1720, h: 820 };

@@ -28,7 +28,7 @@ EP = Path(ARGS['ep'])
 TL = json.loads((EP / 'build/timeline.json').read_text())
 OUT = EP / 'build/blender'
 FPS = TL['fps']
-W, H = (1080, 1920) if TL['meta'].get('format', 'portrait') == 'portrait' else (1920, 1080)
+W, H = (1080, 2160) if TL['meta'].get('format', 'portrait') == 'portrait' else (1920, 1080)
 SAFE_RECT = (0, 240, W, 1100) if H > W else (0, 0, W, 930)      # default rect a shot is drawn into (content area above the subtitles)
 DRAFT = ARGS.get('draft', False)
 SHOTS, STILLS = [], []

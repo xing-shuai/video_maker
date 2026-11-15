@@ -57,8 +57,10 @@ def main():
     if newest_src > min(f.stat().st_mtime for f in frames):
         print("BLIND: episode.json or hero.js changed after the last --check: these frames are stale, run --check again")
     tl = json.loads((ep / "build" / "timeline.json").read_text())
-    portrait = frames[0].name and Image.open(frames[0]).height > Image.open(frames[0]).width
-    tile = (405, 720) if portrait else (640, 360)
+    with Image.open(frames[0]) as first:
+        portrait = first.height > first.width
+        tile_w = 405 if portrait else 640
+        tile = (tile_w, round(tile_w * first.height / first.width))
 
     r = subprocess.run(["node", str(ROOT / "tools" / "render.mjs"), str(ep), "--stills", "0.5,1.5,2.5"], cwd=ROOT, capture_output=True, text=True)
     stills = sorted((ep / "build" / "stills").glob("t*.png"))
@@ -75,8 +77,9 @@ def main():
     if has_cover:                                            # the cover the way a feed shows it: cropped to 3:4, small
         im = Image.open(frames[0]).convert("RGB")
         if portrait:
-            k = im.height / 1920
-            im = im.crop((0, round(240 * k), im.width, round(1680 * k))).resize((405, 540), Image.LANCZOS)
+            crop_h = round(im.width * 4 / 3)
+            top = (im.height - crop_h) // 2
+            im = im.crop((0, top, im.width, top + crop_h)).resize((405, 540), Image.LANCZOS)
         else:
             im = im.resize((540, round(540 * im.height / im.width)), Image.LANCZOS)
         card = Image.new("RGB", (im.width + GAP * 2, im.height + GAP * 2), BG)

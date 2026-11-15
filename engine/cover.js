@@ -18,11 +18,11 @@
 // how long the cover stays before it lifts: engine/series.json "coverHold" (tools/timeline.mjs starts the narration just after)
 const COVER = (TL.meta && TL.meta.cover) || null, COVER_HOLD = (TL.meta && TL.meta.coverHold) || 0.3, COVER_OUT = 0.32;
 // where the title goes and how the picture is reframed to leave room for it. scrim: a dark gradient [x0, y0, x1, y1] under the title.
-// box: the room left for the subject of a poster ("draw"); a portrait one ends at y 1680, where a profile grid crops the cover (3:4)
+// box: the room left for the subject of a poster ("draw"); a portrait one ends at y 1800, where a profile grid crops the cover (3:4)
 const COVER_POS = PORTRAIT ? {
-  top: { x: W / 2, y: 520, w: 940, h: 520, align: 'center', zoom: 0.8, dx: 0, dy: 330, scrim: [0, 0, 0, 1050], box: { x: 60, y: 860, w: 960, h: 820 } },
-  bottom: { x: W / 2, y: 1210, w: 940, h: 460, align: 'center', zoom: 0.8, dx: 0, dy: -190, scrim: [0, 1640, 0, 640], box: { x: 60, y: 250, w: 960, h: 700 } },
-  center: { x: W / 2, y: 800, w: 940, h: 620, align: 'center', zoom: 1.06, dx: 0, dy: 0, dim: 0.62, box: { x: 60, y: 250, w: 960, h: 1430 } },
+  top: { x: W / 2, y: 640, w: 940, h: 520, align: 'center', zoom: 0.8, dx: 0, dy: 450, scrim: [0, 120, 0, 1170], box: { x: 60, y: 980, w: 960, h: 820 } },
+  bottom: { x: W / 2, y: 1330, w: 940, h: 460, align: 'center', zoom: 0.8, dx: 0, dy: -70, scrim: [0, 1760, 0, 760], box: { x: 60, y: 370, w: 960, h: 700 } },
+  center: { x: W / 2, y: 920, w: 940, h: 620, align: 'center', zoom: 1.06, dx: 0, dy: 120, dim: 0.62, box: { x: 60, y: 370, w: 960, h: 1430 } },
 } : {
   left: { x: 110, y: 540, w: 880, h: 640, align: 'left', zoom: 0.74, dx: 440, dy: 10, scrim: [0, 0, 1150, 0], box: { x: 1010, y: 80, w: 850, h: 920 } },
   bottom: { x: W / 2, y: 800, w: 1640, h: 330, align: 'center', zoom: 0.78, dx: 0, dy: -150, scrim: [0, 1080, 0, 420], box: { x: 140, y: 60, w: 1640, h: 560 } },
@@ -166,10 +166,11 @@ function coverTitle(c, P, cw = W, ch = H) {
   }
 }
 // ---------- cover layouts ("cover": { "layout": … }) ----------
-// Other ways to set a cover than "title block over a poster". A layout draws the whole 1080×1920 frame itself: the ground, the type
+// Other ways to set a cover than "title block over a poster". A layout draws the whole 1080×2160 frame itself: the ground, the type
 // (the title's two lines, the badge, and whatever else it asks for) and the episode's own cover drawing (HERO[cover.draw]) as a
-// die-cut sticker wherever the layout wants it. What each one reads from "cover" is listed beside it. Only y 240..1680 survives the
-// 3:4 crop of a profile grid, so everything that matters sits in there.
+// die-cut sticker wherever the layout wants it. Layout coordinates retain their original 1920px design height;
+// translate by 120px (no stretching) so local y 240..1680 maps to the centered 3:4 crop at y 360..1800.
+const COVER_LAYOUT_Y = PORTRAIT ? (H - 1920) / 2 : 0;
 const CVF = '"Noto Sans CJK SC"', CVS = '"Noto Serif CJK SC"', CV_INK = '#15161A', CV_YEL = '#FFE100', CV_RED = '#FF2D2D';
 function cvT(s, x, y, size, o = {}) {      // one line of heavy type; o.max: shrink to this width
   ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0);
@@ -183,8 +184,8 @@ function cvT(s, x, y, size, o = {}) {      // one line of heavy type; o.max: shr
   const w = ctx.measureText(s).width; ctx.restore(); return [w, size];
 }
 const cvR = (x, y, w, h, c, r = 0, rot = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = c; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, r); ctx.fill(); ctx.restore(); };
-const cvFull = c => { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); };
-const cvDots = (c, a, step = 64, rad = 14) => { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = c; for (let y = 0; y < H + step; y += step) for (let x = (Math.round(y / step) % 2) * step / 2; x < W + step; x += step) { ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); } ctx.restore(); };
+const cvFull = c => { ctx.fillStyle = c; ctx.fillRect(0, -COVER_LAYOUT_Y, W, H); };
+const cvDots = (c, a, step = 64, rad = 14) => { ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = c; for (let y = -Math.ceil(COVER_LAYOUT_Y / step) * step; y < H + step; y += step) for (let x = (Math.round(y / step) % 2) * step / 2; x < W + step; x += step) { ctx.beginPath(); ctx.arc(x, y, rad, 0, 7); ctx.fill(); } ctx.restore(); };
 const cvW = (s, size, weight = 900, fam = CVF) => { ctx.save(); ctx.font = `${weight} ${size}px ${fam}`; const w = ctx.measureText(s).width; ctx.restore(); return w; };
 // a label: text on a rounded block sized to it
 function cvTag(s, x, y, size, bg, fg, rot = 0, rad = 26) { if (!s) return; const w = cvW(s, size) + size * 0.9; cvR(x, y, w, size * 1.5, bg, rad, rot); cvT(s, x, y + size * 0.36, size, { fill: fg, rot }); }
@@ -296,7 +297,7 @@ const COVER_LAYOUT = {
   // number — one enormous number, the subject lying across it.  number, unit (the black strip under it), badge
   number(c, sub) {
     const K = c.colors || ['#FF9A00', '#E8127C'];
-    const g = ctx.createLinearGradient(0, 240, W, 1680); g.addColorStop(0, K[0]); g.addColorStop(1, K[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, 240, W, 1680); g.addColorStop(0, K[0]); g.addColorStop(1, K[1]); cvFull(g);
     const num = String(c.number || ''), long = cvW(num, 880) > 1300;
     cvT(num, 540, long ? 860 : 1090, 880, { fill: '#FFFFFF', shadow: ['rgba(0,0,0,0.32)', 18, 18], ls: long ? -10 : -40, max: 1000 });
     sub(long ? { x: 300, y: 900, w: 660, h: 560 } : { x: 240, y: 880, w: 640, h: 620 }, { w: 16 });
@@ -322,9 +323,9 @@ const COVER_LAYOUT = {
   vs(c, sub) {
     const [a, b] = cvLines(c), K = c.colors || ['#FFD84A', '#5AB4FF'], sides = c.sides || [], marks = c.marks || [];
     cvFull(CV_INK);
-    ctx.fillStyle = K[0]; ctx.beginPath(); ctx.moveTo(0, 680); ctx.lineTo(600, 680); ctx.lineTo(480, 1920); ctx.lineTo(0, 1920); ctx.fill();
-    ctx.fillStyle = K[1]; ctx.beginPath(); ctx.moveTo(600, 680); ctx.lineTo(W, 680); ctx.lineTo(W, 1920); ctx.lineTo(480, 1920); ctx.fill();
-    ctx.strokeStyle = CV_INK; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(600, 680); ctx.lineTo(480, 1920); ctx.stroke();
+    ctx.fillStyle = K[0]; ctx.beginPath(); ctx.moveTo(0, 680); ctx.lineTo(600, 680); ctx.lineTo(480, H); ctx.lineTo(0, H); ctx.fill();
+    ctx.fillStyle = K[1]; ctx.beginPath(); ctx.moveTo(600, 680); ctx.lineTo(W, 680); ctx.lineTo(W, H); ctx.lineTo(480, H); ctx.fill();
+    ctx.strokeStyle = CV_INK; ctx.lineWidth = 14; ctx.beginPath(); ctx.moveTo(600, 680); ctx.lineTo(480, H); ctx.stroke();
     cvT(a, 540, 440, 120, { fill: '#FFFFFF', max: 960 });
     cvT(b || '', 540, 610, 150, { fill: CV_YEL, max: 980 });
     [0, 1].forEach(i => sub({ x: i ? 545 : -5, y: 720, w: 540, h: 700 }, { w: 14 }, { side: i }));
@@ -344,7 +345,7 @@ const COVER_LAYOUT = {
   // big message; buttons: [left, right] (default 知道了 / 为什么?); time (the clock, default 21:36); badge (a red bubble on the dialog's corner)
   alert(c, sub) {
     const [a, b] = cvLines(c), K = c.colors || ['#2D3E8C', '#0A0F2A'], btn = c.buttons || ['知道了', '为什么？'];
-    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, K[0]); g.addColorStop(1, K[1]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, K[0]); g.addColorStop(1, K[1]); cvFull(g);
     ctx.save(); ctx.globalAlpha = 0.18; ctx.fillStyle = '#FFFFFF'; ell(220, 520, 380, 380); ell(900, 1500, 460, 460); ctx.restore();
     cvT(c.time || '21:36', 540, 470, 190, { fill: 'rgba(255,255,255,0.92)', weight: 300, fam: '"Montserrat"' });
     sub({ x: 170, y: 520, w: 740, h: 600 }, { w: 14 });
@@ -426,7 +427,7 @@ const COVER_LAYOUT = {
   // cast (who stars, e.g. 一滴红油), badge (a gold round sticker)
   movie(c, sub) {
     const [a, b] = cvLines(c), K = c.colors || ['#3A1216', '#FFB23E'];
-    const g = ctx.createRadialGradient(540, 820, 60, 540, 900, 1250); g.addColorStop(0, K[0]); g.addColorStop(1, '#050507'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(540, 820, 60, 540, 900, 1250); g.addColorStop(0, K[0]); g.addColorStop(1, '#050507'); cvFull(g);
     ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = '#FFF2D0'; ctx.beginPath(); ctx.moveTo(380, 0); ctx.lineTo(700, 0); ctx.lineTo(980, 1300); ctx.lineTo(100, 1300); ctx.fill(); ctx.restore();
     if (c.tagline) cvT(c.tagline, 540, 420, 44, { fill: 'rgba(255,255,255,0.85)', weight: 500, ls: 10, max: 960 });
     sub({ x: 110, y: 460, w: 860, h: 780 }, { w: 0, shadow: K[1], blur: 70, dy: 0 });
@@ -457,7 +458,7 @@ function drawCover() {
   const c = COVER, P = { ...(COVER_POS[c.pos] || Object.values(COVER_POS)[0]) }, was = G.counting;
   G.counting = false;
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
-  if (coverLayout(c)) { const art = G.art; G.art = false; coverLayout(c)(c, (box, o, extra) => coverSubject(c, box, o, extra)); G.art = art; ctx.restore(); G.counting = was; return; }
+  if (coverLayout(c)) { const art = G.art; G.art = false; ctx.translate(0, COVER_LAYOUT_Y); coverLayout(c)(c, (box, o, extra) => coverSubject(c, box, o, extra)); G.art = art; ctx.restore(); G.counting = was; return; }
   const own = coverOwn(c);                                    // its own picture is composed around the title already: not reframed, not dimmed
   coverPicture(c, c.zoom ?? (own ? 1 : P.zoom), c.dx ?? (own ? 0 : P.dx), c.dy ?? (own ? 0 : P.dy), P.box);
   if (P.dim && !own) { ctx.fillStyle = rgba(COL.bg, P.dim); ctx.fillRect(0, 0, W, H); }

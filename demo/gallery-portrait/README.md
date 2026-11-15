@@ -1,6 +1,6 @@
 # 竖屏样式检查
 
-每种模板各一场的竖屏（1080×1920）检查片，不是正式节目，不需要配音。改了 `engine/` 里的模板或排版后跑一遍，看 `build/check/sheet-*.png`：
+每种模板各一场的竖屏（1080×2160）检查片，不是正式节目，不需要配音。改了 `engine/` 里的模板或排版后跑一遍，看 `build/check/sheet-*.png`：
 
 ```bash
 mkdir -p demo/gallery-portrait/build

@@ -1,6 +1,6 @@
 """Contact sheets for visual review: python3 tools/sheet.py <dir> <png> <label> <png> <label> ...
 Writes <dir>/sheet-1.png, sheet-2.png ... with four labelled tiles each: 960x540 in a 2x2 grid for landscape films,
-540x960 in one row for portrait films."""
+540px wide, preserving aspect ratio, in one row for portrait films."""
 import sys, pathlib
 from PIL import Image, ImageDraw, ImageFont
 
@@ -15,11 +15,12 @@ for f in FONTS:
         break
     except OSError:
         pass
-portrait = False
+portrait, ratio = False, 9 / 16
 if pairs:
     with Image.open(pairs[0][0]) as first:
         portrait = first.height > first.width
-tw, th, cols = (540, 960, 4) if portrait else (960, 540, 2)
+        ratio = first.height / first.width
+tw, th, cols = (540, round(540 * ratio), 4) if portrait else (960, round(960 * ratio), 2)
 for n in range(0, len(pairs), 4):
     chunk = pairs[n:n + 4]
     sheet = Image.new("RGB", (tw * cols, th * ((len(chunk) + cols - 1) // cols)))
