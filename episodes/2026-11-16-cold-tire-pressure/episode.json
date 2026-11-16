@@ -1,0 +1,160 @@
+{
+  "format": "portrait",
+  "date": "2026-11-16",
+  "title": "一降温，胎压灯为什么突然亮了？",
+  "publishTitle": "一降温胎压灯就亮，多半不是轮胎漏气了",
+  "tag": "寒潮用车",
+  "origin": "日常",
+  "why": "2026-11-16 中央气象台发布中东部大范围强降温预报（大部降 6–10℃，局地 12–17℃），叠加北方供暖季冷空气频繁；早起开车仪表盘突然亮胎压灯是车主这两天最高频的困惑，且往期 127 期无轮胎/胎压/气体压强选题。",
+  "lane": "试新",
+  "field": "交通",
+  "principle": "轮胎内是密封的空气，体积基本固定，气压靠空气分子不断撞击胎壁撑起；气温骤降使分子运动变慢、撞壁变轻变少，每降约 10℃ 胎压约掉 0.1 bar，叠加日常橡胶慢渗，原本偏低的胎压就会踩过报警线；四轮同步微降多为冷缩，单轮明显更低或发瘪则可能是漏气。",
+  "chain": [
+    "密闭轮胎容积基本固定，胎压靠无数空气分子不断撞击胎壁撑起",
+    "气温下降使胎内分子运动变慢、撞击变轻变少，每降约 10℃ 胎压约降 0.1 bar",
+    "叠加平时空气会经橡胶缓慢渗透，原本偏低的胎压一降温就比推荐冷胎压低约四分之一（部分车型更早）触发报警",
+    "行驶摩擦生热虽会让气压暂时回升灭灯，但冷胎基准仍低；四轮同步降多为冷缩，单轮明显更低需排查漏气，补气按门框铭牌冷胎压"
+  ],
+  "keywords": ["胎压报警", "降温", "热胀冷缩", "冷胎压", "TPMS", "汽车轮胎"],
+  "moment": "大清早降温出门刚打着火，昨晚停得好好的车，仪表盘突然亮起黄色胎压报警灯",
+  "look": "blueprint",
+  "art": "line",
+  "theme": "ocean",
+  "mood": "curious",
+  "music": { "groove": "breakbeat" },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "targetSeconds": 75,
+  "cover": {
+    "title": "一降温就报警\n*胎压为啥低了*？",
+    "style": "outline",
+    "draw": "cover"
+  },
+  "sources": [
+    {
+      "title": "GB 26149-2017《乘用车轮胎气压监测系统的性能要求和试验方法》（3.2 冷胎压标注于车门B柱/油箱盖/手册；3.3 欠压定义为 ≤ 推荐冷胎压 Prec 的 75%；5.2.6 黄色报警灯）",
+      "url": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D820DAD3A7E05397BE0A0AB82A"
+    },
+    {
+      "title": "Tire Rack: How Does Temperature Change Affect Tire Air Pressure?（每 10°F ≈ 5.6°C 胎压变化约 1 psi ≈ 0.07 bar，即每 10°C 约 0.12 bar；每月自然渗透约 1 psi；门框铭牌为冷胎压）",
+      "url": "https://www.tirerack.com/upgrade-garage/how-does-temperature-change-affect-tire-air-pressure"
+    },
+    {
+      "title": "Consumer Reports: Tire Pressure Warning Light Came On — What to Do（行驶生热使灯熄灭不代表冷胎压正常；需在冷胎状态下按门框铭牌补气）",
+      "url": "https://www.consumerreports.org/cars/car-safety/tire-pressure-warning-light-just-came-on-what-to-do-a4533815120/"
+    },
+    {
+      "title": "中央气象台 2026-11-16：中东部将有大范围大风降温和雨雪天气（大部降温 6–10℃，局地 12℃ 以上）",
+      "url": "https://www.cma.gov.cn/2011xwzx/2011xqxxw/2011xzytq/202611/t20261116_8143263.html"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "一降温，胎压灯\n*为啥亮了*？"
+      },
+      "cues": [
+        { "say": "大清早一打火，仪表盘突然亮起黄色胎压灯。" },
+        { "say": "昨晚停得好好的，没扎钉子，一降温怎么就报警了？" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "molecules",
+        "chapter": "空气为什么缩水",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "降温后胎压怎么掉的",
+            "nodes": [
+              { "id": "a", "label": "气温骤降", "x": 500, "y": 180 },
+              { "id": "b", "label": "分子撞壁变弱", "x": 500, "y": 500 },
+              { "id": "c", "label": "胎压跌破警戒线", "x": 500, "y": 820 }
+            ],
+            "links": [
+              { "from": "a", "to": "b", "label": "降 10℃ 约掉 0.1 bar", "at": 3 },
+              { "from": "b", "to": "c", "label": "低过推荐值约 1/4 报警", "at": 5 }
+            ]
+          }
+        }
+      },
+      "cues": [
+        { "say": "四条胎一起微降，多半是胎里的空气冷缩了，算不上漏气。" },
+        { "say": "轮胎里空间几乎固定，胎压全靠空气分子不停撞击胎壁撑着。" },
+        { "say": "气温一降，分子跑慢了，撞胎壁变轻又变少，气压跟着掉。" },
+        { "say": "温度每降十度，胎压大概掉零点一巴。", "sub": "气温每降 10℃，胎压约掉 0.1 bar" },
+        { "say": "轮胎平时本来就会从橡胶慢慢渗掉一点气，再碰上大幅降温。" },
+        { "say": "胎压一旦比推荐值低大约四分之一，不少车还会更早，报警灯就亮了。", "sub": "低过推荐冷胎压约 25%（不少车更早）就会亮灯", "gap": 0.6 }
+      ]
+    },
+    {
+      "type": "photo",
+      "transition": "push",
+      "props": {
+        "src": "tpms",
+        "layout": "framed",
+        "chapter": "先分清冷缩还是漏",
+        "heading": "实拍 · 仪表盘四轮*胎压显示*",
+        "caption": "数值相近多为冷缩",
+        "notes": [
+          { "x": 290, "y": 730, "text": "四轮接近", "at": 0 }
+        ]
+      },
+      "cues": [
+        { "say": "亮灯先看四轮读数：四条胎接近、一起掉，多半只是冷缩。" }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "curtain",
+      "props": {
+        "name": "coldcheck",
+        "chapter": "盯紧这三件事",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "跑热灭灯 ≠ 胎压够了",
+            "left": { "label": "刚跑热", "title": "摩擦升温*暂时回升*", "tone": "neutral", "points": ["气压升约 0.2 bar", "灯灭但冷态仍低"] },
+            "right": { "label": "停凉后", "title": "看门框*补冷胎压*", "tone": "good", "points": ["冷车再测才准", "按 B 柱铭牌补气"] }
+          }
+        }
+      },
+      "cues": [
+        { "say": "如果只有一条胎明显更低或发瘪，先别硬开上路，赶紧去查扎钉慢漏。", "gap": 0.6 },
+        { "say": "还有一种情况最容易误判：开几公里后灯居然自己灭了。" },
+        { "say": "那是轮胎滚热了空气膨胀，可停凉后真实胎压依然偏低，明早照样再亮。", "gap": 0.6 },
+        { "say": "一直欠压跑，胎壁反复弯折会发热，既费油又容易伤胎。" },
+        { "say": "补气要等车停凉，照驾驶位门框贴纸的冷胎压补，别照胎侧最大值。" }
+      ]
+    },
+    {
+      "type": "statement",
+      "transition": "wipe",
+      "props": {
+        "text": "一降温就亮胎压灯\n多半是冷缩在提醒\n*凉透了照门框补足气就行*",
+        "moment": "moment"
+      },
+      "cues": [
+        { "say": "一降温就亮胎压灯，多半是冷缩在提醒：凉透了照门框补足气就行。" }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 0, "cue": 0, "at": 0.45, "type": "ding", "amp": 0.12 },
+    { "scene": 1, "cue": 2, "at": 0.55, "type": "drop", "amp": 0.12 },
+    { "scene": 1, "cue": 5, "at": 0.65, "type": "thud", "amp": 0.16 },
+    { "scene": 3, "cue": 0, "at": 0.55, "type": "fail", "amp": 0.12 },
+    { "scene": 3, "cue": 1, "at": 0.55, "type": "blip", "amp": 0.10 },
+    { "scene": 3, "cue": 2, "at": 0.3, "type": "rise", "dur": 1.0, "amp": 0.08 },
+    { "scene": 3, "cue": 4, "at": 0.5, "type": "pop", "amp": 0.12 }
+  ]
+}
