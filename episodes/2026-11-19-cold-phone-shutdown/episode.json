@@ -1,0 +1,207 @@
+{
+  "format": "portrait",
+  "date": "2026-11-19",
+  "title": "冷天手机明明还有电，为什么会突然关机？",
+  "publishTitle": "冷天手机还有电就关机，其实是电压被内阻拉低了",
+  "tag": "寒潮出门",
+  "origin": "日常",
+  "why": "日常 + 应时：2026-11-19 寒潮深入南下（B站热搜“寒潮深入南下”，全国多地大风剧烈降温至冰点附近），人们在户外掏手机拍照、扫码时明明还有 20% 左右的电却突然黑屏关机，进屋暖和后电量又回来。今天还看过的候选：风一吹为什么体感冷得多（日常+应时，但近期已连做棉服、羽绒服、暖气片等静止空气保温主题）、屋里一暖和窗户上为什么全是水（日常，原理与往期露水/饱和水汽压接近）、大雪天高铁为什么要降速运行（往期留题，离普通人此刻动作略远）、雪花为什么都是六角形（3 天后小雪节气，偏好奇型）。",
+  "field": "数码",
+  "lane": "试新",
+  "principle": "低温下锂电池液态电解液黏度升高、离子迁移与电极反应变慢，电池内阻大幅升高；拍照等大电流负载使高内阻内部压降骤增，输出电压跌破关机保护阈值触发断电；回暖后内阻回落、电压回升，剩下的电还能继续使用",
+  "chain": [
+    "低温让锂电池液态电解液变稠（黏度升高），离子迁移与电极反应变慢",
+    "电池内部阻力比常温显著升高（低温下可升至两三倍）",
+    "拍照调用大电流时高内阻耗掉更多电压，系统认电压不认余电，端电压跌破关机保护线触发断电",
+    "回到温暖环境后电解液变稀、内阻回落、电压回升，剩下的电还能继续用"
+  ],
+  "keywords": ["冷天关机", "锂离子电池", "电解液", "内阻", "电压降", "寒潮"],
+  "look": "blueprint",
+  "art": "flat",
+  "theme": "ice",
+  "mood": "curious",
+  "music": { "groove": "breakbeat" },
+  "voice": "breeze-casual-f2-b-experimental",
+  "transition": "mix",
+  "structure": "line",
+  "signoff": false,
+  "targetSeconds": 85,
+  "moment": "寒潮天早上出门，冷风里掏出还剩 20% 电的手机抬手拍照，屏幕突然黑屏关机；进屋暖和一会儿再开机，电量又蹦了出来",
+  "cover": {
+    "layout": "alert",
+    "title": "寒潮天还有 20% 电\n手机为啥*秒关机*？",
+    "time": "08:15",
+    "buttons": ["知道了", "为什么？"],
+    "badge": "寒潮出门",
+    "colors": ["#1B3B6F", "#09152E"],
+    "draw": "cover"
+  },
+  "sources": [
+    {
+      "title": "Battery University BU-502: Discharging at High and Low Temperatures（低温下电解液阻滞使电池内阻显著上升、大电流负载下电压骤降提前触发低压保护；属暂时性下降，回暖后可恢复）",
+      "url": "https://batteryuniversity.com/article/bu-502-discharging-at-high-and-low-temperatures"
+    },
+    {
+      "title": "Battery University BU-410: Charging at High and Low Temperatures（0°C 以下充电易在负极表面析出金属锂损伤电池，应先回暖后再充电）",
+      "url": "https://batteryuniversity.com/article/bu-410-charging-at-high-and-low-temperatures"
+    },
+    {
+      "title": "Apple Support: If your iPhone or iPad gets too hot or too cold（设计工作环境温度 0–35°C；低温环境可能导致电池续航暂时缩短或设备关机，回到适宜温度后电池表现恢复正常）",
+      "url": "https://support.apple.com/en-us/118431"
+    }
+  ],
+  "scenes": [
+    {
+      "type": "title",
+      "props": {
+        "style": "cold",
+        "moment": "moment",
+        "showTitle": false,
+        "kicker": "每日一问",
+        "title": "冷天手机还有电，为啥*突然关机*？"
+      },
+      "cues": [
+        {
+          "say": "寒潮天出门，手机还剩百分之二十的电，一抬手拍照，屏幕啪地黑了。",
+          "sub": "寒潮天出门，手机还剩 20% 的电，一抬手拍照，屏幕啪地黑了。"
+        },
+        {
+          "say": "进屋暖和一会儿开机，电量又蹦出来，电难道跑回来了？",
+          "gap": 0.5
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "iris",
+      "props": {
+        "name": "battery",
+        "chapter": "低温卡住运电通道",
+        "fallback": {
+          "type": "flow",
+          "props": {
+            "heading": "低温卡住*运电通道*",
+            "nodes": [
+              { "id": "a", "icon": "🔋", "label": "电池正负极", "x": 500, "y": 140 },
+              { "id": "b", "icon": "🧪", "label": "电解液变稠", "x": 500, "y": 380 },
+              { "id": "c", "icon": "🐢", "label": "离子挤不动", "x": 500, "y": 620 },
+              { "id": "d", "icon": "🚧", "label": "内阻涨两三倍", "x": 500, "y": 860 }
+            ],
+            "links": [
+              { "from": "a", "to": "b", "at": 1, "bend": 0 },
+              { "from": "b", "to": "c", "at": 3, "color": "hot", "bend": 0 },
+              { "from": "c", "to": "d", "at": 4, "color": "hot", "bend": 0 }
+            ]
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "其实电一直都在，冷空气拖慢的，是电池里面的运电通道。"
+        },
+        {
+          "say": "看手机里的锂电池：常温下，正负极泡在清亮的电解液里。"
+        },
+        {
+          "say": "锂离子在两极之间来回跑，稳稳撑住供电电压。"
+        },
+        {
+          "say": "降到零度附近，电解液明显变稠，像水变成了糖浆。",
+          "sub": "降到 0℃ 附近，电解液明显变稠，像水变成了糖浆。",
+          "gap": 0.7
+        },
+        {
+          "say": "离子挤不动、反应变慢，电池内部阻力一下涨到两三倍。",
+          "gap": 0.7
+        }
+      ]
+    },
+    {
+      "type": "hero",
+      "transition": "zoom",
+      "props": {
+        "name": "voltage",
+        "chapter": "电压跌破保护线",
+        "fallback": {
+          "type": "compare",
+          "props": {
+            "heading": "高内阻遇上*大电流*",
+            "left": {
+              "label": "亮屏待机",
+              "icon": "📱",
+              "title": "小电流：电压微降",
+              "points": ["内阻耗掉的电压少", "输出仍在保护线以上"],
+              "tone": "good"
+            },
+            "right": {
+              "label": "户外拍照",
+              "icon": "📷",
+              "title": "大电流：瞬间掉压",
+              "points": ["高内阻拉走大截电压", "跌破保护线立刻断电"],
+              "tone": "bad"
+            },
+            "verdict": "系统认电压不认余电，回暖降内阻就能恢复"
+          }
+        }
+      },
+      "cues": [
+        {
+          "say": "内部阻力大了，为什么还有电就关机？"
+        },
+        {
+          "say": "阻力越大，往外送电时自己先耗掉的电压就越多，留给手机的就更少。"
+        },
+        {
+          "say": "需要的电流越大，同时挤过关卡损耗的电压就越多。"
+        },
+        {
+          "say": "亮屏不动时电流小，电压只掉一点，还能撑住。"
+        },
+        {
+          "say": "一按快门要大电流，高内阻瞬间拉走一大截电压。"
+        },
+        {
+          "say": "系统认电压不认余电，电压一掉破保护线，只能立刻断电。",
+          "gap": 0.8
+        },
+        {
+          "say": "进屋回暖后，电解液变稀、内阻回落，电压抬回来，剩下的电还能用。",
+          "gap": 0.7
+        },
+        {
+          "say": "想少掉链子，冷天把手机贴身放内兜借体温保暖最管用。"
+        },
+        {
+          "say": "真冷到关机，进屋等它自然回暖一会儿再充，更护电池。"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "props": {
+        "text": "冷天手机假关机，是*电解液变稠**拉低电压*，暖过来就能接着用",
+        "moment": "moment"
+      },
+      "cues": [
+        {
+          "say": "冷天手机假关机，多是电解液变稠拉低了电压，暖过来就能接着用。"
+        }
+      ]
+    }
+  ],
+  "sfx": [
+    { "scene": 1, "cue": 1, "at": 0.2, "type": "click" },
+    { "scene": 1, "cue": 2, "at": 0.15, "type": "bloom", "amp": 0.08 },
+    { "scene": 1, "cue": 3, "at": 0.1, "type": "wind", "dur": 1.6, "amp": 0.06 },
+    { "scene": 1, "cue": 3, "at": 0.45, "type": "drop", "amp": 0.12 },
+    { "scene": 1, "cue": 4, "at": 0.55, "type": "thud", "amp": 0.14 },
+    { "scene": 2, "cue": 1, "at": 0.5, "type": "tap" },
+    { "scene": 2, "cue": 3, "at": 0.3, "type": "tick", "dur": 0.8, "amp": 0.06 },
+    { "scene": 2, "cue": 4, "at": 0.25, "type": "shutter" },
+    { "scene": 2, "cue": 4, "at": 0.55, "type": "drop" },
+    { "scene": 2, "cue": 5, "at": 0.6, "type": "fail" },
+    { "scene": 2, "cue": 6, "at": 0.2, "type": "rise", "dur": 1.2, "amp": 0.08 },
+    { "scene": 2, "cue": 6, "at": 0.65, "type": "success" },
+    { "scene": 2, "cue": 7, "at": 0.35, "type": "ding", "amp": 0.1 }
+  ]
+}
